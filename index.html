@@ -5482,7 +5482,7 @@ $('#rAch').addEventListener('click', () => openShuin());
 
 /* ================= ads: 忍者AdMax, on the public site only, never on the typing screen ================= */
 const ADS = { menu:'203bac9dfb197fec35db4cc7f006ad28', result:'ed74bb3c9a5988a9c0ce6b4cb8e46a44' };
-const adsOn = () => !inClaude() && !APP && location.hostname === 'gi-to-yt.github.io';
+const adsOn = () => !inClaude() && location.hostname === 'gi-to-yt.github.io';   // the Play app shows them too (2026-11-30)
 const adLast = {};
 // each tag runs in its own small frame: a tag that writes into the page as it loads cannot run after load
 function loadAd(slot, minGap){
