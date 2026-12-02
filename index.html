@@ -3567,7 +3567,8 @@ function finish(){
   const R = results();
   R.newAch = G.started && G.chars > 0 ? recordGame(R) : [];
   LAST = R;
-  setTimeout(() => { if (G && G.ended) { renderResult(R); show('result'); rankAfterGame(R); } }, 650);
+  adBreakCount(G);
+  setTimeout(() => { if (G && G.ended) adBreakThen('result', () => { if (G && G.ended && LAST === R) { renderResult(R); show('result'); rankAfterGame(R); } }); }, 650);
 }
 function results(){
   const el = Math.max(G.elapsed, 0.001), min = el / 60;
@@ -5483,6 +5484,42 @@ $('#rAch').addEventListener('click', () => openShuin());
 /* ================= ads: 忍者AdMax, on the public site only, never on the typing screen ================= */
 const ADS = { menu:'203bac9dfb197fec35db4cc7f006ad28', result:'ed74bb3c9a5988a9c0ce6b4cb8e46a44' };
 const adsOn = () => !inClaude() && location.hostname === 'gi-to-yt.github.io';   // the Play app shows them too (2026-11-30)
+/* 区切りの広告（動画・全画面）。広告の会社が決まるまでは何もしない（provider が null）。
+   決まったら AD_BREAK.provider に「広告を出し、終わったら h.done() を呼ぶ関数」を入れる。広告が出る直前に h.before()、出たあとに h.after()。
+   例（AdSense の H5 ゲーム広告。広告のタグと adConfig は別に置く）:
+     AD_BREAK.provider = (name, h) => adBreak({ type:'next', name, beforeAd:h.before, afterAd:h.after, adBreakDone:h.done });
+   出す所：at が 'result' なら結果を出す前、'next' なら「もう一度」を押したとき。
+   出さない所：打っている最中、アプリを開いた直後、魔女裁判の部屋、段位認定。every 回遊ぶごとに1回まで、前の広告から gapSec 秒は空ける */
+const AD_BREAK = { provider:null, at:'result', every:3, gapSec:120 };
+function adBreakCount(g){
+  if (!g || !g.started || !(g.chars > 0) || YROOM || g.course === 'dan') return;
+  const a = store.get('adBreak', { n:0, at:0 }); a.n = (a.n || 0) + 1; store.set('adBreak', a);
+}
+function adBreakDue(place){
+  const pv = AD_BREAK.provider || window.__yubiAdBreak;
+  if (place !== AD_BREAK.at || typeof pv !== 'function') return null;
+  if (AD_BREAK.provider && !adsOn()) return null;
+  if (YROOM || (LAST && LAST.course === 'dan')) return null;
+  const a = store.get('adBreak', { n:0, at:0 });
+  if ((a.n || 0) < AD_BREAK.every || Date.now() - (a.at || 0) < AD_BREAK.gapSec * 1000) return null;
+  return pv;
+}
+// show a break ad if one is due, then carry on (always carries on, even if the ad fails or never ends)
+function adBreakThen(place, cont){
+  const pv = adBreakDue(place);
+  if (!pv) { cont(); return; }
+  let over = false;
+  const resume = () => { try { if (AC && AC.state === 'suspended') AC.resume(); } catch(e) {} };
+  const done = () => { if (over) return; over = true; clearTimeout(t); resume(); cont(); };
+  const t = setTimeout(done, 60000);
+  try {
+    pv(place, {
+      before:() => { store.set('adBreak', { n:0, at:Date.now() }); try { if (AC) AC.suspend(); } catch(e) {} },
+      after:resume,
+      done
+    });
+  } catch(e) { done(); }
+}
 const adLast = {};
 // each tag runs in its own small frame: a tag that writes into the page as it loads cannot run after load
 function loadAd(slot, minGap){
@@ -5604,7 +5641,7 @@ $('#quitBtn').addEventListener('click', () => { if (G && !G.ended) openPause(); 
 $('#spBtn').addEventListener('click', () => { unlockAudio(); special(); });
 $('#toMenu').addEventListener('click', goHome);
 const againOpts = () => LAST ? { course:LAST.course, mode:LAST.mode } : {};
-$('#again').addEventListener('click', () => { unlockAudio(); if (LAST && LAST.course === 'book') { startBook(LAST.bookId, LAST.bookEnd); return; } startGame(againOpts()); });
+$('#again').addEventListener('click', () => { unlockAudio(); adBreakThen('next', () => { if (LAST && LAST.course === 'book') { startBook(LAST.bookId, LAST.bookEnd); return; } startGame(againOpts()); }); });
 
 /* physical keyboard (QWERTY mode, for PC or a Bluetooth keyboard) */
 document.addEventListener('keydown', e => {
@@ -5629,7 +5666,7 @@ document.addEventListener('keydown', e => {
         if (el) { el.classList.add('down'); setTimeout(() => el.classList.remove('down'), 90); }
       }
     }
-  } else if (VIEW === 'result' && e.key === 'Enter' && $('#cardModal').hidden && document.activeElement.tagName !== 'A' && document.activeElement.tagName !== 'BUTTON') { e.preventDefault(); startGame(againOpts()); }
+  } else if (VIEW === 'result' && e.key === 'Enter' && $('#cardModal').hidden && document.activeElement.tagName !== 'A' && document.activeElement.tagName !== 'BUTTON') { e.preventDefault(); adBreakThen('next', () => startGame(againOpts())); }
   else if (e.key === 'Escape' && !$('#cardModal').hidden) $('#cardModal').hidden = true;
 });
 
@@ -5640,7 +5677,7 @@ $('#candsIn').addEventListener('click', e => {
 });
 
 /* test hook for the engines (no UI effect) */
-window.__yubi = { buildUnits, createRomaji, createFlick, parseCustom, chunkify, prepare, lists:{ WORDS, PROVERBS, SENTENCES }, game:() => G, audio:() => ({ ctx:AC, out:OUT, bgm:BGM.on, key:BGM.key }) };
+window.__yubi = { adBreak:AD_BREAK, buildUnits, createRomaji, createFlick, parseCustom, chunkify, prepare, lists:{ WORDS, PROVERBS, SENTENCES }, game:() => G, audio:() => ({ ctx:AC, out:OUT, bgm:BGM.on, key:BGM.key }) };
 
 applyHeight();
 show('home');
