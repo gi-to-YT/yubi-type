@@ -487,6 +487,7 @@ a.secondary{display:flex;align-items:center;justify-content:center;text-decorati
 .adslot{display:flex;flex-direction:column;align-items:center;gap:4px}
 .adlabel{margin:0;font-size:11px;color:var(--mute);letter-spacing:.1em}
 .adslot iframe{display:block;border:0;width:100%;max-width:336px;background:transparent}
+.adslot ins.adsbygoogle{width:100%;max-width:336px}
 #ad-menu iframe{height:50px}
 #ad-result iframe{height:250px}
 
@@ -5206,10 +5207,37 @@ function loadAd(slot, minGap){
   const box = $('#ad-' + slot);
   const now = Date.now();
   if (!box) return;
-  if (adLast[slot] && now - adLast[slot] < minGap) { if (box.querySelector('iframe')) box.hidden = false; return; }
+  if (adLast[slot] && now - adLast[slot] < minGap) { if (box.querySelector('iframe, ins')) box.hidden = false; return; }
   adLast[slot] = now;
   box.hidden = false;
-  const old = box.querySelector('iframe'); if (old) old.remove();
+  box.querySelectorAll('iframe, ins').forEach(e => e.remove());
+  if (GADS[slot]) loadGAd(slot, box, () => loadAdMax(slot, box)); else loadAdMax(slot, box);
+}
+/* AdSense ad units (2026-12-05: the result screen only; auto ads are off in AdSense, so nothing shows during typing).
+   Until AdSense fills it (the site is not approved yet, or no ad came), the 忍者AdMax tag shows in its place. */
+const GADS = { result:'6436792003' };
+function loadGAd(slot, box, fallback){
+  const ins = document.createElement('ins');
+  ins.className = 'adsbygoogle';
+  ins.style.display = 'block';
+  ins.dataset.adClient = 'ca-pub-6484102107977265';
+  ins.dataset.adSlot = GADS[slot];
+  ins.dataset.adFormat = 'auto';
+  ins.dataset.fullWidthResponsive = 'true';
+  box.appendChild(ins);
+  let over = false;
+  const fall = () => { if (over) return; over = true; ins.remove(); fallback(); };
+  const seen = () => {
+    const s = ins.getAttribute('data-ad-status');
+    if (s === 'unfilled') fall(); else if (s === 'filled') over = true;
+    return !!s;
+  };
+  try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch(e) { fall(); return; }
+  const mo = new MutationObserver(() => { if (seen()) mo.disconnect(); });
+  mo.observe(ins, { attributes:true, attributeFilter:['data-ad-status'] });
+  setTimeout(() => { mo.disconnect(); if (!seen()) fall(); }, 5000);   // the script was blocked or never answered
+}
+function loadAdMax(slot, box){
   const f = document.createElement('iframe');
   f.title = '広告'; f.scrolling = 'no'; f.setAttribute('frameborder', '0');
   f.srcdoc = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'

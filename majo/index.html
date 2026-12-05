@@ -5531,10 +5531,15 @@ function loadAd(slot, minGap){
   const box = $('#ad-' + slot);
   const now = Date.now();
   if (!box) return;
-  if (adLast[slot] && now - adLast[slot] < minGap) { if (box.querySelector('iframe')) box.hidden = false; return; }
+  if (adLast[slot] && now - adLast[slot] < minGap) { if (box.querySelector('iframe, ins')) box.hidden = false; return; }
   adLast[slot] = now;
   box.hidden = false;
-  const old = box.querySelector('iframe'); if (old) old.remove();
+  box.querySelectorAll('iframe, ins').forEach(e => e.remove());
+  if (GADS[slot]) loadGAd(slot, box, () => loadAdMax(slot, box)); else loadAdMax(slot, box);
+}
+const GADS = {};   // the hidden room's page has no ads at all
+function loadGAd(){}
+function loadAdMax(slot, box){
   const f = document.createElement('iframe');
   f.title = '広告'; f.scrolling = 'no'; f.setAttribute('frameborder', '0');
   f.srcdoc = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
