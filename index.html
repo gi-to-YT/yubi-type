@@ -7,6 +7,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="スマホの指で打つ日本語タイピング練習。QWERTY とテンキー（フリック）に対応。変換、モンスター戦、今日のダンジョンも。">
 <meta name="google-adsense-account" content="ca-pub-6484102107977265">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6484102107977265" crossorigin="anonymous"></script>
 <meta property="og:title" content="ゆびタイプ">
 <meta property="og:description" content="スマホの指で打つ日本語タイピング練習。QWERTY とテンキー（フリック）に対応。変換、モンスター戦、今日のダンジョンも。">
 <meta property="og:type" content="website">
@@ -806,21 +807,6 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .ghost.ahead b{color:var(--accent)}
 /* romaji spellings */
 .nickset{border-color:var(--line);margin-bottom:8px}
-/* the 魔女裁判 room */
-.yroom .tag{margin:9px 0 0;font:800 13px var(--font-mincho);letter-spacing:.3em;color:var(--mute)}
-.ywin{flex:none;width:76px;height:88px;margin-top:2px;color:var(--ink)}
-.ywin .moon{fill:var(--marker);stroke:none}
-.ynote{margin:0;padding:12px 14px;border-left:3px solid var(--accent);background:var(--card);border-radius:2px}
-.ynote b{display:block;font:800 14px var(--font-mincho);letter-spacing:.12em;color:var(--accent);margin-bottom:4px}
-.ynote p{margin:0;font-size:13px;line-height:1.7}
-.ynote ul{margin:8px 0 0;padding-left:1.2em;font-size:12px;line-height:1.7;color:var(--mute)}
-.yroom .door.deep .nm{font-size:min(40px, 7.8vw);white-space:nowrap}
-.door .lift{position:absolute;left:16px;bottom:12px;width:92px;height:58px;opacity:.42;z-index:-1;color:var(--field-mute)}
-:root.night .door.deep::before{border-color:var(--accent)}
-.ygate{position:fixed;inset:0;z-index:95;background:#0E0F14;display:grid;place-items:center;opacity:0;transition:opacity .45s ease}
-.ygate.in{opacity:1}
-.ygate.out{opacity:0;transition-duration:.7s}
-.ygate p{margin:0;font:400 24px var(--font-brush);letter-spacing:.3em;color:#D6D0DE}
 .setrow .seg.keysnd{grid-template-columns:repeat(4,minmax(0,1fr));width:200px}
 .setrow .seg.keysnd .opt{padding:9px 2px}
 .setrow .seg.keysnd .opt b{white-space:nowrap}
@@ -844,28 +830,6 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .arena[data-area="5"] .scene{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='w' x='-20%25' y='-40%25' width='140%25' height='180%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .07' numOctaves='4' seed='34'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='18'/%3E%3CfeGaussianBlur stdDeviation='.7'/%3E%3C/filter%3E%3Cfilter id='g'%3E%3CfeGaussianBlur stdDeviation='14'/%3E%3C/filter%3E%3C/defs%3E%3Ccircle cx='326' cy='58' r='22' fill='%23B8862B' fill-opacity='.5' filter='url(%23g)'/%3E%3Ccircle cx='326' cy='58' r='14' fill='%23B8862B' fill-opacity='.6'/%3E%3Cpath d='M-30-20H430V150C350 120 300 170 220 140S90 160-30 130Z' fill='%23202838' fill-opacity='0.3' stroke='%23202838' stroke-opacity='0.5' stroke-width='3.5' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M-30 204C90 192 170 206 250 196S380 202 430 194V240H-30Z' fill='%231D1A16' fill-opacity='0.26' stroke='%231D1A16' stroke-opacity='0.5' stroke-width='3' stroke-linejoin='round' filter='url(%23w)'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .arena .scene{background-color:#ECE4D2} }
 :root[data-theme="dark"] .arena .scene{background-color:#ECE4D2}
-/* 夜の牢屋敷: the colours of the 魔女裁判 room, and of the games played from it */
-:root.night{
-  --paper:#13141B; --card:#1C1D27; --ink:#E7E3EC; --mute:#A19CAD; --line:#343542;
-  --tray:#0C0D12; --key:#272834; --key-fn:#1A1B24; --key-down:#3B3C4B; --key-edge:#060609;
-  --accent:#E0596B; --accent-soft:#3A1A22; --on-accent:#17080C;
-  --marker:#D9A441; --marker-ink:#13141B; --faint:#6C6879; --ok:#E7E3EC;
-  --s1:#E7E3EC; --s2:#E0596B;
-  --miss:#FF8C8C; --miss-soft:#48212B;
-  --shadow:0 6px 18px rgba(0,0,0,.6);
-  --usuzumi:#8F8A9C; --shu:#B4323F; --shu-ink:#FFF1F2; --kin:#D9A441;
-  --field:#3A1621; --field-ink:#F4EAEE; --field-mute:#CBAAB5;
-  --washi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .86 0 0 0 0 .78 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),var(--fiber-d);
-  color-scheme:dark;
-}
-:root.night .arena .scene{background-color:#E6E1E8}
-/* 魔女裁判モード: the rooms of the 牢屋敷 (玄関ホール・食堂・図書室・地下牢・裁判所), no falling embers or snow */
-.arena.mano .scene::before{display:none}
-.arena.mano[data-area="1"] .scene{background:#E6E1E8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='w' x='-20%25' y='-40%25' width='140%25' height='180%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .07' numOctaves='4' seed='5'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='12'/%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cfilter id='g'%3E%3CfeGaussianBlur stdDeviation='14'/%3E%3C/filter%3E%3C/defs%3E%3Cellipse cx='200' cy='30' rx='150' ry='20' fill='%231D1A16' fill-opacity='.05' filter='url(%23g)'/%3E%3Cpath d='M140 178V92a60 60 0 0 1 120 0v86' fill='%231D1A16' fill-opacity='0.05' stroke='%231D1A16' stroke-opacity='0.22' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M10 178V22h30v156ZM360 178V22h30v156Z' fill='%231D1A16' fill-opacity='0.12' stroke='%231D1A16' stroke-opacity='0.45' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M4 22h42M354 22h42M4 178h42M354 178h42' fill='none' stroke='%231D1A16' stroke-opacity='0.5' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M200 0v16M168 24q32 20 64 0M176 26v-9M200 32v-12M224 26v-9' fill='none' stroke='%231D1A16' stroke-opacity='0.45' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M-30 178H430V240H-30Z' fill='%231D1A16' fill-opacity='0.16' stroke='%231D1A16' stroke-opacity='0.4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M60 178L20 220M130 178L110 220M200 178V220M270 178L290 220M340 178L380 220M-10 198H410' fill='none' stroke='%231D1A16' stroke-opacity='0.28' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
-.arena.mano[data-area="2"] .scene{background:#E6E1E8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='w' x='-20%25' y='-40%25' width='140%25' height='180%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .07' numOctaves='4' seed='5'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='12'/%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cfilter id='g'%3E%3CfeGaussianBlur stdDeviation='14'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M-30 118H430' fill='none' stroke='%231D1A16' stroke-opacity='0.2' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M30 24h62v70H30ZM61 24v70M30 58h62' fill='%231D1A16' fill-opacity='0.05' stroke='%231D1A16' stroke-opacity='0.35' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M22 16q9 42 0 86M100 16q-9 42 0 86' fill='none' stroke='%231D1A16' stroke-opacity='0.3' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M318 40h64v120h-64ZM318 80h64M318 120h64' fill='%231D1A16' fill-opacity='0.08' stroke='%231D1A16' stroke-opacity='0.4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M327 66a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M353 66a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M340 106a9 9 0 1 0 18 0a9 9 0 1 0 -18 0' fill='none' stroke='%231D1A16' stroke-opacity='0.35' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M-30 166H430V182H-30Z' fill='%231D1A16' fill-opacity='0.3' stroke='%231D1A16' stroke-opacity='0.5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M30 182v40M370 182v40' fill='none' stroke='%231D1A16' stroke-opacity='0.5' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M50 164a20 4 0 1 0 40 0a20 4 0 1 0 -40 0M310 164a20 4 0 1 0 40 0a20 4 0 1 0 -40 0' fill='%231D1A16' fill-opacity='0.15' stroke='%231D1A16' stroke-opacity='0.45' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M120 164V138M280 164V138' fill='none' stroke='%231D1A16' stroke-opacity='0.55' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M120 134q-5-8 0-16q5 8 0 16ZM280 134q-5-8 0-16q5 8 0 16Z' fill='%231D1A16' fill-opacity='0.45' filter='url(%23w)'/%3E%3Cpath d='M90 158a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M96 152q2-5 6-6' fill='%231D1A16' fill-opacity='0.35' stroke='%231D1A16' stroke-opacity='0.45' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
-.arena.mano[data-area="3"] .scene{background:#E6E1E8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='w' x='-20%25' y='-40%25' width='140%25' height='180%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .07' numOctaves='4' seed='5'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='12'/%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cfilter id='g'%3E%3CfeGaussianBlur stdDeviation='14'/%3E%3C/filter%3E%3C/defs%3E%3Cellipse cx='200' cy='46' rx='120' ry='36' fill='%231D1A16' fill-opacity='.08' filter='url(%23g)'/%3E%3Cpath d='M84 178A116 116 0 0 1 316 178' fill='none' stroke='%231D1A16' stroke-opacity='0.13' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M95 178A105 105 0 0 1 305 178' fill='none' stroke='%231D1A16' stroke-opacity='0.09' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M106 178A94 94 0 0 1 294 178' fill='none' stroke='%231D1A16' stroke-opacity='0.06' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M192 178V96q-14-18-30-22M208 178V96q14-18 30-22M200 110v-34' fill='%231D1A16' fill-opacity='0.1' stroke='%231D1A16' stroke-opacity='0.22' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M-6 18H80V178H-6ZM-6 56H80M-6 94H80M-6 132H80' fill='%231D1A16' fill-opacity='0.1' stroke='%231D1A16' stroke-opacity='0.42' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M-1 56v-22M5 56v-29M12 56v-25M20 56v-32M26 56v-28M33 56v-24M41 56v-31M47 56v-27M54 56v-23M62 56v-30M68 56v-26M75 56v-22M-1 94v-27M5 94v-23M12 94v-30M20 94v-26M26 94v-22M33 94v-29M41 94v-25M47 94v-32M54 94v-28M62 94v-24M68 94v-31M75 94v-27M-1 132v-32M5 132v-28M12 132v-24M20 132v-31M26 132v-27M33 132v-23M41 132v-30M47 132v-26M54 132v-22M62 132v-29M68 132v-25M75 132v-32M-1 170v-26M5 170v-22M12 170v-29M20 170v-25M26 170v-32M33 170v-28M41 170v-24M47 170v-31M54 170v-27M62 170v-23M68 170v-30M75 170v-26' fill='none' stroke='%231D1A16' stroke-opacity='0.38' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M320 18H406V178H320ZM320 56H406M320 94H406M320 132H406' fill='%231D1A16' fill-opacity='0.1' stroke='%231D1A16' stroke-opacity='0.42' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M325 56v-22M331 56v-29M338 56v-25M346 56v-32M352 56v-28M359 56v-24M367 56v-31M373 56v-27M380 56v-23M388 56v-30M394 56v-26M401 56v-22M325 94v-27M331 94v-23M338 94v-30M346 94v-26M352 94v-22M359 94v-29M367 94v-25M373 94v-32M380 94v-28M388 94v-24M394 94v-31M401 94v-27M325 132v-32M331 132v-28M338 132v-24M346 132v-31M352 132v-27M359 132v-23M367 132v-30M373 132v-26M380 132v-22M388 132v-29M394 132v-25M401 132v-32M325 170v-26M331 170v-22M338 170v-29M346 170v-25M352 170v-32M359 170v-28M367 170v-24M373 170v-31M380 170v-27M388 170v-23M394 170v-30M401 170v-26' fill='none' stroke='%231D1A16' stroke-opacity='0.38' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M-30 178H430V240H-30Z' fill='%231D1A16' fill-opacity='0.12' stroke='%231D1A16' stroke-opacity='0.4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
-.arena.mano[data-area="4"] .scene{background:#E6E1E8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='w' x='-20%25' y='-40%25' width='140%25' height='180%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .07' numOctaves='4' seed='5'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='12'/%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cfilter id='g'%3E%3CfeGaussianBlur stdDeviation='14'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M-10 14H410M-20 14v20M20 14v20M60 14v20M100 14v20M140 14v20M180 14v20M220 14v20M260 14v20M300 14v20M340 14v20M380 14v20M-10 34H410M0 34v20M40 34v20M80 34v20M120 34v20M160 34v20M200 34v20M240 34v20M280 34v20M320 34v20M360 34v20M400 34v20M-10 54H410M-20 54v20M20 54v20M60 54v20M100 54v20M140 54v20M180 54v20M220 54v20M260 54v20M300 54v20M340 54v20M380 54v20M-10 74H410M0 74v20M40 74v20M80 74v20M120 74v20M160 74v20M200 74v20M240 74v20M280 74v20M320 74v20M360 74v20M400 74v20M-10 94H410M-20 94v20M20 94v20M60 94v20M100 94v20M140 94v20M180 94v20M220 94v20M260 94v20M300 94v20M340 94v20M380 94v20M-10 114H410M0 114v20M40 114v20M80 114v20M120 114v20M160 114v20M200 114v20M240 114v20M280 114v20M320 114v20M360 114v20M400 114v20M-10 134H410M-20 134v20M20 134v20M60 134v20M100 134v20M140 134v20M180 134v20M220 134v20M260 134v20M300 134v20M340 134v20M380 134v20M-10 154H410M0 154v20M40 154v20M80 154v20M120 154v20M160 154v20M200 154v20M240 154v20M280 154v20M320 154v20M360 154v20M400 154v20M-10 174H410M-20 174v20M20 174v20M60 174v20M100 174v20M140 174v20M180 174v20M220 174v20M260 174v20M300 174v20M340 174v20M380 174v20' fill='none' stroke='%231D1A16' stroke-opacity='0.1' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M44 22h56v34H44Z' fill='%231D1A16' fill-opacity='0.42' stroke='%231D1A16' stroke-opacity='0.5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M58 23v32M72 23v32M86 23v32' stroke='%23E6E1E8' stroke-width='3' filter='url(%23w)'/%3E%3Cpath d='M126 6a4 7 0 1 0 8 0a4 7 0 1 0 -8 0M126 18a4 7 0 1 0 8 0a4 7 0 1 0 -8 0M126 30a4 7 0 1 0 8 0a4 7 0 1 0 -8 0M126 42a4 7 0 1 0 8 0a4 7 0 1 0 -8 0M126 54a4 7 0 1 0 8 0a4 7 0 1 0 -8 0M122 66h16v8h-16Z' fill='none' stroke='%231D1A16' stroke-opacity='0.45' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M300 0V178M326 0V178M352 0V178M378 0V178' fill='none' stroke='%231D1A16' stroke-opacity='0.55' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M290 34H410M290 150H410' fill='none' stroke='%231D1A16' stroke-opacity='0.55' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M-30 178H430V240H-30Z' fill='%231D1A16' fill-opacity='0.22' stroke='%231D1A16' stroke-opacity='0.4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M40 196l10-6M52 200l12-4M70 194l8-7M330 198l10-5M346 202l12-3' fill='none' stroke='%231D1A16' stroke-opacity='0.35' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
-.arena.mano[data-area="5"] .scene{background:#E6E1E8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='w' x='-20%25' y='-40%25' width='140%25' height='180%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .07' numOctaves='4' seed='5'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='12'/%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cfilter id='g'%3E%3CfeGaussianBlur stdDeviation='14'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M170 40a30 30 0 1 0 60 0a30 30 0 1 0 -60 0M190 40a10 10 0 1 0 20 0a10 10 0 1 0 -20 0' fill='%231D1A16' fill-opacity='0.05' stroke='%231D1A16' stroke-opacity='0.22' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M210.0 40.0L230.0 40.0M207.1 47.1L221.2 61.2M200.0 50.0L200.0 70.0M192.9 47.1L178.8 61.2M190.0 40.0L170.0 40.0M192.9 32.9L178.8 18.8M200.0 30.0L200.0 10.0M207.1 32.9L221.2 18.8' fill='none' stroke='%231D1A16' stroke-opacity='0.22' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M6 178V24h22v154ZM372 178V24h22v154Z' fill='%231D1A16' fill-opacity='0.12' stroke='%231D1A16' stroke-opacity='0.42' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M10 150A190 46 0 0 1 390 150' fill='none' stroke='%231D1A16' stroke-opacity='0.35' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M4 144h14v-20h-14ZM15 134h14v-20h-14ZM37 124h14v-20h-14ZM67 116h14v-20h-14ZM105 109h14v-20h-14ZM148 105h14v-20h-14ZM193 104h14v-20h-14ZM238 105h14v-20h-14ZM281 109h14v-20h-14ZM319 116h14v-20h-14ZM349 124h14v-20h-14ZM371 134h14v-20h-14ZM382 144h14v-20h-14Z' fill='%231D1A16' fill-opacity='0.26' stroke='%231D1A16' stroke-opacity='0.45' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M-40 210a240 44 0 1 0 480 0a240 44 0 1 0 -480 0' fill='%231D1A16' fill-opacity='0.14' stroke='%231D1A16' stroke-opacity='0.4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M80 206a120 22 0 1 0 240 0a120 22 0 1 0 -240 0' fill='none' stroke='%231D1A16' stroke-opacity='0.25' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' filter='url(%23w)'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
 .play.fever .arena .scene{animation:none}
 .play.fever .arena{animation:feverGlow 1.2s linear infinite;border-radius:6px}
 /* the enemy's life is drawn in ink; 朱 stays for what you press and for seals */
@@ -1066,69 +1030,6 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
   </div>
 </section>
 
-<section id="v-yuki" class="view scroll" hidden>
-  <div class="wrap home yroom">
-    <div class="viewhead"><button class="barbtn" id="yukiBack" type="button">もどる</button></div>
-    <header class="brand">
-      <div>
-        <h1 class="logo">魔女裁判</h1>
-        <p class="tag">ゆびタイプ・夜の牢屋敷</p>
-      </div>
-      <svg class="ywin" viewBox="0 0 100 116" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <defs><clipPath id="ywinClip"><path d="M12 110V50a38 38 0 0 1 76 0v60z"/></clipPath></defs>
-        <circle class="moon" cx="62" cy="44" r="15"/>
-        <g filter="url(#rough2)"><g clip-path="url(#ywinClip)" stroke-width="5"><path d="M34 0v116M56 0v116M78 0v116"/></g><path d="M12 110V50a38 38 0 0 1 76 0v60z" stroke-width="4.5"/><path d="M6 110h88" stroke-width="5"/></g>
-      </svg>
-    </header>
-
-    <div class="ynote" role="note">
-      <b>非公式ファンメイド</b>
-      <p id="yFan"></p>
-      <ul>
-        <li>公式の画像（ロゴ・立ち絵・スチル・UI）、ボイス、BGM、効果音は使っていません。</li>
-        <li>問題文は、登場人物の名前、作品の用語、公式の宣伝文句と、口癖を日常のフレーズに置き換えたものです。物語の後半にふれる言葉（ネタバレ）も入っています。</li>
-      </ul>
-    </div>
-
-    <button class="howline" id="yHowBtn" type="button"><span>打ち方</span><b id="yHow"></b><u>変える</u></button>
-
-    <div class="doors" role="group" aria-label="遊び方を選ぶ">
-      <button class="door deep" type="button" data-ydoor="monster">
-        <svg class="lift" viewBox="0 0 100 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g filter="url(#rough2)" stroke-width="4.5"><path d="M6 62V22h60v40"/><path d="M36 24v38"/><path d="M80 30h14v26h-14Z"/><path d="M20 16a16 16 0 0 1 32 0"/></g><path d="M36 16 L27 7" stroke-width="3"/><path d="M87 35 l-4 6h8z M87 51 l-4 -6h8z" fill="currentColor" stroke="none"/></svg>
-        <span class="nm">異世界エレベーター</span>
-        <span class="ds">ボタンを押して地下へ。やられたら最初から</span>
-        <span class="bs"></span>
-        <span class="rs" hidden></span>
-      </button>
-      <button class="linkbtn door-new" type="button" data-ynew="monster" hidden>中断した回を消して、はじめから</button>
-      <div class="depthrow" id="yDepthRow" hidden></div>
-      <button class="door" type="button" data-ydoor="time">
-        <span class="nm">60秒</span>
-        <span class="ds">時間内にどれだけ打てるか</span>
-        <span class="bs"></span>
-        <span class="rs" hidden></span>
-      </button>
-      <button class="linkbtn door-new" type="button" data-ynew="time" hidden>中断した回を消して、はじめから</button>
-      <button class="door" type="button" data-ydoor="count">
-        <span class="nm">10問</span>
-        <span class="ds">打ち終えるまでの速さ</span>
-        <span class="bs"></span>
-        <span class="rs" hidden></span>
-      </button>
-      <button class="linkbtn door-new" type="button" data-ynew="count" hidden>中断した回を消して、はじめから</button>
-    </div>
-    <p class="msg" id="yMsg" hidden></p>
-
-    <nav class="links" aria-label="ほかの画面">
-      <button type="button" id="yRank">このコースのランキング</button>
-      <button type="button" id="yZukan">図鑑</button>
-      <button type="button" id="yMeta">真実のかけら</button>
-      <button type="button" id="yLeave">ふつうのゆびタイプへ</button>
-    </nav>
-    <p class="foot" id="yCount"></p>
-  </div>
-</section>
-<div class="ygate" id="yGate" hidden aria-hidden="true"><p>……夜の牢屋敷へ</p></div>
 
 <section id="v-play" class="view play" hidden>
   <header class="bar">
@@ -1775,164 +1676,8 @@ const CUSTOM_DEFAULT = `生麦生米生卵/なまむぎなまごめなまたま�
 赤巻紙青巻紙黄巻紙/あかまきがみあおまきがみきまきがみ
 バスガス爆発/ばすがすばくはつ`;
 
-/* 裏コース「魔女裁判」: opens when the name is 月代ユキ (the name is only the key, it is not one of the problems).
-   An unofficial fan-made course of 『魔法少女ノ魔女裁判』: names, the words of the world, the official catchphrases,
-   and only short pieces of well-known lines or everyday phrases made from them, never whole lines from the scenario.
-   Spoilers are in too (2026-11-13: whoever types 月代ユキ has played the game): 魔女殺し, every girl's magic, 月代ユキ */
-const MANOSABA = `桜羽エマ|さくらばえま
-二階堂ヒロ|にかいどうひろ
-夏目アンアン|なつめあんあん
-城ケ崎ノア|じょうがさきのあ
-蓮見レイア|はすみれいあ
-佐伯ミリア|さえきみりあ
-宝生マーゴ|ほうしょうまーご
-黒部ナノカ|くろべなのか
-紫藤アリサ|しとうありさ
-橘シェリー|たちばなしぇりー
-遠野ハンナ|とおのはんな
-沢渡ココ|さわたりここ
-氷上メルル|ひかみめるる
-ゴクチョー|ごくちょー
-魔法少女ノ魔女裁判|まほうしょうじょのまじょさいばん
-まのさば|まのさば
-魔女裁判|まじょさいばん
-牢屋敷|ろうやしき
-獄長|ごくちょう
-魔女|まじょ
-大魔女|だいまじょ
-魔法議論|まほうぎろん
-絶海の孤島|ぜっかいのことう
-十三人の少女|じゅうさんにんのしょうじょ
-処刑|しょけい
-捜査|そうさ
-証拠|しょうこ
-証言|しょうげん
-矛盾|むじゅん
-投票|とうひょう
-犯人|はんにん
-囚人|しゅうじん
-共犯者|きょうはんしゃ
-ネタバレ注意|ねたばれちゅうい
-それは正しくない|それはただしくない
-正しい話をしよう|ただしいはなしをしよう
-私が君を嫌いなことは変わらない|わたしがきみをきらいなことはかわらない
-夜ふかしは正しくない|よふかしはただしくない
-宿題を忘れるのは正しくない|しゅくだいをわすれるのはただしくない
-打ちまちがいは正しくない|うちまちがいはただしくない
-廊下を走るのは正しくない|ろうかをはしるのはただしくない
-騒がしい教室は正しくない|さわがしいきょうしつはただしくない
-わがはいは筆談で話す|わがはいはひつだんではなす
-わがはいのスケッチブック|わがはいのすけっちぶっく
-お嬢と呼ばないでくださいまし|おじょうとよばないでくださいまし
-ご共犯ください|ごきょうはんください
-証言の矛盾を見つけた|しょうげんのむじゅんをみつけた
-今日の魔女裁判はお休みです|きょうのまじょさいばんはおやすみです
-処刑ボタンは押さないで|しょけいぼたんはおさないで
-牢屋敷の朝ごはん|ろうやしきのあさごはん
-十三人の少女と獄長|じゅうさんにんのしょうじょとごくちょう
-この中に、魔女になった少女がいる|このなかに、まじょになったしょうじょがいる
-魔女裁判を執り行う|まじょさいばんをとりおこなう
-本格ゴシック・ミステリ|ほんかくごしっくみすてり
-魔法議論ミステリー|まほうぎろんみすてりー
-牢屋敷の謎を解く|ろうやしきのなぞをとく
-高校1年生になるはずの朝|こうこういちねんせいになるはずのあさ
-当たり前だと思っていた日常|あたりまえだとおもっていたにちじょう
-13名の魔女候補たち|じゅうさんめいのまじょこうほたち
-共犯の皆様|きょうはんのみなさま
-魔女の魔法と嘘を暴き、処刑せよ。|まじょのまほうとうそをあばき、しょけいせよ。
-死ぬ前に推せ！|しぬまえにおせ！
-このあと、死にます。|このあと、しにます。
-魔女候補|まじょこうほ
-魔女因子|まじょいんし
-なれはて|なれはて
-魔女図鑑|まじょずかん
-囚人番号|しゅうじんばんごう
-捜査パート|そうさぱーと
-魔女裁判パート|まじょさいばんぱーと
-謎のフクロウ|なぞのふくろう
-看守|かんしゅ
-原罪|げんざい
-ノアの魔法は液体操作|のあのまほうはえきたいそうさ
-アリサの魔法は発火|ありさのまほうははっか
-シェリーの魔法は怪力|しぇりーのまほうはかいりき
-ハンナの魔法は浮遊|はんなのまほうはふゆう
-メルルの魔法は治癒|めるるのまほうはちゆ
-忌み嫌われるもの|いみきらわれるもの
-正義の執行者|せいぎのしっこうしゃ
-嘘言の眠り姫|そらごとのねむりひめ
-偽りの芸術家|いつわりのあーてぃすと
-舞台上の偶像|ぶたいじょうのあいどる
-高校デビューギャル|こうこうでびゅーぎゃる
-愛を知る人|あいをしるひと
-過去からの狙撃手|かこからのすないぱー
-自罰中毒|じばつちゅうどく
-破壊探偵|くらっしゃー
-空想令嬢|くうそうれいじょう
-孤独な配信者|こどくなはいしんしゃ
-怯える天使|おびえるてんし
-嘘つきの魔女を探し出せ|うそつきのまじょをさがしだせ
-発言の矛盾を暴く|はつげんのむじゅんをあばく
-自称名探偵のシェリー|じしょうめいたんていのしぇりー
-詐欺師の少女_マーゴ|さぎしのしょうじょ_まーご
-ストリーマーのココ|すとりーまーのここ
-ストリートアーティストのノア|すとりーとあーてぃすとののあ
-有名な役者のレイア|ゆうめいなやくしゃのれいあ
-白ギャル風のミリア|しろぎゃるふうのみりあ
-不良の家出少女_アリサ|ふりょうのいえでしょうじょ_ありさ
-お嬢様言葉のハンナ|おじょうさまことばのはんな
-引きこもりのアンアン|ひきこもりのあんあん
-いつも半泣きのメルル|いつもはんなきのめるる
-ポジティブで元気なエマ|ぽじてぃぶでげんきなえま
-単独行動が好きなナノカ|たんどくこうどうがすきななのか
-ヒロは正しい人、エマは正しくない人|ひろはただしいひと、えまはただしくないひと
-今日はヒロが生まれてしまった日|きょうはひろがうまれてしまったひ
-桜羽……エマッ！！|さくらばえまっ！！
-エマっち|えまっち
-牢屋敷から脱出してみせる|ろうやしきからだっしゅつしてみせる
-シェリーちゃん可愛い_大好きえらいねすごいね天才|しぇりーちゃんかわいい_だいすきえらいねすごいねてんさい
-炙りビン|あぶりびん
-カレーセットふたつ|かれーせっとふたつ
-成績優秀な大和撫子|せいせきゆうしゅうなやまとなでしこ
-正しくないものに容赦しない|ただしくないものにようしゃしない
-二度寝は正しくない|にどねはただしくない
-歩きスマホは正しくない|あるきすまほはただしくない
-ピーマンを残すのは正しくない|ぴーまんをのこすのはただしくない
-わがはいは外に出たくないのだ|わがはいはそとにでたくないのだ
-わがはいはお昼寝したいのだ|わがはいはおひるねしたいのだ
-わたくしは名家の令嬢ですわ|わたくしはめいかのれいじょうですわ
-今日もいいお天気ですわ|きょうもいいおてんきですわ
-おやつの時間ですわ|おやつのじかんですわ
-あてぃしの配信、最高じゃん|あてぃしのはいしん、さいこうじゃん
-ウチは朝が苦手なんだよ|うちはあさがにがてなんだよ
-おじさんも眠くなってきた|おじさんもねむくなってきた
-のあね、お絵描きが好きなんだよ？|のあね、おえかきがすきなんだよ？
-ボクはみんなと仲良くしたい|ぼくはみんなとなかよくしたい
-名探偵の出番ですね！|めいたんていのでばんですね！
-自称かわいいフクロウ|じしょうかわいいふくろう
-ゴクチョーは今日も残業です|ごくちょーはきょうもざんぎょうです
-その証言、ちょっと待って！|そのしょうげん、ちょっとまって！
-わがはいはいつも、寝るのが遅い|わがはいはいつも、ねるのがおそい
-あのー……本日の業務は終わりです|あのーほんじつのぎょうむはおわりです
-アンアンの魔法は洗脳|あんあんのまほうはせんのう
-ナノカの魔法は幻視|なのかのまほうはげんし
-ココの魔法は千里眼|ここのまほうはせんりがん
-マーゴの魔法はモノマネ|まーごのまほうはものまね
-ミリアの魔法は入れ替わり|みりあのまほうはいれかわり
-レイアの魔法は視線誘導|れいあのまほうはしせんゆうどう
-ヒロの魔法は死に戻り|ひろのまほうはしにもどり
-魔女殺し|まじょごろし
-月代ユキ|つきしろゆき
-二階堂ヒロと桜羽エマと夏目アンアン|にかいどうひろとさくらばえまとなつめあんあん
-牢屋敷の食堂で魔女裁判の作戦会議|ろうやしきのしょくどうでまじょさいばんのさくせんかいぎ
-魔女図鑑に新しい証拠品を追加|まじょずかんにあたらしいしょうこひんをついか
-囚人番号と魔女因子と原罪|しゅうじんばんごうとまじょいんしとげんざい
-十三人の少女と獄長と謎のフクロウ|じゅうさんにんのしょうじょとごくちょうとなぞのふくろう
-看守の見回りが来る前に部屋へ戻る|かんしゅのみまわりがくるまえにへやへもどる
-捜査パートで証言と証拠を集める|そうさぱーとでしょうげんとしょうこをあつめる
-魔法議論で嘘つきの魔女を暴く|まほうぎろんでうそつきのまじょをあばく
-ストリーマーのココと名探偵のシェリー|すとりーまーのこことめいたんていのしぇりー`;
-const YUKI = '月代ユキ';
-const FAN_NOTE = 'このコースは『魔法少女ノ魔女裁判』の非公式ファンメイドです。公式（Acacia／合同会社Re,AER）とは関係ありません。';
+const MANOSABA = '';
+const FAN_NOTE = '';
 /* 書き写し: the openings of famous works from 青空文庫 (public domain), copied five lines at a time.
    The shown lines put together are exactly the 青空文庫 text without its ruby (checked when they were made) */
 const BOOKS = [
@@ -2065,7 +1810,9 @@ const DAN_MIN = { flick:[20, 30, 40, 50, 60, 70, 80, 90, 100, 115, 130, 145, 160
 const danTab = src => DAN_MIN[src === 'pc' ? 'pc' : src === 'flick' ? 'flick' : 'qwerty'].map((v, i) => [v, DAN_NAMES[i]]);
 const DAN_ACC = 90;
 const danOf = (cpm, acc, src) => { if (acc < DAN_ACC) return -1; let i = -1; danTab(src).forEach(([v], j) => { if (cpm >= v) i = j; }); return i; };
-const yukiOn = () => !APP && getNick() === YUKI;
+// the hidden course has a page of its own (majo/); this page knows its key only as a number
+const nameKey = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16); };
+const yukiOn = () => !APP && nameKey(getNick() || '') === 'd1205139';
 const lines = s => s.trim().split('\n').map(x => x.trim()).filter(Boolean);
 const COURSES = [
   { id:'words',     name:'単語',       unit:'語', items: lines(WORDS) },
@@ -2075,7 +1822,7 @@ const COURSES = [
   { id:'daily',     name:'今日のダンジョン', unit:'問', items: null },
   { id:'weak',      name:'苦手特訓',   unit:'問', items: null },
   { id:'custom',    name:'じぶんで追加', unit:'件', items: null },
-  { id:'manosaba',  name:'魔女裁判',   unit:'語', items: lines(MANOSABA), hidden:true },
+  { id:'manosaba',  name:'裏コース',   unit:'語', items: [], hidden:true },
   { id:'dan',       name:'段位認定',   unit:'問', items: lines(DAN_ITEMS), special:true },
   { id:'shibari',   name:'今週の縛り', unit:'問', items: null, special:true },
   { id:'book',      name:'書き写し',   unit:'文', items: null, special:true }
@@ -2524,7 +2271,8 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 let VIEW = 'home';
-let YROOM = false;       // in the 魔女裁判 room, or in a game started from it
+let YROOM = false;       // in the hidden room, or in a game started from it
+const MAJO = false;      // true on the hidden room's own page (majo/index.html, made by _tools/build.py from _src/index.html)
 /* the Android app from Google Play opens this page with ?src=twa (and an android-app:// referrer).
    In the app: no ads, and the hidden fan-made course stays closed (a store app is held to stricter rules) */
 const APP = (() => {
@@ -2534,7 +2282,8 @@ const APP = (() => {
   } catch(e) { return false; }
 })();
 function show(v){
-  for (const id of ['home','setup','custom','play','result','records','rank','meta','zukan','dan','shuin','yuki','books']) $('#v-' + id).hidden = id !== v;
+  if (MAJO && v === 'home') { location.href = './'; return; }   // the room's own page has no menu: back to the main page
+  for (const id of ['home','setup','custom','play','result','records','rank','meta','zukan','dan','shuin','yuki','books']) { const e = $('#v-' + id); if (e) e.hidden = id !== v; }
   VIEW = v; document.documentElement.dataset.view = v;
   if (v === 'home') YROOM = false;
   if (v === 'yuki') YROOM = true;
@@ -2542,7 +2291,7 @@ function show(v){
   document.querySelectorAll('meta[name="theme-color"]').forEach(m => { if (!m.dataset.c) m.dataset.c = m.content; m.content = YROOM ? '#13141B' : m.dataset.c; });
   document.querySelectorAll('[data-mt]').forEach(e => { e.textContent = mtxt(e.dataset.mt); });
   if (v === 'play') {
-    // 魔女裁判モード: the 必殺技 key says 告発, and the scenes are the rooms of the 牢屋敷
+    // the hidden course: the 必殺技 key and the scenes take its own words
     const spw = mtxt('必殺技');
     document.querySelectorAll('#spBtn b, [data-k="@special"] b').forEach(b => { b.textContent = spw; });
     document.querySelectorAll('#spBtn, [data-k="@special"]').forEach(b => b.setAttribute('aria-label', spw + '（ゲージがたまると使えます）'));
@@ -2554,7 +2303,7 @@ function show(v){
   if (v !== 'result') $('#cardModal').hidden = true;
   const sc = $('#v-' + v); if (sc) sc.scrollTop = 0;
   if (v === 'home') loadAd('menu', 60000);
-  // no ads anywhere in the 魔女裁判 room (the room, its games and their results)
+  // no ads anywhere in the hidden room (the room, its games and their results)
   if (v === 'result') { if (YROOM) $('#ad-result').hidden = true; else loadAd('result', 30000); }
 }
 const LIMIT = 60, COUNT = 10;
@@ -3818,7 +3567,7 @@ function weekStart(d = new Date()){ return todayKey(new Date(d.getFullYear(), d.
 const weekLabel = () => { const a = new Date(weekStart().replace(/-/g, '/')), b = new Date(a.getFullYear(), a.getMonth(), a.getDate() + 6); return `${md(todayKey(a))}〜${md(todayKey(b))}`; };
 const MODE_NAME = { time:'60秒', count:'10問', monster:'モンスター戦' };
 const KB_NAME = { qwerty:'QWERTY', flick:'テンキー', pc:'PC（キーボード）' };
-const metaText = R => mtxt(metaText0(R));   // 魔女裁判モード: モンスター戦 is 異世界エレベーター
+const metaText = R => mtxt(metaText0(R));   // the hidden course renames the modes
 const metaText0 = R => metaText1(R) + (R.depth ? `・深層${R.depth}` : '');
 const metaText1 = R => R.course === 'book' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・書き写し『${(BOOKS.find(b => b.id === R.bookId) || { title:'' }).title}』` : R.course === 'shibari' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・今週の縛り「${(SHIBARI.find(x => x.id === R.shibId) || weekRule()).name}」` : R.course === 'daily' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・今日のダンジョン` + (R.conv ? '・変換あり' : '') + (R.punct ? '' : '・句読点なし') : `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・${courseById(R.course).name}・${MODE_NAME[R.mode]}` + (R.conv ? '・変換あり' : '') + (R.punct ? '' : '・句読点なし');
 function streakDays(){
@@ -4179,80 +3928,10 @@ const GIM = {
   punct: { name:'句読点',   call:'句読点も打て！',           desc:'句読点を打たない設定でも、句読点まで打つ' },
   all:   { name:'ぜんぶ',   call:'すべての術が来る！',       desc:'早打ちに加えて、問題ごとに読み違え・脱字・句読点のどれか' }
 };
-/* ---------- 魔女裁判モード: the same dungeon dressed as the 牢屋敷 of 『魔法少女ノ魔女裁判』 (a fan-made skin).
-   Only names and words change, never the rules or the numbers. The places come from the game; the foes are made up
-   (never the girls or ゴクチョー), from research done in another conversation (2026-11-13) ---------- */
-const MANO_AREAS = [
-  { name:'玄関ホール', mons:[
-      { name:'噂コウモリ', kind:'bat', desc:'ひそひそ声で噂を運ぶ。羽音にまぎれて、読みを聞きちがえさせる。' },
-      { name:'濡れ衣おばけ', kind:'ghost', desc:'ぬれた布をかぶった影。身に覚えのない罪を人に着せたがる。' },
-      { name:'早とちり茸', kind:'mushroom', desc:'話を最後まで聞かずに生える茸。先走って打つほどふくらむ。' },
-      { name:'聞き違いガニ', kind:'crab', desc:'はさみで言葉を切りちがえる。「は」と「わ」の区別がつかない。' } ],
-    boss:{ name:'二枚舌の仮面', kind:'mask', gim:'yomi', desc:'表と裏で別のことを言う大仮面。赤い読みで偽りをささやく。' } },
-  { name:'食堂', mons:[
-      { name:'動く謎料理', kind:'slime', desc:'食堂に並ぶ、ぷるぷる震える一皿。見るだけで食欲がうせる。' },
-      { name:'つまみ食いモグラ', kind:'mole', desc:'皿の字をこっそり食べる。打ち忘れはたいていこいつのしわざ。' },
-      { name:'白い目玉', kind:'eye', desc:'食卓のすみからにらむ冷たい目。見つめられると指がすくむ。' },
-      { name:'疑いの火の玉', kind:'flame', desc:'小さな疑いに火がついたもの。放っておくと燃え広がる。' } ],
-    boss:{ name:'急かし時計', kind:'clock', gim:'haya', desc:'針が進むたびに攻めが速くなる古時計。考えるひまを与えない。' } },
-  { name:'図書室', mons:[
-      { name:'うろ覚えの亡霊', kind:'ghost', desc:'半分だけ覚えている幽霊。もっともらしく読みを取りちがえる。' },
-      { name:'盗み読みの目', kind:'eye', desc:'本のすき間からのぞく目。人の答えを写したがる。' },
-      { name:'棒読み人形', kind:'robot', desc:'感情のない声で、同じ証言を何度もくり返す機械人形。' },
-      { name:'うわの空', kind:'ufo', desc:'心ここにあらずの円盤。ふわふわと話をそらしていく。' } ],
-    boss:{ name:'黒塗りの魔本', kind:'book', gim:'datsu', desc:'読みがなを墨で塗りつぶす古い本。消えた字は漢字が覚えている。' } },
-  { name:'地下牢', mons:[
-      { name:'疑心暗鬼', kind:'demon', desc:'暗がりで生まれる鬼。そばにいる誰もが嘘つきに見えてくる。' },
-      { name:'黙秘だるま', kind:'snowman', desc:'何を聞いても答えない雪の像。冷たい沈黙で手を止める。' },
-      { name:'うなされ茸', kind:'mushroom', desc:'湿った牢のすみに生える茸。胞子を吸うと悪い夢を見る。' },
-      { name:'見回りの看守', kind:'warden', desc:'仮面と黒衣の大きな番人。鍵束を鳴らして夜の廊下を歩く。' } ],
-    boss:{ name:'句読点ムカデ', kind:'centipede', gim:'punct', desc:'点と丸を節にして這う大ムカデ。ひとつ抜かすと噛みつく。' } },
-  { name:'裁判所', mons:[
-      { name:'矛盾ゴーレム', kind:'golem', desc:'片手に矛、片手に盾。前と後で言うことが食いちがう岩人形。' },
-      { name:'言い逃れスライム', kind:'slime', desc:'つかもうとすると、ぬるりと逃げる。話をずらすのが得意。' },
-      { name:'揚げ足ガニ', kind:'crab', desc:'人の言いまちがいをはさんで離さない。打ちミスも見のがさない。' },
-      { name:'尾ひれドラゴン', kind:'dragon', desc:'話に尾ひれを付けるほど大きくなる竜。いまや天井に届く。' } ],
-    boss:{ name:'大嘘の王', kind:'king', gim:'all', desc:'裁判所の奥に座る冠の影。偽証も隠滅も急かしも使いこなす。' } }
-];
-const MANO_GIM = {
-  yomi:  { name:'偽証',     call:'赤い読みは偽証だ！' },
-  haya:  { name:'矢継ぎ早', call:'問いつめがどんどん速まる！' },
-  datsu: { name:'証拠隠滅', call:'消えた読みは漢字が語る！' },
-  punct: { name:'一言一句', call:'句読点も一言一句打て！' },
-  all:   { name:'最終審問', call:'すべての嘘が一度に来る！' }
-};
-const MANO_POW = {
-  crit:['ココの千里眼', '遠くの急所まで見通す。'],
-  armor:['ハンナの浮遊', 'ふわりと浮いて痛みを逃がす。'],
-  mark:['メルルの治癒', '勝つたびに傷がふさがる。'],
-  slow:['アンアンの洗脳', '「急がなくていい」と思いこませる。'],
-  punct:['言い直し', 'まちがえても傷は浅くすむ。'],
-  red:['怪力シェリー', '打つ一字一字が怪力になる。'],
-  margin:['牢の寝台', '寝心地は悪くても体はもつ。'],
-  dict:['ノアの絵の具', '絵の具が満ちるように告発がたまる。'],
-  first:['ちょっと待って！', '相手の最初の一手を遅らせる。'],
-  ink:['反論', 'ミスしても議論の流れを手放さない。'],
-  revise:['レイアの視線誘導', '最初のミスから目をそらさせる。'],
-  seal:['ナノカの幻視', '見えないものを見て、相手の手を読む。'],
-  reprint:['ヒロの死に戻り', '倒れても一度だけやり直せる。'],
-  rush:['アリサの発火', '炙り出しにすぐ火がつく。'],
-  double:['マーゴのモノマネ', '会心の一打をまねて重ねる。'],
-  eraser:['ミリアの入れ替わり', '攻めと守りが入れ替わる。'],
-  allnight:['身を削る', '体と引きかえに告発がたまる。'],
-  scribble:['暗がりの勘', '灯りを消して、急所だけを狙う。']
-};
-const MANO_META = { hp:'生存の書', crit:'推理の書', sp:'告発の書', rest:'消灯の書', relic:'収監の書' };
-const MANO_NODE = { '戦闘':'捜査', '強敵':'大きな嘘', '休憩':'消灯', '宝箱':'証拠品', 'ボスの部屋':'開廷' };
-// the dungeon's words, said the 牢屋敷 way (longer phrases first)
-const MANO_WORDS = [['モンスター戦', '異世界エレベーター'], ['どの道を進む？', 'どのボタンを押す？'], ['先へ進む', '次の階へ'], ['通った道', '止まった階'], ['ことばのかけら', '真実のかけら'], ['かけらで強くなる', '真実のかけらで強くなる'],
-  ['かけらが手に入ります', '真実のかけら（ふつうのモードの「ことばのかけら」と同じもの）が手に入ります'],
-  ['ボスをたおした！', '勝利！'], ['勝った！', '勝利！'], ['ボス撃破！！', '勝利！！'], ['撃破！', '勝利！'], ['ボスの気配がする', '開廷の気配がする'], ['階　ひと休み', '階　消灯'], ['宝箱をあけた', '証拠品を見つけた'],
-  ['はじまりのちからを選ぶ', '最初の切り札を選ぶ'], ['はじまりの書', '収監の書'],
-  ['必殺技', '告発'], ['必殺', '告発'], ['フィーバー', '炙り出し'], ['休憩', '消灯'], ['ちから', '切り札']];
-const mano = () => YROOM && (!G || G.course === 'manosaba');
-const mtxt = t => { if (!t || !mano()) return t; if (MANO_NODE[t]) return MANO_NODE[t]; for (const [a, b] of MANO_WORDS) t = t.split(a).join(b); return t; };
-const areasNow = () => mano() ? MANO_AREAS : AREAS;
-const gimOf = k => mano() ? Object.assign({}, GIM[k], MANO_GIM[k]) : GIM[k];
+const mano = () => false;
+const mtxt = t => t;
+const areasNow = () => AREAS;
+const gimOf = k => GIM[k];
 
 /* 読み違え: one or two kana of a kanji word shown with the wrong voicing or size */
 const SWAP = {};
@@ -4298,7 +3977,7 @@ function monSvg(m){
     king: () => `<path d="M8 94 C4 52 30 28 60 28 C90 28 116 52 112 94 Z" fill="${c}"/><path d="M36 32 L40 8 L52 22 L60 4 L68 22 L80 8 L84 32 Z" fill="#E9B832" stroke="#A97A16" stroke-width="2" stroke-linejoin="round"/><circle cx="60" cy="17" r="3.5" fill="#D94A4A"/><path d="M34 54 L52 60 M86 54 L68 60" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>${eye(46, 66, 8)}${eye(74, 66, 8)}<path d="M44 84 L50 78 L56 84 L62 78 L68 84 L74 78" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/>`,
     dragon: () => `<path d="M60 40 L10 14 L24 44 L4 56 L40 58 Z" fill="${c}" opacity=".85"/><path d="M60 40 L110 14 L96 44 L116 56 L80 58 Z" fill="${c}" opacity=".85"/><path d="M24 96 C20 60 40 36 60 36 C80 36 100 60 96 96 Z" fill="${c}"/><path d="M42 38 L34 12 L50 32 Z M78 38 L86 12 L70 32 Z" fill="#F2E6C8"/><ellipse cx="60" cy="82" rx="20" ry="13" fill="#F2E6C8"/><path d="M38 52 L52 57 M82 52 L68 57" stroke="${ink}" stroke-width="3.5" stroke-linecap="round"/>${eye(46, 62, 7)}${eye(74, 62, 7)}<path d="M48 74 L54 69 L60 74 L66 69 L72 74" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/>`,
     demon: () => `<path d="M20 32 C28 10 40 20 44 34 M100 32 C92 10 80 20 76 34" stroke="#2A1010" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M30 22 C40 36 50 14 60 28 C70 14 80 36 90 22 C96 40 90 50 86 54 L34 54 C30 50 24 40 30 22 Z" fill="#FF7A1A"/><path d="M14 96 C10 56 30 34 60 34 C90 34 110 56 106 96 Z" fill="${c}"/><path d="M34 56 L52 62 M86 56 L68 62" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>${eye(46, 68, 8)}${eye(74, 68, 8)}<path d="M40 84 Q60 96 80 84 Q60 90 40 84 Z" fill="${ink}"/><path d="M48 86 L50 91 L52 87 M68 87 L70 91 L72 86" stroke="#fff" stroke-width="2" fill="none"/>`,
-    // 魔女裁判モード
+    // bosses of the hidden course
     mask: () => `<path d="M8 52 C2 46 6 40 12 44 M112 52 C118 46 114 40 108 44" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M60 4 C32 4 14 26 14 50 C14 76 34 96 60 96 Z" fill="${c}"/><path d="M60 4 C88 4 106 26 106 50 C106 76 86 96 60 96 Z" fill="#F4EEE2" stroke="${c}" stroke-width="3"/><path d="M28 40 Q41 28 53 40 Q41 49 28 40 Z" fill="#F4EEE2"/><circle cx="41" cy="40" r="4" fill="${c2}"/><path d="M67 40 Q79 28 92 40 Q79 49 67 40 Z" fill="${c}"/><circle cx="79" cy="40" r="4" fill="${c2}"/><path d="M32 64 Q60 80 88 64" stroke="${c2}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M54 71 Q60 68 66 71 L65 84 L70 95 L60 88 L50 95 L55 84 Z" fill="${c2}"/>`,
     clock: () => `<path d="M100 12 l10 -5 M102 24 h10 M100 36 l10 5" stroke="${c2}" stroke-width="3" stroke-linecap="round"/><path d="M36 96 L36 42 L28 34 L28 20 Q60 -2 92 20 L92 34 L84 42 L84 96 Z" fill="${c}"/><circle cx="60" cy="22" r="15" fill="#F4EEE2"/><path d="M60 9 v3 M73 22 h-3 M60 35 v-3 M47 22 h3" stroke="${c}" stroke-width="2"/><path d="M60 22 L60 12 M60 22 L69 27" stroke="${c}" stroke-width="3" stroke-linecap="round"/>${eye(49, 51, 6)}${eye(71, 51, 6)}<path d="M50 66 Q60 60 70 66" stroke="#F4EEE2" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="47" y="72" width="26" height="20" rx="3" fill="#F4EEE2" opacity=".22"/><path d="M60 71 L55 86" stroke="#B8862B" stroke-width="2.5"/><circle cx="54" cy="87" r="5" fill="#B8862B"/><path d="M30 96 h60" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`,
     book: () => `<path d="M4 26 Q34 12 60 26 Q86 12 116 26 L116 90 Q86 80 60 94 Q34 80 4 90 Z" fill="${c}"/><path d="M11 28 Q36 18 57 31 L57 86 Q36 76 11 84 Z" fill="#F4EEE2"/><path d="M109 28 Q84 18 63 31 L63 86 Q84 76 109 84 Z" fill="#F4EEE2"/><ellipse cx="34" cy="40" rx="11" ry="7" fill="${c}"/><circle cx="35" cy="40" r="4" fill="${c2}"/><ellipse cx="86" cy="40" rx="11" ry="7" fill="${c}"/><circle cx="85" cy="40" r="4" fill="${c2}"/><path d="M18 56 h32 M18 64 h28 M18 72 h32 M70 56 h32 M74 64 h28 M70 72 h30" stroke="#8A8276" stroke-width="2"/><rect x="17" y="60" width="34" height="8" fill="#1D1A16"/><rect x="69" y="66" width="34" height="9" fill="#1D1A16"/><path d="M60 92 L57 100 L61 97 L65 100 L62 92 Z" fill="${c2}"/>`,
@@ -4648,7 +4327,7 @@ function special(){
   begin();
   G.sp = 0; G.specials++;
   const g = G, ar = $('#arena');
-  banner(mano() ? '告発！' : '必殺！タイプ乱舞', 'special'); sfx('special'); vib([40, 30, 40, 30, 120]);
+  banner(mano() ? mtxt('必殺') + '！' : '必殺！タイプ乱舞', 'special'); sfx('special'); vib([40, 30, 40, 30, 120]);
   flash(ar, 'sp-flash', 430);
   if (G.mon.next != null) G.mon.next += 2.5;
   renderArena();
@@ -4821,7 +4500,6 @@ function shareText(R){
   const out = [`ゆびタイプ｜${metaText(R)}`,
     R.mode === 'monster' ? `地下${R.floor}階まで到達・${R.defeated}体撃破・${R.cpm}文字/分・1秒あたり${R.kps.toFixed(1)}打` : `${R.cpm}文字/分（${R.rank}）1秒あたり${R.kps.toFixed(1)}打・正確率${R.acc}%`];
   const t = curTitle(); if (t) out.push(`称号：${t.name}`);
-  if (R.course === 'manosaba') out.push('※非公式ファンメイドのコースです（公式とは関係ありません）');
   out.push('#ゆびタイプ');
   if (SHARE_URL) out.push(SHARE_URL);
   return out.join('\n');
@@ -5298,7 +4976,7 @@ $('#nickForm2').addEventListener('submit', e => {
   e.preventDefault();
   if (saveNick($('#nickInput2'), $('#nickMsg2'))) { $('#nickForm2').hidden = true; renderRankView(); toast('名前を変えました。次に記録を更新したときから、この名前で載ります'); }
 });
-for (const id of ['yFan', 'fanPlay', 'rFan', 'rankFan']) $('#' + id).textContent = FAN_NOTE;
+for (const id of ['yFan', 'fanPlay', 'rFan', 'rankFan']) { const e = $('#' + id); if (e) e.textContent = FAN_NOTE; }
 $('#nickForm3').addEventListener('submit', e => {
   e.preventDefault();
   if (saveNick($('#nickInput3'), $('#nickMsg3'))) { $('#nickInput3').blur(); if (!yukiOn()) { renderHome(); toast('名前を決めました'); } }
@@ -5324,7 +5002,7 @@ async function renderRankView(){
   $('#shibTab').textContent = '「' + weekRule().name + '」';
   const bConv = bd.conv != null ? bd.conv : S.conv, bPunct = bd.punct != null ? bd.punct : S.punct;
   const cb = document.querySelector('[data-rtab="combo"]');
-  cb.querySelector('b').textContent = YROOM ? '魔女裁判' : 'いまの組み合わせ';
+  cb.querySelector('b').textContent = YROOM ? courseById('manosaba').name : 'いまの組み合わせ';
   cb.querySelector('span').textContent = YROOM ? 'このコースと、最後に遊んだルール' : '打ち方のコースと、最後に遊んだルール';
   $('#rankFan').hidden = bd.course !== 'manosaba';
   $('#rankWhat').textContent = metaText({ kb:RKB === 'pc' ? S.kb : RKB, src:RKB, course:bd.course, mode:bd.mode, conv:bConv, punct:bPunct, depth:bd.depth }) + (bd.course === 'daily' ? `（${md(todayKey())}）` : bd.course === 'shibari' ? `（${weekLabel()}）` : bd.week ? `・今週（${weekLabel()}）` : '');
@@ -5484,13 +5162,13 @@ $('#rAch').addEventListener('click', () => openShuin());
 
 /* ================= ads: 忍者AdMax, on the public site only, never on the typing screen ================= */
 const ADS = { menu:'203bac9dfb197fec35db4cc7f006ad28', result:'ed74bb3c9a5988a9c0ce6b4cb8e46a44' };
-const adsOn = () => !inClaude() && location.hostname === 'gi-to-yt.github.io';   // the Play app shows them too (2026-11-30)
+const adsOn = () => !MAJO && !inClaude() && location.hostname === 'gi-to-yt.github.io';   // the Play app shows them too (2026-11-30)
 /* 区切りの広告（動画・全画面）。広告の会社が決まるまでは何もしない（provider が null）。
    決まったら AD_BREAK.provider に「広告を出し、終わったら h.done() を呼ぶ関数」を入れる。広告が出る直前に h.before()、出たあとに h.after()。
    例（AdSense の H5 ゲーム広告。広告のタグと adConfig は別に置く）:
      AD_BREAK.provider = (name, h) => adBreak({ type:'next', name, beforeAd:h.before, afterAd:h.after, adBreakDone:h.done });
    出す所：at が 'result' なら結果を出す前、'next' なら「もう一度」を押したとき。
-   出さない所：打っている最中、アプリを開いた直後、魔女裁判の部屋、段位認定。every 回遊ぶごとに1回まで、前の広告から gapSec 秒は空ける */
+   出さない所：打っている最中、アプリを開いた直後、裏コースの部屋、段位認定。every 回遊ぶごとに1回まで、前の広告から gapSec 秒は空ける */
 const AD_BREAK = { provider:null, at:'result', every:3, gapSec:120 };
 function adBreakCount(g){
   if (!g || !g.started || !(g.chars > 0) || YROOM || g.course === 'dan') return;
@@ -5558,51 +5236,9 @@ function renderDepth(box){
   box.querySelectorAll('[data-depth]').forEach(b => b.addEventListener('click', () => { S.depth = +b.dataset.depth; saveS(); if (YROOM) renderYuki(); else renderHome(); }));
 }
 
-/* ================= 魔女裁判の部屋: a screen of its own, opened by setting the name 月代ユキ (every time) ================= */
-function enterYuki(){
-  if (G && !G.ended && VIEW === 'play') return;
-  const go = () => { YROOM = true; show('yuki'); renderYuki(); };
-  const gate = $('#yGate');
-  if (RM) { go(); return; }
-  gate.hidden = false; gate.classList.remove('out'); void gate.offsetWidth; gate.classList.add('in');
-  setTimeout(() => {
-    go();
-    gate.classList.remove('in'); gate.classList.add('out');
-    setTimeout(() => { gate.hidden = true; gate.classList.remove('out'); }, 750);
-  }, 700);
-}
-function renderYuki(){
-  renderDepth($('#yDepthRow'));
-  $('#yHow').textContent = `${KB_NAME[S.kb]}・${S.conv ? '変換あり' : '変換なし'}` + (S.punct ? '' : '・句読点なし');
-  $('#yCount').textContent = `${courseById('manosaba').items.length}語。名前を「月代ユキ」に決めるたびに、ここへ来られます。`;
-  for (const m of ['monster', 'time', 'count']) {
-    const door = document.querySelector(`[data-ydoor="${m}"]`);
-    const best = store.get(bestKey(S.kb, courseKey('manosaba') + (m === 'monster' ? depthKey(Math.min(S.depth || 0, depthOpen())) : ''), m, S.conv, S.punct), null);
-    door.querySelector('.bs').innerHTML = !best ? 'まだ記録なし'
-      : m === 'monster' ? `いちばん深く<b>地下${best.floor || 0}階</b>` : `いちばん速く<b>${best.cpm}字/分</b>`;
-    const sv = store.get('suspend:yuki-' + m, null), ok = !!(sv && sv.v === 1 && sv.g);
-    const rs = door.querySelector('.rs');
-    rs.hidden = !ok; door.dataset.resume = ok ? '1' : '';
-    if (ok) { const t = suspendText(sv); rs.textContent = `続きから　${t.where}`; door.setAttribute('aria-label', `${mtxt(MODE_NAME[m])}　続きから　${t.where}`); }
-    else door.removeAttribute('aria-label');
-    document.querySelector(`[data-ynew="${m}"]`).hidden = !ok;
-  }
-}
-document.querySelectorAll('[data-ydoor]').forEach(b => b.addEventListener('click', () => {
-  unlockAudio();
-  const m = b.dataset.ydoor;
-  if (b.dataset.resume === '1') { restoreGame('yuki-' + m); return; }
-  S.mode = m; saveS();
-  startGame({ course:'manosaba', mode:m });
-}));
-document.querySelectorAll('[data-ynew]').forEach(b => b.addEventListener('click', () => { dropSuspend('yuki-' + b.dataset.ynew); renderYuki(); toast('中断した回を消しました'); }));
-$('#yHowBtn').addEventListener('click', () => openSetup(false));
-$('#yRank').addEventListener('click', () => openRank('combo'));
-$('#yZukan').addEventListener('click', () => { show('zukan'); renderZukan(); });
-$('#yMeta').addEventListener('click', () => openMeta('home'));
-const leaveYuki = () => { YROOM = false; show('home'); renderHome(); };
-$('#yukiBack').addEventListener('click', leaveYuki);
-$('#yLeave').addEventListener('click', leaveYuki);
+// setting the hidden course's name opens its own page
+function enterYuki(){ if (G && !G.ended && VIEW === 'play') return; location.href = './majo/'; }
+function renderYuki(){}
 // a game of this course left halfway in the old shared slots moves to the room's own slots
 for (const m of ['monster', 'time', 'count']) {
   const sv = store.get('suspend:' + m, null);

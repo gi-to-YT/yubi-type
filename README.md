@@ -33,6 +33,8 @@
 
 `index.html` 1つで動きます（外から読み込むのは、フォントと、ランキング用の Firebase と、広告だけです）。
 
+`index.html` は手で直さず、`_src/index.html` を直してから `python _tools/build.py` で作り直します（`_` で始まるフォルダーは公開されません）。
+
 ## プライバシーポリシー
 
 https://gi-to-yt.github.io/yubi-type/privacy.html
@@ -41,4 +43,4 @@ https://gi-to-yt.github.io/yubi-type/privacy.html
 
 - ランキングは Firebase（Cloud Firestore）に保存します。書き込みの決まりは `firestore.rules` にあり、Firebase コンソールの Firestore Database →「ルール」に貼って公開します。
 - Android アプリ版（準備中）は、このページを `?src=twa` で開きます。アプリ版では広告を出しません。
-- `index.html` の `FIREBASE_CONFIG` に Firebase のウェブアプリの設定を入れると、ランキングが動きます（この値はページに埋め込まれる公開情報で、パスワードではありません）。
+- `_src/index.html` の `FIREBASE_CONFIG` に Firebase のウェブアプリの設定を入れると、ランキングが動きます（この値はページに埋め込まれる公開情報で、パスワードではありません）。
