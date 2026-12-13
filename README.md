@@ -42,5 +42,5 @@ https://gi-to-yt.github.io/yubi-type/privacy.html
 ## 管理用メモ
 
 - ランキングは Firebase（Cloud Firestore）に保存します。書き込みの決まりは `firestore.rules` にあり、Firebase コンソールの Firestore Database →「ルール」に貼って公開します。
-- Android アプリ版（準備中）は、このページを `?src=twa` で開きます。アプリ版では広告を出しません。
+- Android アプリ版（Google Play、テスト中）は、このページを `?src=twa` で開きます。アプリ版でも広告を出します（裏コースは開きません）。
 - `_src/index.html` の `FIREBASE_CONFIG` に Firebase のウェブアプリの設定を入れると、ランキングが動きます（この値はページに埋め込まれる公開情報で、パスワードではありません）。
