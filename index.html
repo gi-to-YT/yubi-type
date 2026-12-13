@@ -5,19 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ゆびタイプ｜スマホの日本語タイピング練習（フリック・ローマ字）</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="ゆびタイプは、スマホの指で打つ日本語タイピング練習です。QWERTY（ローマ字）とテンキー（フリック）に対応。60秒・10問・モンスター戦、今日のダンジョン、名作の書き写し、段位認定も。無料・登録なしでブラウザーから遊べます。">
+<meta name="description" content="ゆびタイプは、フリック入力の速さに段位と朱印がつく、スマホの日本語タイピング練習ゲームです。QWERTY（ローマ字）とテンキー（フリック）に対応。60秒・10問・モンスター戦、今日のダンジョン、名作の書き写し、段位認定も。無料・登録なしでブラウザーから遊べます。">
 <link rel="canonical" href="https://gi-to-yt.github.io/yubi-type/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ゆびタイプ","alternateName":["指タイプ","yubi type"],"url":"https://gi-to-yt.github.io/yubi-type/","description":"スマホの指で打つ日本語タイピング練習。QWERTY（ローマ字）とテンキー（フリック）に対応。","inLanguage":"ja","applicationCategory":"EducationalApplication","operatingSystem":"Android, iOS, Windows, macOS","browserRequirements":"JavaScript が動くブラウザー","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"image":"https://gi-to-yt.github.io/yubi-type/icon-512.png"}</script>
 <meta name="google-adsense-account" content="ca-pub-6484102107977265">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6484102107977265" crossorigin="anonymous"></script>
-<meta property="og:title" content="ゆびタイプ｜スマホの日本語タイピング練習">
-<meta property="og:image" content="https://gi-to-yt.github.io/yubi-type/icon-512.png">
+<meta property="og:title" content="ゆびタイプ｜フリック入力、1分で何文字？">
+<meta property="og:image" content="https://gi-to-yt.github.io/yubi-type/ogp.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ゆびタイプ：フリック入力、1分で何文字？ 速さに段位と朱印がつく、日本語タイピングゲーム">
 <meta property="og:site_name" content="ゆびタイプ">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:description" content="スマホの指で打つ日本語タイピング練習。QWERTY とテンキー（フリック）に対応。変換、モンスター戦、今日のダンジョンも。">
+<meta property="og:description" content="フリック入力の速さに、段位と朱印がつく日本語タイピングゲーム。ローマ字入力と PC のキーボードでも遊べます。登録なし・無料。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gi-to-yt.github.io/yubi-type/">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gi-to-yt.github.io/yubi-type/ogp.png">
+<meta name="twitter:image:alt" content="ゆびタイプ：フリック入力、1分で何文字？ 速さに段位と朱印がつく、日本語タイピングゲーム">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23C0412A'/%3E%3Ctext x='32' y='46' font-size='40' font-weight='700' text-anchor='middle' fill='%23FFF6EA' font-family='serif'%3E%E3%82%86%3C/text%3E%3C/svg%3E">
 <meta name="theme-color" content="#F1EBDD" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16130F" media="(prefers-color-scheme: dark)">
@@ -4502,12 +4508,62 @@ window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTi
 /* ================= share: text, X, image card ================= */
 const SHARE_URL = 'https://gi-to-yt.github.io/yubi-type/';   // the app's public address
 let LAST = null;
+/* A shared result (2026-12-14): the first line is the result itself (【the seal】 the way of typing, 文字/分), the second a
+   line about that seal, then the 称号, #ゆびタイプ and the address. The name of the way, the line and the address follow
+   the way it was typed: qwerty/ and pc/ are tiny pages with a link card of their own that open the game
+   (made by _tools/build.py); テンキー uses the main address, whose card says フリック入力. */
+const SHARE_KB = {
+  flick: { name:'フリック入力', url:SHARE_URL },
+  qwerty:{ name:'ローマ字入力', url:SHARE_URL + 'qwerty/' },
+  pc:    { name:'PCキーボード', url:SHARE_URL + 'pc/' }
+};
+const shareKbId = R => R.src === 'pc' ? 'pc' : R.kb === 'flick' ? 'flick' : 'qwerty';
+const shareKb = R => SHARE_KB[shareKbId(R)];
+// one line for each seal, in the order of RANK_NAMES: [フリック, ローマ字（画面の QWERTY）, PC]; a single string serves all three
+const RANK_SAY = [
+  'まだ指ならし。本気はこれから',
+  ['親指がまだ迷子', 'となりのキーを押しがち', '指がキーを探している'],
+  '修行、はじめました',
+  ['フリックの向きは覚えた', 'キーの場所は覚えた', 'キーの場所は覚えた'],
+  ['もう返信で困らない', 'もう返信で困らない', 'もう入力で困らない'],
+  ['返信が速い人の親指', '返信が速い人の親指', '仕事が速い人の指'],
+  ['考えるより先に親指が動く', '考えるより先に親指が動く', '考えるより先に指が動く'],
+  ['画面を見なくても打てそう', '小さいキーを外さない', '手元を見ないで打てる人'],
+  ['既読から返信まで一瞬', '既読から返信まで一瞬', 'メールの返信が一瞬'],
+  ['親指が疲れを知らない', '親指が疲れを知らない', '指が疲れを知らない'],
+  ['はらう向きに迷いなし', '一打一打に迷いなし', '一打一打に迷いなし'],
+  ['親指が刀', '両の親指が刀', '十本の指が刀'],
+  ['親指が残像になってきた', '親指が残像になってきた', '指が残像になってきた'],
+  ['人の親指の速さじゃない', '人の親指の速さじゃない', '人の指の速さじゃない'],
+  ['打つ前に送信されている', '打つ前に送信されている', '打つ前に入力されている'],
+  ['語りつがれる親指', '語りつがれる親指', '語りつがれる指'],
+  '人間をやめかけている',
+  'はかる側が追いつかない'
+];
+function rankSay(R){
+  const s = RANK_SAY[Math.max(0, RANK_NAMES.indexOf(R.rank))];
+  return Array.isArray(s) ? s[['flick', 'qwerty', 'pc'].indexOf(shareKbId(R))] : s;
+}
 function shareText(R){
-  const out = [`ゆびタイプ｜${metaText(R)}`,
-    R.mode === 'monster' ? `地下${R.floor}階まで到達・${R.defeated}体撃破・${R.cpm}文字/分・1秒あたり${R.kps.toFixed(1)}打` : `${R.cpm}文字/分（${R.rank}）1秒あたり${R.kps.toFixed(1)}打・正確率${R.acc}%`];
+  const kb = shareKb(R), sp = `${kb.name} ${R.cpm}文字/分`;
+  let head = `【${R.rank}】${sp}`, say = rankSay(R);
+  if (R.course === 'dan') {
+    // 段位認定: the grade is the result; without one, the line says what is still missing
+    head = `【${R.danIdx >= 0 ? DAN_NAMES[R.danIdx] : '修行中'}】段位認定・${sp}（正確率${R.acc}%）`;
+    if (R.danIdx < 0) say = R.acc < DAN_ACC ? `正確率${DAN_ACC}%以上で段位がつきます` : `あと${danTab(R.src)[0][0] - R.cpm}文字/分で「${DAN_NAMES[0]}」`;
+  } else if (R.mode === 'monster') {
+    // モンスター戦 and 今日のダンジョン: the floor is the result
+    head = `【地下${R.floor}階】${R.course === 'daily' ? '今日のダンジョン' : 'モンスター戦'}${R.depth ? `（深層${R.depth}）` : ''}・${sp}「${R.rank}」`;
+    say = `${R.defeated}体たおして、${R.died ? '力尽きた' : '引き上げた'}`;
+  } else if (R.course === 'book') {
+    const bk = BOOKS.find(b => b.id === R.bookId);
+    if (bk) head = `【${R.rank}】『${bk.title}』を${R.bookEnd ? '書き終えた' : `書き写し（${R.bookN}/${R.bookTotal}文）`}・${sp}`;
+  } else if (R.course === 'shibari') {
+    head = `【${R.rank}】今週の縛り「${(SHIBARI.find(r => r.id === R.shibId) || weekRule()).name}」・${sp}`;
+  }
+  const out = [head, say];
   const t = curTitle(); if (t) out.push(`称号：${t.name}`);
-  out.push('#ゆびタイプ');
-  if (SHARE_URL) out.push(SHARE_URL);
+  out.push('#ゆびタイプ', kb.url);
   return out.join('\n');
 }
 let toastT = 0;
@@ -4569,7 +4625,7 @@ async function makeCert(R){
   const W = 1200, H = 848, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const x = cv.getContext('2d'), rnd = seeded(hashStr('cert' + R.cpm + todayKey()));
   const F = '"Zen Kaku Gothic New","Hiragino Sans",sans-serif', BR = '"Yuji Syuku","Hiragino Mincho ProN",serif', MC = '"Shippori Mincho B1","Hiragino Mincho ProN",serif';
-  const dn = DAN_NAMES[R.danIdx], kbn = KB_NAME[R.src === 'pc' ? 'pc' : R.kb], nick = getNick();
+  const dn = DAN_NAMES[R.danIdx], kbn = shareKb(R).name, nick = getNick();   // the same name of the way of typing as in the shared text
   try { await Promise.all([document.fonts.load(`400 40px "Yuji Syuku"`, '段位認定証ゆびタイプ認定' + dn + nick), document.fonts.load(`800 40px "Shippori Mincho B1"`, '右の者は試験において一分あたり文字正確率を記録し上記の段位に認定する年月日殿0123456789.%（）' + kbn + nick)]); } catch(e) {}
   x.fillStyle = '#F1EBDD'; x.fillRect(0, 0, W, H);
   x.strokeStyle = '#6B5A40';
@@ -4601,6 +4657,8 @@ async function makeCard(R){
   const title = curTitle(), mon = R.mode === 'monster';
   const words = [metaText(R), '1分あたりの文字数1秒あたり打たどり着いた階地下たおした正確率ミス打てた文字時間称号通った道止まった', title ? title.name : '', R.course === 'manosaba' ? FAN_NOTE : ''].join('');
   try { await Promise.all([document.fonts.load(`400 40px "Yuji Syuku"`, 'ゆびタイプ階字分称号' + R.rank + (title ? title.name : '')), document.fonts.load(`800 40px "Shippori Mincho B1"`, 'ことばの迷宮0123456789.%体秒字'), document.fonts.load(`500 40px "Zen Kaku Gothic New"`, words)]); } catch(e) {}
+  const kbTag = shareKb(R).name;   // the way of typing: a tag of ink under the name, in the words of the shared text
+  try { await document.fonts.load(`800 40px "Shippori Mincho B1"`, kbTag); } catch(e) {}
   const C = { paper:'#F1EBDD', ink:'#1D1A16', mute:'#6A6357', line:'#CFC5B2' };
   const rnd = seeded(hashStr(todayKey() + R.cpm + R.rank));
   // washi: the paper colour and its fibres
@@ -4620,7 +4678,12 @@ async function makeCard(R){
   [...'ことばの迷宮'].forEach((ch, i) => x.fillText(ch, 96 + i * 34, 190));
   x.textAlign = 'right';
   x.fillStyle = C.ink; x.font = `800 26px ${MC}`; x.fillText(todayKey().replace(/-/g, '.'), W - 96, 118);
-  x.fillStyle = C.mute; x.font = `500 23px ${F}`; x.fillText(metaText(R), W - 96, 156);
+  // the way of typing has its tag, so the line under the date keeps only the course and the rule
+  x.fillStyle = C.mute; x.font = `500 23px ${F}`; x.fillText(metaText(R).split('・').slice(1).join('・'), W - 96, 156);
+  x.font = `800 26px ${MC}`;
+  const kw = x.measureText(kbTag).width + 36;
+  rr(x, 94, 214, kw, 44, 3); x.fillStyle = C.ink; x.fill();
+  x.fillStyle = C.paper; x.textAlign = 'center'; x.fillText(kbTag, 94 + kw / 2, 246);
   x.textAlign = 'left';
   if (R.course === 'manosaba') {
     // the fan-made notice, small along the top edge inside the frame
