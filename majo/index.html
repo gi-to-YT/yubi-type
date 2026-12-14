@@ -132,6 +132,15 @@ h1{font-size:27px;line-height:1.2;margin:0;font-weight:700;letter-spacing:.03em}
 .sw:checked{background:var(--accent)}
 .sw:checked::before{transform:translateX(18px)}
 .setrow .seg.three{width:190px;flex:none}
+:root[data-key-color="ai"] .key:not(.fn):not(.deco){background:color-mix(in srgb,#3B5BA5 30%,var(--key))}
+:root[data-key-color="take"] .key:not(.fn):not(.deco){background:color-mix(in srgb,#4E8A3E 28%,var(--key))}
+:root[data-key-color="sakura"] .key:not(.fn):not(.deco){background:color-mix(in srgb,#D9748C 30%,var(--key))}
+:root[data-key-color="ai"] .key.down:not(.fn){background:color-mix(in srgb,#3B5BA5 30%,var(--key-down))}
+:root[data-key-color="take"] .key.down:not(.fn){background:color-mix(in srgb,#4E8A3E 30%,var(--key-down))}
+:root[data-key-color="sakura"] .key.down:not(.fn){background:color-mix(in srgb,#D9748C 32%,var(--key-down))}
+.tseal{display:inline-block;flex:none;font:700 11px/1.35 var(--font-mincho);color:var(--shu-ink);background:var(--shu);border-radius:3px;padding:0 3px;vertical-align:1px}
+.ranklist .nmw{flex:1;min-width:0;display:flex;align-items:baseline;gap:6px}
+.ranklist .nmw .nm{flex:0 1 auto}
 .setrow .seg.two-only{grid-template-columns:repeat(2,1fr);width:150px}
 .foot{margin:0;font-size:12px;color:var(--mute);text-align:center}
 .optbox{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:0 14px}
@@ -1031,6 +1040,16 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
             <button class="opt" data-set="keySnd" data-val="fude"><b>筆</b></button>
             <button class="opt" data-set="keySnd" data-val="ki"><b>木</b></button>
             <button class="opt" data-set="keySnd" data-val="kami"><b>紙</b></button>
+            <button class="opt early" data-set="keySnd" data-val="taiko" hidden><b>太鼓</b></button>
+            <button class="opt early" data-set="keySnd" data-val="mokkin" hidden><b>木琴</b></button>
+          </div>
+        </div>
+        <div class="setrow early" hidden><span class="lt">キーの色<small><span class="tseal">試</span> テスター先行。製品版で全員に開きます</small></span>
+          <div class="seg three keycolor" role="group" aria-label="キーの色">
+            <button class="opt" data-set="keyColor" data-val="std"><b>標準</b></button>
+            <button class="opt" data-set="keyColor" data-val="ai"><b>藍</b></button>
+            <button class="opt" data-set="keyColor" data-val="take"><b>若竹</b></button>
+            <button class="opt" data-set="keyColor" data-val="sakura"><b>桜</b></button>
           </div>
         </div>
         <div class="setrow"><label for="setGhost">ゴースト<small>60秒と10問で、自分のベストの回の「影」と競います</small></label><input class="sw" type="checkbox" role="switch" id="setGhost"></div>
@@ -2341,6 +2360,8 @@ const ROW_H = { s:'43px', m:'50px', l:'58px' };
 const applyHeight = () => {
   document.documentElement.style.setProperty('--kb-row', ROW_H[S.height] || ROW_H.m);
   document.documentElement.dataset.kbStyle = S.kbStyle === 'flat' ? 'flat' : 'gap';
+  document.documentElement.dataset.keyColor = earlyOpen() && ['ai', 'take', 'sakura'].includes(S.keyColor) ? S.keyColor : 'std';
+  document.querySelectorAll('.early').forEach(e => { e.hidden = !earlyOpen(); });
 };
 
 /* ================= custom course ================= */
@@ -2415,10 +2436,12 @@ function fx(kind){
   if (audioOn()) {
     try {
       if (kind === 'key') {
-        const ks = S.keySnd;
+        const ks = EARLY_SND.includes(S.keySnd) && !earlyOpen() ? 'std' : S.keySnd;
         if (ks === 'fude') { nburst(0.07, 1500, 0.6, 0.09); nburst(0.05, 500, 0.7, 0.05, 0.01, 'lowpass'); }      // 筆: a soft brush stroke
         else if (ks === 'ki') { tone(1050, 0.06, 'sine', 0.1, 0, 820); tone(2300, 0.02, 'square', 0.012); }       // 木: a wood block
         else if (ks === 'kami') nburst(0.03, 4500, 1.2, 0.09, 0, 'highpass');                                    // 紙: a flicked sheet
+        else if (ks === 'taiko') { tone(120, 0.16, 'sine', 0.16, 0, 62); nburst(0.04, 300, 0.8, 0.07, 0, 'lowpass'); }  // 太鼓: a small drum
+        else if (ks === 'mokkin') { const f = [523, 587, 659, 784, 880][Math.floor(Math.random() * 5)]; tone(f, 0.2, 'sine', 0.08); tone(f * 4, 0.04, 'sine', 0.015); }   // 木琴: a pentatonic bar
         else tone(1500, 0.035, 'triangle', 0.05, 0, 700);
       }
       else if (kind === 'miss') tone(170, 0.12, 'square', 0.04);
@@ -2538,6 +2561,18 @@ const APP = (() => {
     return sessionStorage.getItem('yubi:app') === '1';
   } catch(e) { return false; }
 })();
+/* テスターの特典（Google Play のクローズド テストの間）。
+   Play のアプリから開いたとき（android-app:// の参照元。?src=twa だけでは付かない）に、この端末に「テスター」の印を残す。
+   製品版を出したら LAUNCHED を true にする：それからは印は増えず、先行公開（打鍵音「太鼓」「木琴」とキーの色）は全員に開く */
+const LAUNCHED = false;
+const TESTER = (() => {
+  try {
+    if (!LAUNCHED && /^android-app:\/\/io\.github\.gi_to_yt\.yubitype/.test(document.referrer) && !store.get('tester', null)) store.set('tester', { at:new Date().toISOString().slice(0, 10) });
+    return !!store.get('tester', null);
+  } catch(e) { return false; }
+})();
+const earlyOpen = () => LAUNCHED || TESTER;
+const EARLY_SND = ['taiko', 'mokkin'];
 function show(v){
   if (MAJO && v === 'home') { location.href = './'; return; }   // the room's own page has no menu: back to the main page
   for (const id of ['home','setup','custom','play','result','records','rank','meta','zukan','dan','shuin','yuki','books']) { const e = $('#v-' + id); if (e) e.hidden = id !== v; }
@@ -3873,6 +3908,7 @@ const achLine = d => d.replace(/・\n/g, '・').replace(/\n/g, ' ');   // a titl
 const speedAch = (id, name, ri) => ({ id, name, desc:`1分あたり\nテンキー${RANK_MIN.flick[ri]}・\nQWERTY${RANK_MIN.qwerty[ri]}・\nPC${RANK_MIN.pc[ri]}字`,
   test:c => c.cpm >= RANK_MIN[scaleOf(c.src)][ri] });
 const ACH = [
+  { id:'tester',  name:'初代テスター',     seal:'試', desc:'Android アプリのテストに参加する（製品版の公開まで）', test:c => TESTER },
   { id:'first',   name:'はじめの一歩',     desc:'1回遊ぶ',                                test:c => true },
   { id:'nomiss',  name:'ノーミス職人',     desc:'10問をミスなしで打ち切る',               test:c => c.mode === 'count' && c.done - c.skipped >= 10 && c.misses === 0 },
   { id:'conv20',  name:'一発変換',         desc:'まちがえずに決めた変換が、合わせて20回', test:c => c.tot.convOne >= 20 },
@@ -3908,6 +3944,15 @@ function checkAch(ctx){
   if (fresh.length) { store.set('ach', got); store.set('achLast', fresh[fresh.length - 1].id); }
   return fresh;
 }
+// the testers' title arrives on opening, not after a game
+setTimeout(() => {
+  if (!TESTER) return;
+  const got = store.get('ach', {});
+  if (got.tester) return;
+  got.tester = todayKey(); store.set('ach', got); store.set('achLast', 'tester');
+  toast('テスター限定の称号「初代テスター」と朱印「試」を受け取りました');
+  if (VIEW === 'home' && typeof renderHome === 'function') renderHome();
+}, 1200);
 function curTitle(){
   const got = store.get('ach', {});
   const id = S.title && got[S.title] ? S.title : store.get('achLast', null);
@@ -5052,7 +5097,7 @@ const NG_WORDS = ['しね', 'ころす', 'ころしてやる', 'ちんこ', 'ち
 const badNick = s => { const t = String(s || '').toLowerCase().replace(/[\s　・._\-ー]/g, '').replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)); return NG_WORDS.some(w => t.includes(w)); };
 const cleanNick = s => String(s || '').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12);
 const getNick = () => cleanNick(store.get('nick', ''));
-const rankRow = (id, d) => ({ id, name:badNick(d.name) ? '（表示しない名前）' : cleanNick(d.name) || 'だれか', s:+d.s, s2:+d.s2 || 0, t:String(d.t || '') });
+const rankRow = (id, d) => ({ id, name:badNick(d.name) ? '（表示しない名前）' : cleanNick(d.name) || 'だれか', s:+d.s, s2:+d.s2 || 0, t:String(d.t || ''), tb:d.tb === true });
 
 /* on claude.ai: one document per viewer in the artifact's store, names from claude.ai accounts */
 async function claudeBackend(){
@@ -5124,7 +5169,12 @@ async function firebaseBackend(){
       try {
         const ref = F.doc(col(key), uid), cur = await F.getDoc(ref);
         if (cur.exists() && !beats(sc, [cur.data().s, cur.data().s2])) return 'kept';
-        await F.setDoc(ref, { name, s:sc[0], s2:sc[1], a:R.acc, t:todayKey(), at:F.serverTimestamp() });
+        const doc = { name, s:sc[0], s2:sc[1], a:R.acc, t:todayKey(), at:F.serverTimestamp() };
+        if (TESTER) {
+          // the 試 mark next to the name; if the database rules are older and refuse it, send the score without it
+          try { await F.setDoc(ref, { ...doc, tb:true }); }
+          catch(e) { if (!/permission/i.test(String(e && e.code || e))) throw e; await F.setDoc(ref, doc); }
+        } else await F.setDoc(ref, doc);
         const mine = store.get('myBoards', []); if (!mine.includes(key)) { mine.push(key); store.set('myBoards', mine.slice(-800)); }
         return 'saved';
       } catch(e) { return 'error'; }
@@ -5194,7 +5244,10 @@ function fillRankList(ol, rows, mode, max, extra, board){
       nm.textContent = ''; nm.appendChild(bt);
     }
     const sc = document.createElement('span'); sc.className = 'sc'; sc.textContent = mode === 'monster' ? `地下${r.s}階・${r.s2}文字/分` : `${r.s} 文字/分`;
-    li.append(n, nm, sc); ol.appendChild(li);
+    // the name and, for a tester, a small 試 right after it
+    const nw = document.createElement('span'); nw.className = 'nmw'; nw.append(nm);
+    if (r.tb) { const t = document.createElement('span'); t.className = 'tseal'; t.textContent = '試'; t.title = '初代テスター'; t.setAttribute('aria-label', '初代テスター'); nw.append(t); }
+    li.append(n, nw, sc); ol.appendChild(li);
   }
 }
 // someone else's name on the ranking: tell the maker about it, and stop showing it on this device
@@ -5436,14 +5489,15 @@ $('#danBack').addEventListener('click', menuView);
 const sealTilt = id => ((hashStr(id) % 9) - 4) * 0.9;
 function renderShuin(){
   const got = store.get('ach', {}), cur = curTitle();
-  const n = Object.keys(got).filter(id => ACH.some(a => a.id === id)).length;
-  $('#shuinCount').textContent = `${n} / ${ACH.length} の印`;
-  $('#shuinGrid').innerHTML = ACH.map(a => {
-    const on = !!got[a.id], isCur = cur && cur.id === a.id, len = [...a.name].length;
-    const fs = len <= 3 ? 24 : len === 4 ? 20 : len <= 6 ? 16 : 13;
+  const list = ACH.filter(a => a.id !== 'tester' || got.tester || !LAUNCHED);   // after the launch, the testers' seal shows only to those who have it
+  const n = Object.keys(got).filter(id => list.some(a => a.id === id)).length;
+  $('#shuinCount').textContent = `${n} / ${list.length} の印`;
+  $('#shuinGrid').innerHTML = list.map(a => {
+    const on = !!got[a.id], isCur = cur && cur.id === a.id, face = a.seal || a.name, len = [...face].length;
+    const fs = len === 1 ? 46 : len <= 3 ? 24 : len === 4 ? 20 : len <= 6 ? 16 : 13;
     return `<button type="button" class="si${on ? ' on' : ''}${isCur ? ' cur' : ''}" data-ach="${a.id}" ${on ? '' : 'aria-disabled="true"'}>`
-      + `<span class="stamp" style="--tilt:${sealTilt(a.id)}deg;--fs:${fs}px">${on ? esc(a.name) : '？'}</span>`
-      + `<small>${on ? (isCur ? 'いまの称号' : got[a.id].replace(/-/g, '/')) : esc(a.desc)}</small></button>`;
+      + `<span class="stamp" style="--tilt:${sealTilt(a.id)}deg;--fs:${fs}px">${on ? esc(face) : '？'}</span>`
+      + `<small>${on ? (a.seal ? esc(a.name) + '・' : '') + (isCur ? 'いまの称号' : got[a.id].replace(/-/g, '/')) : esc(a.desc)}</small></button>`;
   }).join('');
 }
 $('#shuinGrid').addEventListener('click', e => {

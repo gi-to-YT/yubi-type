@@ -11,7 +11,9 @@ service cloud.firestore {
       allow create, update: if request.auth != null
         && request.auth.uid == uid
         && board.matches('^(qwerty|flick|pc)_[a-z0-9-]{1,40}_(time|count|monster|dungeon)_[01][01]$')
-        && request.resource.data.keys().hasOnly(['name', 's', 's2', 'a', 't', 'at'])
+        && request.resource.data.keys().hasOnly(['name', 's', 's2', 'a', 't', 'at', 'tb'])
+        // tb：テスターの印（Google Play のクローズド テストに参加した人。あるなら true だけ）
+        && (!('tb' in request.resource.data) || request.resource.data.tb == true)
         && request.resource.data.keys().hasAll(['name', 's', 's2', 'a', 't', 'at'])
         && request.resource.data.name is string
         && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 12
