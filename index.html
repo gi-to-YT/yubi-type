@@ -3913,25 +3913,30 @@ function offerPowers(kind, sh, ids){
   const sub = kind === 'start' ? 'はじまりの書の力で、ひとつ持って出発します。' : `ことばのかけら +${sh}` + (kind === 'boss' ? '・体力が25%回復した' : '');
   openLay(title, sub, ids.map(powOpt), i => { G.pending = null; applyPower(ids[i]); if (kind === 'start') enterNode('battle'); else nextFloor(); });
 }
-function makeNodes(f){
+// calm: the floor before was a rest or a chest (no fight). Then this floor has only fights,
+// so one cannot walk down to the boss by resting floor after floor (the floor reached is the score).
+// The dice are thrown in the same order as before, so the maps of 今日のダンジョン stay the same otherwise.
+function makeNodes(f, calm){
   if (f % 5 === 0) return ['boss'];
   const r = dayRng('map' + f), n = ['battle'];
   if (f >= 3 && r() < 0.55) n.push('elite');
-  if (f % 5 === 4 || r() < 0.35) n.push('rest');      // always a chance to rest before a boss
-  if (r() < 0.2) n.push('treasure');
-  if (n.length === 1) n.push(f >= 3 ? 'elite' : 'rest');
+  const rest = f % 5 === 4 || r() < 0.35;      // always a chance to rest before a boss (unless one just rested)
+  const chest = r() < 0.2;
+  if (!calm) { if (rest) n.push('rest'); if (chest) n.push('treasure'); }
+  if (n.length === 1 && (!calm || f >= 3)) n.push(f >= 3 ? 'elite' : 'rest');
   if (n.length > 3) n.splice(f % 5 === 4 ? n.indexOf('elite') : 1 + Math.floor(r() * 3), 1);
   return n;
 }
+const calmBefore = f => { const p = (G.path || [])[f - 2]; return p === 'r' || p === 't'; };
 function nextFloor(){
   G.floor++;
   updateBar();
-  showMap(makeNodes(G.floor));
+  showMap(makeNodes(G.floor, calmBefore(G.floor)));
 }
 function showMap(nodes){
   const f = G.floor;
   G.pending = { t:'map', nodes };
-  openLay(f % 5 === 0 ? `地下${f}階　ボスの気配がする` : `地下${f}階　どの道を進む？`, '',
+  openLay(f % 5 === 0 ? `地下${f}階　ボスの気配がする` : `地下${f}階　どの道を進む？`, f % 5 && calmBefore(f) ? 'ひと息ついたので、この階は戦う道だけ' : '',
           nodes.map(t => ({ icon:t, name:NODE[t].name, desc:NODE[t].desc() })), i => { G.pending = null; enterNode(nodes[i]); });
 }
 function enterNode(type){
@@ -5474,7 +5479,7 @@ $('#candsIn').addEventListener('click', e => {
 });
 
 /* test hook for the engines (no UI effect) */
-window.__yubi = { adBreak:AD_BREAK, buildUnits, createRomaji, createFlick, parseCustom, chunkify, prepare, lists:{ WORDS, PROVERBS, SENTENCES }, game:() => G, audio:() => ({ ctx:AC, out:OUT, bgm:BGM.on, key:BGM.key }) };
+window.__yubi = { makeNodes, adBreak:AD_BREAK, buildUnits, createRomaji, createFlick, parseCustom, chunkify, prepare, lists:{ WORDS, PROVERBS, SENTENCES }, game:() => G, audio:() => ({ ctx:AC, out:OUT, bgm:BGM.on, key:BGM.key }) };
 
 applyHeight();
 show('home');
