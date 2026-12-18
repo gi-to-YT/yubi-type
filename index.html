@@ -1267,8 +1267,8 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
         <button class="primary" id="vsRandom" type="button">だれかと対戦</button>
         <button class="secondary" id="vsMake" type="button">部屋を作る（友だちと）</button>
       </div>
-      <form class="vsjoin" id="vsJoinForm" autocomplete="off">
-        <input id="vsCode" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="合言葉（4けた）" aria-label="合言葉（4けた）">
+      <form class="vsjoin" id="vsJoinForm" autocomplete="off" novalidate>
+        <input id="vsCode" type="tel" inputmode="numeric" autocomplete="off" placeholder="合言葉（4けた）" aria-label="合言葉（4けた）">
         <button class="secondary" type="submit">合言葉で入る</button>
       </form>
       <p class="msg" id="vsErr" hidden></p>
@@ -5599,7 +5599,11 @@ function vsLeave(){
 }
 $('#vsRandom').addEventListener('click', vsRandom);
 $('#vsMake').addEventListener('click', () => vsHost(false));
-$('#vsJoinForm').addEventListener('submit', e => { e.preventDefault(); const c = $('#vsCode').value.replace(/\D/g, ''); if (c.length !== 4) { vsErr('合言葉は4けたの数字です。'); return; } vsJoin(c); });
+// the code may come in full-width digits (a Japanese keyboard) or with spaces
+const vsCodeOf = v => String(v || '').replace(/[０-９]/g, d => String.fromCharCode(d.charCodeAt(0) - 0xFEE0)).replace(/\D/g, '');
+$('#vsCode').addEventListener('input', e => { const c = vsCodeOf(e.target.value).slice(0, 4); if (!e.isComposing && e.target.value !== c) e.target.value = c; });
+$('#vsCode').addEventListener('compositionend', e => { e.target.value = vsCodeOf(e.target.value).slice(0, 4); });
+$('#vsJoinForm').addEventListener('submit', e => { e.preventDefault(); const c = vsCodeOf($('#vsCode').value); if (c.length !== 4) { vsErr('合言葉は4けたの数字です。'); return; } vsJoin(c); });
 $('#vsCancel').addEventListener('click', () => { vsLeave(); openVs(); });
 // a challenge link opens the battle screen
 (() => {
