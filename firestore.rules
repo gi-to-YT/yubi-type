@@ -60,20 +60,24 @@ service cloud.firestore {
       match /pl/{uid} {
         allow read: if request.auth != null;
         allow write: if request.auth != null && request.auth.uid == uid
-          && request.resource.data.keys().hasOnly(['sid', 'n', 'd', 'f', 'at'])
+          && request.resource.data.keys().hasOnly(['sid', 'n', 'd', 'f', 'at', 'o', 'x', 'h'])
+          // o：送ったお邪魔（合計）、x：体力戦で与えたダメージ（合計）、h：自分の体力
+          && (!('o' in request.resource.data) || (request.resource.data.o is number && request.resource.data.o >= 0 && request.resource.data.o <= 2000))
+          && (!('x' in request.resource.data) || (request.resource.data.x is number && request.resource.data.x >= 0 && request.resource.data.x <= 20000))
+          && (!('h' in request.resource.data) || (request.resource.data.h is number && request.resource.data.h >= -1000 && request.resource.data.h <= 1000))
           && request.resource.data.sid is string && request.resource.data.sid.size() <= 24
           && request.resource.data.n is number && request.resource.data.n >= 0 && request.resource.data.n <= 2000
-          && request.resource.data.d is number && request.resource.data.d >= 0 && request.resource.data.d <= 10
+          && request.resource.data.d is number && request.resource.data.d >= 0 && request.resource.data.d <= 1000
           && request.resource.data.f is number && request.resource.data.f >= 0 && request.resource.data.f <= 600
           && request.resource.data.at == request.time;
       }
     }
-    // レート（だれかと対戦）。rate/<flick|qwerty>/users/<ID>。だれでも読める（レートの表）
+    // レート（だれかと対戦）。rate/<flick|qwerty|flick-hp|qwerty-hp>/users/<ID>（-hp は体力戦）。だれでも読める（レートの表）
     // 書けるのは自分の分だけ。1回の対戦（r で始まる部屋）で1度、動くのは±32まで。
     // 上げられるのは、その部屋に残った二人の時間で勝っているときだけ（相手が途中でやめた 600 も勝ち）
     match /rate/{k}/users/{uid} {
       allow read: if true;
-      allow create, update: if request.auth != null && request.auth.uid == uid && k in ['flick', 'qwerty'] && rateOk(k, uid);
+      allow create, update: if request.auth != null && request.auth.uid == uid && k in ['flick', 'qwerty', 'flick-hp', 'qwerty-hp'] && rateOk(k, uid);
     }
     function rateOk(k, uid) {
       let d = request.resource.data;
@@ -87,19 +91,21 @@ service cloud.firestore {
         && d.name is string && d.name.size() >= 1 && d.name.size() <= 12
         && d.r is number && d.n == before.n + 1 && d.at == request.time
         && d.last is string && d.last.matches('^r[0-9a-z]{10}$') && d.last != before.last
-        && (room.h == uid || room.g == uid) && room.k == k && opp != null
+        && (room.h == uid || room.g == uid) && opp != null
+        && room.k + (room.get('m', 'race') == 'hp' ? '-hp' : '') == k
         && d.r - before.r <= 32 && before.r - d.r <= 32
         // 引き分け（同じ時間）は、二人とも打ち終えたときだけ
         && ((me == them && me > 0 && me < 600) || (won ? d.r >= before.r : d.r <= before.r));
     }
     function newRoom(code) {
       return (code.matches('^[0-9]{4}$') || code.matches('^r[0-9a-z]{10}$'))
-        && request.resource.data.keys().hasOnly(['h', 'hn', 'g', 'gn', 'hr', 'gr', 'w', 'k', 'items', 'c', 'p', 's', 'sid', 'at'])
+        && request.resource.data.keys().hasOnly(['h', 'hn', 'g', 'gn', 'hr', 'gr', 'w', 'k', 'm', 'items', 'c', 'p', 's', 'sid', 'at'])
+        && request.resource.data.m in ['race', 'hp']
         && request.resource.data.hr is number && request.resource.data.hr >= 0 && request.resource.data.hr <= 4000 && request.resource.data.gr == 0
         && request.resource.data.h == request.auth.uid && request.resource.data.g == null && request.resource.data.gn == ''
         && request.resource.data.hn is string && request.resource.data.hn.size() >= 1 && request.resource.data.hn.size() <= 12
         && request.resource.data.w is bool && request.resource.data.k in ['flick', 'qwerty']
-        && request.resource.data.items is list && request.resource.data.items.size() >= 1 && request.resource.data.items.size() <= 10
+        && request.resource.data.items is list && request.resource.data.items.size() >= 1 && request.resource.data.items.size() <= 40
         && request.resource.data.c is bool && request.resource.data.p is bool && request.resource.data.s == 'wait'
         && request.resource.data.sid is string && request.resource.data.sid.size() <= 24
         && request.resource.data.at == request.time;
