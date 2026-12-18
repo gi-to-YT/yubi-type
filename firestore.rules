@@ -89,7 +89,8 @@ service cloud.firestore {
         && d.last is string && d.last.matches('^r[0-9a-z]{10}$') && d.last != before.last
         && (room.h == uid || room.g == uid) && room.k == k && opp != null
         && d.r - before.r <= 32 && before.r - d.r <= 32
-        && (me == them || (won ? d.r >= before.r : d.r <= before.r));
+        // 引き分け（同じ時間）は、二人とも打ち終えたときだけ
+        && ((me == them && me > 0 && me < 600) || (won ? d.r >= before.r : d.r <= before.r));
     }
     function newRoom(code) {
       return (code.matches('^[0-9]{4}$') || code.matches('^r[0-9a-z]{10}$'))

@@ -6076,7 +6076,12 @@ function renderLiveResult(R){
     R.rateAsked = true;
     const vanished = R.vsOutcome === 'win' && !(o && o.f);      // the server cannot see a win when the other one just disappeared
     if (vanished) R.rateLine = 'レートは変わりません（相手が抜けたため）';
-    else vsApplyRate(R, eloDelta(R.live.myR, R.live.oppR, R.vsOutcome === 'win' ? 1 : R.vsOutcome === 'draw' ? 0.5 : 0));
+    else {
+      // the rating goes by the exact times the server keeps (the screen rounds to 0.1 s)
+      const mine = done ? Math.max(0.1, Math.round(R.el * 1000) / 1000) : 600, theirs = o && o.f ? o.f : 600;
+      const score = !done ? 0 : theirs >= 600 ? 1 : mine < theirs ? 1 : mine > theirs ? 0 : 0.5;
+      vsApplyRate(R, eloDelta(R.live.myR, R.live.oppR, score));
+    }
   }
   if (R.rateLine) $('#rExtraP').textContent += `\n${R.rateLine}`;
   const b = document.createElement('button'); b.type = 'button'; b.className = 'primary small'; b.textContent = 'もう一度対戦する'; b.addEventListener('click', () => { vsLeave(); openVs(); });
