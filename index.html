@@ -569,6 +569,18 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .door .maze{position:absolute;right:14px;top:68px;width:124px;height:38px;opacity:.32;z-index:-1}
 .door.deep .bs{top:auto;bottom:14px}
 .door-new{margin:-6px 0 2px auto;font-size:12px}
+.door.vsdoor::before{border-color:var(--shu)}
+.door.vsdoor .nm{color:var(--shu)}
+.door.vsdoor .bs b{color:var(--shu)}
+.vsruletxt{white-space:pre-line}
+.vsrules{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 6px}
+.vsrules .door{min-height:132px;padding:14px 12px 12px}
+.vsrules .door .nm{font-size:26px}
+.vsrules .door .ds{max-width:none;font-size:12px}
+.vsrules .door[aria-pressed="true"]::before{border-color:var(--shu);border-width:3.5px;background:var(--accent-soft)}
+.vsrules .door[aria-pressed="true"] .nm{color:var(--shu)}
+.vsrules .door .sel{margin-top:auto;font:700 11px var(--font-ui);color:var(--mute)}
+.vsrules .door[aria-pressed="true"] .sel{color:var(--shu-ink);background:var(--shu);padding:1px 7px;border-radius:2px}
 .books{display:flex;flex-direction:column;gap:10px}
 .bk.locked{opacity:.55}
 .bk .kana{font:800 13px var(--font-mincho);color:var(--mute);letter-spacing:.08em}
@@ -968,6 +980,11 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
         <span class="rs" hidden></span>
       </button>
       <button class="linkbtn door-new" type="button" data-new="count" hidden>中断した回を消して、はじめから</button>
+      <button class="door vsdoor" type="button" id="openVs">
+        <span class="nm">対戦</span>
+        <span class="ds">友だちや、だれかと打ち合う。10問レースと体力戦</span>
+        <span class="bs" id="doorVsBs"></span>
+      </button>
     </div>
 
     <button class="today" id="startDaily" type="button"><span class="st">今日</span><span class="tt"><b>今日のダンジョン</b><span id="todayTxt"></span></span><span class="r" id="todayBest">全員同じ条件</span></button>
@@ -977,7 +994,6 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
     <nav class="links" aria-label="ほかの画面">
       <button type="button" id="openRecords">記録</button>
       <button type="button" id="openShuin">朱印帳</button>
-      <button type="button" id="openVs">対戦</button>
       <button type="button" id="openDojo">フリック道場</button>
       <button type="button" id="openBooks">書き写し</button>
       <button type="button" id="openDan">段位認定</button>
@@ -1281,13 +1297,13 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
       <button class="primary" id="vsAccept" type="button">受けて立つ</button>
     </div>
     <div id="vsMenu">
-      <p class="note">同じ10問を、先に打ち終えた方が勝ち。相手の進み具合が、画面の上に見えます。名前はランキングと同じものを使います。</p>
+      <p class="note">友だちや、だれかと打ち合います。まずルールを選んでください。相手の進み具合は、画面の上に見えます。名前はランキングと同じものを使います。</p>
       <p class="note" id="vsName"></p>
-      <div class="seg vsrule" role="group" aria-label="ルール">
-        <button class="opt" type="button" data-vsm="race" aria-pressed="true"><b>10問レース</b><span>お邪魔あり</span></button>
-        <button class="opt" type="button" data-vsm="hp" aria-pressed="false"><b>体力戦</b><span>60秒</span></button>
+      <div class="vsrules" role="group" aria-label="ルール">
+        <button class="door" type="button" data-vsm="race" aria-pressed="true"><span class="nm">10問レース</span><span class="ds">同じ10問を先に打ち終えた方が勝ち。ノーミスで打つと、相手の問題に「お邪魔の字」が割り込む</span><span class="sel">えらぶ</span></button>
+        <button class="door" type="button" data-vsm="hp" aria-pressed="false"><span class="nm">体力戦</span><span class="ds">60秒・体力100。打った字が攻撃になり、相手の体力を先に0にした方が勝ち</span><span class="sel">えらぶ</span></button>
       </div>
-      <p class="note" id="vsRuleTxt"></p>
+      <p class="note vsruletxt" id="vsRuleTxt"></p>
       <div class="vsbtns">
         <button class="primary" id="vsRandom" type="button">だれかと対戦</button>
         <button class="secondary" id="vsMake" type="button">部屋を作る（友だちと）</button>
@@ -2474,7 +2490,13 @@ const BMODE = m => m === 'monster' ? 'dungeon' : m;
 const bestKey = (kb, course, mode, conv, punct) => `best:${kb}:${course}:${BMODE(mode)}` + (conv ? ':conv' : '') + (punct === false ? ':np' : '');
 
 /* ================= menu ================= */
+function vsDoorText(){
+  const el = $('#doorVsBs'); if (!el) return;
+  const r = store.get('vsRates', {}), k = S.kb === 'flick' ? 'flick' : 'qwerty', a = r[k], h = r[k + '-hp'];
+  el.innerHTML = a && a.n || h && h.n ? `レート${a && a.n ? `<b>${a.r}</b>` : ''}${h && h.n ? `体力戦 ${h.r}` : ''}` : 'レート戦・合言葉で友だちと';
+}
 function renderHome(){
+  vsDoorText();
   if (S.course === 'daily') { S.course = 'words'; saveS(); }     // 今日のお題 has its own entrance now
   if (S.course === 'manosaba') { S.course = 'words'; saveS(); }   // it has a room of its own now
   document.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', String(S[b.dataset.set] === b.dataset.val)));
@@ -5530,11 +5552,11 @@ const VS = { code:null, sid:'', role:'', room:null, offRoom:null, offPl:null, op
 // the rating board of a keyboard and a rule: flick, qwerty, flick-hp, qwerty-hp
 const rateKey = (kb, mode) => kb + (mode === 'hp' ? '-hp' : '');
 const myRate = () => VS.rates[rateKey(vsKbClass(), VS.mode)] || { r:1500, n:0 };
-const VS_RULE = { race:'同じ10問を先に打ち終えた方が勝ち。ノーミスで1問打ち切るたびに、相手に「お邪魔の字」が飛びます。届くまでの2秒に自分も送れば、打ち消し合います。',
-  hp:'60秒、体力100の打ち合い。正しく打った字が攻撃になり、ノーミスで1問打ち切ると一撃。ミスすると自分に跳ね返ります。体力を先に0にした方の勝ち（60秒たてば体力の多い方）。' };
+const VS_RULE = { race:'10問レース：ノーミスで1問打ち切るたびに、相手の問題に「お邪魔の字」（っ・ゃ・ん など）が割り込みます。届くまでの2秒に自分も送れば、打ち消し合います（相殺）。',
+  hp:'体力戦：正しく打った字が1ずつ攻撃に、ノーミスで1問打ち切ると一撃（4）。ミスすると自分に2。お邪魔の字は飛ばず、体力を削り合います。60秒たてば体力の多い方の勝ち。' };
 function vsRenderRule(){
-  document.querySelectorAll('[data-vsm]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vsm === VS.mode)));
-  $('#vsRuleTxt').textContent = VS_RULE[VS.mode] + '　ノーミス連続：2連続で攻撃が増え、3連続で守りの札（次の攻撃を1回防ぐ）、5連続ごとに大技。';
+  document.querySelectorAll('[data-vsm]').forEach(b => { const on = b.dataset.vsm === VS.mode; b.setAttribute('aria-pressed', String(on)); b.querySelector('.sel').textContent = on ? 'このルールで対戦' : 'えらぶ'; });
+  $('#vsRuleTxt').textContent = VS_RULE[VS.mode] + '\nどちらのルールも、ノーミスで続けて打ち切るとボーナス：2連続で攻撃が増え、3連続で「守りの札」（次の攻撃を1回防ぐ）、5連続ごとに「大技」。';
 }
 document.querySelectorAll('[data-vsm]').forEach(b => b.addEventListener('click', () => { VS.mode = b.dataset.vsm === 'hp' ? 'hp' : 'race'; store.set('vsMode', VS.mode); vsRenderRule(); vsLoadRates(); }));
 // イロレーティング: K = 32, so one game moves a rating by 32 at most
@@ -5543,6 +5565,7 @@ async function vsLoadRates(){
   if (!(await rankInit()) || !RANK.be || !RANK.be.battle || !RANK.be.battle.getRate) return;
   const bt = RANK.be.battle;
   for (const k of [rateKey('flick', VS.mode), rateKey('qwerty', VS.mode)]) { const x = await bt.getRate(k).catch(() => null); if (x) VS.rates[k] = x; }
+  store.set('vsRates', VS.rates); vsDoorText();
   const k = vsKbClass(), me = myRate();
   if (VIEW === 'vs') $('#vsMyRate').textContent = `あなたのレート（${k === 'flick' ? 'テンキー' : 'QWERTY'}・${VS.mode === 'hp' ? '体力戦' : '10問レース'}）：${me.r}（${me.n}戦）。「だれかと対戦」の勝ち負けで上下します。友だちとの対戦は、レートに入りません。`;
   vsRenderBoard();
@@ -5814,7 +5837,7 @@ async function vsApplyRate(R, delta){
   // the loser's progress (f) must be on the server before its rating goes down
   await new Promise(r => setTimeout(r, 900));
   const x = await bt.applyRate(R.live.k, R.live.code, delta, getNick()).catch(() => null);
-  if (x) { VS.rates[R.live.k] = { r:x.r, n:x.n }; const d = x.r - x.before; R.rateLine = `レート ${x.before} → ${x.r}（${d >= 0 ? '+' : ''}${d}）`; }
+  if (x) { VS.rates[R.live.k] = { r:x.r, n:x.n }; store.set('vsRates', VS.rates); const d = x.r - x.before; R.rateLine = `レート ${x.before} → ${x.r}（${d >= 0 ? '+' : ''}${d}）`; }
   else R.rateLine = 'レートは変わりませんでした';
   if (VIEW === 'result' && LAST === R) renderLiveResult(R);
 }
