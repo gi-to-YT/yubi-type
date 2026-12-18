@@ -37,6 +37,47 @@ service cloud.firestore {
         && request.resource.data.name is string && request.resource.data.name.size() <= 40
         && request.resource.data.at == request.time;
     }
+    // 対戦（リアルタイム）。rooms/<合言葉4けた、または r＋10文字>。ログインしていれば読める（相手さがしのため）
+    match /rooms/{code} {
+      allow read: if request.auth != null;
+      // 新しい部屋（同じ合言葉でも、30分たった古い部屋は上書きしてよい）
+      allow create: if request.auth != null && newRoom(code);
+      allow update: if request.auth != null && (
+        (resource.data.at < request.time - duration.value(30, 'm') && newRoom(code))
+        // 相手が入る（空いている部屋だけ）
+        || (resource.data.g == null && resource.data.s == 'wait' && resource.data.h != request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['g', 'gn', 'w'])
+            && request.resource.data.g == request.auth.uid && request.resource.data.w == false
+            && request.resource.data.gn is string && request.resource.data.gn.size() >= 1 && request.resource.data.gn.size() <= 12)
+        // 部屋を作った人が始める・待っている間の印を新しくする
+        || (resource.data.h == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['s', 'w', 'at'])
+            && request.resource.data.s in ['wait', 'go', 'end'] && request.resource.data.w is bool && request.resource.data.at == request.time)
+      );
+      allow delete: if request.auth != null && resource.data.h == request.auth.uid;
+      // 進み具合。自分の分だけ書ける
+      match /pl/{uid} {
+        allow read: if request.auth != null;
+        allow write: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['sid', 'n', 'd', 'f', 'at'])
+          && request.resource.data.sid is string && request.resource.data.sid.size() <= 24
+          && request.resource.data.n is number && request.resource.data.n >= 0 && request.resource.data.n <= 2000
+          && request.resource.data.d is number && request.resource.data.d >= 0 && request.resource.data.d <= 10
+          && request.resource.data.f is number && request.resource.data.f >= 0 && request.resource.data.f <= 600
+          && request.resource.data.at == request.time;
+      }
+    }
+    function newRoom(code) {
+      return (code.matches('^[0-9]{4}$') || code.matches('^r[0-9a-z]{10}$'))
+        && request.resource.data.keys().hasOnly(['h', 'hn', 'g', 'gn', 'w', 'k', 'items', 'c', 'p', 's', 'sid', 'at'])
+        && request.resource.data.h == request.auth.uid && request.resource.data.g == null && request.resource.data.gn == ''
+        && request.resource.data.hn is string && request.resource.data.hn.size() >= 1 && request.resource.data.hn.size() <= 12
+        && request.resource.data.w is bool && request.resource.data.k in ['flick', 'qwerty']
+        && request.resource.data.items is list && request.resource.data.items.size() >= 1 && request.resource.data.items.size() <= 10
+        && request.resource.data.c is bool && request.resource.data.p is bool && request.resource.data.s == 'wait'
+        && request.resource.data.sid is string && request.resource.data.sid.size() <= 24
+        && request.resource.data.at == request.time;
+    }
     // それ以外の場所は読み書きできない
     match /{document=**} {
       allow read, write: if false;

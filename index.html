@@ -570,6 +570,17 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .door.deep .bs{top:auto;bottom:14px}
 .door-new{margin:-6px 0 2px auto;font-size:12px}
 .books{display:flex;flex-direction:column;gap:10px}
+.bk.locked{opacity:.55}
+.bk .kana{font:800 13px var(--font-mincho);color:var(--mute);letter-spacing:.08em}
+.vsbig{font:800 18px/1.5 var(--font-mincho);margin:6px 0}
+.vsbtns{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.vsjoin{display:flex;gap:8px;margin:8px 0}
+.vsjoin input{flex:1;min-width:0;font:700 20px var(--font-mono);letter-spacing:.3em;text-align:center;padding:8px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.vswait{text-align:center;padding:24px 0}
+.vscode{font:800 44px var(--font-mono);letter-spacing:.25em;color:var(--accent);margin:8px 0 18px}
+.rextra .share{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+.rextra .share button{flex:1 1 auto;min-width:150px;white-space:nowrap}
+.rextra.win .vsbig{color:var(--accent)}
 .bkrow{display:flex;flex-direction:column;gap:2px}
 .bk{appearance:none;-webkit-appearance:none;display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink);cursor:pointer}
 .bk:active{transform:translateY(1px)}
@@ -951,6 +962,8 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
     <nav class="links" aria-label="ほかの画面">
       <button type="button" id="openRecords">記録</button>
       <button type="button" id="openShuin">朱印帳</button>
+      <button type="button" id="openVs">対戦</button>
+      <button type="button" id="openDojo">フリック道場</button>
       <button type="button" id="openBooks">書き写し</button>
       <button type="button" id="openDan">段位認定</button>
       <button type="button" id="openRank">ランキング</button>
@@ -1117,6 +1130,11 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
       <p class="sub" id="rShards" hidden></p>
       <div class="pathmap" id="rPath" hidden><span data-mt="通った道">通った道</span><div id="rPathSvg"></div></div>
     </div>
+    <div class="group rextra" id="rExtra" hidden>
+      <p class="vsbig" id="rExtraH"></p>
+      <p class="note" id="rExtraP"></p>
+      <div class="share" id="rExtraBtns"></div>
+    </div>
     <dl class="stats" id="rStats"></dl>
     <div class="group" id="rAchBox" hidden>
       <h2 class="label">新しい称号</h2>
@@ -1222,6 +1240,45 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
     <div class="viewhead"><button class="barbtn" id="shuinBack" type="button">もどる</button><h2>朱印帳</h2></div>
     <p class="note"><span id="shuinCount"></span>　押した印をタップすると、いまの称号にできます。</p>
     <div class="shuin" id="shuinGrid"></div>
+  </div>
+</section>
+
+<section id="v-dojo" class="view scroll" hidden>
+  <div class="wrap">
+    <div class="viewhead"><button class="barbtn" id="dojoBack" type="button">もどる</button><h2>フリック道場</h2></div>
+    <p class="note">テンキーのフリック入力を、行ごとに覚えます。1つの段は10問。キーの光る所と向きを見ながら打ちます。正確率90%以上で、飛ばさずに打ち切ると合格で、次の段が開きます。</p>
+    <div class="books" id="dojoList"></div>
+  </div>
+</section>
+
+<section id="v-vs" class="view scroll" hidden>
+  <div class="wrap">
+    <div class="viewhead"><button class="barbtn" id="vsBack" type="button">もどる</button><h2>対戦</h2></div>
+    <div class="group" id="vsChallenge" hidden>
+      <h2 class="label">挑戦状</h2>
+      <p class="vsbig" id="vsChTxt"></p>
+      <p class="note">同じ10問を打って、相手より早く打ち終えたら勝ち。相手の進み具合が「影」で見えます。</p>
+      <button class="primary" id="vsAccept" type="button">受けて立つ</button>
+    </div>
+    <div id="vsMenu">
+      <p class="note">同じ10問を、先に打ち終えた方が勝ち。相手の進み具合が、画面の上に見えます。名前はランキングと同じものを使います。</p>
+      <p class="note" id="vsName"></p>
+      <div class="vsbtns">
+        <button class="primary" id="vsRandom" type="button">だれかと対戦</button>
+        <button class="secondary" id="vsMake" type="button">部屋を作る（友だちと）</button>
+      </div>
+      <form class="vsjoin" id="vsJoinForm" autocomplete="off">
+        <input id="vsCode" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="合言葉（4けた）" aria-label="合言葉（4けた）">
+        <button class="secondary" type="submit">合言葉で入る</button>
+      </form>
+      <p class="msg" id="vsErr" hidden></p>
+      <p class="note">挑戦状：10問を遊んだあと、結果の画面から友だちに送れます。相手は、あなたの「影」と競います。</p>
+    </div>
+    <div class="vswait" id="vsWait" hidden>
+      <p class="vsbig" id="vsMsg"></p>
+      <p class="vscode" id="vsCodeShow" hidden></p>
+      <button class="secondary" id="vsCancel" type="button">やめる</button>
+    </div>
   </div>
 </section>
 
@@ -1856,7 +1913,9 @@ const COURSES = [
   { id:'manosaba',  name:'裏コース',   unit:'語', items: [], hidden:true },
   { id:'dan',       name:'段位認定',   unit:'問', items: lines(DAN_ITEMS), special:true },
   { id:'shibari',   name:'今週の縛り', unit:'問', items: null, special:true },
-  { id:'book',      name:'書き写し',   unit:'文', items: null, special:true }
+  { id:'book',      name:'書き写し',   unit:'文', items: null, special:true },
+  { id:'dojo',      name:'フリック道場', unit:'問', items: null, special:true },
+  { id:'vs',        name:'対戦',       unit:'問', items: null, special:true }
 ];
 const courseById = id => COURSES.find(c => c.id === id) || COURSES[0];
 const splitItem = raw => { const i = raw.indexOf('|'); return i < 0 ? [raw, raw] : [raw.slice(0, i), raw.slice(i + 1)]; };
@@ -2340,7 +2399,7 @@ const earlyOpen = () => LAUNCHED || TESTER;
 const EARLY_SND = ['taiko', 'mokkin'];
 function show(v){
   if (MAJO && v === 'home') { location.href = './'; return; }   // the room's own page has no menu: back to the main page
-  for (const id of ['home','setup','custom','play','result','records','rank','meta','zukan','dan','shuin','yuki','books']) { const e = $('#v-' + id); if (e) e.hidden = id !== v; }
+  for (const id of ['home','setup','custom','play','result','records','rank','meta','zukan','dan','shuin','yuki','books','dojo','vs']) { const e = $('#v-' + id); if (e) e.hidden = id !== v; }
   VIEW = v; document.documentElement.dataset.view = v;
   if (v === 'home') YROOM = false;
   if (v === 'yuki') YROOM = true;
@@ -2916,8 +2975,8 @@ function startGame(over){
     m.textContent = course === 'weak' ? 'まだミスの記録がありません。ほかのコースで遊ぶと、ミスした字から問題を作ります。' : '「じぶんで追加」に文がありません。先に追加してください。';
     m.hidden = false; if (VIEW !== 'home') { show('home'); renderHome(); m.hidden = false; } return;
   }
-  G = freshG({ kb:S.kb, course, courseKey:courseKey(course), mode, conv:over.conv != null ? over.conv : S.conv, punct:over.punct != null ? over.punct : S.punct,
-        pool:items.slice(), queue:course === 'daily' || course === 'dan' || course === 'book' ? items.slice() : shuffle(items.slice()),
+  G = freshG({ kb:over.kb || S.kb, course, courseKey:courseKey(course), mode, conv:over.conv != null ? over.conv : S.conv, punct:over.punct != null ? over.punct : S.punct,
+        pool:items.slice(), queue:['daily', 'dan', 'book', 'dojo', 'vs'].includes(course) ? items.slice() : shuffle(items.slice()),
         // 今日のダンジョン is the same for everyone: no upgrades bought with かけら
         ml:course === 'daily' ? {} : metaGet().lv });
   G.seedBase = course === 'daily' ? 'yubi-' + G.courseKey : null;
@@ -2925,10 +2984,13 @@ function startGame(over){
   G.courseKey += depthKey(G.depth);
   if (course === 'shibari') G.shibId = weekRule().id;
   if (course === 'book') { G.countN = items.length; G.bookId = over.book; G.bookStart = over.bookStart || 0; G.courseKey = over.ck; }
+  if (course === 'dojo' || course === 'vs') { G.countN = items.length; G.courseKey = over.ck; G.dojoId = over.dojo || null; G.vs = over.vs || null; G.live = over.live || null; }
   G.trace = [];
-  const gh = mode !== 'monster' && S.ghost && course !== 'book' ? store.get('ghost:' + bestKey(G.kb, G.courseKey, mode, G.conv, G.punct), null) : null;
-  G.ghost = gh && Array.isArray(gh.t) && gh.t.length > 2 ? gh : null;
-  $('#ghost').hidden = !G.ghost;
+  const gh = mode !== 'monster' && S.ghost && course !== 'book' && course !== 'vs' ? store.get('ghost:' + bestKey(G.kb, G.courseKey, mode, G.conv, G.punct), null) : null;
+  G.ghost = course === 'vs' ? (over.ghost || null) : gh && Array.isArray(gh.t) && gh.t.length > 2 ? gh : null;
+  G.ghostWho = over.ghostWho || '';
+  $('#ghost .gl').textContent = G.ghostWho || '影';
+  $('#ghost').hidden = !(G.ghost || G.live);
   dropSuspend(slotOf(G));     // a new game of this rule replaces the one left halfway
   playView();
   if (mode === 'monster') {
@@ -2981,7 +3043,7 @@ const SNAP = ['kb','course','courseKey','mode','conv','punct','pool','queue','qi
 const slotOf = g => g.course === 'daily' ? 'daily' : g.course === 'shibari' ? 'shibari' : g.course === 'book' ? 'book' : g.course === 'manosaba' ? 'yuki-' + g.mode : g.mode;
 function dropSuspend(slot){ try { localStorage.removeItem('yubi:suspend:' + slot); } catch(e) {} }
 function saveSuspend(){
-  if (!G || G.ended || G.course === 'dan' || G.course === 'book') return;   // 書き写し keeps its place line by line
+  if (!G || G.ended || ['dan', 'book', 'dojo', 'vs'].includes(G.course)) return;   // 書き写し keeps its place line by line
   if (G.started && !G.paused) G.elapsed = (performance.now() - G.t0) / 1000;
   const g = {};
   for (const k of SNAP) g[k] = G[k];
@@ -3019,6 +3081,12 @@ function restoreGame(slot){
 /* やめる: a pause panel instead of leaving at once */
 function openPause(){
   if (!G || G.ended || (G.lay && G.lay.o.pause)) return;
+  if (G.course === 'vs' && (G.started || G.live)) {
+    openLay(G.live ? '対戦をやめる？' : '挑戦をやめる？', G.live ? '対戦中は止められません。やめると負けになります。' : '挑戦中は時間を止められません。', [{ icon:'go', name:'つづける' }, { icon:'quit', name:'やめる' }], i => {
+      if (i === 0) resumeRun(); else { vsLeave(); goHome(); }
+    }, { pause:true, hideHp:true });
+    return;
+  }
   if (!G.started && !G.resumed) { goHome(); return; }
   saveSuspend();                 // a checkpoint, in case the page is closed from here
   const mon = G.mode === 'monster';
@@ -3038,7 +3106,7 @@ function openPause(){
 }
 document.addEventListener('visibilitychange', () => {
   // leaving the app (a call, another app) pauses the game, so no attack lands while you are away
-  if (document.visibilityState === 'hidden' && VIEW === 'play' && G && !G.ended && (G.started || G.resumed)) openPause();
+  if (document.visibilityState === 'hidden' && VIEW === 'play' && G && !G.ended && (G.started || G.resumed) && G.course !== 'vs') openPause();
 });
 window.addEventListener('pagehide', () => { if (VIEW === 'play' && G && !G.ended && (G.started || G.resumed)) saveSuspend(); });
 /* モンスター戦 (and 異世界エレベーター): the words get longer the deeper you go. Five lengths of reading;
@@ -3375,7 +3443,8 @@ function finish(){
   R.newAch = G.started && G.chars > 0 ? recordGame(R) : [];
   LAST = R;
   adBreakCount(G);
-  setTimeout(() => { if (G && G.ended) adBreakThen('result', () => { if (G && G.ended && LAST === R) { renderResult(R); show('result'); rankAfterGame(R); } }); }, 650);
+  if (G.live) vsSendProgress(true);
+  setTimeout(() => { if (G && G.ended) adBreakThen(G.course === 'vs' ? 'none' : 'result', () => { if (G && G.ended && LAST === R) { renderResult(R); renderExtra(R); show('result'); rankAfterGame(R); } }); }, 650);
 }
 function results(){
   const el = Math.max(G.elapsed, 0.001), min = el / 60;
@@ -3393,7 +3462,7 @@ function results(){
   const better = G.mode === 'monster'
     ? !prev || G.floor > (prev.floor || 0) || (G.floor === (prev.floor || 0) && cpm > prev.cpm)
     : !prev || cpm > prev.cpm;
-  const newBest = G.chars > 0 && better && G.course !== 'book';
+  const newBest = G.chars > 0 && better && G.course !== 'book' && G.course !== 'vs';
   if (newBest) store.set(key, { cpm, acc, floor:G.floor, defeated:G.defeated, at:todayKey() });
   // the best run becomes the ghost of this combination
   if (newBest && G.mode !== 'monster' && G.trace && G.trace.length > 2) store.set('ghost:' + key, { t:G.trace.concat([G.chars]), cpm });
@@ -3407,6 +3476,8 @@ function results(){
            cursed:POWERS.some(p => p.curse && G.pw[p.id]),
            path:(G.path || []).slice(), died:G.you <= 0,
            danIdx:G.course === 'dan' ? danOf(cpm, acc, G.hw > 0 ? 'pc' : G.kb) : null,
+           items:G.mode === 'count' ? G.queue.slice(0, CNT(G)) : null, trace:G.mode === 'count' && G.trace ? G.trace.concat([G.chars]) : null,
+           dojoId:G.dojoId || null, vs:G.vs || null, live:G.live ? { code:G.live.code, sid:G.live.sid, oppName:G.live.oppName } : null,
            // typed on a real keyboard: those records go to the PC ranking
            src:G.hw > 0 ? 'pc' : G.kb };
 }
@@ -3465,7 +3536,7 @@ function renderPrompt(){
 }
 function renderHint(){
   kbEl.querySelectorAll('.hint').forEach(x => { x.classList.remove('hint'); delete x.dataset.hd; delete x.dataset.hc; });
-  if (!S.guide || !G || G.ended || blocked() || noGuide()) return;
+  if (!(S.guide || (G && G.course === 'dojo')) || !G || G.ended || blocked() || noGuide()) return;
   let h = null;
   if (G.re) { const n = G.re.parts().rest[0]; if (n) h = { key:n, dir:'c', ch:'' }; }
   else h = G.fe.hint();
@@ -3521,10 +3592,16 @@ function updateBar(){
   const ke = G.started || G.resumed ? Math.min(G.elapsed, G.mode === 'time' ? LIMIT : Infinity) : 0;
   if (G.ghost) {
     const t = G.ghost.t, i = Math.min(t.length - 1, ke * 2), lo = Math.floor(i), gc = t[lo] + (t[Math.min(t.length - 1, lo + 1)] - t[lo]) * (i - lo);
-    const top = Math.max(t[t.length - 1], G.chars, 1), diff = Math.round(G.chars - gc);
+    const top = Math.max(t[t.length - 1], G.chars, 1), diff = Math.round(G.chars - gc), who = G.ghostWho || '影';
     $('#ghostS').style.left = (gc / top * 100) + '%'; $('#ghostY').style.left = (G.chars / top * 100) + '%';
-    $('#ghostT').textContent = !ke ? `ベスト ${G.ghost.cpm}字/分` : diff >= 0 ? `影より +${diff}字` : `影まで ${-diff}字`;
+    $('#ghostT').textContent = !ke ? (G.ghostWho ? `相手 ${G.ghost.cpm}字/分` : `ベスト ${G.ghost.cpm}字/分`) : diff >= 0 ? `${who}より +${diff}字` : `${who}まで ${-diff}字`;
     $('#ghost').classList.toggle('ahead', ke > 0 && diff >= 0);
+  } else if (G.live) {
+    const o = G.live.opp || { n:0, d:0, f:0 }, top = Math.max(G.live.total || 1, G.chars, o.n, 1), diff = G.chars - o.n;
+    $('#ghostS').style.left = (o.n / top * 100) + '%'; $('#ghostY').style.left = (G.chars / top * 100) + '%';
+    $('#ghostT').textContent = o.f >= 600 ? '相手はやめた' : o.f ? '相手は打ち終えた' : !ke && !o.n ? '相手もスタート' : diff >= 0 ? `相手より +${diff}字` : `相手まで ${-diff}字`;
+    $('#ghost').classList.toggle('ahead', diff >= 0 && !o.f);
+    vsSendProgress(false);
   }
   $('#tKps').textContent = ke >= 2 ? `${((G.keys - G.misses) / ke).toFixed(1)}打/秒` : '';
 }
@@ -3626,7 +3703,7 @@ const MODE_NAME = { time:'60秒', count:'10問', monster:'モンスター戦' };
 const KB_NAME = { qwerty:'QWERTY', flick:'テンキー', pc:'PC（キーボード）' };
 const metaText = R => mtxt(metaText0(R));   // the hidden course renames the modes
 const metaText0 = R => metaText1(R) + (R.depth ? `・深層${R.depth}` : '');
-const metaText1 = R => R.course === 'book' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・書き写し『${(BOOKS.find(b => b.id === R.bookId) || { title:'' }).title}』` : R.course === 'shibari' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・今週の縛り「${(SHIBARI.find(x => x.id === R.shibId) || weekRule()).name}」` : R.course === 'daily' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・今日のダンジョン` + (R.conv ? '・変換あり' : '') + (R.punct ? '' : '・句読点なし') : `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・${courseById(R.course).name}・${MODE_NAME[R.mode]}` + (R.conv ? '・変換あり' : '') + (R.punct ? '' : '・句読点なし');
+const metaText1 = R => R.course === 'dojo' ? `テンキー・フリック道場「${(DOJO.find(l => l.id === R.dojoId) || { name:'' }).name}」` : R.course === 'vs' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・${R.live ? '対戦' : '挑戦状'}（10問）` : R.course === 'book' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・書き写し『${(BOOKS.find(b => b.id === R.bookId) || { title:'' }).title}』` : R.course === 'shibari' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・今週の縛り「${(SHIBARI.find(x => x.id === R.shibId) || weekRule()).name}」` : R.course === 'daily' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・今日のダンジョン` + (R.conv ? '・変換あり' : '') + (R.punct ? '' : '・句読点なし') : `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・${courseById(R.course).name}・${MODE_NAME[R.mode]}` + (R.conv ? '・変換あり' : '') + (R.punct ? '' : '・句読点なし');
 function streakDays(){
   const set = new Set(store.get('days', []).map(dayNum));
   let d = dayNum(todayKey()), n = 0;
@@ -3696,6 +3773,8 @@ const ACH = [
   { id:'book1',   name:'写本の徒',         desc:'名作を1作、最後まで書き写す',             test:c => c.course === 'book' && c.bookFirst },
   { id:'depth5',  name:'奈落の指',         desc:'深層5以上で地下25階にたどり着く',         test:c => c.depth >= 5 && c.floor >= 25 },
   { id:'cursed',  name:'呪われた指',       desc:'呪いのちからを持ったまま地下10階に着く', test:c => c.floor >= 10 && c.cursed },
+  { id:'dojo1',   name:'道場入門',         desc:'フリック道場で1つ合格する',              test:c => c.course === 'dojo' && c.dojoPass },
+  { id:'dojoall', name:'免許皆伝',         desc:'フリック道場をすべて合格する',           test:c => c.course === 'dojo' && c.dojoAll },
   { id:'dan1',    name:'有段者',           desc:'段位認定で初段をとる',                   test:c => c.course === 'dan' && c.danIdx >= 5 },
   { id:'dan10',   name:'十段の指',         desc:'段位認定で十段をとる',                   test:c => c.course === 'dan' && c.danIdx >= 14 },
   { id:'both',    name:'二刀流',           desc:'QWERTY とテンキーの両方で遊ぶ',          test:c => !!(c.tot.kbs.qwerty && c.tot.kbs.flick) },
@@ -3731,6 +3810,7 @@ function recordDan(R){
 }
 function recordGame(R){
   recordDan(R);
+  recordDojo(R);
   if (R.mode === 'monster' && R.course !== 'daily' && R.floor >= 25 && R.depth >= depthOpen() && R.depth < DEPTH_MAX) { store.set('depth', R.depth + 1); R.depthOpened = R.depth + 1; }
   const day = todayKey();
   const hist = store.get('history', []);
@@ -4618,6 +4698,11 @@ function shareText(R){
   } else if (R.course === 'book') {
     const bk = BOOKS.find(b => b.id === R.bookId);
     if (bk) head = `【${R.rank}】『${bk.title}』を${R.bookEnd ? '書き終えた' : `書き写し（${R.bookN}/${R.bookTotal}文）`}・${sp}`;
+  } else if (R.course === 'dojo') {
+    const l = DOJO.find(x => x.id === R.dojoId);
+    head = `【${R.dojoPass ? '合格' : '修行中'}】フリック道場「${l ? l.name : ''}」・${sp}（正確率${R.acc}%）`;
+  } else if (R.course === 'vs' && R.vsOutcome) {
+    head = `【${R.vsOutcome === 'win' ? '勝ち' : R.vsOutcome === 'lose' ? '負け' : '引き分け'}】${R.live ? '対戦' : '挑戦状'}・10問を${R.el.toFixed(1)}秒・${sp}`;
   } else if (R.course === 'shibari') {
     head = `【${R.rank}】今週の縛り「${(SHIBARI.find(r => r.id === R.shibId) || weekRule()).name}」・${sp}`;
   }
@@ -4935,6 +5020,57 @@ async function firebaseBackend(){
         return 'saved';
       } catch(e) { return 'error'; }
     },
+    // 対戦: rooms/<code> (a 4-digit word for friends, r + 10 letters for anyone) and rooms/<code>/pl/<uid> (how far each one is)
+    battle:(() => {
+      const room = c => F.doc(db, 'rooms', c), pl = c => F.collection(db, 'rooms', c, 'pl');
+      const ms = t => t && typeof t.toMillis === 'function' ? t.toMillis() : 0;
+      const sidNew = () => Math.random().toString(36).slice(2, 12) + Date.now().toString(36).slice(-6);
+      const STALE = 30 * 60000;
+      return {
+        uid,
+        async create(o){
+          const sid = sidNew();
+          const data = { h:uid, hn:String(o.name).slice(0, 12), g:null, gn:'', w:!!o.pub, k:o.kb, items:o.items, c:!!o.conv, p:!!o.punct, s:'wait', sid, at:F.serverTimestamp() };
+          for (let i = 0; i < 12; i++) {
+            const code = o.pub ? 'r' + Math.random().toString(36).slice(2, 12).padEnd(10, '0').slice(0, 10) : String(Math.floor(Math.random() * 10000)).padStart(4, '0');
+            const ok = await F.runTransaction(db, async tx => {
+              const cur = await tx.get(room(code));
+              if (cur.exists() && Date.now() - ms(cur.data().at) < STALE) return false;
+              tx.set(room(code), data); return true;
+            }).catch(() => false);
+            if (ok) return { code, sid };
+          }
+          throw new Error('no room');
+        },
+        async join(code, name){
+          return F.runTransaction(db, async tx => {
+            const cur = await tx.get(room(code));
+            if (!cur.exists()) return { ok:false, why:'none' };
+            const d = cur.data();
+            if (Date.now() - ms(d.at) > STALE || d.h === uid) return { ok:false, why:'none' };
+            if (d.g || d.s !== 'wait') return { ok:false, why:'full' };
+            tx.update(room(code), { g:uid, gn:String(name).slice(0, 12), w:false });
+            return { ok:true, sid:d.sid };
+          });
+        },
+        // rooms of anyone, waiting now (sorted, so two waiting people agree on which room to use)
+        async findOpen(kb){
+          const snap = await F.getDocs(F.query(F.collection(db, 'rooms'), F.where('w', '==', true), F.limit(25)));
+          const now = Date.now();
+          return snap.docs.filter(x => { const d = x.data(); return d.k === kb && d.h !== uid && !d.g && d.s === 'wait' && now - ms(d.at) < 90000; }).map(x => x.id).sort();
+        },
+        async findRandom(kb, name){
+          for (const code of await this.findOpen(kb)) { const r = await this.join(code, name).catch(() => null); if (r && r.ok) return { ok:true, code, sid:r.sid }; }
+          return { ok:false };
+        },
+        start:code => F.updateDoc(room(code), { s:'go', w:false, at:F.serverTimestamp() }),
+        keep:code => F.updateDoc(room(code), { at:F.serverTimestamp() }),
+        close:code => F.deleteDoc(room(code)),
+        watchRoom(code, cb){ return F.onSnapshot(room(code), x => cb(x.exists() ? x.data() : null), () => cb(null)); },
+        watchPlayers(code, cb){ return F.onSnapshot(pl(code), q => cb(q.docs.map(x => Object.assign({ uid:x.id }, x.data(), { at:ms(x.data().at) || Date.now() }))), () => {}); },
+        progress:(code, sid, n, d, f) => F.setDoc(F.doc(db, 'rooms', code, 'pl', uid), { sid, n:Math.min(2000, n), d:Math.min(10, d), f:Math.min(600, f), at:F.serverTimestamp() })
+      };
+    })(),
     // a name someone found unfit: kept for the maker to look at in the console (nobody can read it from the page)
     async report(board, target, name){
       try {
@@ -5054,7 +5190,7 @@ setTimeout(outboxFlush, 4000);
 function myBoardKeys(){
   const set = new Set(store.get('myBoards', []));
   for (const h of store.get('history', [])) {
-    if (!h.course || /^(book|dan)/.test(h.course)) continue;
+    if (!h.course || /^(book|dan|dojo|vs)/.test(h.course)) continue;
     const src = h.src === 'pc' ? 'pc' : h.kb, punct = h.punct !== false;
     set.add(boardKeyOf(src, h.course, h.mode, h.conv, punct));
     if (!/^(daily|shibari)-/.test(h.course)) set.add(boardKeyOf(src, h.course + '-' + weekKey(new Date(h.t)), h.mode, h.conv, punct));
@@ -5079,6 +5215,7 @@ async function rankAfterGame(R){
   ol.textContent = ''; box.textContent = 'ランキングを確かめています…';
   $('#nickForm').hidden = true;
   if (R.course === 'book') { box.textContent = '書き写しは、ランキングには載りません。'; return; }
+  if (R.course === 'dojo' || R.course === 'vs') { box.textContent = R.course === 'dojo' ? 'フリック道場は、ランキングには載りません。' : '対戦と挑戦状は、ランキングには載りません。'; return; }
   if (!navigator.onLine && R.chars > 0 && !inClaude()) { outboxPut(R); box.textContent = 'いまはネットにつながっていません。つながったときに、この点をランキングに送ります。'; return; }
   if (!(await rankInit())) { box.textContent = rankOffText(); return; }
   const be = RANK.be, [key, wkey] = boardKeysOf(R);
@@ -5202,6 +5339,279 @@ function renderDan(){
   $('#danTable').innerHTML = '<li class="hd"><b>段位</b><span>テンキー</span><span>QWERTY</span><span>PC</span></li>'
     + DAN_NAMES.map((n, i) => `<li><b>${n}</b><span>${DAN_MIN.flick[i]}字〜</span><span>${DAN_MIN.qwerty[i]}字〜</span><span>${DAN_MIN.pc[i]}字〜</span></li>`).join('');
 }
+
+/* ================= フリック道場 ================= */
+const DOJO = [{"id":"a","name":"あ行","kana":"あいうえお","drill":["あいうえお","おえういあ"],"words":["あい","いえ","うえ","あお","おい","あおい","いいえ","おおい"]},{"id":"ka","name":"か行","kana":"かきくけこ","drill":["かきくけこ","こけくきか"],"words":["かお","いか","こい","あき","いけ","きく","かき","こえ","くうき","あかい"]},{"id":"sa","name":"さ行","kana":"さしすせそ","drill":["さしすせそ","そせすしさ"],"words":["すし","あさ","しお","いす","さけ","せき","そこ","かさ","うそ","すいか"]},{"id":"ta","name":"た行","kana":"たちつてと","drill":["たちつてと","とてつちた"],"words":["たこ","いと","つき","そと","した","おと","たいこ","くつした","あたたかい","ちかい"]},{"id":"na","name":"な行","kana":"なにぬねの","drill":["なにぬねの","のねぬになにぬ"],"words":["なつ","いぬ","ねこ","なす","にく","きのこ","さかな","おかね","あなた","いなか"]},{"id":"ha","name":"は行","kana":"はひふへほ","drill":["はひふへほ","ほへふひは"],"words":["はな","ひと","ふね","ほし","はこ","へそ","ひこうき","はたけ","ほたて","ひなた"]},{"id":"ma","name":"ま行","kana":"まみむめも","drill":["まみむめも","もめむみま"],"words":["まめ","みみ","むし","もも","うみ","かみ","あたま","さしみ","くも","すもも"]},{"id":"ya","name":"や行","kana":"やゆよ","drill":["やゆよ","よゆやゆよ"],"words":["やま","ゆき","やね","ゆめ","よこ","おゆ","やさい","ゆかた","よなか","ふゆ"]},{"id":"ra","name":"ら行","kana":"らりるれろ","drill":["らりるれろ","ろれるりら"],"words":["そら","はる","とり","よる","りす","くるま","さくら","からす","ひるね","みらい"]},{"id":"wa","name":"わ行と「ん」「ー」","kana":"わをんー","drill":["わをん","わーん"],"words":["わに","かわ","ほん","みかん","わたし","せんせい","らーめん","おかわり","にわとり","てんき"]},{"id":"dk","name":"濁点と半濁点","kana":"がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽ","drill":["がぎぐげご","ぱぴぷぺぽ"],"words":["ごはん","ぶどう","でんわ","ぱん","かばん","じかん","ざる","ぺんぎん","ぴあの","たまご"]},{"id":"sm","name":"小さい字","kana":"ぁぃぅぇぉっゃゅょゎ","drill":["ゃゅょ","っゃっゅっょ"],"words":["きって","しゃしん","ちょう","きゅうり","がっこう","にんじゃ","じゅぎょう","ちょっと","きょう","でんしゃ"]},{"id":"pu","name":"句読点と記号","kana":"、。？！","drill":["、。","？！"],"words":["おはよう。","ありがとう！","げんき？","はい、そうです。","また、あした。","おやすみ！","ほんとう？","いただきます。"]},{"id":"fin","name":"仕上げ","kana":"","drill":[],"words":["おはようございます。","きょうはいいてんきですね。","しゅくだいはおわった？","ちょっとまってね！","あしたはえんそくです。","でんしゃがまだこない。","ねこがひなたでねている。","みかんをみっつかった。","ゆっくりでだいじょうぶ。","がっこうへいってきます！"]}];
+const dojoDone = id => !!store.get('dojo:' + id, null);
+const dojoOpen = i => i === 0 || dojoDone(DOJO[i - 1].id);
+function startDojo(id){
+  const l = DOJO.find(x => x.id === id); if (!l) return;
+  unlockAudio();
+  const words = shuffle(l.words.slice()).slice(0, 10 - l.drill.length);
+  startGame({ course:'dojo', mode:'count', kb:'flick', conv:false, punct:true, items:[...l.drill, ...words], ck:'dojo-' + id, dojo:id });
+}
+function recordDojo(R){
+  if (R.course !== 'dojo') return;
+  R.dojoPass = R.acc >= 90 && R.skipped === 0 && R.done >= 10;
+  if (R.dojoPass) {
+    const prev = store.get('dojo:' + R.dojoId, null);
+    if (!prev || R.cpm > (prev.cpm || 0)) store.set('dojo:' + R.dojoId, { at:(prev && prev.at) || todayKey(), cpm:R.cpm, acc:R.acc });
+  }
+  const i = DOJO.findIndex(l => l.id === R.dojoId);
+  R.dojoNext = R.dojoPass && DOJO[i + 1] ? DOJO[i + 1].id : null;
+  R.dojoAll = DOJO.every(l => dojoDone(l.id));
+}
+function renderDojo(){
+  $('#dojoList').innerHTML = DOJO.map((l, i) => {
+    const d = store.get('dojo:' + l.id, null), open = dojoOpen(i);
+    const state = d ? `合格 ${md(d.at)}・${d.cpm}字/分` : open ? 'まだ' : `「${DOJO[i - 1].name}」に合格すると開く`;
+    return `<div class="bkrow"><button type="button" class="bk${open ? '' : ' locked'}" data-dojo="${l.id}" ${open ? '' : 'aria-disabled="true"'}><span class="tx"><span class="bt">${i + 1}. ${esc(l.name)}</span>`
+      + `<span class="kana">${esc(l.kana || 'いろいろな文')}</span><span class="bn">${esc(state)}</span></span>`
+      + (d ? '<span class="stamp" aria-label="合格">合</span>' : '') + '</button></div>';
+  }).join('');
+}
+function openDojo(){ show('dojo'); renderDojo(); }
+$('#openDojo').addEventListener('click', openDojo);
+$('#dojoBack').addEventListener('click', menuView);
+$('#dojoList').addEventListener('click', e => {
+  const b = e.target.closest('[data-dojo]'); if (!b) return;
+  if (b.getAttribute('aria-disabled') === 'true') { toast('前の段に合格すると開きます'); return; }
+  startDojo(b.dataset.dojo);
+});
+
+/* ================= 対戦: the challenge by link (the other one races your ghost) ================= */
+const b64u = {
+  enc:o => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''),
+  dec:t => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0))))
+};
+const shownName = n => { const c = cleanNick(n || ''); return !c ? 'だれか' : badNick(c) ? '（表示しない名前）' : c; };
+// a challenge from a link: checked hard, it comes from anyone
+function readChallenge(code){
+  try {
+    const o = b64u.dec(code);
+    if (!o || o.v !== 1 || !Array.isArray(o.i) || o.i.length < 1 || o.i.length > 10) return null;
+    const items = o.i.map(x => String(x).slice(0, 80)).filter(x => prepare(x).R.length);
+    if (items.length !== o.i.length) return null;
+    const t = Array.isArray(o.t) ? o.t.slice(0, 1300).map(x => Math.max(0, Math.min(5000, +x || 0))) : [];
+    const e = +o.e, c = Math.round(+o.c) || 0;
+    if (!(e > 0 && e < 1200) || t.length < 3) return null;
+    return { name:shownName(o.n), items, t, el:Math.round(e * 10) / 10, cpm:c, kb:['flick', 'qwerty', 'pc'].includes(o.k) ? o.k : 'flick', conv:!!o.cv, punct:o.p !== false };
+  } catch(e) { return null; }
+}
+function makeChallenge(R){
+  return SHARE_URL + '#vs=' + b64u.enc({ v:1, n:getNick() || '', k:R.src === 'pc' ? 'pc' : R.kb, i:R.items, t:R.trace, e:Math.round(R.el * 10) / 10, c:R.cpm, cv:R.conv ? 1 : 0, p:R.punct });
+}
+let PENDING_CH = null;
+function startChallenge(ch){
+  unlockAudio();
+  startGame({ course:'vs', mode:'count', conv:ch.conv, punct:ch.punct, items:ch.items.slice(), ck:'vs', vs:ch, ghost:{ t:ch.t, cpm:ch.cpm }, ghostWho:ch.name });
+}
+async function sendChallenge(R){
+  const url = makeChallenge(R);
+  const text = `ゆびタイプの10問で勝負！ わたしは${R.el.toFixed(1)}秒（${R.cpm}字/分）。同じ10問で、わたしの影に勝てる？`;
+  try { if (navigator.share) { await navigator.share({ text, url }); return; } } catch(e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text + '\n' + url); toast('挑戦状のリンクをコピーしました。友だちに送ってください'); }
+  catch(e) { const f = $('#shareFallback'); f.value = text + '\n' + url; f.hidden = false; f.select(); toast('下の文をコピーして送ってください'); }
+}
+// both sides compare times cut to 0.1 s, so both screens show the same gap
+const r1 = x => Math.round(x * 10) / 10;
+function vsOutcomeOf(mine, theirs){ const a = r1(mine), b = r1(theirs); return a === b ? 'draw' : a < b ? 'win' : 'lose'; }
+const vsGap = (mine, theirs) => Math.abs(r1(mine) - r1(theirs)).toFixed(1);
+function renderExtra(R){
+  const box = $('#rExtra'), btns = $('#rExtraBtns');
+  box.hidden = true; box.classList.remove('win'); btns.textContent = '';
+  const btn = (label, fn, cls) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls || 'secondary small'; b.textContent = label; b.addEventListener('click', fn); btns.appendChild(b); };
+  if (R.course === 'dojo') {
+    const l = DOJO.find(x => x.id === R.dojoId) || { name:'' };
+    $('#rExtraH').textContent = R.dojoPass ? `合格！「${l.name}」` : `もう一歩「${l.name}」`;
+    $('#rExtraP').textContent = R.dojoPass ? (R.dojoNext ? `次の段「${DOJO.find(x => x.id === R.dojoNext).name}」が開きました。` : 'フリック道場をすべて合格しました。免許皆伝です。')
+      : `合格は、正確率90%以上で、飛ばさずに10問打ち切ること（今回は正確率${R.acc}%${R.skipped ? `・${R.skipped}問飛ばした` : ''}）。`;
+    if (R.dojoNext) btn(`次の段「${DOJO.find(x => x.id === R.dojoNext).name}」へ`, () => startDojo(R.dojoNext), 'primary small');
+    btn('道場の一覧', openDojo);
+    box.classList.toggle('win', !!R.dojoPass); box.hidden = false; return;
+  }
+  if (R.course === 'vs' && R.vs && !R.live) {
+    R.vsOutcome = R.done >= R.items.length ? vsOutcomeOf(R.el, R.vs.el) : 'lose';
+    const d = vsGap(R.el, R.vs.el);
+    $('#rExtraH').textContent = R.vsOutcome === 'win' ? `勝ち！ ${R.vs.name}より ${d}秒はやい` : R.vsOutcome === 'draw' ? '引き分け' : `負け… ${R.vs.name}まで あと${d}秒`;
+    $('#rExtraP').textContent = `${R.vs.name}：${r1(R.vs.el).toFixed(1)}秒（${R.vs.cpm}字/分）　あなた：${r1(R.el).toFixed(1)}秒（${R.cpm}字/分）`;
+    btn('この回で挑戦状を送り返す', () => sendChallenge(R), 'primary small');
+    box.classList.toggle('win', R.vsOutcome === 'win'); box.hidden = false;
+    $('#shareX').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText(R));
+    return;
+  }
+  if (R.course === 'vs' && R.live) { renderLiveResult(R); return; }
+  if (R.mode === 'count' && R.items && R.trace && R.trace.length > 2 && R.done >= R.items.length && !['dan', 'book'].includes(R.course) && !MAJO) {
+    $('#rExtraH').textContent = '友だちに挑戦状を送る';
+    $('#rExtraP').textContent = 'いまの10問と、あなたの打つ速さ（影）をリンクにします。開いた人は、同じ10問であなたの影と競います。';
+    btn('挑戦状を送る', () => sendChallenge(R), 'primary small');
+    box.hidden = false;
+  }
+}
+
+/* ================= 対戦: right now, with a friend (a 4-digit word) or with anyone ================= */
+const VS = { code:null, sid:'', role:'', room:null, offRoom:null, offPl:null, opp:null, keep:0, sentAt:0, timer:0, me:'' };
+const vsKbClass = () => S.kb === 'flick' ? 'flick' : 'qwerty';
+function vsMsg(t, code){ $('#vsMenu').hidden = true; $('#vsChallenge').hidden = true; $('#vsWait').hidden = false; $('#vsMsg').textContent = t; $('#vsCodeShow').hidden = !code; $('#vsCodeShow').textContent = code || ''; }
+function vsErr(t){ const m = $('#vsErr'); m.textContent = t; m.hidden = !t; }
+function openVs(){
+  show('vs'); vsErr('');
+  $('#vsWait').hidden = true; $('#vsMenu').hidden = false;
+  if (PENDING_CH) {
+    const c = PENDING_CH;
+    $('#vsChallenge').hidden = false;
+    $('#vsChTxt').textContent = `${c.name}さんから：10問を ${c.el.toFixed(1)}秒（${c.cpm}字/分・${KB_NAME[c.kb]}）`;
+  } else $('#vsChallenge').hidden = true;
+  const n = getNick();
+  $('#vsName').innerHTML = n ? `あなたの名前：<b>${esc(n)}</b>（設定で変えられます）` : '対戦には名前が要ります。設定の「ランキングでの名前」で決めてください。';
+}
+$('#openVs').addEventListener('click', openVs);
+$('#vsBack').addEventListener('click', () => { vsLeave(); menuView(); });
+$('#vsAccept').addEventListener('click', () => { const c = PENDING_CH; PENDING_CH = null; if (c) startChallenge(c); });
+async function vsBackend(){
+  if (!(await rankInit()) || !RANK.be || !RANK.be.battle) { vsErr(inClaude() ? 'ここ（claude.ai）では対戦できません。公開しているページで遊んでください。' : 'いまは対戦の場所につながっていません。ネットにつながっているか確かめてください。'); return null; }
+  const n = getNick();
+  if (!n || badNick(n)) { vsErr('対戦には名前が要ります。設定の「ランキングでの名前」で決めてください。'); return null; }
+  return RANK.be.battle;
+}
+function vsItems(){ return shuffle(itemsOf('words').filter(x => prepare(x).R.length && prepare(x).R.length <= 8)).slice(0, 10); }
+async function vsHost(pub){
+  const bt = await vsBackend(); if (!bt) return;
+  vsMsg(pub ? 'だれかを待っています…' : '部屋を作っています…');
+  try {
+    const r = await bt.create({ pub, name:getNick(), kb:vsKbClass(), items:vsItems(), conv:false, punct:true });
+    Object.assign(VS, { code:r.code, sid:r.sid, role:'host', me:bt.uid });
+    if (!pub) vsMsg('この合言葉を友だちに伝えてください', r.code);
+    vsWatch(bt);
+    if (pub) {
+      VS.keep = setInterval(() => bt.keep(VS.code).catch(() => {}), 30000);
+      // two people who pressed at the same moment both wait: the one whose room comes later joins the other's
+      VS.look = setInterval(async () => {
+        if (!VS.code || VS.role !== 'host' || VS.started || (VS.room && VS.room.g)) return;
+        const other = await bt.findOpen(vsKbClass()).catch(() => []);
+        const first = other.filter(c => c !== VS.code && c < VS.code)[0];
+        if (!first) return;
+        const mine = VS.code;
+        const r = await bt.join(first, getNick()).catch(() => null);
+        if (!r || !r.ok) return;
+        clearInterval(VS.look); clearInterval(VS.keep);
+        if (VS.offRoom) VS.offRoom(); if (VS.offPl) VS.offPl();
+        bt.close(mine).catch(() => {});
+        Object.assign(VS, { code:first, sid:r.sid, role:'guest', room:null, opp:null });
+        vsMsg('相手が見つかりました');
+        vsWatch(bt);
+      }, 5000);
+    }
+  } catch(e) { vsReset(); openVs(); vsErr('部屋を作れませんでした。少し待ってから、もう一度ためしてください。'); }
+}
+async function vsJoin(code){
+  const bt = await vsBackend(); if (!bt) return;
+  vsMsg('部屋に入っています…');
+  const r = await bt.join(code, getNick()).catch(() => null);
+  if (!r || !r.ok) { vsReset(); openVs(); vsErr(r && r.why === 'full' ? 'その部屋は、もう対戦が始まっています。' : 'その合言葉の部屋が見つかりません。'); return; }
+  Object.assign(VS, { code, sid:r.sid, role:'guest', me:bt.uid });
+  vsMsg('相手を待っています…');
+  vsWatch(bt);
+}
+async function vsRandom(){
+  const bt = await vsBackend(); if (!bt) return;
+  vsMsg('相手をさがしています…');
+  const found = await bt.findRandom(vsKbClass(), getNick()).catch(() => null);
+  if (found && found.ok) { Object.assign(VS, { code:found.code, sid:found.sid, role:'guest', me:bt.uid }); vsMsg('相手が見つかりました'); vsWatch(bt); return; }
+  vsHost(true);
+}
+function vsWatch(bt){
+  VS.offRoom = bt.watchRoom(VS.code, room => {
+    if (!room || room.sid !== VS.sid) { if (VIEW === 'vs' && VS.code) { vsReset(); openVs(); vsErr('相手が部屋を閉じました。'); } return; }
+    VS.room = room;
+    if (VS.role === 'host' && room.s === 'wait' && room.g) bt.start(VS.code).catch(() => {});
+    if (room.s === 'go' && !VS.started) vsCountdown(room);
+  });
+  VS.offPl = bt.watchPlayers(VS.code, list => {
+    const o = list.find(p => p.uid !== VS.me && p.sid === VS.sid);
+    if (!o) return;
+    VS.opp = o;
+    if (G && G.live && G.live.code === VS.code) { G.live.opp = o; if (VIEW === 'play') updateBar(); }
+    if (VIEW === 'result' && LAST && LAST.live && LAST.live.code === VS.code) renderLiveResult(LAST);
+  });
+}
+function vsCountdown(room){
+  VS.started = true;
+  const oppName = shownName(VS.role === 'host' ? room.gn : room.hn);
+  let n = 3;
+  const tick = () => {
+    if (VIEW !== 'vs' || !VS.code) return;
+    if (n > 0) { vsMsg(`${oppName}さんと対戦　${n}`); n--; setTimeout(tick, 800); return; }
+    // the problems come from the other player's device: only short strings that can be typed
+    const items = (Array.isArray(room.items) ? room.items : []).map(x => String(x).slice(0, 80)).filter(x => prepare(x).R.length).slice(0, 10);
+    if (!items.length) { vsReset(); openVs(); vsErr('この部屋の問題が読めませんでした。'); return; }
+    const total = items.reduce((a, x) => a + prepare(x).R.length, 0);
+    unlockAudio();
+    startGame({ course:'vs', mode:'count', conv:!!room.c, punct:room.p !== false, items, ck:'vs', ghostWho:oppName,
+      live:{ code:VS.code, sid:VS.sid, oppName, total, opp:VS.opp } });
+  };
+  tick();
+}
+function vsSendProgress(final){
+  if (!G || !G.live || !RANK.be || !RANK.be.battle) return;
+  const now = Date.now();
+  if (!final && (now - VS.sentAt < 700 || !G.started)) return;
+  VS.sentAt = now;
+  RANK.be.battle.progress(G.live.code, G.live.sid, G.chars, G.done, final ? Math.max(0.1, Math.round(G.elapsed * 1000) / 1000) : 0).catch(() => {});
+}
+function renderLiveResult(R){
+  const box = $('#rExtra'), o = VS.opp && VS.opp.sid === R.live.sid ? VS.opp : null, nm = R.live.oppName;
+  box.hidden = false; $('#rExtraBtns').textContent = '';
+  const done = R.done >= (R.items || []).length;
+  const stale = o && o.at && Date.now() - o.at > 45000;
+  clearTimeout(VS.timer);
+  if (!done) { R.vsOutcome = 'lose'; $('#rExtraH').textContent = '負け（とちゅうでやめた）'; $('#rExtraP').textContent = ''; }
+  else if (o && o.f >= 600) { R.vsOutcome = 'win'; $('#rExtraH').textContent = `勝ち！（${nm}さんがとちゅうでやめました）`; $('#rExtraP').textContent = `あなた：${R.el.toFixed(1)}秒`; }
+  else if (o && o.f) {
+    R.vsOutcome = vsOutcomeOf(R.el, o.f);
+    const d = vsGap(R.el, o.f);
+    $('#rExtraH').textContent = R.vsOutcome === 'win' ? `勝ち！ ${nm}さんより ${d}秒はやい` : R.vsOutcome === 'draw' ? '引き分け' : `負け… ${nm}さんまで あと${d}秒`;
+    $('#rExtraP').textContent = `${nm}：${r1(o.f).toFixed(1)}秒　あなた：${r1(R.el).toFixed(1)}秒`;
+  } else if (stale || (R.vsWaitFrom && Date.now() - R.vsWaitFrom > 90000)) {
+    R.vsOutcome = 'win'; $('#rExtraH').textContent = `勝ち！（${nm}さんが抜けました）`; $('#rExtraP').textContent = `あなた：${R.el.toFixed(1)}秒`;
+  } else {
+    R.vsWaitFrom = R.vsWaitFrom || Date.now();
+    $('#rExtraH').textContent = `${nm}さんを待っています…`;
+    $('#rExtraP').textContent = `あなた：${R.el.toFixed(1)}秒` + (o ? `　${nm}：${o.d}/10問` : '');
+    VS.timer = setTimeout(() => { if (VIEW === 'result' && LAST === R) renderLiveResult(R); }, 3000);
+  }
+  box.classList.toggle('win', R.vsOutcome === 'win');
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'primary small'; b.textContent = 'もう一度対戦する'; b.addEventListener('click', () => { vsLeave(); openVs(); });
+  $('#rExtraBtns').appendChild(b);
+  if (R.vsOutcome) $('#shareX').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText(R));
+}
+function vsReset(){
+  if (VS.offRoom) VS.offRoom(); if (VS.offPl) VS.offPl();
+  clearInterval(VS.keep); clearInterval(VS.look); clearTimeout(VS.timer);
+  Object.assign(VS, { code:null, sid:'', role:'', room:null, offRoom:null, offPl:null, opp:null, keep:0, look:0, started:false });
+}
+function vsLeave(){
+  const bt = RANK.be && RANK.be.battle, code = VS.code, host = VS.role === 'host', started = VS.started;
+  // giving up in the middle: f = 600 tells the other one at once
+  if (bt && G && G.live && !G.ended && G.live.code === code) bt.progress(code, G.live.sid, G.chars, G.done, 600).catch(() => {});
+  vsReset();
+  if (bt && code && host && !started) bt.close(code).catch(() => {});
+}
+$('#vsRandom').addEventListener('click', vsRandom);
+$('#vsMake').addEventListener('click', () => vsHost(false));
+$('#vsJoinForm').addEventListener('submit', e => { e.preventDefault(); const c = $('#vsCode').value.replace(/\D/g, ''); if (c.length !== 4) { vsErr('合言葉は4けたの数字です。'); return; } vsJoin(c); });
+$('#vsCancel').addEventListener('click', () => { vsLeave(); openVs(); });
+// a challenge link opens the battle screen
+(() => {
+  const m = /[#&]vs=([A-Za-z0-9_-]+)/.exec(location.hash || '');
+  if (!m || MAJO) return;
+  const ch = readChallenge(m[1]);
+  try { history.replaceState(null, '', location.pathname + location.search); } catch(e) {}
+  if (!ch) { setTimeout(() => toast('挑戦状のリンクが読めませんでした'), 600); return; }
+  PENDING_CH = ch;
+  setTimeout(openVs, 300);
+})();
+
 /* 書き写し: where each work is kept, and five more lines of it */
 function bookSave(){
   if (!G || G.course !== 'book') return;
@@ -5315,6 +5725,7 @@ function adBreakCount(g){
 function adBreakDue(place){
   const pv = AD_BREAK.provider || window.__yubiAdBreak;
   if (place !== AD_BREAK.at || typeof pv !== 'function') return null;
+  if (LAST && LAST.course === 'vs') return null;
   if (AD_BREAK.provider && !adsOn()) return null;
   if (YROOM || (LAST && LAST.course === 'dan')) return null;
   const a = store.get('adBreak', { n:0, at:0 });
@@ -5432,6 +5843,9 @@ function countUp(el, to, best){
 }
 
 function goHome(){
+  const was = G ? G.course : VIEW === 'result' && LAST ? LAST.course : null;
+  if (was === 'vs') vsLeave();
+  if (was === 'dojo' || was === 'vs') { if (G) { G.ended = true; cancelAnimationFrame(G.raf); } G = null; if (was === 'dojo') openDojo(); else openVs(); return; }
   const book = (G && G.course === 'book') || (VIEW === 'result' && LAST && LAST.course === 'book');
   if (G) { G.ended = true; cancelAnimationFrame(G.raf); }
   G = null;
@@ -5443,7 +5857,13 @@ $('#quitBtn').addEventListener('click', () => { if (G && !G.ended) openPause(); 
 $('#spBtn').addEventListener('click', () => { unlockAudio(); special(); });
 $('#toMenu').addEventListener('click', goHome);
 const againOpts = () => LAST ? { course:LAST.course, mode:LAST.mode } : {};
-$('#again').addEventListener('click', () => { unlockAudio(); adBreakThen('next', () => { if (LAST && LAST.course === 'book') { startBook(LAST.bookId, LAST.bookEnd); return; } startGame(againOpts()); }); });
+function playAgain(){
+  if (LAST && LAST.course === 'book') { startBook(LAST.bookId, LAST.bookEnd); return; }
+  if (LAST && LAST.course === 'dojo') { startDojo(LAST.dojoId); return; }
+  if (LAST && LAST.course === 'vs') { if (LAST.vs && !LAST.live) startChallenge(LAST.vs); else openVs(); return; }
+  startGame(againOpts());
+}
+$('#again').addEventListener('click', () => { unlockAudio(); adBreakThen('next', playAgain); });
 
 /* physical keyboard (QWERTY mode, for PC or a Bluetooth keyboard) */
 document.addEventListener('keydown', e => {
@@ -5468,7 +5888,7 @@ document.addEventListener('keydown', e => {
         if (el) { el.classList.add('down'); setTimeout(() => el.classList.remove('down'), 90); }
       }
     }
-  } else if (VIEW === 'result' && e.key === 'Enter' && $('#cardModal').hidden && document.activeElement.tagName !== 'A' && document.activeElement.tagName !== 'BUTTON') { e.preventDefault(); adBreakThen('next', () => startGame(againOpts())); }
+  } else if (VIEW === 'result' && e.key === 'Enter' && $('#cardModal').hidden && document.activeElement.tagName !== 'A' && document.activeElement.tagName !== 'BUTTON') { e.preventDefault(); adBreakThen('next', playAgain); }
   else if (e.key === 'Escape' && !$('#cardModal').hidden) $('#cardModal').hidden = true;
 });
 
@@ -5479,7 +5899,7 @@ $('#candsIn').addEventListener('click', e => {
 });
 
 /* test hook for the engines (no UI effect) */
-window.__yubi = { makeNodes, adBreak:AD_BREAK, buildUnits, createRomaji, createFlick, parseCustom, chunkify, prepare, lists:{ WORDS, PROVERBS, SENTENCES }, game:() => G, audio:() => ({ ctx:AC, out:OUT, bgm:BGM.on, key:BGM.key }) };
+window.__yubi = { makeNodes, dojo:DOJO, readChallenge, makeChallenge, vs:VS, adBreak:AD_BREAK, buildUnits, createRomaji, createFlick, parseCustom, chunkify, prepare, lists:{ WORDS, PROVERBS, SENTENCES }, game:() => G, audio:() => ({ ctx:AC, out:OUT, bgm:BGM.on, key:BGM.key }) };
 
 applyHeight();
 show('home');
