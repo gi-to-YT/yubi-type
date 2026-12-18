@@ -46,8 +46,9 @@ service cloud.firestore {
         (resource.data.at < request.time - duration.value(30, 'm') && newRoom(code))
         // 相手が入る（空いている部屋だけ）
         || (resource.data.g == null && resource.data.s == 'wait' && resource.data.h != request.auth.uid
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['g', 'gn', 'w'])
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['g', 'gn', 'gr', 'w'])
             && request.resource.data.g == request.auth.uid && request.resource.data.w == false
+            && request.resource.data.gr is number && request.resource.data.gr >= 0 && request.resource.data.gr <= 4000
             && request.resource.data.gn is string && request.resource.data.gn.size() >= 1 && request.resource.data.gn.size() <= 12)
         // 部屋を作った人が始める・待っている間の印を新しくする
         || (resource.data.h == request.auth.uid
@@ -67,9 +68,33 @@ service cloud.firestore {
           && request.resource.data.at == request.time;
       }
     }
+    // レート（だれかと対戦）。rate/<flick|qwerty>/users/<ID>。だれでも読める（レートの表）
+    // 書けるのは自分の分だけ。1回の対戦（r で始まる部屋）で1度、動くのは±32まで。
+    // 上げられるのは、その部屋に残った二人の時間で勝っているときだけ（相手が途中でやめた 600 も勝ち）
+    match /rate/{k}/users/{uid} {
+      allow read: if true;
+      allow create, update: if request.auth != null && request.auth.uid == uid && k in ['flick', 'qwerty'] && rateOk(k, uid);
+    }
+    function rateOk(k, uid) {
+      let d = request.resource.data;
+      let before = resource == null ? { 'r': 1500, 'n': 0, 'last': '' } : resource.data;
+      let room = get(/databases/$(database)/documents/rooms/$(d.last)).data;
+      let opp = room.h == uid ? room.g : room.h;
+      let me = get(/databases/$(database)/documents/rooms/$(d.last)/pl/$(uid)).data.f;
+      let them = get(/databases/$(database)/documents/rooms/$(d.last)/pl/$(opp)).data.f;
+      let won = me > 0 && me < 600 && them > 0 && (them == 600 || me < them);
+      return d.keys().hasOnly(['name', 'r', 'n', 'last', 'at'])
+        && d.name is string && d.name.size() >= 1 && d.name.size() <= 12
+        && d.r is number && d.n == before.n + 1 && d.at == request.time
+        && d.last is string && d.last.matches('^r[0-9a-z]{10}$') && d.last != before.last
+        && (room.h == uid || room.g == uid) && room.k == k && opp != null
+        && d.r - before.r <= 32 && before.r - d.r <= 32
+        && (me == them || (won ? d.r >= before.r : d.r <= before.r));
+    }
     function newRoom(code) {
       return (code.matches('^[0-9]{4}$') || code.matches('^r[0-9a-z]{10}$'))
-        && request.resource.data.keys().hasOnly(['h', 'hn', 'g', 'gn', 'w', 'k', 'items', 'c', 'p', 's', 'sid', 'at'])
+        && request.resource.data.keys().hasOnly(['h', 'hn', 'g', 'gn', 'hr', 'gr', 'w', 'k', 'items', 'c', 'p', 's', 'sid', 'at'])
+        && request.resource.data.hr is number && request.resource.data.hr >= 0 && request.resource.data.hr <= 4000 && request.resource.data.gr == 0
         && request.resource.data.h == request.auth.uid && request.resource.data.g == null && request.resource.data.gn == ''
         && request.resource.data.hn is string && request.resource.data.hn.size() >= 1 && request.resource.data.hn.size() <= 12
         && request.resource.data.w is bool && request.resource.data.k in ['flick', 'qwerty']

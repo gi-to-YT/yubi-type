@@ -577,7 +577,11 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .vsjoin{display:flex;flex-direction:column;gap:8px;margin:8px 0}
 .vsjoin input{width:100%;box-sizing:border-box;font:700 20px var(--font-mono);letter-spacing:.3em;text-align:center;padding:8px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 .vswait{text-align:center;padding:24px 0}
+.vsrate{margin-top:20px}
+.vsrate .seg{margin:6px 0 8px}
+.ranklist .rt{font:700 15px var(--font-mono)}
 .vscode{font:800 44px var(--font-mono);letter-spacing:.25em;color:var(--accent);margin:8px 0 18px}
+.rextra .note{white-space:pre-line}
 .rextra .share{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
 .rextra .share button{flex:1 1 auto;min-width:150px;white-space:nowrap}
 .rextra.win .vsbig{color:var(--accent)}
@@ -1272,6 +1276,15 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
         <button class="secondary" type="submit">合言葉で入る</button>
       </form>
       <p class="msg" id="vsErr" hidden></p>
+      <div class="group vsrate">
+        <h2 class="label">レート（だれかと対戦）</h2>
+        <p class="note" id="vsMyRate">「だれかと対戦」の勝ち負けで、レートが上下します（始めは1500）。友だちとの対戦は、レートに入りません。</p>
+        <div class="seg" role="group" aria-label="レートの打ち方">
+          <button class="opt" type="button" data-vrk="flick" aria-pressed="true"><b>テンキー</b></button>
+          <button class="opt" type="button" data-vrk="qwerty" aria-pressed="false"><b>QWERTY</b></button>
+        </div>
+        <ol class="ranklist" id="vsRateList"></ol>
+      </div>
       <p class="note">挑戦状：10問を遊んだあと、結果の画面から友だちに送れます。相手は、あなたの「影」と競います。</p>
     </div>
     <div class="vswait" id="vsWait" hidden>
@@ -3477,7 +3490,7 @@ function results(){
            path:(G.path || []).slice(), died:G.you <= 0,
            danIdx:G.course === 'dan' ? danOf(cpm, acc, G.hw > 0 ? 'pc' : G.kb) : null,
            items:G.mode === 'count' ? G.queue.slice(0, CNT(G)) : null, trace:G.mode === 'count' && G.trace ? G.trace.concat([G.chars]) : null,
-           dojoId:G.dojoId || null, vs:G.vs || null, live:G.live ? { code:G.live.code, sid:G.live.sid, oppName:G.live.oppName } : null,
+           dojoId:G.dojoId || null, vs:G.vs || null, live:G.live ? { code:G.live.code, sid:G.live.sid, oppName:G.live.oppName, rated:!!G.live.rated, k:G.live.k, myR:G.live.myR, oppR:G.live.oppR } : null,
            // typed on a real keyboard: those records go to the PC ranking
            src:G.hw > 0 ? 'pc' : G.kb };
 }
@@ -5030,7 +5043,7 @@ async function firebaseBackend(){
         uid,
         async create(o){
           const sid = sidNew();
-          const data = { h:uid, hn:String(o.name).slice(0, 12), g:null, gn:'', w:!!o.pub, k:o.kb, items:o.items, c:!!o.conv, p:!!o.punct, s:'wait', sid, at:F.serverTimestamp() };
+          const data = { h:uid, hn:String(o.name).slice(0, 12), g:null, gn:'', hr:Math.round(o.rate || 1500), gr:0, w:!!o.pub, k:o.kb, items:o.items, c:!!o.conv, p:!!o.punct, s:'wait', sid, at:F.serverTimestamp() };
           for (let i = 0; i < 12; i++) {
             const code = o.pub ? 'r' + Math.random().toString(36).slice(2, 12).padEnd(10, '0').slice(0, 10) : String(Math.floor(Math.random() * 10000)).padStart(4, '0');
             const ok = await F.runTransaction(db, async tx => {
@@ -5042,14 +5055,14 @@ async function firebaseBackend(){
           }
           throw new Error('no room');
         },
-        async join(code, name){
+        async join(code, name, rate){
           return F.runTransaction(db, async tx => {
             const cur = await tx.get(room(code));
             if (!cur.exists()) return { ok:false, why:'none' };
             const d = cur.data();
             if (Date.now() - ms(d.at) > STALE || d.h === uid) return { ok:false, why:'none' };
             if (d.g || d.s !== 'wait') return { ok:false, why:'full' };
-            tx.update(room(code), { g:uid, gn:String(name).slice(0, 12), w:false });
+            tx.update(room(code), { g:uid, gn:String(name).slice(0, 12), gr:Math.round(rate || 1500), w:false });
             return { ok:true, sid:d.sid };
           });
         },
@@ -5057,11 +5070,36 @@ async function firebaseBackend(){
         async findOpen(kb){
           const snap = await F.getDocs(F.query(F.collection(db, 'rooms'), F.where('w', '==', true), F.limit(25)));
           const now = Date.now();
-          return snap.docs.filter(x => { const d = x.data(); return d.k === kb && d.h !== uid && !d.g && d.s === 'wait' && now - ms(d.at) < 90000; }).map(x => x.id).sort();
+          return snap.docs.filter(x => { const d = x.data(); return d.k === kb && d.h !== uid && !d.g && d.s === 'wait' && now - ms(d.at) < 90000; })
+            .map(x => ({ code:x.id, hr:+x.data().hr || 1500 })).sort((a, b) => a.code < b.code ? -1 : 1);
         },
-        async findRandom(kb, name){
-          for (const code of await this.findOpen(kb)) { const r = await this.join(code, name).catch(() => null); if (r && r.ok) return { ok:true, code, sid:r.sid }; }
+        // the closest rating first, within win points
+        async findRandom(kb, name, rate, win){
+          const open = (await this.findOpen(kb)).filter(o => Math.abs(o.hr - rate) <= win).sort((a, b) => Math.abs(a.hr - rate) - Math.abs(b.hr - rate));
+          for (const o of open) { const r = await this.join(o.code, name, rate).catch(() => null); if (r && r.ok) return { ok:true, code:o.code, sid:r.sid }; }
           return { ok:false };
+        },
+        // レート: rate/<flick|qwerty>/users/<uid> = { name, r, n (games), last (the room), at }
+        async getRate(k){ const x = await F.getDoc(F.doc(db, 'rate', k, 'users', uid)); return x.exists() ? { r:+x.data().r || 1500, n:+x.data().n || 0 } : { r:1500, n:0 }; },
+        async applyRate(k, code, delta, name){
+          return F.runTransaction(db, async tx => {
+            const ref = F.doc(db, 'rate', k, 'users', uid), cur = await tx.get(ref);
+            const r0 = cur.exists() ? +cur.data().r || 1500 : 1500, n0 = cur.exists() ? +cur.data().n || 0 : 0;
+            if (cur.exists() && cur.data().last === code) return { r:r0, n:n0, before:r0 };
+            const r = r0 + delta;
+            tx.set(ref, { name:String(name).slice(0, 12), r, n:n0 + 1, last:code, at:F.serverTimestamp() });
+            return { r, n:n0 + 1, before:r0 };
+          });
+        },
+        async rateBoard(k){
+          const snap = await F.getDocs(F.query(F.collection(db, 'rate', k, 'users'), F.orderBy('r', 'desc'), F.limit(50)));
+          const rows = snap.docs.map((x, i) => ({ id:x.id, name:x.data().name, r:+x.data().r || 0, n:+x.data().n || 0, place:i + 1, me:x.id === uid }));
+          let mine = rows.find(x => x.me) || null;
+          if (!mine) {
+            const m = await F.getDoc(F.doc(db, 'rate', k, 'users', uid));
+            if (m.exists()) { const r = +m.data().r || 0, above = await F.getCountFromServer(F.query(F.collection(db, 'rate', k, 'users'), F.where('r', '>', r))); mine = { id:uid, name:m.data().name, r, n:+m.data().n || 0, place:above.data().count + 1, me:true }; }
+          }
+          return { rows, mine };
         },
         start:code => F.updateDoc(room(code), { s:'go', w:false, at:F.serverTimestamp() }),
         keep:code => F.updateDoc(room(code), { at:F.serverTimestamp() }),
@@ -5450,7 +5488,34 @@ function renderExtra(R){
 }
 
 /* ================= 対戦: right now, with a friend (a 4-digit word) or with anyone ================= */
-const VS = { code:null, sid:'', role:'', room:null, offRoom:null, offPl:null, opp:null, keep:0, sentAt:0, timer:0, me:'' };
+const VS = { code:null, sid:'', role:'', room:null, offRoom:null, offPl:null, opp:null, keep:0, sentAt:0, timer:0, me:'', rates:{ flick:{ r:1500, n:0 }, qwerty:{ r:1500, n:0 } }, board:'flick', waitFrom:0 };
+// イロレーティング: K = 32, so one game moves a rating by 32 at most
+function eloDelta(mine, theirs, score){ const e = 1 / (1 + Math.pow(10, (theirs - mine) / 400)); return Math.max(-32, Math.min(32, Math.round(32 * (score - e)))); }
+async function vsLoadRates(){
+  if (!(await rankInit()) || !RANK.be || !RANK.be.battle || !RANK.be.battle.getRate) return;
+  const bt = RANK.be.battle;
+  for (const k of ['flick', 'qwerty']) { const x = await bt.getRate(k).catch(() => null); if (x) VS.rates[k] = x; }
+  const k = vsKbClass(), me = VS.rates[k];
+  if (VIEW === 'vs') $('#vsMyRate').textContent = `あなたのレート（${k === 'flick' ? 'テンキー' : 'QWERTY'}）：${me.r}（${me.n}戦）。「だれかと対戦」の勝ち負けで上下します。友だちとの対戦は、レートに入りません。`;
+  vsRenderBoard();
+}
+async function vsRenderBoard(){
+  const ol = $('#vsRateList'); ol.textContent = '';
+  document.querySelectorAll('[data-vrk]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vrk === VS.board)));
+  if (!RANK.be || !RANK.be.battle || !RANK.be.battle.rateBoard) return;
+  const res = await RANK.be.battle.rateBoard(VS.board).catch(() => null);
+  if (!res || VIEW !== 'vs') return;
+  const list = res.rows.slice(0, 20);
+  if (res.mine && !list.some(x => x.me)) list.push(res.mine);
+  if (!list.length) { ol.innerHTML = '<li class="empty">まだだれもレート戦をしていません</li>'; return; }
+  for (const r of list) {
+    const li = document.createElement('li'); if (r.me) li.className = 'me';
+    const nm = shownName(r.name);
+    li.innerHTML = `<span class="rk">${r.place}</span><span class="nm">${esc(r.me ? nm + '（あなた）' : nm)}</span><span class="sc"><span class="rt">${r.r}</span>　${r.n}戦</span>`;
+    ol.appendChild(li);
+  }
+}
+document.querySelectorAll('[data-vrk]').forEach(b => b.addEventListener('click', () => { VS.board = b.dataset.vrk; vsRenderBoard(); }));
 const vsKbClass = () => S.kb === 'flick' ? 'flick' : 'qwerty';
 function vsMsg(t, code){ $('#vsMenu').hidden = true; $('#vsChallenge').hidden = true; $('#vsWait').hidden = false; $('#vsMsg').textContent = t; $('#vsCodeShow').hidden = !code; $('#vsCodeShow').textContent = code || ''; }
 function vsErr(t){ const m = $('#vsErr'); m.textContent = t; m.hidden = !t; }
@@ -5464,6 +5529,8 @@ function openVs(){
   } else $('#vsChallenge').hidden = true;
   const n = getNick();
   $('#vsName').innerHTML = n ? `あなたの名前：<b>${esc(n)}</b>（設定で変えられます）` : '対戦には名前が要ります。設定の「ランキングでの名前」で決めてください。';
+  VS.board = vsKbClass();
+  vsLoadRates();
 }
 $('#openVs').addEventListener('click', openVs);
 $('#vsBack').addEventListener('click', () => { vsLeave(); menuView(); });
@@ -5479,20 +5546,23 @@ async function vsHost(pub){
   const bt = await vsBackend(); if (!bt) return;
   vsMsg(pub ? 'だれかを待っています…' : '部屋を作っています…');
   try {
-    const r = await bt.create({ pub, name:getNick(), kb:vsKbClass(), items:vsItems(), conv:false, punct:true });
+    const r = await bt.create({ pub, name:getNick(), kb:vsKbClass(), items:vsItems(), conv:false, punct:true, rate:VS.rates[vsKbClass()].r });
     Object.assign(VS, { code:r.code, sid:r.sid, role:'host', me:bt.uid });
     if (!pub) vsMsg('この合言葉を友だちに伝えてください', r.code);
     vsWatch(bt);
     if (pub) {
+      VS.waitFrom = Date.now();
       VS.keep = setInterval(() => bt.keep(VS.code).catch(() => {}), 30000);
       // two people who pressed at the same moment both wait: the one whose room comes later joins the other's
       VS.look = setInterval(async () => {
         if (!VS.code || VS.role !== 'host' || VS.started || (VS.room && VS.room.g)) return;
+        // the longer one waits, the wider the gap of rating one accepts (after 30 s, anyone)
+        const waited = (Date.now() - VS.waitFrom) / 1000, me = VS.rates[vsKbClass()].r, win = waited >= 30 ? Infinity : 150 + waited * 10;
         const other = await bt.findOpen(vsKbClass()).catch(() => []);
-        const first = other.filter(c => c !== VS.code && c < VS.code)[0];
-        if (!first) return;
-        const mine = VS.code;
-        const r = await bt.join(first, getNick()).catch(() => null);
+        const pick = other.filter(o => o.code !== VS.code && o.code < VS.code && Math.abs(o.hr - me) <= win).sort((a, b) => Math.abs(a.hr - me) - Math.abs(b.hr - me))[0];
+        if (!pick) return;
+        const first = pick.code, mine = VS.code;
+        const r = await bt.join(first, getNick(), me).catch(() => null);
         if (!r || !r.ok) return;
         clearInterval(VS.look); clearInterval(VS.keep);
         if (VS.offRoom) VS.offRoom(); if (VS.offPl) VS.offPl();
@@ -5507,7 +5577,7 @@ async function vsHost(pub){
 async function vsJoin(code){
   const bt = await vsBackend(); if (!bt) return;
   vsMsg('部屋に入っています…');
-  const r = await bt.join(code, getNick()).catch(() => null);
+  const r = await bt.join(code, getNick(), VS.rates[vsKbClass()].r).catch(() => null);
   if (!r || !r.ok) { vsReset(); openVs(); vsErr(r && r.why === 'full' ? 'その部屋は、もう対戦が始まっています。' : 'その合言葉の部屋が見つかりません。'); return; }
   Object.assign(VS, { code, sid:r.sid, role:'guest', me:bt.uid });
   vsMsg('相手を待っています…');
@@ -5516,7 +5586,7 @@ async function vsJoin(code){
 async function vsRandom(){
   const bt = await vsBackend(); if (!bt) return;
   vsMsg('相手をさがしています…');
-  const found = await bt.findRandom(vsKbClass(), getNick()).catch(() => null);
+  const found = await bt.findRandom(vsKbClass(), getNick(), VS.rates[vsKbClass()].r, 150).catch(() => null);
   if (found && found.ok) { Object.assign(VS, { code:found.code, sid:found.sid, role:'guest', me:bt.uid }); vsMsg('相手が見つかりました'); vsWatch(bt); return; }
   vsHost(true);
 }
@@ -5547,8 +5617,11 @@ function vsCountdown(room){
     if (!items.length) { vsReset(); openVs(); vsErr('この部屋の問題が読めませんでした。'); return; }
     const total = items.reduce((a, x) => a + prepare(x).R.length, 0);
     unlockAudio();
+    // a game with anyone (a room r…) is rated; both sides use the ratings written in the room
+    const host = VS.role === 'host', rated = /^r/.test(VS.code);
     startGame({ course:'vs', mode:'count', conv:!!room.c, punct:room.p !== false, items, ck:'vs', ghostWho:oppName,
-      live:{ code:VS.code, sid:VS.sid, oppName, total, opp:VS.opp } });
+      live:{ code:VS.code, sid:VS.sid, oppName, total, opp:VS.opp, rated, k:room.k === 'flick' ? 'flick' : 'qwerty',
+             myR:+(host ? room.hr : room.gr) || 1500, oppR:+(host ? room.gr : room.hr) || 1500 } });
   };
   tick();
 }
@@ -5581,9 +5654,26 @@ function renderLiveResult(R){
     VS.timer = setTimeout(() => { if (VIEW === 'result' && LAST === R) renderLiveResult(R); }, 3000);
   }
   box.classList.toggle('win', R.vsOutcome === 'win');
+  if (R.live.rated && R.vsOutcome && !R.rateAsked) {
+    R.rateAsked = true;
+    const vanished = R.vsOutcome === 'win' && !(o && o.f);      // the server cannot see a win when the other one just disappeared
+    if (vanished) R.rateLine = 'レートは変わりません（相手が抜けたため）';
+    else vsApplyRate(R, eloDelta(R.live.myR, R.live.oppR, R.vsOutcome === 'win' ? 1 : R.vsOutcome === 'draw' ? 0.5 : 0));
+  }
+  if (R.rateLine) $('#rExtraP').textContent += `\n${R.rateLine}`;
   const b = document.createElement('button'); b.type = 'button'; b.className = 'primary small'; b.textContent = 'もう一度対戦する'; b.addEventListener('click', () => { vsLeave(); openVs(); });
   $('#rExtraBtns').appendChild(b);
   if (R.vsOutcome) $('#shareX').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText(R));
+}
+async function vsApplyRate(R, delta){
+  const bt = RANK.be && RANK.be.battle; if (!bt || !bt.applyRate) return;
+  R.rateLine = 'レートを計算しています…';
+  // the loser's progress (f) must be on the server before its rating goes down
+  await new Promise(r => setTimeout(r, 900));
+  const x = await bt.applyRate(R.live.k, R.live.code, delta, getNick()).catch(() => null);
+  if (x) { VS.rates[R.live.k] = { r:x.r, n:x.n }; const d = x.r - x.before; R.rateLine = `レート ${x.before} → ${x.r}（${d >= 0 ? '+' : ''}${d}）`; }
+  else R.rateLine = 'レートは変わりませんでした';
+  if (VIEW === 'result' && LAST === R) renderLiveResult(R);
 }
 function vsReset(){
   if (VS.offRoom) VS.offRoom(); if (VS.offPl) VS.offPl();
@@ -5592,8 +5682,11 @@ function vsReset(){
 }
 function vsLeave(){
   const bt = RANK.be && RANK.be.battle, code = VS.code, host = VS.role === 'host', started = VS.started;
-  // giving up in the middle: f = 600 tells the other one at once
-  if (bt && G && G.live && !G.ended && G.live.code === code) bt.progress(code, G.live.sid, G.chars, G.done, 600).catch(() => {});
+  // giving up in the middle: f = 600 tells the other one at once (and in a rated game, counts as a loss)
+  if (bt && G && G.live && !G.ended && G.live.code === code) {
+    const L = G.live, n = G.chars, d = G.done;
+    bt.progress(code, L.sid, n, d, 600).then(() => L.rated && bt.applyRate ? bt.applyRate(L.k, code, eloDelta(L.myR, L.oppR, 0), getNick()).then(x => { if (x) VS.rates[L.k] = { r:x.r, n:x.n }; }) : null).catch(() => {});
+  }
   vsReset();
   if (bt && code && host && !started) bt.close(code).catch(() => {});
 }
