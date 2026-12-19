@@ -636,6 +636,9 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .vspt .cur .kn em{font-style:normal;color:var(--accent)}
 .vspt .cur .kn small{font:800 12px var(--font-mincho);color:var(--mute)}
 .vspt .cur .pc{flex:none;font:700 13px var(--font-mono);color:var(--ink)}
+.vsquit{margin:0;padding:6px 10px;border-radius:8px;border:1px solid var(--line);color:var(--ink)}
+.vsquit.lock{border-color:var(--shu);color:var(--shu)}
+#vsRandom.rest{opacity:.45;filter:grayscale(.6)}
 .vsjam{margin:4px var(--gut-r) 0 var(--gut-l);padding:3px 8px;border-radius:6px;font:800 12px var(--font-mincho);text-align:center;background:var(--accent-soft);color:var(--accent)}
 .vsjam.jamwarn{background:var(--shu);color:var(--shu-ink);animation:sealPulse 1s ease-in-out infinite}
 .vsfx{position:absolute;left:50%;top:22%;transform:translateX(-50%);z-index:5;pointer-events:none;white-space:nowrap;font:400 28px/1 var(--font-brush);color:var(--accent);-webkit-text-stroke:4px var(--paper);paint-order:stroke fill;animation:vsfx 1.1s ease-out forwards}
@@ -1466,6 +1469,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
         <button class="primary" id="vsRandom" type="button">だれかと対戦</button>
         <button class="secondary" id="vsMake" type="button">部屋を作る（友だちと）</button>
       </div>
+      <p class="note vsquit" id="vsQuitNote" hidden></p>
       <form class="vsjoin" id="vsJoinForm" autocomplete="off" novalidate>
         <input id="vsCode" type="tel" inputmode="numeric" autocomplete="off" placeholder="合言葉（4けた）" aria-label="合言葉（4けた）">
         <button class="secondary" type="submit">合言葉で入る</button>
@@ -3822,7 +3826,11 @@ function finish(){
   R.newAch = G.started && G.chars > 0 ? recordGame(R) : [];
   LAST = R;
   adBreakCount(G);
-  if (G.live) vsSendProgress(true);
+  if (G.live) {
+    vsSendProgress(true);
+    store.set('vsLive', null);
+    if (G.live.rated) { if (G.live.lostGone) vsQuitToast(vsQuitMark(), true); else vsQuitReset(); }
+  }
   setTimeout(() => { if (G && G.ended) adBreakThen(G.course === 'vs' ? 'none' : 'result', () => { if (G && G.ended && LAST === R) { renderResult(R); renderExtra(R); show('result'); rankAfterGame(R); } }); }, 650);
 }
 function results(){
@@ -3856,7 +3864,7 @@ function results(){
            path:(G.path || []).slice(), died:G.you <= 0,
            danIdx:G.course === 'dan' ? danOf(cpm, acc, G.hw > 0 ? 'pc' : G.kb) : null,
            items:G.mode === 'count' ? G.queue.slice(0, CNT(G)) : null, trace:G.mode === 'count' && G.trace ? G.trace.concat([G.chars]) : null,
-           dojoId:G.dojoId || null, vs:G.vs || null, live:G.live ? { code:G.live.code, sid:G.live.sid, oppName:G.live.oppName, oppIcon:G.live.oppIcon, oppTitle:G.live.oppTitle, rated:!!G.live.rated, k:G.live.k, m:G.live.m, myR:G.live.myR, oppR:G.live.oppR, myF:G.live.myF, hp:G.live.hp, oppHp:G.live.oppHp, pt:G.live.pt ? G.live.pt.slice() : null, rounds:G.live.rt ? G.live.rt.length : 0, gone:!!G.live.gone, draw:!!G.live.draw } : null,
+           dojoId:G.dojoId || null, vs:G.vs || null, live:G.live ? { code:G.live.code, sid:G.live.sid, oppName:G.live.oppName, oppIcon:G.live.oppIcon, oppTitle:G.live.oppTitle, rated:!!G.live.rated, k:G.live.k, m:G.live.m, myR:G.live.myR, oppR:G.live.oppR, myF:G.live.myF, hp:G.live.hp, oppHp:G.live.oppHp, pt:G.live.pt ? G.live.pt.slice() : null, rounds:G.live.rt ? G.live.rt.length : 0, gone:!!G.live.gone, draw:!!G.live.draw, lostGone:!!G.live.lostGone } : null,
            // typed on a real keyboard: those records go to the PC ranking
            src:G.hw > 0 ? 'pc' : G.kb };
 }
@@ -5884,6 +5892,36 @@ const myRate = () => VS.rates[rateKey(vsKbClass(), VS.mode)] || { r:1500, n:0 };
 const VS_RULE = { race:'5点先取：二人とも同じことばを打ちます。先に打ち切った方に1点、もう一人もそこで次のことばへ進みます。先に5点取った方の勝ち。お邪魔の字もボーナスもない、速さと正確さだけの勝負です。相手がそのことばをどこまで打ったかは、画面の上に出ます。',
   hp:'体力戦：正しく打った字が1ずつ攻撃に、ノーミスで1問打ち切ると一撃（4）。ミスすると自分に2。60秒たてば体力の多い方の勝ち。\nノーミスで続けて打ち切るとボーナス：2連続で攻撃が増え、3連続で「守りの札」（次の攻撃を1回防ぐ）、5連続ごとに「大技」。' };
 const VS_WIN = 5;      // 5点先取
+/* 途中で抜けると（だれかと対戦だけ）: the rating goes down by 32, and 3 times in a row means a rest:
+   10 minutes, then 30 minutes for each more. Playing a game to the end sets the count back to 0.
+   (Kept on this device; the rating part is on the server.) */
+const VS_PEN = 32, VS_QUIT_MAX = 3;
+function vsQuitGet(){ const q = store.get('vsQuit', null); return q && typeof q === 'object' ? { n:Math.max(0, +q.n || 0), until:+q.until || 0 } : { n:0, until:0 }; }
+function vsQuitMark(){
+  const q = vsQuitGet(); q.n++;
+  if (q.n >= VS_QUIT_MAX) q.until = Date.now() + (q.n === VS_QUIT_MAX ? 10 : 30) * 60000;
+  store.set('vsQuit', q); return q;
+}
+function vsQuitReset(){ const q = vsQuitGet(); if (q.n) store.set('vsQuit', { n:0, until:q.until }); }
+const vsLockLeft = () => Math.max(0, vsQuitGet().until - Date.now());
+const vsMinSec = ms => { const t = Math.ceil(ms / 1000), m = Math.floor(t / 60); return m ? `${m}分${t % 60 ? (t % 60) + '秒' : ''}` : `${t}秒`; };
+function vsQuitNote(){
+  const el = $('#vsQuitNote'); if (!el) return;
+  clearTimeout(VS.qTimer);
+  const q = vsQuitGet(), left = vsLockLeft();
+  el.classList.toggle('lock', left > 0);
+  const rb = $('#vsRandom'); rb.classList.toggle('rest', left > 0); if (left > 0) rb.setAttribute('aria-disabled', 'true'); else rb.removeAttribute('aria-disabled');
+  if (left > 0) {
+    el.textContent = `「だれかと対戦」は、あと${vsMinSec(left)}お休みです（続けて${q.n}回、途中で抜けたため）。友だちとの対戦はできます。`;
+    if (VIEW === 'vs') VS.qTimer = setTimeout(vsQuitNote, 1000);
+  } else if (q.n) el.textContent = `続けて途中で抜けた回数：${q.n}回（${VS_QUIT_MAX}回でお休み）。最後まで打つと0回にもどります。`;
+  el.hidden = !(left > 0 || q.n);
+}
+// a toast after leaving: what it cost
+function vsQuitToast(q, rated){
+  if (!rated) return;
+  toast(q.until > Date.now() ? `続けて${q.n}回抜けたので、${vsMinSec(q.until - Date.now())}「だれかと対戦」はお休みです` : `途中で抜けたので、レートが${VS_PEN}下がりました（続けて${q.n}回）`);
+}
 function vsRenderRule(){
   document.querySelectorAll('[data-vsm]').forEach(b => { const on = b.dataset.vsm === VS.mode; b.setAttribute('aria-pressed', String(on)); b.querySelector('.sel').textContent = on ? 'このルールで対戦' : 'えらぶ'; });
   $('#vsRuleTxt').textContent = VS_RULE[VS.mode];
@@ -5897,7 +5935,7 @@ async function vsLoadRates(){
   for (const k of [rateKey('flick', VS.mode), rateKey('qwerty', VS.mode)]) { const x = await bt.getRate(k).catch(() => null); if (x) VS.rates[k] = x; }
   store.set('vsRates', VS.rates); vsDoorText();
   const k = vsKbClass(), me = myRate();
-  if (VIEW === 'vs') $('#vsMyRate').textContent = `あなたのレート（${k === 'flick' ? 'テンキー' : 'QWERTY'}・${VS.mode === 'hp' ? '体力戦' : '5点先取'}）：${me.r}（${me.n}戦）。「だれかと対戦」の勝ち負けで上下します。友だちとの対戦は、レートに入りません。`;
+  if (VIEW === 'vs') $('#vsMyRate').textContent = `あなたのレート（${k === 'flick' ? 'テンキー' : 'QWERTY'}・${VS.mode === 'hp' ? '体力戦' : '5点先取'}）：${me.r}（${me.n}戦）。「だれかと対戦」の勝ち負けで上下します。途中で抜けると${VS_PEN}下がり、続けて3回抜けると10分間お休みです。友だちとの対戦は、レートに入りません。`;
   vsRenderBoard();
 }
 async function vsRenderBoard(){
@@ -5932,6 +5970,7 @@ function openVs(){
   $('#vsName').innerHTML = n ? `あなたの名前：<b>${esc(n)}</b>（設定で変えられます）` : '対戦には名前が要ります。設定の「ランキングでの名前」で決めてください。';
   VS.board = vsKbClass();
   vsRenderRule();
+  vsQuitNote();
   vsLoadRates();
 }
 $('#openVs').addEventListener('click', openVs);
@@ -5987,6 +6026,7 @@ async function vsJoin(code){
   vsWatch(bt);
 }
 async function vsRandom(){
+  if (vsLockLeft() > 0) { vsQuitNote(); vsErr(`いまは「だれかと対戦」をお休み中です（あと${vsMinSec(vsLockLeft())}）。`); return; }
   const bt = await vsBackend(); if (!bt) return;
   vsMsg('相手をさがしています…');
   const found = await bt.findRandom(vsKbClass(), getNick(), myRate().r, 150, VS.mode, vsMe()).catch(() => null);
@@ -6043,6 +6083,7 @@ function vsCountdown(room){
              // 5点先取: my time for each word (0 = the other one finished it first), the start of this word, points
              rt:[], rStart:0, pt:[0, 0], ptWait:0, oppAt:0, oppSeen:performance.now(), gone:false, nItems:items.length } });
     if (m !== 'hp') begin();
+    if (rated) store.set('vsLive', { code:VS.code, sid:VS.sid, k:rateKey(room.k === 'flick' ? 'flick' : 'qwerty', m), at:Date.now() });
   };
   tick();
 }
@@ -6147,6 +6188,12 @@ function vsScore(){
     const a = +L.rt[i] || 0, b = +ort[i] || 0;
     if (a > 0 && (!b || a < b)) me++; else if (b > 0 && (!a || b < a)) op++;
   }
+  // they closed the game as a win because nothing came from me for a while (the app was in the background): a loss
+  if (+o.f > 0 && +o.f < 600 && me < VS_WIN && op < VS_WIN && ort.length < L.nItems) {
+    L.pt = [me, op]; L.lostGone = true; vsFx('通信が切れていたので、負けになりました');
+    setTimeout(() => { if (G && G.live === L && !G.ended) finish(); }, 50);
+    return;
+  }
   const [me0, op0] = L.pt;
   L.pt = [me, op]; L.ptWait = L.rt.slice(ort.length).filter(x => x > 0).length;
   if (me > me0 && me < VS_WIN) vsFx(`1点！　${me} − ${op}`);
@@ -6202,7 +6249,7 @@ function renderLiveResult(R){
   const quitOpp = !!(o && o.f >= 600) && me < VS_WIN && op < VS_WIN;
   R.vsOutcome = R.live.draw ? 'draw' : mine < 600 ? 'win' : 'lose';
   const sc = `${me} − ${op}`;
-  $('#rExtraH').textContent = R.vsOutcome === 'win'
+  $('#rExtraH').textContent = R.live.lostGone ? '負け（通信が切れて、途中で抜けたことになりました）' : R.vsOutcome === 'win'
     ? (R.live.gone ? `勝ち！（${nm}さんが抜けました）` : quitOpp ? `勝ち！（${nm}さんがとちゅうでやめました）` : `勝ち！ ${sc}`)
     : R.vsOutcome === 'draw' ? `引き分け ${sc}` : op >= VS_WIN ? `負け… ${sc}` : '負け（とちゅうでやめた）';
   $('#rExtraP').textContent = `5点先取　あなた ${me}点・${nm} ${op}点（${R.live.rounds}語・${R.el.toFixed(1)}秒）`;
@@ -6210,7 +6257,7 @@ function renderLiveResult(R){
   if (R.live.rated && !R.rateAsked) {
     R.rateAsked = true;
     if (R.live.gone) R.rateLine = 'レートは変わりません（相手が抜けたため）';
-    else vsApplyRate(R, eloDelta(R.live.myR, R.live.oppR, R.vsOutcome === 'win' ? 1 : R.vsOutcome === 'draw' ? 0.5 : 0));
+    else vsApplyRate(R, R.live.lostGone ? -VS_PEN : eloDelta(R.live.myR, R.live.oppR, R.vsOutcome === 'win' ? 1 : R.vsOutcome === 'draw' ? 0.5 : 0));
   }
   if (R.rateLine) $('#rExtraP').textContent += `\n${R.rateLine}`;
   const b = document.createElement('button'); b.type = 'button'; b.className = 'primary small'; b.textContent = 'もう一度対戦する'; b.addEventListener('click', () => { vsLeave(); openVs(); });
@@ -6276,7 +6323,10 @@ function vsLeave(){
   // giving up in the middle: f = 600 tells the other one at once (and in a rated game, counts as a loss)
   if (bt && G && G.live && !G.ended && G.live.code === code) {
     const L = G.live, n = G.chars, d = G.done;
-    bt.progress(code, L.sid, n, d, 600, { o:L.sent, x:L.x, h:L.hp }).then(() => L.rated && bt.applyRate ? bt.applyRate(L.k, code, eloDelta(L.myR, L.oppR, 0), getNick()).then(x => { if (x) VS.rates[L.k] = { r:x.r, n:x.n }; }) : null).catch(() => {});
+    G.ended = true; cancelAnimationFrame(G.raf);       // this game is over; nothing more is sent from it
+    store.set('vsLive', null);
+    bt.progress(code, L.sid, n, d, 600, Object.assign({ o:L.sent, x:L.x, h:L.hp }, L.rt ? { rt:L.rt.slice(0, 20), cp:0 } : {})).then(() => L.rated && bt.applyRate ? bt.applyRate(L.k, code, -VS_PEN, getNick()).then(x => { if (x) { VS.rates[L.k] = { r:x.r, n:x.n }; store.set('vsRates', VS.rates); } }) : null).catch(() => {});
+    if (L.rated) vsQuitToast(vsQuitMark(), true);
   }
   vsReset();
   if (bt && code && host && !started) bt.close(code).catch(() => {});
@@ -6289,6 +6339,23 @@ $('#vsCode').addEventListener('input', e => { const c = vsCodeOf(e.target.value)
 $('#vsCode').addEventListener('compositionend', e => { e.target.value = vsCodeOf(e.target.value).slice(0, 4); });
 $('#vsJoinForm').addEventListener('submit', e => { e.preventDefault(); const c = vsCodeOf($('#vsCode').value); if (c.length !== 4) { vsErr('合言葉は4けたの数字です。'); return; } vsJoin(c); });
 $('#vsCancel').addEventListener('click', () => { vsLeave(); openVs(); });
+// a rated game left by closing the app (or a reload): on the next start it counts as leaving
+async function vsLeftCheck(){
+  const v = store.get('vsLive', null);
+  if (!v || typeof v !== 'object') return;
+  store.set('vsLive', null);
+  const q = vsQuitMark();
+  setTimeout(() => vsQuitToast(q, true), 1200);
+  if (!v.code || Date.now() - (+v.at || 0) > 30 * 60000 || !/^r[0-9a-z]{10}$/.test(String(v.code))) return;
+  if (!(await rankInit()) || !RANK.be || !RANK.be.battle || !RANK.be.battle.applyRate) return;
+  const bt = RANK.be.battle;
+  try {
+    await bt.progress(v.code, String(v.sid || ''), 0, 0, 600, { o:0, x:0, h:0 });
+    const x = await bt.applyRate(String(v.k), v.code, -VS_PEN, getNick());
+    if (x) { VS.rates[v.k] = { r:x.r, n:x.n }; store.set('vsRates', VS.rates); }
+  } catch(e) {}
+}
+setTimeout(vsLeftCheck, 800);
 // a challenge link opens the battle screen
 (() => {
   const m = /[#&]vs=([A-Za-z0-9_-]+)/.exec(location.hash || '');
