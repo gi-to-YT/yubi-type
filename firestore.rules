@@ -11,7 +11,9 @@ service cloud.firestore {
       allow create, update: if request.auth != null
         && request.auth.uid == uid
         && board.matches('^(qwerty|flick|pc)_[a-z0-9-]{1,40}_(time|count|monster|dungeon)_[01][01]$')
-        && request.resource.data.keys().hasOnly(['name', 's', 's2', 'a', 't', 'at', 'tb'])
+        && request.resource.data.keys().hasOnly(['name', 's', 's2', 'a', 't', 'at', 'tb', 'ic'])
+        // ic：アイコン（「字|色|形|字体」）
+        && (!('ic' in request.resource.data) || (request.resource.data.ic is string && request.resource.data.ic.size() <= 24))
         // tb：テスターの印（Google Play のクローズド テストに参加した人。あるなら true だけ）
         && (!('tb' in request.resource.data) || request.resource.data.tb == true)
         && request.resource.data.keys().hasAll(['name', 's', 's2', 'a', 't', 'at'])
@@ -46,7 +48,9 @@ service cloud.firestore {
         (resource.data.at < request.time - duration.value(30, 'm') && newRoom(code))
         // 相手が入る（空いている部屋だけ）
         || (resource.data.g == null && resource.data.s == 'wait' && resource.data.h != request.auth.uid
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['g', 'gn', 'gr', 'w'])
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['g', 'gn', 'gr', 'gt', 'gi', 'w'])
+            && (!('gt' in request.resource.data) || (request.resource.data.gt is string && request.resource.data.gt.size() <= 24))
+            && (!('gi' in request.resource.data) || (request.resource.data.gi is string && request.resource.data.gi.size() <= 24))
             && request.resource.data.g == request.auth.uid && request.resource.data.w == false
             && request.resource.data.gr is number && request.resource.data.gr >= 0 && request.resource.data.gr <= 4000
             && request.resource.data.gn is string && request.resource.data.gn.size() >= 1 && request.resource.data.gn.size() <= 12)
@@ -60,8 +64,11 @@ service cloud.firestore {
       match /pl/{uid} {
         allow read: if request.auth != null;
         allow write: if request.auth != null && request.auth.uid == uid
-          && request.resource.data.keys().hasOnly(['sid', 'n', 'd', 'f', 'at', 'o', 'x', 'h'])
-          // o：送ったお邪魔（合計）、x：体力戦で与えたダメージ（合計）、h：自分の体力
+          && request.resource.data.keys().hasOnly(['sid', 'n', 'd', 'f', 'at', 'o', 'x', 'h', 'rt', 'cp'])
+          // o：（使っていない・0）、x：体力戦で与えたダメージ（合計）、h：自分の体力
+          // rt：5点先取で、ことばごとに打ち切るまでの秒（相手が先なら0）、cp：いまのことばを何字まで打ったか
+          && (!('rt' in request.resource.data) || (request.resource.data.rt is list && request.resource.data.rt.size() <= 20))
+          && (!('cp' in request.resource.data) || (request.resource.data.cp is number && request.resource.data.cp >= 0 && request.resource.data.cp <= 200))
           && (!('o' in request.resource.data) || (request.resource.data.o is number && request.resource.data.o >= 0 && request.resource.data.o <= 2000))
           && (!('x' in request.resource.data) || (request.resource.data.x is number && request.resource.data.x >= 0 && request.resource.data.x <= 20000))
           && (!('h' in request.resource.data) || (request.resource.data.h is number && request.resource.data.h >= -1000 && request.resource.data.h <= 1000))
@@ -87,7 +94,8 @@ service cloud.firestore {
       let me = get(/databases/$(database)/documents/rooms/$(d.last)/pl/$(uid)).data.f;
       let them = get(/databases/$(database)/documents/rooms/$(d.last)/pl/$(opp)).data.f;
       let won = me > 0 && me < 600 && them > 0 && (them == 600 || me < them);
-      return d.keys().hasOnly(['name', 'r', 'n', 'last', 'at'])
+      return d.keys().hasOnly(['name', 'r', 'n', 'last', 'at', 'ic'])
+        && (!('ic' in d) || (d.ic is string && d.ic.size() <= 24))
         && d.name is string && d.name.size() >= 1 && d.name.size() <= 12
         && d.r is number && d.n == before.n + 1 && d.at == request.time
         && d.last is string && d.last.matches('^r[0-9a-z]{10}$') && d.last != before.last
@@ -99,7 +107,10 @@ service cloud.firestore {
     }
     function newRoom(code) {
       return (code.matches('^[0-9]{4}$') || code.matches('^r[0-9a-z]{10}$'))
-        && request.resource.data.keys().hasOnly(['h', 'hn', 'g', 'gn', 'hr', 'gr', 'w', 'k', 'm', 'items', 'c', 'p', 's', 'sid', 'at'])
+        && request.resource.data.keys().hasOnly(['h', 'hn', 'ht', 'hi', 'g', 'gn', 'hr', 'gr', 'w', 'k', 'm', 'items', 'c', 'p', 's', 'sid', 'at'])
+        // ht・hi：部屋を作った人の称号とアイコン（相手に見せる）
+        && (!('ht' in request.resource.data) || (request.resource.data.ht is string && request.resource.data.ht.size() <= 24))
+        && (!('hi' in request.resource.data) || (request.resource.data.hi is string && request.resource.data.hi.size() <= 24))
         && request.resource.data.m in ['race', 'hp']
         && request.resource.data.hr is number && request.resource.data.hr >= 0 && request.resource.data.hr <= 4000 && request.resource.data.gr == 0
         && request.resource.data.h == request.auth.uid && request.resource.data.g == null && request.resource.data.gn == ''

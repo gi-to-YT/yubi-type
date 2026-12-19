@@ -564,6 +564,34 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .door.vsdoor .nm{color:var(--shu)}
 .door.vsdoor .bs b{color:var(--shu)}
 .vsruletxt{white-space:pre-line}
+/* the icon: a seal of one or two characters */
+.ic{--s:28px;display:inline-grid;place-items:center;flex:none;width:var(--s);height:var(--s);color:#FFF6EA;background:var(--icc);border-radius:3px;font:400 calc(var(--s) * .62)/1 var(--font-brush);box-shadow:inset 0 0 0 calc(var(--s) * .06) var(--icc),inset 0 0 0 calc(var(--s) * .1) rgba(255,246,234,.75);vertical-align:middle;overflow:hidden;user-select:none}
+.ic.two{writing-mode:vertical-rl;font-size:calc(var(--s) * .42);letter-spacing:-.04em}
+.ic.f-mi{font-family:var(--font-mincho);font-weight:800}
+.ic.sh-ci{border-radius:50%}
+.ic.sh-ov{border-radius:50%;width:calc(var(--s) * .78)}
+.ic.none{background:var(--line);color:var(--mute);box-shadow:none;font-family:var(--font-ui);font-weight:700}
+.homeic{appearance:none;border:0;background:none;padding:0;margin:4px 8px 0 auto;cursor:pointer;transform:rotate(-3deg)}
+.iconed{margin-top:18px}
+.iconed .sublabel{font:800 13px var(--font-mincho);margin:12px 0 4px}
+.icrow{display:flex;align-items:center;gap:10px;margin:8px 0}
+.icrow input{flex:1;min-width:0;font:700 20px var(--font-ui);text-align:center;padding:6px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.icopts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.icopts button{appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:5px 10px;font:700 13px var(--font-ui);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.icopts button[aria-pressed="true"]{border-color:var(--shu);box-shadow:inset 0 0 0 1.5px var(--shu)}
+.icopts .dot{width:14px;height:14px;border-radius:50%;background:var(--icc)}
+.iclocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.iclocks button{appearance:none;border:1.5px dashed var(--line);background:none;border-radius:6px;padding:6px;display:flex;align-items:center;gap:6px;text-align:left;font:700 11px/1.3 var(--font-ui);color:var(--mute);cursor:pointer}
+.iclocks button.on{border-style:solid;border-color:var(--shu);color:var(--ink)}
+.ranklist .nm .ic,.ranklist .nmw .ic{--s:20px;margin-right:6px}
+.vscards{display:flex;align-items:stretch;justify-content:center;gap:10px;margin:0 0 14px}
+.vscard{flex:1;min-width:0;max-width:170px;border:2px solid var(--line);border-radius:8px;background:var(--card);padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.vscard .ic{--s:46px}
+.vscard b{font:800 15px var(--font-mincho);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.vscard small{font:700 11px/1.4 var(--font-ui);color:var(--mute)}
+.vscard .tt{color:var(--accent)}
+.vscards .vsx{align-self:center;font:400 26px var(--font-brush);color:var(--shu)}
+.ghost .gl .ic,.vshp .who .ic{--s:16px;margin-right:4px}
 .vsrules{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 6px}
 .vsrules .door{min-height:132px;padding:14px 12px 12px}
 .vsrules .door .nm{font-size:26px}
@@ -588,6 +616,26 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .vshp .hpg i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--shu);transition:width .25s}
 .vshp .hpg.opp i{background:var(--usuzumi)}
 .vshp b{min-width:28px;text-align:right;color:var(--ink);font:700 13px var(--font-mono)}
+.vspt{padding:3px var(--gut-r) 0 var(--gut-l);font:800 11px var(--font-mincho);color:var(--mute)}
+.vspt .row{display:grid;grid-template-columns:auto auto 1fr auto auto;align-items:center;gap:6px}
+.vspt .who{display:inline-flex;align-items:center;max-width:7em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ink)}
+.vspt .who .ic{--s:16px;margin-right:4px}
+.vspt .dots{display:inline-flex;gap:3px}
+.vspt .dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--usuzumi);box-sizing:border-box}
+.vspt .dots.me i.on{background:var(--shu);border-color:var(--shu)}
+.vspt .dots.me i.wait{border-color:var(--shu);border-style:dashed}
+.vspt .dots.opp{flex-direction:row-reverse}
+.vspt .dots.opp i.on{background:var(--usuzumi)}
+.vspt .sc{justify-self:center;font:700 16px var(--font-mono);color:var(--ink);letter-spacing:.04em}
+.vspt .cur{--p:0%;display:flex;align-items:center;gap:8px;margin-top:4px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);
+  background:linear-gradient(to right,color-mix(in srgb,var(--usuzumi) 22%,transparent) var(--p),transparent var(--p));transition:background .2s}
+.vspt .cur .lb{flex:none;max-width:6em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ink)}
+.vspt .cur .lb::after{content:"は"}
+.vspt .cur .kn{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:700 18px/1.3 var(--font-mincho);color:color-mix(in srgb,var(--ink) 35%,transparent)}
+.vspt .cur .kn b{color:var(--ink);font-weight:800}
+.vspt .cur .kn em{font-style:normal;color:var(--accent)}
+.vspt .cur .kn small{font:800 12px var(--font-mincho);color:var(--mute)}
+.vspt .cur .pc{flex:none;font:700 13px var(--font-mono);color:var(--ink)}
 .vsjam{margin:4px var(--gut-r) 0 var(--gut-l);padding:3px 8px;border-radius:6px;font:800 12px var(--font-mincho);text-align:center;background:var(--accent-soft);color:var(--accent)}
 .vsjam.jamwarn{background:var(--shu);color:var(--shu-ink);animation:sealPulse 1s ease-in-out infinite}
 .vsfx{position:absolute;left:50%;top:22%;transform:translateX(-50%);z-index:5;pointer-events:none;white-space:nowrap;font:400 28px/1 var(--font-brush);color:var(--accent);-webkit-text-stroke:4px var(--paper);paint-order:stroke fill;animation:vsfx 1.1s ease-out forwards}
@@ -979,6 +1027,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
         <h1 class="logo">ゆびタイプ</h1>
         <p class="tag">ことばの迷宮</p>
       </div>
+      <button class="homeic" id="homeIc" type="button" hidden aria-label="自分のアイコン。設定で変える"></button>
       <button class="seal" id="curTitle" type="button" hidden aria-label="いまの称号。記録・称号を開く"><b></b></button>
     </header>
 
@@ -1010,7 +1059,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
       <button class="linkbtn door-new" type="button" data-new="count" hidden>中断した回を消して、はじめから</button>
       <button class="door vsdoor" type="button" id="openVs">
         <span class="nm">対戦</span>
-        <span class="ds">友だちや、だれかと打ち合う。10問レースと体力戦</span>
+        <span class="ds">友だちや、だれかと打ち合う。5点先取と体力戦</span>
         <span class="bs" id="doorVsBs"></span>
       </button>
     </div>
@@ -1072,6 +1121,20 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
         <div class="nickrow"><input id="nickInput3" maxlength="12" autocomplete="nickname" enterkeyhint="done"><button class="primary small" type="submit">決める</button></div>
         <p class="msg" id="nickMsg3" hidden></p>
         <button class="linkbtn rank-del" id="rankDelete" type="button">ランキングから自分の記録を消す</button>
+      </form>
+      <div class="iconed" id="iconEd">
+        <h3 class="sublabel">アイコン（名前の横に出る印）</h3>
+        <p class="note">好きな1〜2字で、自分の印を作れます。ランキング・レートの表・対戦で、名前の横に出ます。</p>
+        <div class="icrow"><span class="icprev" id="icPrev"></span><input id="icText" maxlength="4" placeholder="1〜2字" aria-label="印の字（1〜2字）" autocomplete="off"><button class="primary small" id="icSave" type="button">決める</button></div>
+        <p class="msg" id="icMsg" hidden></p>
+        <div class="icopts" data-icg="c" role="group" aria-label="色"></div>
+        <div class="icopts" data-icg="sh" role="group" aria-label="形"></div>
+        <div class="icopts" data-icg="f" role="group" aria-label="字体"></div>
+        <h3 class="sublabel">特別な字（称号を取ると使える）</h3>
+        <div class="iclocks" id="icLocks"></div>
+        <button class="linkbtn" id="icClear" type="button">アイコンをやめる</button>
+      </div>
+      <form hidden>
       </form>
       <div class="optbox setrows" id="installBox" hidden>
         <div class="setrow"><span class="lt">ホーム画面に追加<small id="installNote">アプリのように開けて、電波がなくても遊べます</small></span><button class="secondary small" id="installBtn" type="button" hidden>追加する</button></div>
@@ -1205,6 +1268,10 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
   </header>
   <div class="meter" aria-hidden="true"><i id="meter"></i></div>
   <div class="ghost" id="ghost" hidden><span class="gl">影</span><span class="gt"><i class="gs" id="ghostS"></i><i class="gy" id="ghostY"></i></span><b id="ghostT"></b></div>
+  <div class="vspt" id="vsPt" hidden aria-live="polite">
+    <div class="row"><span class="who">あなた</span><span class="dots me" id="vsPtMe"></span><b class="sc" id="vsPtN">0 − 0</b><span class="dots opp" id="vsPtOpp"></span><span class="who" id="vsPtOppNm">相手</span></div>
+    <div class="cur"><span class="lb" id="vsPtLb">相手</span><span class="kn" id="vsPtKana"></span><span class="pc" id="vsPtPc"></span></div>
+  </div>
   <div class="vshp" id="vsHp" hidden>
     <span class="who">あなた</span><span class="hpg"><i id="vsHpMe"></i></span><b id="vsHpMeN">100</b>
     <span class="who" id="vsHpOppNm">相手</span><span class="hpg opp"><i id="vsHpOpp"></i></span><b id="vsHpOppN">100</b>
@@ -1391,7 +1458,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
       <p class="note">友だちや、だれかと打ち合います。まずルールを選んでください。相手の進み具合は、画面の上に見えます。名前はランキングと同じものを使います。</p>
       <p class="note" id="vsName"></p>
       <div class="vsrules" role="group" aria-label="ルール">
-        <button class="door" type="button" data-vsm="race" aria-pressed="true"><span class="nm">10問レース</span><span class="ds">同じ10問を先に打ち終えた方が勝ち。ノーミスで打つと、相手の問題に「お邪魔の字」が割り込む</span><span class="sel">えらぶ</span></button>
+        <button class="door" type="button" data-vsm="race" aria-pressed="true"><span class="nm">5点先取</span><span class="ds">同じことばを二人で打ち、先に打ち切った方に1点。先に5点取った方の勝ち。お邪魔なしの真剣勝負</span><span class="sel">えらぶ</span></button>
         <button class="door" type="button" data-vsm="hp" aria-pressed="false"><span class="nm">体力戦</span><span class="ds">60秒・体力100。打った字が攻撃になり、相手の体力を先に0にした方が勝ち</span><span class="sel">えらぶ</span></button>
       </div>
       <p class="note vsruletxt" id="vsRuleTxt"></p>
@@ -1416,6 +1483,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
       <p class="note">挑戦状：10問を遊んだあと、結果の画面から友だちに送れます。相手は、あなたの「影」と競います。</p>
     </div>
     <div class="vswait" id="vsWait" hidden>
+      <div class="vscards" id="vsCards" hidden></div>
       <p class="vsbig" id="vsMsg"></p>
       <p class="vscode" id="vsCodeShow" hidden></p>
       <button class="secondary" id="vsCancel" type="button">やめる</button>
@@ -2732,6 +2800,7 @@ function vsDoorText(){
 }
 function renderHome(){
   vsDoorText();
+  { const ic = myIcon(), h = $('#homeIc'); if (h) { h.hidden = !ic; h.innerHTML = ic ? iconHTML(ic, 40) : ''; } }
   if (S.course === 'daily') { S.course = 'words'; saveS(); }     // 今日のお題 has its own entrance now
   if (S.course === 'manosaba') { S.course = 'words'; saveS(); }   // it has a room of its own now
   document.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', String(S[b.dataset.set] === b.dataset.val)));
@@ -2875,6 +2944,7 @@ $('#startShib').addEventListener('click', e => {
 $('#startDaily').addEventListener('click', e => { unlockAudio(); if (e.currentTarget.dataset.resume === '1') restoreGame('daily'); else startGame({ course:'daily', mode:'monster' }); });
 function openSetup(toSettings){
   show('setup');
+  renderIconEd();
   if (toSettings) requestAnimationFrame(() => $('#settings').scrollIntoView({ block:'start' }));
 }
 $('#openSetup').addEventListener('click', () => openSetup(false));
@@ -3281,9 +3351,16 @@ function startGame(over){
   G.ghost = course === 'vs' ? (over.ghost || null) : gh && Array.isArray(gh.t) && gh.t.length > 2 ? gh : null;
   G.ghostWho = over.ghostWho || '';
   $('#ghost .gl').textContent = G.ghostWho || '影';
-  $('#ghost').hidden = !(G.ghost || (G.live && G.live.m !== 'hp'));
+  $('#ghost').hidden = !G.ghost;
+  $('#vsPt').hidden = !(G.live && G.live.m !== 'hp');
   $('#vsHp').hidden = !(G.live && G.live.m === 'hp'); $('#vsJam').hidden = true;
-  if (G.live) { $('#vsHpOppNm').textContent = G.live.oppName; G.jamaIdx = new Set(); }
+  if (G.live) {
+    $('#vsHpOppNm').innerHTML = iconHTML(G.live.oppIcon, 16, G.live.oppName) + esc(G.live.oppName);
+    $('#ghost .gl').innerHTML = iconHTML(G.live.oppIcon, 16, G.live.oppName) + esc(G.live.oppName);
+    $('#vsPtOppNm').innerHTML = iconHTML(G.live.oppIcon, 16, G.live.oppName) + esc(G.live.oppName);
+    $('#vsPtLb').textContent = G.live.oppName;
+    if (G.live.m !== 'hp') vsPtBar();
+  }
   dropSuspend(slotOf(G));     // a new game of this rule replaces the one left halfway
   playView();
   if (mode === 'monster') {
@@ -3439,7 +3516,6 @@ function nextItem(){
     G.queue.push(...more);
   }
   let raw = G.tiers ? tierBag(tierNow()).pop() : G.queue[G.qi];
-  G.jamaNow = !!(G.jamaIdx && G.jamaIdx.has(G.qi));     // a お邪魔 problem from the other player (not counted)
   G.qi++;
   // a boss's trick for this problem (宇宙タイプ大王 picks a different one each time)
   const mg = G.mode === 'monster' && G.mon && G.mon.boss ? G.mon.gim : null;
@@ -3705,8 +3781,8 @@ function registerMiss(label){
   if (rule && rule.missMax && G.misses >= rule.missMax && !G.ended) { toast(`${rule.missMax}回まちがえたので、ここまで`); finish(); }
 }
 function itemDone(){
+  if (G.live && G.live.m !== 'hp') { vsRoundEnd(true); return; }
   if (G.live) {
-    if (G.jamaNow) { G.jamaNow = false; fx('done'); nextItem(); return; }
     if (G.misses === G.itemMiss0) vsClean(); else G.live.streak = 0;
   }
   G.done++;
@@ -3715,6 +3791,7 @@ function itemDone(){
   if (G.mode === 'count' && G.done >= CNT(G)) finish(); else nextItem();
 }
 function skip(){
+  if (G.live && G.live.m !== 'hp') return;       // 5点先取: no skipping a word
   if (G.started) {
     G.skipped++; G.done++;
     bookSave();
@@ -3779,7 +3856,7 @@ function results(){
            path:(G.path || []).slice(), died:G.you <= 0,
            danIdx:G.course === 'dan' ? danOf(cpm, acc, G.hw > 0 ? 'pc' : G.kb) : null,
            items:G.mode === 'count' ? G.queue.slice(0, CNT(G)) : null, trace:G.mode === 'count' && G.trace ? G.trace.concat([G.chars]) : null,
-           dojoId:G.dojoId || null, vs:G.vs || null, live:G.live ? { code:G.live.code, sid:G.live.sid, oppName:G.live.oppName, rated:!!G.live.rated, k:G.live.k, m:G.live.m, myR:G.live.myR, oppR:G.live.oppR, myF:G.live.myF, hp:G.live.hp, oppHp:G.live.oppHp } : null,
+           dojoId:G.dojoId || null, vs:G.vs || null, live:G.live ? { code:G.live.code, sid:G.live.sid, oppName:G.live.oppName, oppIcon:G.live.oppIcon, oppTitle:G.live.oppTitle, rated:!!G.live.rated, k:G.live.k, m:G.live.m, myR:G.live.myR, oppR:G.live.oppR, myF:G.live.myF, hp:G.live.hp, oppHp:G.live.oppHp, pt:G.live.pt ? G.live.pt.slice() : null, rounds:G.live.rt ? G.live.rt.length : 0, gone:!!G.live.gone, draw:!!G.live.draw } : null,
            // typed on a real keyboard: those records go to the PC ranking
            src:G.hw > 0 ? 'pc' : G.kb };
 }
@@ -3884,6 +3961,11 @@ function updateBar(){
     $('#clock').textContent = `地下${KAN(G.floor)}階`;
     $('#clockUnit').textContent = '';
     $('#meter').style.width = '0%';
+  } else if (G.live && G.live.m !== 'hp') {
+    // 5点先取: the word number, and the meter is how near the leader is to 5
+    $('#clock').textContent = `${G.live.rt.length + 1}語目`;
+    $('#clockUnit').textContent = el.toFixed(1) + '秒';
+    $('#meter').style.width = (Math.max(...G.live.pt) / VS_WIN * 100) + '%';
   } else {
     $('#clock').textContent = `${Math.min(G.done + 1, CNT(G))}/${CNT(G)}`;
     $('#clockUnit').textContent = el.toFixed(1) + '秒';
@@ -3901,11 +3983,7 @@ function updateBar(){
   } else if (G.live && G.live.m === 'hp') {
     vsHpBar(); vsSendProgress(false);
   } else if (G.live) {
-    const o = G.live.opp || { n:0, d:0, f:0 }, top = Math.max(G.live.total || 1, G.chars, o.n, 1), diff = G.chars - o.n;
-    $('#ghostS').style.left = (o.n / top * 100) + '%'; $('#ghostY').style.left = (G.chars / top * 100) + '%';
-    $('#ghostT').textContent = o.f >= 600 ? '相手はやめた' : o.f ? '相手は打ち終えた' : !ke && !o.n ? '相手もスタート' : diff >= 0 ? `相手より +${diff}字` : `相手まで ${-diff}字`;
-    $('#ghost').classList.toggle('ahead', diff >= 0 && !o.f);
-    vsSendProgress(false);
+    vsPtBar(); vsSendProgress(false);
   }
   $('#tKps').textContent = ke >= 2 ? `${((G.keys - G.misses) / ke).toFixed(1)}打/秒` : '';
 }
@@ -4007,7 +4085,7 @@ const MODE_NAME = { time:'60秒', count:'10問', monster:'モンスター戦' };
 const KB_NAME = { qwerty:'QWERTY', flick:'テンキー', pc:'PC（キーボード）' };
 const metaText = R => mtxt(metaText0(R));   // the hidden course renames the modes
 const metaText0 = R => metaText1(R) + (R.depth ? `・深層${R.depth}` : '');
-const metaText1 = R => R.course === 'dojo' ? `テンキー・フリック道場「${(DOJO.find(l => l.id === R.dojoId) || { name:'' }).name}」` : R.course === 'vs' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・${R.live ? (R.live.m === 'hp' ? '体力戦（60秒）' : '対戦（10問レース）') : '挑戦状（10問）'}` : R.course === 'book' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・書き写し『${(BOOKS.find(b => b.id === R.bookId) || { title:'' }).title}』` : R.course === 'shibari' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・今週の縛り「${(SHIBARI.find(x => x.id === R.shibId) || weekRule()).name}」` : R.course === 'daily' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・今日のダンジョン` + (R.conv ? '・変換あり' : '') + (R.punct ? '' : '・句読点なし') : `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・${courseById(R.course).name}・${MODE_NAME[R.mode]}` + (R.conv ? '・変換あり' : '') + (R.punct ? '' : '・句読点なし');
+const metaText1 = R => R.course === 'dojo' ? `テンキー・フリック道場「${(DOJO.find(l => l.id === R.dojoId) || { name:'' }).name}」` : R.course === 'vs' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・${R.live ? (R.live.m === 'hp' ? '体力戦（60秒）' : '対戦（5点先取）') : '挑戦状（10問）'}` : R.course === 'book' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・書き写し『${(BOOKS.find(b => b.id === R.bookId) || { title:'' }).title}』` : R.course === 'shibari' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・今週の縛り「${(SHIBARI.find(x => x.id === R.shibId) || weekRule()).name}」` : R.course === 'daily' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・今日のダンジョン` + (R.conv ? '・変換あり' : '') + (R.punct ? '' : '・句読点なし') : `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・${courseById(R.course).name}・${MODE_NAME[R.mode]}` + (R.conv ? '・変換あり' : '') + (R.punct ? '' : '・句読点なし');
 function streakDays(){
   const set = new Set(store.get('days', []).map(dayNum));
   let d = dayNum(todayKey()), n = 0;
@@ -5252,7 +5330,7 @@ const NG_WORDS = ['しね', 'ころす', 'ころしてやる', 'ちんこ', 'ち
 const badNick = s => { const t = String(s || '').toLowerCase().replace(/[\s　・._\-ー]/g, '').replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)); return NG_WORDS.some(w => t.includes(w)); };
 const cleanNick = s => String(s || '').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12);
 const getNick = () => cleanNick(store.get('nick', ''));
-const rankRow = (id, d) => ({ id, name:badNick(d.name) ? '（表示しない名前）' : cleanNick(d.name) || 'だれか', s:+d.s, s2:+d.s2 || 0, t:String(d.t || ''), tb:d.tb === true });
+const rankRow = (id, d) => ({ id, name:badNick(d.name) ? '（表示しない名前）' : cleanNick(d.name) || 'だれか', s:+d.s, s2:+d.s2 || 0, t:String(d.t || ''), tb:d.tb === true, ic:typeof d.ic === 'string' ? d.ic.slice(0, 24) : '' });
 
 /* on claude.ai: one document per viewer in the artifact's store, names from claude.ai accounts */
 async function claudeBackend(){
@@ -5325,11 +5403,14 @@ async function firebaseBackend(){
         const ref = F.doc(col(key), uid), cur = await F.getDoc(ref);
         if (cur.exists() && !beats(sc, [cur.data().s, cur.data().s2])) return 'kept';
         const doc = { name, s:sc[0], s2:sc[1], a:R.acc, t:todayKey(), at:F.serverTimestamp() };
-        if (TESTER) {
-          // the 試 mark next to the name; if the database rules are older and refuse it, send the score without it
-          try { await F.setDoc(ref, { ...doc, tb:true }); }
-          catch(e) { if (!/permission/i.test(String(e && e.code || e))) throw e; await F.setDoc(ref, doc); }
-        } else await F.setDoc(ref, doc);
+        if (myIcon()) doc.ic = myIcon();
+        // the 試 mark and the icon next to the name; if the database rules are older and refuse them, the score goes without
+        const extra = Object.assign({}, TESTER ? { tb:true } : {}, myIcon() ? { ic:myIcon() } : {}), plain = { ...doc };
+        delete plain.ic;
+        if (Object.keys(extra).length) {
+          try { await F.setDoc(ref, { ...plain, ...extra }); }
+          catch(e) { if (!/permission/i.test(String(e && e.code || e))) throw e; await F.setDoc(ref, plain); }
+        } else await F.setDoc(ref, plain);
         const mine = store.get('myBoards', []); if (!mine.includes(key)) { mine.push(key); store.set('myBoards', mine.slice(-800)); }
         return 'saved';
       } catch(e) { return 'error'; }
@@ -5344,7 +5425,7 @@ async function firebaseBackend(){
         uid,
         async create(o){
           const sid = sidNew();
-          const data = { h:uid, hn:String(o.name).slice(0, 12), g:null, gn:'', hr:Math.round(o.rate || 1500), gr:0, w:!!o.pub, k:o.kb, m:o.mode === 'hp' ? 'hp' : 'race', items:o.items, c:!!o.conv, p:!!o.punct, s:'wait', sid, at:F.serverTimestamp() };
+          const data = { h:uid, hn:String(o.name).slice(0, 12), ht:String(o.title || '').slice(0, 24), hi:String(o.icon || '').slice(0, 24), g:null, gn:'', hr:Math.round(o.rate || 1500), gr:0, w:!!o.pub, k:o.kb, m:o.mode === 'hp' ? 'hp' : 'race', items:o.items, c:!!o.conv, p:!!o.punct, s:'wait', sid, at:F.serverTimestamp() };
           for (let i = 0; i < 12; i++) {
             const code = o.pub ? 'r' + Math.random().toString(36).slice(2, 12).padEnd(10, '0').slice(0, 10) : String(Math.floor(Math.random() * 10000)).padStart(4, '0');
             const ok = await F.runTransaction(db, async tx => {
@@ -5356,14 +5437,14 @@ async function firebaseBackend(){
           }
           throw new Error('no room');
         },
-        async join(code, name, rate){
+        async join(code, name, rate, me){
           return F.runTransaction(db, async tx => {
             const cur = await tx.get(room(code));
             if (!cur.exists()) return { ok:false, why:'none' };
             const d = cur.data();
             if (Date.now() - ms(d.at) > STALE || d.h === uid) return { ok:false, why:'none' };
             if (d.g || d.s !== 'wait') return { ok:false, why:'full' };
-            tx.update(room(code), { g:uid, gn:String(name).slice(0, 12), gr:Math.round(rate || 1500), w:false });
+            tx.update(room(code), { g:uid, gn:String(name).slice(0, 12), gr:Math.round(rate || 1500), gt:String((me && me.title) || '').slice(0, 24), gi:String((me && me.icon) || '').slice(0, 24), w:false });
             return { ok:true, sid:d.sid };
           });
         },
@@ -5375,9 +5456,9 @@ async function firebaseBackend(){
             .map(x => ({ code:x.id, hr:+x.data().hr || 1500 })).sort((a, b) => a.code < b.code ? -1 : 1);
         },
         // the closest rating first, within win points
-        async findRandom(kb, name, rate, win, mode){
+        async findRandom(kb, name, rate, win, mode, me){
           const open = (await this.findOpen(kb, mode)).filter(o => Math.abs(o.hr - rate) <= win).sort((a, b) => Math.abs(a.hr - rate) - Math.abs(b.hr - rate));
-          for (const o of open) { const r = await this.join(o.code, name, rate).catch(() => null); if (r && r.ok) return { ok:true, code:o.code, sid:r.sid }; }
+          for (const o of open) { const r = await this.join(o.code, name, rate, me).catch(() => null); if (r && r.ok) return { ok:true, code:o.code, sid:r.sid }; }
           return { ok:false };
         },
         // レート: rate/<flick|qwerty>/users/<uid> = { name, r, n (games), last (the room), at }
@@ -5388,13 +5469,13 @@ async function firebaseBackend(){
             const r0 = cur.exists() ? +cur.data().r || 1500 : 1500, n0 = cur.exists() ? +cur.data().n || 0 : 0;
             if (cur.exists() && cur.data().last === code) return { r:r0, n:n0, before:r0 };
             const r = r0 + delta;
-            tx.set(ref, { name:String(name).slice(0, 12), r, n:n0 + 1, last:code, at:F.serverTimestamp() });
+            tx.set(ref, Object.assign({ name:String(name).slice(0, 12), r, n:n0 + 1, last:code, at:F.serverTimestamp() }, myIcon() ? { ic:myIcon() } : {}));
             return { r, n:n0 + 1, before:r0 };
           });
         },
         async rateBoard(k){
           const snap = await F.getDocs(F.query(F.collection(db, 'rate', k, 'users'), F.orderBy('r', 'desc'), F.limit(50)));
-          const rows = snap.docs.map((x, i) => ({ id:x.id, name:x.data().name, r:+x.data().r || 0, n:+x.data().n || 0, place:i + 1, me:x.id === uid }));
+          const rows = snap.docs.map((x, i) => ({ id:x.id, name:x.data().name, ic:typeof x.data().ic === 'string' ? x.data().ic : '', r:+x.data().r || 0, n:+x.data().n || 0, place:i + 1, me:x.id === uid }));
           let mine = rows.find(x => x.me) || null;
           if (!mine) {
             const m = await F.getDoc(F.doc(db, 'rate', k, 'users', uid));
@@ -5407,9 +5488,11 @@ async function firebaseBackend(){
         close:code => F.deleteDoc(room(code)),
         watchRoom(code, cb){ return F.onSnapshot(room(code), x => cb(x.exists() ? x.data() : null), () => cb(null)); },
         watchPlayers(code, cb){ return F.onSnapshot(pl(code), q => cb(q.docs.map(x => Object.assign({ uid:x.id }, x.data(), { at:ms(x.data().at) || Date.now() }))), () => {}); },
-        // o: お邪魔 sent (in all), x: damage dealt (体力戦), h: one's own 体力
+        // o: お邪魔 sent (no longer used, kept 0), x: damage dealt (体力戦), h: one's own 体力
         progress:(code, sid, n, d, f, e) => F.setDoc(F.doc(db, 'rooms', code, 'pl', uid), Object.assign({ sid, n:Math.min(2000, n), d:Math.min(1000, d), f:Math.min(600, f), at:F.serverTimestamp() },
-          e ? { o:Math.min(2000, Math.round(e.o || 0)), x:Math.min(20000, Math.round(e.x || 0)), h:Math.max(-1000, Math.min(1000, Math.round(e.h))) } : {}))
+          e ? { o:Math.min(2000, Math.round(e.o || 0)), x:Math.min(20000, Math.round(e.x || 0)), h:Math.max(-1000, Math.min(1000, Math.round(e.h))) } : {},
+          // rt: 5点先取, my time for each word (0 = the other one was first); cp: how far into this word (kana)
+          e && Array.isArray(e.rt) ? { rt:e.rt.slice(0, 20).map(x => Math.max(0, Math.min(600, Math.round((+x || 0) * 1000) / 1000))), cp:Math.max(0, Math.min(200, Math.round(e.cp || 0))) } : {}))
       };
     })(),
     // a name someone found unfit: kept for the maker to look at in the console (nobody can read it from the page)
@@ -5478,7 +5561,9 @@ function fillRankList(ol, rows, mode, max, extra, board){
     }
     const sc = document.createElement('span'); sc.className = 'sc'; sc.textContent = mode === 'monster' ? `地下${r.s}階・${r.s2}文字/分` : `${r.s} 文字/分`;
     // the name and, for a tester, a small 試 right after it
-    const nw = document.createElement('span'); nw.className = 'nmw'; nw.append(nm);
+    const nw = document.createElement('span'); nw.className = 'nmw';
+    nw.insertAdjacentHTML('beforeend', iconHTML(r.me ? (r.ic || myIcon()) : r.ic, 20, r.name));
+    nw.append(nm);
     if (r.tb) { const t = document.createElement('span'); t.className = 'tseal'; t.textContent = '試'; t.title = '初代テスター'; t.setAttribute('aria-label', '初代テスター'); nw.append(t); }
     li.append(n, nw, sc); ol.appendChild(li);
   }
@@ -5761,6 +5846,7 @@ const vsGap = (mine, theirs) => Math.abs(r1(mine) - r1(theirs)).toFixed(1);
 function renderExtra(R){
   const box = $('#rExtra'), btns = $('#rExtraBtns');
   box.hidden = true; box.classList.remove('win'); btns.textContent = '';
+  box.querySelectorAll('.vstitle').forEach(x => x.remove());
   const btn = (label, fn, cls) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls || 'secondary small'; b.textContent = label; b.addEventListener('click', fn); btns.appendChild(b); };
   if (R.course === 'dojo') {
     const l = DOJO.find(x => x.id === R.dojoId) || { name:'' };
@@ -5781,7 +5867,7 @@ function renderExtra(R){
     $('#shareX').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText(R));
     return;
   }
-  if (R.course === 'vs' && R.live) { renderLiveResult(R); return; }
+  if (R.course === 'vs' && R.live) { renderLiveResult(R); vsResultWho(R); return; }
   if (R.mode === 'count' && R.items && R.trace && R.trace.length > 2 && R.done >= R.items.length && !['dan', 'book'].includes(R.course) && !MAJO) {
     $('#rExtraH').textContent = '友だちに挑戦状を送る';
     $('#rExtraP').textContent = 'いまの10問と、あなたの打つ速さ（影）をリンクにします。開いた人は、同じ10問であなたの影と競います。';
@@ -5795,11 +5881,12 @@ const VS = { code:null, sid:'', role:'', room:null, offRoom:null, offPl:null, op
 // the rating board of a keyboard and a rule: flick, qwerty, flick-hp, qwerty-hp
 const rateKey = (kb, mode) => kb + (mode === 'hp' ? '-hp' : '');
 const myRate = () => VS.rates[rateKey(vsKbClass(), VS.mode)] || { r:1500, n:0 };
-const VS_RULE = { race:'10問レース：ノーミスで1問打ち切るたびに、相手の問題に「お邪魔の字」（っ・ゃ・ん など）が割り込みます。届くまでの2秒に自分も送れば、打ち消し合います（相殺）。',
-  hp:'体力戦：正しく打った字が1ずつ攻撃に、ノーミスで1問打ち切ると一撃（4）。ミスすると自分に2。お邪魔の字は飛ばず、体力を削り合います。60秒たてば体力の多い方の勝ち。' };
+const VS_RULE = { race:'5点先取：二人とも同じことばを打ちます。先に打ち切った方に1点、もう一人もそこで次のことばへ進みます。先に5点取った方の勝ち。お邪魔の字もボーナスもない、速さと正確さだけの勝負です。相手がそのことばをどこまで打ったかは、画面の上に出ます。',
+  hp:'体力戦：正しく打った字が1ずつ攻撃に、ノーミスで1問打ち切ると一撃（4）。ミスすると自分に2。60秒たてば体力の多い方の勝ち。\nノーミスで続けて打ち切るとボーナス：2連続で攻撃が増え、3連続で「守りの札」（次の攻撃を1回防ぐ）、5連続ごとに「大技」。' };
+const VS_WIN = 5;      // 5点先取
 function vsRenderRule(){
   document.querySelectorAll('[data-vsm]').forEach(b => { const on = b.dataset.vsm === VS.mode; b.setAttribute('aria-pressed', String(on)); b.querySelector('.sel').textContent = on ? 'このルールで対戦' : 'えらぶ'; });
-  $('#vsRuleTxt').textContent = VS_RULE[VS.mode] + '\nどちらのルールも、ノーミスで続けて打ち切るとボーナス：2連続で攻撃が増え、3連続で「守りの札」（次の攻撃を1回防ぐ）、5連続ごとに「大技」。';
+  $('#vsRuleTxt').textContent = VS_RULE[VS.mode];
 }
 document.querySelectorAll('[data-vsm]').forEach(b => b.addEventListener('click', () => { VS.mode = b.dataset.vsm === 'hp' ? 'hp' : 'race'; store.set('vsMode', VS.mode); vsRenderRule(); vsLoadRates(); }));
 // イロレーティング: K = 32, so one game moves a rating by 32 at most
@@ -5810,7 +5897,7 @@ async function vsLoadRates(){
   for (const k of [rateKey('flick', VS.mode), rateKey('qwerty', VS.mode)]) { const x = await bt.getRate(k).catch(() => null); if (x) VS.rates[k] = x; }
   store.set('vsRates', VS.rates); vsDoorText();
   const k = vsKbClass(), me = myRate();
-  if (VIEW === 'vs') $('#vsMyRate').textContent = `あなたのレート（${k === 'flick' ? 'テンキー' : 'QWERTY'}・${VS.mode === 'hp' ? '体力戦' : '10問レース'}）：${me.r}（${me.n}戦）。「だれかと対戦」の勝ち負けで上下します。友だちとの対戦は、レートに入りません。`;
+  if (VIEW === 'vs') $('#vsMyRate').textContent = `あなたのレート（${k === 'flick' ? 'テンキー' : 'QWERTY'}・${VS.mode === 'hp' ? '体力戦' : '5点先取'}）：${me.r}（${me.n}戦）。「だれかと対戦」の勝ち負けで上下します。友だちとの対戦は、レートに入りません。`;
   vsRenderBoard();
 }
 async function vsRenderBoard(){
@@ -5825,13 +5912,13 @@ async function vsRenderBoard(){
   for (const r of list) {
     const li = document.createElement('li'); if (r.me) li.className = 'me';
     const nm = shownName(r.name);
-    li.innerHTML = `<span class="rk">${r.place}</span><span class="nm">${esc(r.me ? nm + '（あなた）' : nm)}</span><span class="sc"><span class="rt">${r.r}</span>　${r.n}戦</span>`;
+    li.innerHTML = `<span class="rk">${r.place}</span><span class="nm">${iconHTML(r.me ? (r.ic || myIcon()) : r.ic, 20, r.name)}${esc(r.me ? nm + '（あなた）' : nm)}</span><span class="sc"><span class="rt">${r.r}</span>　${r.n}戦</span>`;
     ol.appendChild(li);
   }
 }
 document.querySelectorAll('[data-vrk]').forEach(b => b.addEventListener('click', () => { VS.board = b.dataset.vrk; vsRenderBoard(); }));
 const vsKbClass = () => S.kb === 'flick' ? 'flick' : 'qwerty';
-function vsMsg(t, code){ $('#vsMenu').hidden = true; $('#vsChallenge').hidden = true; $('#vsWait').hidden = false; $('#vsMsg').textContent = t; $('#vsCodeShow').hidden = !code; $('#vsCodeShow').textContent = code || ''; }
+function vsMsg(t, code){ if (!VS.started && $('#vsCards')) $('#vsCards').hidden = true; $('#vsMenu').hidden = true; $('#vsChallenge').hidden = true; $('#vsWait').hidden = false; $('#vsMsg').textContent = t; $('#vsCodeShow').hidden = !code; $('#vsCodeShow').textContent = code || ''; }
 function vsErr(t){ const m = $('#vsErr'); m.textContent = t; m.hidden = !t; }
 function openVs(){
   show('vs'); vsErr('');
@@ -5856,12 +5943,13 @@ async function vsBackend(){
   if (!n || badNick(n)) { vsErr('対戦には名前が要ります。設定の「ランキングでの名前」で決めてください。'); return null; }
   return RANK.be.battle;
 }
-function vsItems(mode){ return shuffle(itemsOf('words').filter(x => prepare(x).R.length && prepare(x).R.length <= 8)).slice(0, mode === 'hp' ? 30 : 10); }
+const vsMe = () => { const t = curTitle(); return { title:t ? t.name : '', icon:myIcon() }; };
+function vsItems(mode){ return shuffle(itemsOf('words').filter(x => prepare(x).R.length && prepare(x).R.length <= 8)).slice(0, mode === 'hp' ? 30 : 15); }
 async function vsHost(pub){
   const bt = await vsBackend(); if (!bt) return;
   vsMsg(pub ? 'だれかを待っています…' : '部屋を作っています…');
   try {
-    const r = await bt.create({ pub, name:getNick(), kb:vsKbClass(), mode:VS.mode, items:vsItems(VS.mode), conv:false, punct:true, rate:myRate().r });
+    const r = await bt.create(Object.assign({ pub, name:getNick(), kb:vsKbClass(), mode:VS.mode, items:vsItems(VS.mode), conv:false, punct:true, rate:myRate().r }, vsMe()));
     Object.assign(VS, { code:r.code, sid:r.sid, role:'host', me:bt.uid });
     if (!pub) vsMsg('この合言葉を友だちに伝えてください', r.code);
     vsWatch(bt);
@@ -5877,7 +5965,7 @@ async function vsHost(pub){
         const pick = other.filter(o => o.code !== VS.code && o.code < VS.code && Math.abs(o.hr - me) <= win).sort((a, b) => Math.abs(a.hr - me) - Math.abs(b.hr - me))[0];
         if (!pick) return;
         const first = pick.code, mine = VS.code;
-        const r = await bt.join(first, getNick(), me).catch(() => null);
+        const r = await bt.join(first, getNick(), me, vsMe()).catch(() => null);
         if (!r || !r.ok) return;
         clearInterval(VS.look); clearInterval(VS.keep);
         if (VS.offRoom) VS.offRoom(); if (VS.offPl) VS.offPl();
@@ -5892,7 +5980,7 @@ async function vsHost(pub){
 async function vsJoin(code){
   const bt = await vsBackend(); if (!bt) return;
   vsMsg('部屋に入っています…');
-  const r = await bt.join(code, getNick(), myRate().r).catch(() => null);
+  const r = await bt.join(code, getNick(), myRate().r, vsMe()).catch(() => null);
   if (!r || !r.ok) { vsReset(); openVs(); vsErr(r && r.why === 'full' ? 'その部屋は、もう対戦が始まっています。' : 'その合言葉の部屋が見つかりません。'); return; }
   Object.assign(VS, { code, sid:r.sid, role:'guest', me:bt.uid });
   vsMsg('相手を待っています…');
@@ -5901,7 +5989,7 @@ async function vsJoin(code){
 async function vsRandom(){
   const bt = await vsBackend(); if (!bt) return;
   vsMsg('相手をさがしています…');
-  const found = await bt.findRandom(vsKbClass(), getNick(), myRate().r, 150, VS.mode).catch(() => null);
+  const found = await bt.findRandom(vsKbClass(), getNick(), myRate().r, 150, VS.mode, vsMe()).catch(() => null);
   if (found && found.ok) { Object.assign(VS, { code:found.code, sid:found.sid, role:'guest', me:bt.uid }); vsMsg('相手が見つかりました'); vsWatch(bt); return; }
   vsHost(true);
 }
@@ -5920,32 +6008,46 @@ function vsWatch(bt){
     if (VIEW === 'result' && LAST && LAST.live && LAST.live.code === VS.code) renderLiveResult(LAST);
   });
 }
+function vsPlayer(room, host){
+  const p = host ? { n:room.hn, t:room.ht, i:room.hi, r:room.hr } : { n:room.gn, t:room.gt, i:room.gi, r:room.gr };
+  const t = cleanNick(String(p.t || '')).slice(0, 24);
+  return { name:shownName(p.n), title:badNick(t) ? '' : t, icon:String(p.i || ''), rate:+p.r || 0 };
+}
+function vsCardsHTML(room){
+  const me = vsPlayer(room, VS.role === 'host'), op = vsPlayer(room, VS.role !== 'host'), rated = /^r/.test(VS.code);
+  const kb = room.k === 'flick' ? 'テンキー' : 'QWERTY', rule = room.m === 'hp' ? '体力戦' : '5点先取';
+  const card = (p, you) => `<div class="vscard">${iconHTML(p.icon, 46, p.name)}<b>${esc(p.name)}${you ? '（あなた）' : ''}</b><small class="tt">${p.title ? '「' + esc(p.title) + '」' : '称号なし'}</small><small>${kb}${rated ? `・レート ${p.rate || 1500}` : ''}</small></div>`;
+  return card(me, true) + '<span class="vsx">対</span>' + card(op, false) + `<p class="note" style="flex-basis:100%;text-align:center;margin:0">${rule}${rated ? '・レート戦' : '・友だちと'}</p>`;
+}
 function vsCountdown(room){
   VS.started = true;
   const oppName = shownName(VS.role === 'host' ? room.gn : room.hn);
+  $('#vsCards').innerHTML = vsCardsHTML(room); $('#vsCards').hidden = false; $('#vsCards').style.flexWrap = 'wrap';
   let n = 3;
   const tick = () => {
     if (VIEW !== 'vs' || !VS.code) return;
     if (n > 0) { vsMsg(`${oppName}さんと対戦　${n}`); n--; setTimeout(tick, 800); return; }
     // the problems come from the other player's device: only short strings that can be typed
     const m = room.m === 'hp' ? 'hp' : 'race';
-    const items = (Array.isArray(room.items) ? room.items : []).map(x => String(x).slice(0, 80)).filter(x => prepare(x).R.length).slice(0, m === 'hp' ? 40 : 10);
+    const items = (Array.isArray(room.items) ? room.items : []).map(x => String(x).slice(0, 80)).filter(x => prepare(x).R.length).slice(0, m === 'hp' ? 40 : 20);
     if (!items.length) { vsReset(); openVs(); vsErr('この部屋の問題が読めませんでした。'); return; }
     const total = items.reduce((a, x) => a + prepare(x).R.length, 0);
     unlockAudio();
     // a game with anyone (a room r…) is rated; both sides use the ratings written in the room
     const host = VS.role === 'host', rated = /^r/.test(VS.code);
     startGame({ course:'vs', mode:m === 'hp' ? 'time' : 'count', conv:!!room.c, punct:room.p !== false, items, ck:'vs', ghostWho:oppName,
-      live:{ code:VS.code, sid:VS.sid, oppName, total, opp:VS.opp, rated, m, k:rateKey(room.k === 'flick' ? 'flick' : 'qwerty', m),
+      live:{ code:VS.code, sid:VS.sid, oppName, oppIcon:vsPlayer(room, VS.role !== 'host').icon, oppTitle:vsPlayer(room, VS.role !== 'host').title, total, opp:VS.opp, rated, m, k:rateKey(room.k === 'flick' ? 'flick' : 'qwerty', m),
              myR:+(host ? room.hr : room.gr) || 1500, oppR:+(host ? room.gr : room.hr) || 1500,
-             // お邪魔: sent (all), seen from the other one, on the way to me; 体力戦: damage dealt, taken, own 体力
-             streak:0, shield:0, sent:0, seenO:0, coming:[], x:0, seenX:0, hp:100, oppHp:100, myF:0 } });
+             // 体力戦: the no-miss streak, shields, damage dealt, taken, own 体力
+             streak:0, shield:0, sent:0, x:0, seenX:0, hp:100, oppHp:100, myF:0,
+             // 5点先取: my time for each word (0 = the other one finished it first), the start of this word, points
+             rt:[], rStart:0, pt:[0, 0], ptWait:0, oppAt:0, oppSeen:performance.now(), gone:false, nItems:items.length } });
+    if (m !== 'hp') begin();
   };
   tick();
 }
 
-/* ---------- 対戦のお邪魔・相殺・体力戦・ノーミス連続 ---------- */
-const JAMA_KANA = ['ん', 'っ', 'ゃ', 'ゅ', 'ょ', 'ぁ', 'ぃ', 'ぅ', 'ぇ', 'ぉ', 'ゎ', 'ぢ', 'づ', 'を'];
+/* ---------- 対戦の体力戦・ノーミス連続 ---------- */
 function vsFx(text){
   const st = $('#stage'); if (!st) return;
   st.querySelectorAll('.vsfx').forEach(x => x.remove());
@@ -5955,7 +6057,14 @@ function vsFx(text){
 // the time this player sends at the end: race = the time taken; 体力戦 = the time of the knockout (or 60), 600 = lost
 function vsMyF(){
   const L = G.live, el = Math.max(0.1, Math.round(G.elapsed * 1000) / 1000);
-  if (L.m !== 'hp') return G.done >= CNT(G) ? el : 600;
+  if (L.m !== 'hp') {
+    // 5点先取: the winner sends the time taken, the loser (or one who gave up) 600; the words ran out level: both 60
+    const [me, op] = L.pt || [0, 0], o = L.opp || {}, t = Math.min(599, el);
+    if (o.f >= 600 || L.gone || me >= VS_WIN) return t;
+    if (op >= VS_WIN) return 600;
+    if (L.rt.length >= L.nItems) { L.draw = me === op; return me > op ? t : me < op ? 600 : LIMIT; }
+    return 600;
+  }
   if (L.hp <= 0) return 600;
   const o = L.opp || {};
   if (o.f >= 600 || L.oppHp <= 0) return el;
@@ -5967,29 +6076,19 @@ function vsClean(){
   if (s === 3) { L.shield++; vsFx('守りの札！'); }
   else if (big) vsFx(`ノーミス${s}連続　大技！`);
   else if (s >= 2) vsFx(`ノーミス${s}連続！`);
-  if (L.m === 'hp') { L.x += big ? 15 : 4 + (s === 2 ? 2 : 0); vsHpBar(); }
-  else vsSend(big ? 6 : 2 + (s === 2 ? 1 : 0));
+  L.x += big ? 15 : 4 + (s === 2 ? 2 : 0); vsHpBar();
   vsJamShow();
-  if (L.m === 'hp' || G.done + 1 < CNT(G)) { VS.sentAt = 0; vsSendProgress(false); }   // the last problem: the final time follows at once
-}
-// send お邪魔: first it cancels what is on its way to me (相殺), the rest goes to the other one
-function vsSend(n){
-  const L = G.live; let cut = 0;
-  while (n > 0 && L.coming.length) { const c = L.coming[0], t = Math.min(n, c.n); c.n -= t; n -= t; cut += t; if (!c.n) L.coming.shift(); }
-  if (cut) setTimeout(() => vsFx(`相殺！ ${cut}字 打ち消した`), 450);
-  if (n > 0) { L.sent += n; if (!cut) setTimeout(() => vsFx(`お邪魔 ${n}字 送った`), 450); }
+  VS.sentAt = 0; vsSendProgress(false);
 }
 function vsJamShow(){
   const L = G && G.live, el = $('#vsJam'); if (!L || !el) return;
-  const incoming = L ? L.coming.reduce((a, c) => a + c.n, 0) : 0;
   const parts = [];
-  if (incoming) parts.push(`お邪魔 ${incoming}字 飛んできます`);
-  if (L && L.shield) parts.push(`守りの札 ×${L.shield}`);
-  if (L && L.streak >= 2) parts.push(`ノーミス${L.streak}連続`);
+  if (L.shield) parts.push(`守りの札 ×${L.shield}`);
+  if (L.streak >= 2) parts.push(`ノーミス${L.streak}連続`);
   el.textContent = parts.join('　');
-  el.hidden = !parts.length; el.classList.toggle('jamwarn', !!incoming);
+  el.hidden = !parts.length;
 }
-// what the other player's progress brings: お邪魔 on its way (race) or hits (体力戦)
+// what the other player's progress brings: hits (体力戦) or the words they finished (5点先取)
 function vsIncoming(o){
   const L = G && G.live; if (!L || G.ended) return;
   if (L.m === 'hp') {
@@ -6000,22 +6099,12 @@ function vsIncoming(o){
     vsHpCheck(); vsHpBar(); vsJamShow();
     return;
   }
-  const d = Math.max(0, (o.o || 0) - L.seenO); L.seenO = Math.max(L.seenO, o.o || 0);
-  if (!d) return;
-  if (L.shield) { L.shield--; vsFx(`守りの札で ${d}字 防いだ`); vsJamShow(); return; }
-  L.coming.push({ n:d, at:performance.now() + 2000 }); vsJamShow();
+  // 5点先取: every write of theirs (its time changes) shows they are still there
+  if (o.at !== L.oppAt) { L.oppAt = o.at; L.oppSeen = performance.now(); }
+  vsScore();
 }
 function vsTick(){
-  const L = G.live, now = performance.now();
-  if (L.m === 'hp') return;
-  while (L.coming.length && L.coming[0].at <= now) {
-    const c = L.coming.shift(), text = Array.from({ length:c.n }, () => JAMA_KANA[Math.floor(Math.random() * JAMA_KANA.length)]).join('');
-    // the お邪魔 comes in as the next problem (it is not one of the ten)
-    const at = G.qi;
-    G.jamaIdx = new Set([...G.jamaIdx].map(i => i >= at ? i + 1 : i)); G.jamaIdx.add(at);
-    G.queue.splice(at, 0, text);
-    vsFx(`お邪魔が届いた！「${text}」`); vsJamShow();
-  }
+  if (G.live.m !== 'hp') vsRoundTick();      // 5点先取 (体力戦 has nothing that runs on the clock)
 }
 function vsHpCheck(){
   const L = G && G.live; if (!L || G.ended) return;
@@ -6026,48 +6115,102 @@ function vsHpBar(){
   $('#vsHpMe').style.width = me + '%'; $('#vsHpMeN').textContent = me;
   $('#vsHpOpp').style.width = opp + '%'; $('#vsHpOppN').textContent = opp;
 }
+/* ---------- 5点先取 ----------
+   Both type the same word. Each one's time for a word counts from the moment that one got the word,
+   so a late message does not cost anything; the shorter time takes the point, and both sides add up the same. */
+function vsCurPos(){ try { return Math.max(0, Math.min(G.R.length, tpos())); } catch(e) { return 0; } }
+function vsRoundEnd(mine){
+  const L = G.live, el = (performance.now() - G.t0) / 1000;
+  L.rt.push(mine ? Math.max(0.001, Math.round((el - L.rStart) * 1000) / 1000) : 0);
+  L.rStart = el;
+  if (mine) { G.done++; fx('done'); }
+  else vsFx(`${L.oppName}さんが先に打ち切った`);
+  VS.sentAt = 0; vsSendProgress(false);
+  vsScore();
+  if (G.ended) return;
+  if (L.rt.length >= L.nItems) { finish(); return; }
+  nextItem();
+}
+function vsRoundTick(){
+  const L = G.live; if (!G.started || G.ended) return;
+  const o = L.opp || {}, ort = Array.isArray(o.rt) ? o.rt : [], i = L.rt.length;
+  // the other one finished this word in less time than I have spent on it: on to the next
+  if (+ort[i] > 0 && G.elapsed - L.rStart >= +ort[i]) { vsRoundEnd(false); return; }
+  // nothing from them for 20 seconds: they have gone
+  if (performance.now() - L.oppSeen > 20000) { L.gone = true; vsFx(`${L.oppName}さんの通信が切れました`); finish(); }
+}
+function vsScore(){
+  const L = G && G.live; if (!L || L.m === 'hp' || G.ended) return;
+  const o = L.opp || {}, ort = Array.isArray(o.rt) ? o.rt : [];
+  let me = 0, op = 0;
+  for (let i = 0; i < L.rt.length && i < ort.length; i++) {
+    const a = +L.rt[i] || 0, b = +ort[i] || 0;
+    if (a > 0 && (!b || a < b)) me++; else if (b > 0 && (!a || b < a)) op++;
+  }
+  const [me0, op0] = L.pt;
+  L.pt = [me, op]; L.ptWait = L.rt.slice(ort.length).filter(x => x > 0).length;
+  if (me > me0 && me < VS_WIN) vsFx(`1点！　${me} − ${op}`);
+  else if (op > op0 && op < VS_WIN) vsFx(`${L.oppName}さんに1点　${me} − ${op}`);
+  vsPtBar();
+  if ((me >= VS_WIN || op >= VS_WIN || o.f >= 600) && !L.endFx) {
+    L.endFx = true;
+    vsFx(o.f >= 600 && me < VS_WIN && op < VS_WIN ? `${L.oppName}さんがやめました` : me >= VS_WIN ? `${me} − ${op}　勝ち！` : `${me} − ${op}　負け…`);
+    setTimeout(() => { if (G && G.live === L && !G.ended) finish(); }, 50);
+  }
+}
+function vsPtBar(){
+  const L = G && G.live; if (!L || L.m === 'hp' || !$('#vsPt')) return;
+  const [me, op] = L.pt, w = L.ptWait || 0, o = L.opp || {};
+  const dots = (n, p) => Array.from({ length:VS_WIN }, (_, i) => `<i class="${i < n ? 'on' : i < n + p ? 'wait' : ''}"></i>`).join('');
+  const dm = dots(me, w), dp = dots(op, 0);
+  if ($('#vsPtMe').innerHTML !== dm) $('#vsPtMe').innerHTML = dm;
+  if ($('#vsPtOpp').innerHTML !== dp) $('#vsPtOpp').innerHTML = dp;
+  $('#vsPtN').textContent = `${me} − ${op}`;
+  // how far the other one is into the word I am on
+  const i = L.rt.length, od = Array.isArray(o.rt) ? o.rt.length : 0, R = G.R || '';
+  let kn, pc = '';
+  let p = 0;
+  if (o.f >= 600) kn = '<small>やめました</small>';
+  else if (od > i) { kn = +o.rt[i] > 0 ? '<em>打ち切った！</em>' : '<small>つぎのことばへ</small>'; p = +o.rt[i] > 0 ? 100 : 0; }
+  else if (od < i) kn = '<small>ひとつ前のことばを打っています</small>';
+  else { const c = Math.max(0, Math.min(R.length, +o.cp || 0)); kn = `<b>${esc(R.slice(0, c))}</b>${esc(R.slice(c))}`; pc = `${c}/${R.length}`; p = R.length ? c / R.length * 100 : 0; }
+  if ($('#vsPtKana').innerHTML !== kn) $('#vsPtKana').innerHTML = kn;
+  $('#vsPtPc').textContent = pc;
+  $('#vsPt .cur').style.setProperty('--p', p.toFixed(0) + '%');
+}
 function vsSendProgress(final){
   if (!G || !G.live || !RANK.be || !RANK.be.battle) return;
   if (G.ended && !final) return;          // after the end, only the final time (it must not be written over)
-  const now = Date.now();
-  if (!final && (now - VS.sentAt < 700 || !G.started)) return;
-  VS.sentAt = now;
-  const L = G.live;
-  RANK.be.battle.progress(L.code, L.sid, G.chars, G.done, final ? L.myF : 0, { o:L.sent, x:L.x, h:L.hp }).catch(() => {});
+  const now = Date.now(), L = G.live, pt = L.m !== 'hp';
+  const cp = pt && G.item && !G.ended ? vsCurPos() : 0, key = pt ? `${L.rt.length}|${cp}` : '';
+  if (!final) {
+    if (!G.started) return;
+    const gap = now - VS.sentAt;
+    // 体力戦: every 0.7 s; 5点先取: when something moved (0.5 s apart), else every 3 s to show one is still there
+    if (pt ? gap < 500 || (key === VS.sentKey && gap < 3000) : gap < 700) return;
+  }
+  VS.sentAt = now; VS.sentKey = key;
+  RANK.be.battle.progress(L.code, L.sid, G.chars, G.done, final ? L.myF : 0, Object.assign({ o:L.sent, x:L.x, h:L.hp }, pt ? { rt:L.rt.slice(0, 20), cp } : {})).catch(() => {});
 }
 function renderLiveResult(R){
   const box = $('#rExtra'), o = VS.opp && VS.opp.sid === R.live.sid ? VS.opp : null, nm = R.live.oppName;
   box.hidden = false; $('#rExtraBtns').textContent = '';
   if (R.live.m === 'hp') { renderHpResult(R, o, nm); return; }
-  const done = R.done >= (R.items || []).length;
-  const stale = o && o.at && Date.now() - o.at > 45000;
   clearTimeout(VS.timer);
-  if (!done) { R.vsOutcome = 'lose'; $('#rExtraH').textContent = '負け（とちゅうでやめた）'; $('#rExtraP').textContent = ''; }
-  else if (o && o.f >= 600) { R.vsOutcome = 'win'; $('#rExtraH').textContent = `勝ち！（${nm}さんがとちゅうでやめました）`; $('#rExtraP').textContent = `あなた：${R.el.toFixed(1)}秒`; }
-  else if (o && o.f) {
-    R.vsOutcome = vsOutcomeOf(R.el, o.f);
-    const d = vsGap(R.el, o.f);
-    $('#rExtraH').textContent = R.vsOutcome === 'win' ? `勝ち！ ${nm}さんより ${d}秒はやい` : R.vsOutcome === 'draw' ? '引き分け' : `負け… ${nm}さんまで あと${d}秒`;
-    $('#rExtraP').textContent = `${nm}：${r1(o.f).toFixed(1)}秒　あなた：${r1(R.el).toFixed(1)}秒`;
-  } else if (stale || (R.vsWaitFrom && Date.now() - R.vsWaitFrom > 90000)) {
-    R.vsOutcome = 'win'; $('#rExtraH').textContent = `勝ち！（${nm}さんが抜けました）`; $('#rExtraP').textContent = `あなた：${R.el.toFixed(1)}秒`;
-  } else {
-    R.vsWaitFrom = R.vsWaitFrom || Date.now();
-    $('#rExtraH').textContent = `${nm}さんを待っています…`;
-    $('#rExtraP').textContent = `あなた：${R.el.toFixed(1)}秒` + (o ? `　${nm}：${o.d}/10問` : '');
-    VS.timer = setTimeout(() => { if (VIEW === 'result' && LAST === R) renderLiveResult(R); }, 3000);
-  }
+  // 5点先取: the points are counted on both sides alike, so the result is known at once
+  const [me, op] = R.live.pt || [0, 0], mine = R.live.myF || 600;
+  const quitOpp = !!(o && o.f >= 600) && me < VS_WIN && op < VS_WIN;
+  R.vsOutcome = R.live.draw ? 'draw' : mine < 600 ? 'win' : 'lose';
+  const sc = `${me} − ${op}`;
+  $('#rExtraH').textContent = R.vsOutcome === 'win'
+    ? (R.live.gone ? `勝ち！（${nm}さんが抜けました）` : quitOpp ? `勝ち！（${nm}さんがとちゅうでやめました）` : `勝ち！ ${sc}`)
+    : R.vsOutcome === 'draw' ? `引き分け ${sc}` : op >= VS_WIN ? `負け… ${sc}` : '負け（とちゅうでやめた）';
+  $('#rExtraP').textContent = `5点先取　あなた ${me}点・${nm} ${op}点（${R.live.rounds}語・${R.el.toFixed(1)}秒）`;
   box.classList.toggle('win', R.vsOutcome === 'win');
-  if (R.live.rated && R.vsOutcome && !R.rateAsked) {
+  if (R.live.rated && !R.rateAsked) {
     R.rateAsked = true;
-    const vanished = R.vsOutcome === 'win' && !(o && o.f);      // the server cannot see a win when the other one just disappeared
-    if (vanished) R.rateLine = 'レートは変わりません（相手が抜けたため）';
-    else {
-      // the rating goes by the exact times the server keeps (the screen rounds to 0.1 s)
-      const mine = R.live.myF || (done ? Math.max(0.1, Math.round(R.el * 1000) / 1000) : 600), theirs = o && o.f ? o.f : 600;
-      const score = !done ? 0 : theirs >= 600 ? 1 : mine < theirs ? 1 : mine > theirs ? 0 : 0.5;
-      vsApplyRate(R, eloDelta(R.live.myR, R.live.oppR, score));
-    }
+    if (R.live.gone) R.rateLine = 'レートは変わりません（相手が抜けたため）';
+    else vsApplyRate(R, eloDelta(R.live.myR, R.live.oppR, R.vsOutcome === 'win' ? 1 : R.vsOutcome === 'draw' ? 0.5 : 0));
   }
   if (R.rateLine) $('#rExtraP').textContent += `\n${R.rateLine}`;
   const b = document.createElement('button'); b.type = 'button'; b.className = 'primary small'; b.textContent = 'もう一度対戦する'; b.addEventListener('click', () => { vsLeave(); openVs(); });
@@ -6083,6 +6226,12 @@ async function vsApplyRate(R, delta){
   if (x) { VS.rates[R.live.k] = { r:x.r, n:x.n }; store.set('vsRates', VS.rates); const d = x.r - x.before; R.rateLine = `レート ${x.before} → ${x.r}（${d >= 0 ? '+' : ''}${d}）`; }
   else R.rateLine = 'レートは変わりませんでした';
   if (VIEW === 'result' && LAST === R) renderLiveResult(R);
+}
+function vsResultWho(R){
+  const h = $('#rExtraH');
+  if (!h || h.querySelector('.ic')) return;
+  h.insertAdjacentHTML('afterbegin', iconHTML(R.live.oppIcon, 30, R.live.oppName) + ' ');
+  if (R.live.oppTitle && !$('#rExtra .vstitle')) $('#rExtraP').insertAdjacentHTML('beforebegin', `<p class="note vstitle">相手：${esc(R.live.oppName)}「${esc(R.live.oppTitle)}」</p>`);
 }
 function renderHpResult(R, o, nm){
   const mine = R.live.myF, theirs = o && o.f ? o.f : 0;
@@ -6150,6 +6299,78 @@ $('#vsCancel').addEventListener('click', () => { vsLeave(); openVs(); });
   PENDING_CH = ch;
   setTimeout(openVs, 300);
 })();
+
+
+/* ================= アイコン（印）: 1〜2字・色・形・字体。特別な字は称号で開く ================= */
+const IC_COLORS = { shu:['朱', '#C0412A'], ai:['藍', '#2F4E8C'], sumi:['墨', '#2A2620'], take:['若竹', '#3E7A3A'], sakura:['桜', '#C25A76'], kin:['金', '#8E6A1A'] };
+const IC_SHAPES = { sq:'四角', ci:'丸', ov:'小判' };
+const IC_FONTS = { br:'筆', mi:'明朝' };
+const IC_LOCK = { '初':'tester', '王':'boss', '深':'deep25', '奈':'depth5', '呪':'cursed', '写':'book1', '皆':'dojoall', '段':'dan1', '十':'dan10', '万':'k10000', '夜':'night', '刀':'both' };
+const IC_CHAR = /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}A-Za-z0-9ー々]$/u;
+// read an icon code "字|色|形|字体" (from this device or from anyone else's record): null if it is not a good one
+function icParse(code){
+  const [t, c, sh, f] = String(code || '').split('|');
+  const ch = Array.from(t || '');
+  if (!ch.length || ch.length > 2 || !ch.every(x => IC_CHAR.test(x)) || badNick(t)) return null;
+  return { t:ch.join(''), c:IC_COLORS[c] ? c : 'shu', sh:IC_SHAPES[sh] ? sh : 'sq', f:IC_FONTS[f] ? f : 'br' };
+}
+const icCode = o => `${o.t}|${o.c}|${o.sh}|${o.f}`;
+const myIcon = () => { const o = icParse(store.get('icon', '')); return o ? icCode(o) : ''; };
+const icLocked = ch => IC_LOCK[ch] && !(store.get('ach', {})[IC_LOCK[ch]]);
+// the seal as HTML; without an icon, the first letter of the name on grey
+function iconHTML(code, size, name){
+  const o = icParse(code), s = size ? `--s:${size}px;` : '';
+  if (!o) { const f = Array.from(cleanNick(name || '') || '？')[0]; return `<span class="ic none" style="${s}" aria-hidden="true">${esc(f)}</span>`; }
+  return `<span class="ic sh-${o.sh} f-${o.f}${Array.from(o.t).length > 1 ? ' two' : ''}" style="${s}--icc:${IC_COLORS[o.c][1]}" aria-hidden="true">${esc(o.t)}</span>`;
+}
+const IC_EDIT = { t:'', c:'shu', sh:'sq', f:'br' };
+function renderIconEd(){
+  const cur = icParse(store.get('icon', '')) || { t:Array.from(getNick() || 'ゆ')[0], c:'shu', sh:'sq', f:'br' };
+  Object.assign(IC_EDIT, cur);
+  $('#icText').value = IC_EDIT.t;
+  const opts = (g, map, label) => { $(`[data-icg="${g}"]`).innerHTML = Object.entries(map).map(([k, v]) => `<button type="button" data-icv="${k}" aria-pressed="${IC_EDIT[g] === k}">${g === 'c' ? `<span class="dot" style="--icc:${v[1]}"></span>${v[0]}` : esc(v)}</button>`).join(''); };
+  opts('c', IC_COLORS); opts('sh', IC_SHAPES); opts('f', IC_FONTS);
+  const got = store.get('ach', {});
+  $('#icLocks').innerHTML = Object.entries(IC_LOCK).map(([ch, id]) => {
+    const a = ACH.find(x => x.id === id), on = !!got[id];
+    return `<button type="button" class="${on ? 'on' : ''}" data-icch="${ch}" ${on ? '' : 'aria-disabled="true"'}>${on ? iconHTML(`${ch}|${IC_EDIT.c}|${IC_EDIT.sh}|${IC_EDIT.f}`, 26) : '<span class="ic none" style="--s:26px">？</span>'}<span>${on ? esc(`「${ch}」${a ? a.name : ''}`) : esc(`「${ch}」${a ? a.name + 'で開く' : ''}`)}</span></button>`;
+  }).join('');
+  icPreview();
+}
+function icPreview(){
+  const t = $('#icText').value.trim();
+  IC_EDIT.t = t;
+  // the preview shows the first two; saving says when there are more
+  const t2 = Array.from(t).slice(0, 2).join('');
+  $('#icPrev').innerHTML = iconHTML(t2 ? icCode(Object.assign({}, IC_EDIT, { t:t2 })) : '', 52, getNick());
+  document.querySelectorAll('[data-icg] [data-icv]').forEach(b => b.setAttribute('aria-pressed', String(IC_EDIT[b.parentNode.dataset.icg] === b.dataset.icv)));
+}
+function icSave(){
+  const m = $('#icMsg'), t = IC_EDIT.t, ch = Array.from(t);
+  const say = x => { m.textContent = x; m.hidden = !x; };
+  if (!ch.length) return say('1〜2字を入れてください。');
+  if (ch.length > 2) return say('印にできるのは2字までです。');
+  if (!ch.every(x => IC_CHAR.test(x))) return say('かな・漢字・英数字だけ使えます。');
+  if (badNick(t)) return say('その字は使えません。ほかの字にしてください。');
+  const lock = ch.find(icLocked);
+  if (lock) { const a = ACH.find(x => x.id === IC_LOCK[lock]); return say(`「${lock}」は、称号「${a ? a.name : ''}」を取ると使えます。`); }
+  say(''); store.set('icon', icCode(IC_EDIT)); renderHome(); toast('アイコンを決めました');
+}
+$('#icText').addEventListener('input', icPreview);
+$('#iconEd').addEventListener('click', e => {
+  const v = e.target.closest('[data-icv]');
+  if (v) { IC_EDIT[v.parentNode.dataset.icg] = v.dataset.icv; icPreview(); renderIconEdLocks(); return; }
+  const l = e.target.closest('[data-icch]');
+  if (l) {
+    if (l.getAttribute('aria-disabled') === 'true') { toast('その称号を取ると使えます'); return; }
+    const cur = Array.from($('#icText').value.trim());
+    $('#icText').value = (cur.length >= 2 ? cur.slice(0, 1) : cur).join('') + l.dataset.icch; icPreview();
+  }
+});
+function renderIconEdLocks(){ const keep = { ...IC_EDIT }; const v = $('#icText').value; renderIconEd(); Object.assign(IC_EDIT, keep); $('#icText').value = v; icPreview(); document.querySelectorAll('[data-icg] [data-icv]').forEach(b => b.setAttribute('aria-pressed', String(IC_EDIT[b.parentNode.dataset.icg] === b.dataset.icv))); }
+$('#icSave').addEventListener('click', icSave);
+$('#icClear').addEventListener('click', () => { store.set('icon', ''); renderIconEd(); renderHome(); toast('アイコンをやめました'); });
+$('#homeIc').addEventListener('click', () => { openSetup(true); setTimeout(() => $('#iconEd').scrollIntoView({ block:'start' }), 50); });
 
 /* 書き写し: where each work is kept, and five more lines of it */
 function bookSave(){
