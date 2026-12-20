@@ -979,6 +979,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .ghost.ahead b{color:var(--accent)}
 /* romaji spellings */
 .nickset{border-color:var(--line);margin-bottom:8px}
+.setjump{display:block;margin:4px auto 28px;font-size:14px}
 /*@majo*/
 /* the 魔女裁判 room */
 .yroom .tag{margin:9px 0 0;font:800 13px var(--font-mincho);letter-spacing:.3em;color:var(--mute)}
@@ -1162,7 +1163,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
       <button type="button" id="openRank"><b>ランキング</b><small>みんなの順位</small></button>
       <button type="button" id="openZukan"><b>図鑑</b><small>出会った敵</small></button>
       <button type="button" id="openMeta"><b>かけら</b><small>ちからを強める</small></button>
-      <button type="button" id="openSettings"><b>設定</b><small>名前・音など</small></button>
+      <button type="button" id="openSettings"><b>設定</b><small>名前・アイコン・音</small></button>
     </nav>
 
     <div class="adslot" id="ad-menu" hidden><p class="adlabel">広告</p></div>
@@ -1172,7 +1173,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 
 <section id="v-setup" class="view scroll" hidden>
   <div class="wrap">
-    <div class="viewhead"><button class="barbtn" id="setupBack" type="button">もどる</button><h2>打ち方と設定</h2></div>
+    <div class="viewhead"><button class="barbtn" id="setupBack" type="button">もどる</button><h2>打ち方</h2></div>
 
     <div class="group">
       <h2 class="label">キーボード</h2>
@@ -1199,8 +1200,45 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
       </div>
     </div>
 
+    <div class="group">
+      <h2 class="label">キーボードの形と助け</h2>
+      <div class="optbox setrows">
+        <div class="setrow"><label for="setGuide">次のキーを光らせる<small>キーボードの上で、次に押すキーを示します</small></label><input class="sw" type="checkbox" role="switch" id="setGuide"></div>
+        <div class="setrow"><label for="setToggle">トグル入力<small>テンキーで、同じキーを続けて押すと「あ→い→う」と進みます</small></label><input class="sw" type="checkbox" role="switch" id="setToggle"></div>
+        <div class="setrow early" hidden><span class="lt">キーの色<small><span class="tseal">試</span> テスター先行。製品版で全員に開きます</small></span>
+          <div class="seg three keycolor" role="group" aria-label="キーの色">
+            <button class="opt" data-set="keyColor" data-val="std"><b>標準</b></button>
+            <button class="opt" data-set="keyColor" data-val="ai"><b>藍</b></button>
+            <button class="opt" data-set="keyColor" data-val="take"><b>若竹</b></button>
+            <button class="opt" data-set="keyColor" data-val="sakura"><b>桜</b></button>
+          </div>
+        </div>
+        <div class="setrow"><span class="lt">キーのすき間<small>「なし」はスマホのキーボードのように線だけで区切ります。QWERTY は下の段も同じ並びに（空白・→・↵ は飾り）</small></span>
+          <div class="seg three two-only" role="group" aria-label="キーのすき間">
+            <button class="opt" data-set="kbStyle" data-val="gap"><b>あり</b></button>
+            <button class="opt" data-set="kbStyle" data-val="flat"><b>なし</b></button>
+          </div>
+        </div>
+        <div class="setrow"><span class="lt">キーの高さ<small>押しやすい大きさに</small></span>
+          <div class="seg three" role="group" aria-label="キーの高さ">
+            <button class="opt" data-set="height" data-val="s"><b>低め</b></button>
+            <button class="opt" data-set="height" data-val="m"><b>ふつう</b></button>
+            <button class="opt" data-set="height" data-val="l"><b>高め</b></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="linkbtn setjump" id="toSettings" type="button">名前・アイコン・音は「設定」へ</button>
+  </div>
+</section>
+
+<section id="v-settings" class="view scroll" hidden>
+  <div class="wrap">
+    <div class="viewhead"><button class="barbtn" id="settingsBack" type="button">もどる</button><h2>設定</h2></div>
+
     <div class="group" id="settings">
-      <h2 class="label">設定</h2>
+      <h2 class="label">名前とアイコン</h2>
       <form class="nickform nickset" id="nickForm3">
         <label for="nickInput3">名前（ランキングに出す名前・12文字まで）</label>
         <div class="nickrow"><input id="nickInput3" maxlength="12" autocomplete="nickname" enterkeyhint="done"><button class="primary small" type="submit">決める</button></div>
@@ -1221,9 +1259,10 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
       </div>
       <form hidden>
       </form>
-      <div class="optbox setrows" id="installBox" hidden>
-        <div class="setrow"><span class="lt">ホーム画面に追加<small id="installNote">アプリのように開けて、電波がなくても遊べます</small></span><button class="secondary small" id="installBtn" type="button" hidden>追加する</button></div>
-      </div>
+    </div>
+
+    <div class="group">
+      <h2 class="label">音と振動</h2>
       <div class="optbox setrows">
         <div class="setrow"><label for="setSound">効果音<small>キーを押したときとミスしたときの音</small></label><input class="sw" type="checkbox" role="switch" id="setSound"></div>
         <div class="setrow"><span class="lt">打鍵音<small>キーを押したときの音</small></span>
@@ -1236,34 +1275,22 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
             <button class="opt early" data-set="keySnd" data-val="mokkin" hidden><b>木琴</b></button>
           </div>
         </div>
-        <div class="setrow early" hidden><span class="lt">キーの色<small><span class="tseal">試</span> テスター先行。製品版で全員に開きます</small></span>
-          <div class="seg three keycolor" role="group" aria-label="キーの色">
-            <button class="opt" data-set="keyColor" data-val="std"><b>標準</b></button>
-            <button class="opt" data-set="keyColor" data-val="ai"><b>藍</b></button>
-            <button class="opt" data-set="keyColor" data-val="take"><b>若竹</b></button>
-            <button class="opt" data-set="keyColor" data-val="sakura"><b>桜</b></button>
-          </div>
-        </div>
-        <div class="setrow"><label for="setGhost">ゴースト<small>60秒と10問で、自分のベストの回の「影」と競います</small></label><input class="sw" type="checkbox" role="switch" id="setGhost"></div>
         <div class="setrow"><label for="setBgm">BGM<small>モンスター戦で、エリアごとに和風の曲を流します</small></label><input class="sw" type="checkbox" role="switch" id="setBgm"></div>
         <div class="setrow"><label for="setVibe">ミスで振動<small>Android のみ。iPhone は振動しません</small></label><input class="sw" type="checkbox" role="switch" id="setVibe"></div>
-        <div class="setrow"><label for="setGuide">次のキーを光らせる<small>キーボードの上で、次に押すキーを示します</small></label><input class="sw" type="checkbox" role="switch" id="setGuide"></div>
-        <div class="setrow"><label for="setToggle">トグル入力<small>テンキーで、同じキーを続けて押すと「あ→い→う」と進みます</small></label><input class="sw" type="checkbox" role="switch" id="setToggle"></div>
-        <div class="setrow"><span class="lt">キーのすき間<small>「なし」はスマホのキーボードのように線だけで区切ります。QWERTY は下の段も同じ並びに（空白・→・↵ は飾り）</small></span>
-          <div class="seg three two-only" role="group" aria-label="キーのすき間">
-            <button class="opt" data-set="kbStyle" data-val="gap"><b>あり</b></button>
-            <button class="opt" data-set="kbStyle" data-val="flat"><b>なし</b></button>
-          </div>
-        </div>
-        <div class="setrow"><span class="lt">キーの高さ<small>押しやすい大きさに</small></span>
-          <div class="seg three" role="group" aria-label="キーの高さ">
-            <button class="opt" data-set="height" data-val="s"><b>低め</b></button>
-            <button class="opt" data-set="height" data-val="m"><b>ふつう</b></button>
-            <button class="opt" data-set="height" data-val="l"><b>高め</b></button>
-          </div>
-        </div>
       </div>
     </div>
+
+    <div class="group">
+      <h2 class="label">そのほか</h2>
+      <div class="optbox setrows">
+        <div class="setrow"><label for="setGhost">ゴースト<small>60秒と10問で、自分のベストの回の「影」と競います</small></label><input class="sw" type="checkbox" role="switch" id="setGhost"></div>
+      </div>
+      <div class="optbox setrows" id="installBox" hidden>
+        <div class="setrow"><span class="lt">ホーム画面に追加<small id="installNote">アプリのように開けて、電波がなくても遊べます</small></span><button class="secondary small" id="installBtn" type="button" hidden>追加する</button></div>
+      </div>
+    </div>
+
+    <button class="linkbtn setjump" id="toSetup" type="button">キーボード・変換・キーの高さは「打ち方」へ</button>
   </div>
 </section>
 
@@ -2903,7 +2930,7 @@ const earlyOpen = () => LAUNCHED || TESTER;
 const EARLY_SND = ['taiko', 'mokkin'];
 function show(v){
   if (MAJO && v === 'home') { location.href = './'; return; }   // the room's own page has no menu: back to the main page
-  for (const id of ['home','setup','custom','play','result','records','rank','meta','zukan','dan','shuin','yuki','books','dojo','vs']) { const e = $('#v-' + id); if (e) e.hidden = id !== v; }
+  for (const id of ['home','setup','settings','custom','play','result','records','rank','meta','zukan','dan','shuin','yuki','books','dojo','vs']) { const e = $('#v-' + id); if (e) e.hidden = id !== v; }
   VIEW = v; document.documentElement.dataset.view = v;
   if (v === 'home') backDisarm(); else backArm();
   if (v === 'home') YROOM = false;
@@ -3120,14 +3147,19 @@ $('#startShib').addEventListener('click', e => {
   startGame({ course:'shibari', mode:'time', conv:!!rule.conv, punct:true });
 });
 $('#startDaily').addEventListener('click', e => { unlockAudio(); if (e.currentTarget.dataset.resume === '1') restoreGame('daily'); else startGame({ course:'daily', mode:'monster' }); });
-function openSetup(toSettings){
-  show('setup');
-  renderIconEd();
-  if (toSettings) requestAnimationFrame(() => $('#settings').scrollIntoView({ block:'start' }));
+// 打ち方 (keyboard, conversion, key size) and 設定 (name, icon, sound) are two pages; each links to the other,
+// and もどる goes back to the page it was opened from
+let SET_FROM = '';
+function openSetup(toSettings, from){
+  SET_FROM = from || '';
+  if (toSettings) { show('settings'); renderIconEd(); } else show('setup');
 }
 $('#openSetup').addEventListener('click', () => openSetup(false));
 $('#openSettings').addEventListener('click', () => openSetup(true));
-$('#setupBack').addEventListener('click', menuView);
+$('#toSettings').addEventListener('click', () => openSetup(true, 'setup'));
+$('#toSetup').addEventListener('click', () => openSetup(false, 'settings'));
+$('#setupBack').addEventListener('click', () => { if (SET_FROM === 'settings') openSetup(true); else menuView(); });
+$('#settingsBack').addEventListener('click', () => { if (SET_FROM === 'setup') openSetup(false); else menuView(); });
 $('#curTitle').addEventListener('click', () => openShuin());
 document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => {
   S[b.dataset.set] = b.dataset.val; saveS(); applyHeight(); renderHome();
