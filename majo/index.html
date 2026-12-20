@@ -102,6 +102,10 @@ h1{font-size:27px;line-height:1.2;margin:0;font-weight:700;letter-spacing:.03em}
 .label{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--mute);margin:0}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .seg.three{grid-template-columns:repeat(3,1fr)}
+.seg.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.seg.four .opt{align-items:center;padding:9px 4px}
+.seg.four .opt b{font-size:14px;white-space:nowrap}
+.rankpick{display:flex;flex-direction:column;gap:8px;padding:2px 0 4px}
 /* the kinds of board: one a row, the name and what it is side by side */
 .seg.rtabs{grid-template-columns:1fr}
 .seg.rtabs .opt{flex-direction:row;align-items:baseline;justify-content:flex-start;gap:10px;text-align:left;padding:9px 12px}
@@ -541,7 +545,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .opt[aria-pressed="true"]{border-color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1px var(--ink)}
 .opt[aria-pressed="true"] b{color:var(--ink)}
 .opt[aria-pressed="true"] b::after{content:"";display:inline-block;width:7px;height:7px;margin-left:7px;vertical-align:.18em;background:var(--shu);border-radius:1px}
-.seg.three .opt[aria-pressed="true"] b::after{display:none}
+.seg.three .opt[aria-pressed="true"] b::after,.seg.four .opt[aria-pressed="true"] b::after{display:none}
 .primary{position:relative;isolation:isolate;background:transparent;color:var(--shu-ink);border-radius:4px;font:400 21px var(--font-brush);letter-spacing:.16em}
 .primary::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--shu);border-radius:4px;filter:url(#rough)}
 .primary.small{font-size:17px;letter-spacing:.1em}
@@ -602,6 +606,9 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .ic.none{background:var(--line);color:var(--mute);box-shadow:none;font-family:var(--font-ui);font-weight:700}
 .homeic{appearance:none;border:0;background:none;padding:0;margin:4px 8px 0 auto;cursor:pointer;transform:rotate(-3deg)}
 .iconed{margin-top:18px}
+.icstate{font-size:13px;font-weight:700;margin:2px 0 6px;color:var(--ink)}
+.icstate.draft{color:var(--accent)}
+.icprev.draft{opacity:.45;outline:2px dashed var(--line);outline-offset:3px;border-radius:10px}
 .iconed .sublabel{font:800 13px var(--font-mincho);margin:12px 0 4px}
 .icrow{display:flex;align-items:center;gap:10px;margin:8px 0}
 .icrow input{flex:1;min-width:0;font:700 20px var(--font-ui);text-align:center;padding:6px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
@@ -1206,6 +1213,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
       <div class="iconed" id="iconEd">
         <h3 class="sublabel">アイコン（名前の横に出る印）</h3>
         <p class="note">好きな1〜2字で、自分の印を作れます。ランキング・レートの表・対戦で、名前の横に出ます。</p>
+        <p class="icstate" id="icState"></p>
         <div class="icrow"><span class="icprev" id="icPrev"></span><input id="icText" maxlength="4" placeholder="1〜2字" aria-label="印の字（1〜2字）" autocomplete="off"><button class="primary small" id="icSave" type="button">決める</button></div>
         <p class="msg" id="icMsg" hidden></p>
         <div class="icopts" data-icg="c" role="group" aria-label="色"></div>
@@ -1603,7 +1611,20 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
     <div class="seg rtabs" role="group" aria-label="ランキングの種類">
       <button class="opt" data-rtab="daily"><b>今日のダンジョン</b><span>毎日かわる迷宮。全員同じ条件</span></button>
       <button class="opt" data-rtab="shibari"><b>今週の縛り</b><span id="shibTab">週ごとにかわる決まり</span></button>
-      <button class="opt" data-rtab="combo"><b>いまの組み合わせ</b><span>打ち方のコースと、最後に遊んだルール</span></button>
+      <button class="opt" data-rtab="combo"><b>いまの組み合わせ</b><span>ルールとコースを選んで見る</span></button>
+    </div>
+    <div class="rankpick" id="rankPick" hidden>
+      <div class="seg three" role="group" aria-label="ルール">
+        <button class="opt" data-rmode="time" type="button"><b>60秒</b></button>
+        <button class="opt" data-rmode="count" type="button"><b>10問</b></button>
+        <button class="opt" data-rmode="monster" type="button"><b>モンスター戦</b></button>
+      </div>
+      <div class="seg four" id="rankCourses" role="group" aria-label="コース">
+        <button class="opt" data-rcourse="words" type="button"><b>単語</b></button>
+        <button class="opt" data-rcourse="proverbs" type="button"><b>ことわざ</b></button>
+        <button class="opt" data-rcourse="sentences" type="button"><b>文章</b></button>
+        <button class="opt" data-rcourse="random" type="button"><b>ランダム</b></button>
+      </div>
     </div>
     <div class="seg three" role="group" aria-label="打ち方">
       <button class="opt" data-rkb="qwerty"><b>QWERTY</b></button>
@@ -3026,7 +3047,9 @@ function renderWelcome(){
     $('#wlP').textContent = 'まずは「10問」で、いまの速さを測ってみましょう。上に出ることばの読みを、下のキーで打ちます。'
       + (S.kb === 'flick' ? 'テンキーは、キーにふれて赤い札の向きへはらうと、その字が出ます。' : '読みをローマ字で打ちます。次に押すキーが光ります。')
       + '打ち方（テンキー・QWERTY）は、上の「変える」で選べます。';
-    btn('10問を打ってみる', 'primary', () => { unlockAudio(); PICK_MODE = 'count'; pickCourse('words'); });
+    // a 10問 paused on the way is picked up again, not thrown away by starting over
+    if (svOk(store.get('suspend:count', null))) btn('10問の続きを打つ', 'primary', () => { unlockAudio(); restoreGame('count'); });
+    else btn('10問を打ってみる', 'primary', () => { unlockAudio(); PICK_MODE = 'count'; pickCourse('words'); });
   } else {
     $('#wlH').textContent = n === 1 ? '1回目、おつかれさまでした' : 'ほかの遊び方も';
     $('#wlP').textContent = 'ほかにも遊び方があります。60秒でどれだけ打てるか、地下へ進むモンスター戦、友だちや、だれかとの対戦。記録は下の「記録」にたまります。';
@@ -3060,7 +3083,14 @@ document.addEventListener('keydown', e => {
   const n = parseInt(e.key, 10), opts = [...document.querySelectorAll('#courses [data-course]')];
   if (n >= 1 && n <= opts.length) { e.preventDefault(); opts[n - 1].click(); }
 });
-document.querySelectorAll('[data-new]').forEach(b => b.addEventListener('click', () => { dropSuspend(b.dataset.new); renderHome(); toast('中断した回を消しました'); }));
+// a paused game is let go only after asking: one tap on the small link must not lose a deep dungeon run
+function dropAsk(slot){
+  const sv = store.get('suspend:' + slot, null);
+  if (!svOk(sv)) return true;
+  let t = ''; try { const x = suspendText(sv); t = `${x.head}\n${x.where}`; } catch(e) {}
+  return confirm(`中断した回を消して、はじめからにしますか？\n${t}\n消した回は、もどせません。`);
+}
+document.querySelectorAll('[data-new]').forEach(b => b.addEventListener('click', () => { if (!dropAsk(b.dataset.new)) return; dropSuspend(b.dataset.new); renderHome(); toast('中断した回を消しました'); }));
 $('#startShib').addEventListener('click', e => {
   unlockAudio();
   if (e.currentTarget.dataset.resume === '1') { restoreGame('shibari'); return; }
@@ -3078,9 +3108,19 @@ function openSetup(toSettings, from){
 $('#openSetup').addEventListener('click', () => openSetup(false));
 $('#openSettings').addEventListener('click', () => openSetup(true));
 $('#toSettings').addEventListener('click', () => openSetup(true, 'setup'));
-$('#toSetup').addEventListener('click', () => openSetup(false, 'settings'));
+$('#toSetup').addEventListener('click', () => { if (settingsLeaveOk()) openSetup(false, 'settings'); });
 $('#setupBack').addEventListener('click', () => { if (SET_FROM === 'settings') openSetup(true); else menuView(); });
-$('#settingsBack').addEventListener('click', () => { if (SET_FROM === 'setup') openSetup(false); else menuView(); });
+// leaving 設定 with a name or icon letters typed but not decided: they are saved now (as the switches are),
+// and if they can't be (a name that is not allowed), the page stays and says why
+function settingsLeaveOk(){
+  const nv = cleanNick($('#nickInput3').value);
+  if (nv && nv !== getNick() && !saveNick($('#nickInput3'), $('#nickMsg3'))) { $('#nickInput3').scrollIntoView({ block:'center' }); return false; }
+  if (nv && nv !== getNick()) toast('名前を決めました');
+  const sv = icSaved(), t = $('#icText').value.trim();
+  if (t && (sv ? sv.t !== t : IC_DIRTY) && !icSave()) { $('#iconEd').scrollIntoView({ block:'start' }); return false; }
+  return true;
+}
+$('#settingsBack').addEventListener('click', () => { if (!settingsLeaveOk()) return; if (SET_FROM === 'setup') openSetup(false); else menuView(); });
 $('#curTitle').addEventListener('click', () => openShuin());
 document.querySelectorAll('[data-set]').forEach(b => b.addEventListener('click', () => {
   S[b.dataset.set] = b.dataset.val; saveS(); applyHeight(); renderHome();
@@ -5888,11 +5928,16 @@ $('#nickForm3').addEventListener('submit', e => {
 });
 $('#nickEdit').addEventListener('click', () => { $('#nickInput2').value = getNick(); $('#nickForm2').hidden = false; $('#nickInput2').focus(); });
 let RTAB = 'daily', RKB = 'qwerty', RPER = 'week';
+// いまの組み合わせ: the rule and course picked on the ranking screen (null: the last ones played)
+let RMODE = null, RCOURSE = null;
+const RANKED_COURSES = ['words', 'proverbs', 'sentences', 'random'];
+const rankMode = () => RMODE || (['time', 'count', 'monster'].includes(S.mode) ? S.mode : 'time');
+const rankCourse = () => RCOURSE || (RANKED_COURSES.includes(S.course) ? S.course : 'words');
 function rankBoardNow(){
   if (RTAB === 'shibari') { const r = weekRule(); return { course:'shibari', ck:courseKey('shibari'), mode:'time', week:false, conv:!!r.conv, punct:true, key:boardKeyOf(RKB, courseKey('shibari'), 'time', !!r.conv, true) }; }
-  const daily = RTAB === 'daily' || S.course === 'daily';
-  const course = daily ? 'daily' : YROOM ? 'manosaba' : S.course;
-  const mode = daily ? 'monster' : S.mode;
+  const daily = RTAB === 'daily';
+  const course = daily ? 'daily' : YROOM ? 'manosaba' : rankCourse();
+  const mode = daily ? 'monster' : rankMode();
   const week = !daily && RPER === 'week';
   const ck = courseKey(course) + (mode === 'monster' && !daily ? depthKey(Math.min(S.depth || 0, depthOpen())) : '');
   return { course, ck, mode, week, depth:mode === 'monster' && !daily ? Math.min(S.depth || 0, depthOpen()) : 0, key:boardKeyOf(RKB, ck + (week ? '-' + weekKey() : ''), mode, S.conv, S.punct) };
@@ -5908,7 +5953,11 @@ async function renderRankView(){
   const bConv = bd.conv != null ? bd.conv : S.conv, bPunct = bd.punct != null ? bd.punct : S.punct;
   const cb = document.querySelector('[data-rtab="combo"]');
   cb.querySelector('b').textContent = YROOM ? courseById('manosaba').name : 'いまの組み合わせ';
-  cb.querySelector('span').textContent = YROOM ? 'このコースと、最後に遊んだルール' : '打ち方のコースと、最後に遊んだルール';
+  cb.querySelector('span').textContent = YROOM ? 'このコースで、ルールを選んで見る' : 'ルールとコースを選んで見る';
+  $('#rankPick').hidden = RTAB !== 'combo';
+  $('#rankCourses').hidden = !!YROOM;
+  document.querySelectorAll('[data-rmode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.rmode === bd.mode)));
+  document.querySelectorAll('[data-rcourse]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.rcourse === bd.course)));
   $('#rankFan').hidden = bd.course !== 'manosaba';
   $('#rankWhat').textContent = metaText({ kb:RKB === 'pc' ? S.kb : RKB, src:RKB, course:bd.course, mode:bd.mode, conv:bConv, punct:bPunct, depth:bd.depth }) + (bd.course === 'daily' ? `（${md(todayKey())}）` : bd.course === 'shibari' ? `（${weekLabel()}）` : bd.week ? `・今週（${weekLabel()}）` : '');
   // this device's own records for the same board
@@ -5930,7 +5979,14 @@ async function renderRankView(){
   st.textContent = res.total ? `${res.total}人が記録しています。` + (RANK.be.canWrite === false ? 'このページの共有のしかたでは、あなたの記録は送られません。' : '') : 'まだだれも記録していません。遊ぶと、ここに載ります。';
   fillRankList(ol, res.rows, bd.mode, 50, res.meRow, bd.key);
 }
-function openRank(tab, kb){ if (tab) RTAB = tab; if (kb) RKB = kb; show('rank'); renderRankView(); }
+function openRank(tab, kb, mode, course){
+  if (tab) RTAB = tab; if (kb) RKB = kb;
+  RMODE = ['time', 'count', 'monster'].includes(mode) ? mode : null;
+  RCOURSE = RANKED_COURSES.includes(course) ? course : null;
+  show('rank'); renderRankView();
+}
+document.querySelectorAll('[data-rmode]').forEach(b => b.addEventListener('click', () => { RMODE = b.dataset.rmode; renderRankView(); }));
+document.querySelectorAll('[data-rcourse]').forEach(b => b.addEventListener('click', () => { RCOURSE = b.dataset.rcourse; renderRankView(); }));
 document.querySelectorAll('[data-rtab]').forEach(b => b.addEventListener('click', () => { RTAB = b.dataset.rtab; renderRankView(); }));
 document.querySelectorAll('[data-rkb]').forEach(b => b.addEventListener('click', () => { RKB = b.dataset.rkb; renderRankView(); }));
 document.querySelectorAll('[data-rper]').forEach(b => b.addEventListener('click', () => { RPER = b.dataset.rper; renderRankView(); }));
@@ -5938,7 +5994,7 @@ $('#openRank').addEventListener('click', () => openRank('daily', store.get('last
 $('#openRecords').addEventListener('click', () => { show('records'); renderRecords(); });
 $('#recBack').addEventListener('click', menuView);
 $('#rankBack').addEventListener('click', menuView);
-$('#rOpenRank').addEventListener('click', () => openRank(LAST && LAST.course === 'daily' ? 'daily' : 'combo', LAST ? LAST.src : S.kb));
+$('#rOpenRank').addEventListener('click', () => openRank(LAST && LAST.course === 'daily' ? 'daily' : LAST && LAST.course === 'shibari' ? 'shibari' : 'combo', LAST ? LAST.src : S.kb, LAST && LAST.mode, LAST && LAST.course));
 /* the workshop: spend かけら on upgrades that last for every later run */
 function renderMeta(){
   const M = metaGet();
@@ -6659,7 +6715,10 @@ function iconHTML(code, size, name){
   return `<span class="ic sh-${o.sh} f-${o.f}${Array.from(o.t).length > 1 ? ' two' : ''}" style="${s}--icc:${IC_COLORS[o.c][1]}" aria-hidden="true">${esc(o.t)}</span>`;
 }
 const IC_EDIT = { t:'', c:'shu', sh:'sq', f:'br' };
+let IC_DIRTY = false;      // the person changed the draft (with no icon saved yet)
+const icSaved = () => icParse(store.get('icon', ''));
 function renderIconEd(){
+  IC_DIRTY = false;
   const cur = icParse(store.get('icon', '')) || { t:Array.from(getNick() || 'ゆ')[0], c:'shu', sh:'sq', f:'br' };
   Object.assign(IC_EDIT, cur);
   $('#icText').value = IC_EDIT.t;
@@ -6679,6 +6738,13 @@ function icPreview(){
   const t2 = Array.from(t).slice(0, 2).join('');
   $('#icPrev').innerHTML = iconHTML(t2 ? icCode(Object.assign({}, IC_EDIT, { t:t2 })) : '', 52, getNick());
   document.querySelectorAll('[data-icg] [data-icv]').forEach(b => b.setAttribute('aria-pressed', String(IC_EDIT[b.parentNode.dataset.icg] === b.dataset.icv)));
+  // say plainly whether this is the icon in use, or only a draft
+  const sv = icSaved(), draft = !sv || sv.t !== t;
+  $('#icPrev').classList.toggle('draft', draft);
+  const st = $('#icState'); st.classList.toggle('draft', draft);
+  st.textContent = !sv ? 'まだ決めていません（いまは名前の横に印は出ません）。字を入れて「決める」を押すと、この印になります。'
+    : sv.t !== t ? '字を変えました。「決める」を押すと、この字になります。'
+    : '決まっています。色・形・字体は、押すとすぐ変わります。';
 }
 function icSave(){
   const m = $('#icMsg'), t = IC_EDIT.t, ch = Array.from(t);
@@ -6689,20 +6755,28 @@ function icSave(){
   if (badNick(t)) return say('その字は使えません。ほかの字にしてください。');
   const lock = ch.find(icLocked);
   if (lock) { const a = ACH.find(x => x.id === IC_LOCK[lock]); return say(`「${lock}」は、称号「${a ? a.name : ''}」を取ると使えます。`); }
-  say(''); store.set('icon', icCode(IC_EDIT)); renderHome(); toast('アイコンを決めました');
+  say(''); store.set('icon', icCode(IC_EDIT)); IC_DIRTY = false; renderHome(); icPreview(); toast('アイコンを決めました');
+  return true;
 }
-$('#icText').addEventListener('input', icPreview);
+$('#icText').addEventListener('input', () => { IC_DIRTY = true; icPreview(); });
 $('#iconEd').addEventListener('click', e => {
   const v = e.target.closest('[data-icv]');
-  if (v) { IC_EDIT[v.parentNode.dataset.icg] = v.dataset.icv; icPreview(); renderIconEdLocks(); return; }
+  if (v) {
+    IC_EDIT[v.parentNode.dataset.icg] = v.dataset.icv;
+    // with an icon already decided, the color / shape / letter style is saved at once (like the other settings)
+    const sv = icSaved();
+    if (sv) { store.set('icon', icCode(Object.assign({}, sv, { c:IC_EDIT.c, sh:IC_EDIT.sh, f:IC_EDIT.f }))); renderHome(); }
+    else IC_DIRTY = true;
+    icPreview(); renderIconEdLocks(); return;
+  }
   const l = e.target.closest('[data-icch]');
   if (l) {
     if (l.getAttribute('aria-disabled') === 'true') { toast('その称号を取ると使えます'); return; }
     const cur = Array.from($('#icText').value.trim());
-    $('#icText').value = (cur.length >= 2 ? cur.slice(0, 1) : cur).join('') + l.dataset.icch; icPreview();
+    $('#icText').value = (cur.length >= 2 ? cur.slice(0, 1) : cur).join('') + l.dataset.icch; IC_DIRTY = true; icPreview();
   }
 });
-function renderIconEdLocks(){ const keep = { ...IC_EDIT }; const v = $('#icText').value; renderIconEd(); Object.assign(IC_EDIT, keep); $('#icText').value = v; icPreview(); document.querySelectorAll('[data-icg] [data-icv]').forEach(b => b.setAttribute('aria-pressed', String(IC_EDIT[b.parentNode.dataset.icg] === b.dataset.icv))); }
+function renderIconEdLocks(){ const keep = { ...IC_EDIT }, dirty = IC_DIRTY; const v = $('#icText').value; renderIconEd(); IC_DIRTY = dirty; Object.assign(IC_EDIT, keep); $('#icText').value = v; icPreview(); document.querySelectorAll('[data-icg] [data-icv]').forEach(b => b.setAttribute('aria-pressed', String(IC_EDIT[b.parentNode.dataset.icg] === b.dataset.icv))); }
 $('#icSave').addEventListener('click', icSave);
 $('#icClear').addEventListener('click', () => { store.set('icon', ''); renderIconEd(); renderHome(); toast('アイコンをやめました'); });
 $('#homeIc').addEventListener('click', () => { openSetup(true); setTimeout(() => $('#iconEd').scrollIntoView({ block:'start' }), 50); });
@@ -6922,7 +6996,7 @@ document.querySelectorAll('[data-ydoor]').forEach(b => b.addEventListener('click
   S.mode = m; saveS();
   startGame({ course:'manosaba', mode:m });
 }));
-document.querySelectorAll('[data-ynew]').forEach(b => b.addEventListener('click', () => { dropSuspend('yuki-' + b.dataset.ynew); renderYuki(); toast('中断した回を消しました'); }));
+document.querySelectorAll('[data-ynew]').forEach(b => b.addEventListener('click', () => { if (!dropAsk('yuki-' + b.dataset.ynew)) return; dropSuspend('yuki-' + b.dataset.ynew); renderYuki(); toast('中断した回を消しました'); }));
 $('#yHowBtn').addEventListener('click', () => openSetup(false));
 $('#yRank').addEventListener('click', () => openRank('combo'));
 $('#yZukan').addEventListener('click', () => { show('zukan'); renderZukan(); });
