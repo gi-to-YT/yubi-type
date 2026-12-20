@@ -1648,8 +1648,22 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 'use strict';
 
 /* ================= storage ================= */
+const isRec = x => !!x && typeof x === 'object' && !Array.isArray(x);
+const STORE_ITEM = { history:isRec, days:x => typeof x === 'string', outbox:x => isRec(x) && isRec(x.R) && typeof x.key === 'string',
+  myBoards:x => typeof x === 'string', hiddenNames:x => typeof x === 'string' };
 const store = {
-  get(k, d){ try{ const v = localStorage.getItem('yubi:' + k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } },
+  // a value of another kind than the default (broken or old data: null, a string for a list, a number for a record…)
+  // reads as the default, so nothing below has to check it again; a default of null takes a record (object)
+  get(k, d){
+    try {
+      const s = localStorage.getItem('yubi:' + k); if (s == null) return d;
+      const v = JSON.parse(s), kind = x => x === null ? 'null' : Array.isArray(x) ? 'array' : typeof x;
+      if (d === null) return kind(v) === 'object' ? v : d;
+      if (kind(v) !== kind(d)) return d;
+      // a list keeps only the entries of the right kind
+      const ok = STORE_ITEM[k]; return ok && Array.isArray(v) ? v.filter(x => { try { return ok(x); } catch(e) { return false; } }) : v;
+    } catch(e) { return d; }
+  },
   set(k, v){ try{ localStorage.setItem('yubi:' + k, JSON.stringify(v)); }catch(e){} }
 };
 
@@ -2611,7 +2625,11 @@ function createFlick(reading, opt){
 }
 
 /* ================= settings ================= */
-const S = Object.assign({ kb:'qwerty', course:'words', mode:'time', sound:true, bgm:true, ghost:true, keySnd:'std', vibe:true, toggle:true, guide:true, height:'m', kbStyle:'gap', conv:false, punct:true }, store.get('settings', {}));
+const S_DEF = { kb:'qwerty', course:'words', mode:'time', sound:true, bgm:true, ghost:true, keySnd:'std', vibe:true, toggle:true, guide:true, height:'m', kbStyle:'gap', conv:false, punct:true };
+// a stored setting of the wrong kind (broken data) is left out, so the default holds for it
+const S = Object.assign({}, S_DEF, Object.fromEntries(Object.entries(store.get('settings', {})).filter(([k, v]) => v !== null && (!(k in S_DEF) || typeof v === typeof S_DEF[k]))));
+if (!['qwerty', 'flick'].includes(S.kb)) S.kb = 'qwerty';
+if (!S.roma || typeof S.roma !== 'object' || Array.isArray(S.roma)) S.roma = {};
 // the spelling the romaji guide shows; any spelling is accepted while typing
 const ROMA_DEF = { shi:'shi', chi:'chi', tsu:'tsu', fu:'fu', ji:'ji', sha:'sha', cha:'cha', ja:'ja', n:'auto', xtu:'double', small:'x' };
 S.roma = Object.assign({}, ROMA_DEF, S.roma);
@@ -2919,7 +2937,7 @@ function renderHome(){
     const best = store.get(bestKey(S.kb, courseKey(cid) + (m === 'monster' ? depthKey(Math.min(S.depth || 0, depthOpen())) : ''), m, S.conv, S.punct), null);
     door.querySelector('.bs').innerHTML = !best ? `${cn}・まだ記録なし`
       : m === 'monster' ? `${cn}・いちばん深く<b>地下${best.floor || 0}階</b>` : `${cn}・いちばん速く<b>${best.cpm}字/分</b>`;
-    const sv = store.get('suspend:' + m, null), ok = !!(sv && sv.v === 1 && sv.g);
+    const sv = store.get('suspend:' + m, null), ok = svOk(sv);
     const rs = door.querySelector('.rs');
     rs.hidden = !ok; door.dataset.resume = ok ? '1' : '';
     if (ok) { const t = suspendText(sv); rs.textContent = `続きから　${t.where}`; door.setAttribute('aria-label', `${MODE_NAME[m]}　続きから　${t.where}`); }
@@ -2929,7 +2947,7 @@ function renderHome(){
   // 今日のダンジョン: today's best, or the run left halfway
   const dsv = store.get('suspend:daily', null);
   if (dsv && dsv.g && dsv.g.courseKey !== courseKey('daily')) dropSuspend('daily');
-  const dOk = !!(dsv && dsv.v === 1 && dsv.g && dsv.g.courseKey === courseKey('daily'));
+  const dOk = svOk(dsv) && dsv.g.courseKey === courseKey('daily');
   const dBest = store.get(bestKey(S.kb, courseKey('daily'), 'monster', S.conv, S.punct), null);
   $('#startDaily').dataset.resume = dOk ? '1' : '';
   $('#todayTxt').textContent = dOk ? `続きから　${suspendText(dsv).where}` : `${md(todayKey())}の迷宮・強化なし`;
@@ -2937,7 +2955,7 @@ function renderHome(){
   // 今週の縛り
   const rule = weekRule(), ssv = store.get('suspend:shibari', null);
   if (ssv && ssv.g && ssv.g.courseKey !== courseKey('shibari')) dropSuspend('shibari');
-  const sOk = !!(ssv && ssv.v === 1 && ssv.g && ssv.g.courseKey === courseKey('shibari'));
+  const sOk = svOk(ssv) && ssv.g.courseKey === courseKey('shibari');
   const sBest = store.get(bestKey(S.kb, courseKey('shibari'), 'time', !!rule.conv, true), null);
   $('#startShib').dataset.resume = sOk ? '1' : '';
   $('#shibName').textContent = `今週の縛り「${rule.name}」`;
@@ -3523,7 +3541,9 @@ function saveSuspend(){
   g.qi = Math.max(0, G.qi - 1);   // the problem on screen starts again from its beginning
   store.set('suspend:' + slotOf(G), JSON.parse(JSON.stringify({ v:1, at:Date.now(), g })));
 }
-const suspended = () => ['monster', 'time', 'count', 'daily'].map(m => [m, store.get('suspend:' + m, null)]).filter(([m, sv]) => sv && sv.v === 1 && sv.g);
+// a saved game that cannot even be described (broken data) is not offered
+const svOk = sv => { if (!sv || sv.v !== 1 || !isRec(sv.g)) return false; try { const t = suspendText(sv); return !/undefined|NaN/.test(t.head + t.where); } catch(e) { return false; } };
+const suspended = () => ['monster', 'time', 'count', 'daily'].map(m => [m, store.get('suspend:' + m, null)]).filter(([m, sv]) => svOk(sv));
 function suspendText(sv){
   const g = sv.g;
   const where = g.mode === 'monster' ? `地下${g.floor}階・体力 ${g.you}/${g.maxHp}` + (Object.keys(g.pw || {}).length ? `・${mtxt('ちから')}${Object.values(g.pw).reduce((a, b) => a + b, 0)}つ` : '')
@@ -3532,8 +3552,17 @@ function suspendText(sv){
   return { head:g.course === 'daily' ? '今日のダンジョン' : g.course === 'shibari' ? '今週の縛り' : `${mtxt(MODE_NAME[g.mode])}（${KB_NAME[g.kb]}・${courseById(g.course).name}）`, where };
 }
 function restoreGame(slot){
+  try { restoreGame0(slot); }
+  catch(e) {
+    // the saved game was broken: it is let go, and the menu comes back
+    dropSuspend(slot); G = null;
+    try { goHome(); } catch(e2) { show('home'); }
+    toast('中断した回が読めなかったので、消しました');
+  }
+}
+function restoreGame0(slot){
   const sv = store.get('suspend:' + slot, null);
-  if (!sv || sv.v !== 1 || !sv.g || ((slot === 'daily' || slot === 'shibari') && sv.g.courseKey !== courseKey(slot))) { dropSuspend(slot); renderHome(); return; }
+  if (!svOk(sv) || ((slot === 'daily' || slot === 'shibari') && sv.g.courseKey !== courseKey(slot))) { dropSuspend(slot); renderHome(); return; }
   G = freshG(sv.g);
   G.resumed = true;
   setupTiers();
@@ -4293,7 +4322,7 @@ setTimeout(() => {
 }, 1200);
 function curTitle(){
   const got = store.get('ach', {});
-  const id = S.title && got[S.title] ? S.title : store.get('achLast', null);
+  const id = S.title && got[S.title] ? S.title : store.get('achLast', '');
   return id && got[id] ? ACH.find(a => a.id === id) : null;
 }
 function recordDan(R){
@@ -5536,8 +5565,12 @@ const scoreOf = R => R.mode === 'monster' ? [R.floor, R.cpm] : [R.cpm, R.acc];
 const beats = (a, b) => !b || a[0] > b[0] || (a[0] === b[0] && a[1] > b[1]);
 /* a few words a name may not contain (the ranking is public) */
 const NG_WORDS = ['しね', 'ころす', 'ころしてやる', 'ちんこ', 'ちんちん', 'まんこ', 'せっくす', 'れいぷ', 'おっぱい', 'うんこ', '死ね', '殺す', '氏ね', 'sex', 'fuck', 'shit', 'bitch', 'porn', 'nigg'];
-const badNick = s => { const t = String(s || '').toLowerCase().replace(/[\s　・._\-ー]/g, '').replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)); return NG_WORDS.some(w => t.includes(w)); };
-const cleanNick = s => String(s || '').replace(/[\u0000-\u001f\u007f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12);
+// characters that show nothing (zero-width spaces, joiners, soft hyphens, fillers, variation selectors): taken out of names
+const INVISIBLE = /[\p{Cc}\p{Cf}\p{Co}\p{Cn}\u034f\u115f\u1160\u17b4\u17b5\u2800\u3164\uffa0\ufe00-\ufe0f\u{e0100}-\u{e01ef}]/gu;
+// half-width kana, full-width letters and the like become their plain form (NFKC), so ｼﾈ is the same as シネ
+const nfkc = s => { try { return s.normalize('NFKC'); } catch(e) { return s; } };
+const badNick = s => { const t = nfkc(String(s || '')).replace(INVISIBLE, '').toLowerCase().replace(/[\s　・._\-ー〜~*＊]/g, '').replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)); return NG_WORDS.some(w => t.includes(w)); };
+const cleanNick = s => nfkc(String(s || '')).replace(INVISIBLE, '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12);
 const getNick = () => cleanNick(store.get('nick', ''));
 const rankRow = (id, d) => ({ id, name:badNick(d.name) ? '（表示しない名前）' : cleanNick(d.name) || 'だれか', s:+d.s, s2:+d.s2 || 0, t:String(d.t || ''), tb:d.tb === true, ic:typeof d.ic === 'string' ? d.ic.slice(0, 24) : '' });
 
@@ -6939,7 +6972,7 @@ function renderYuki(){
     const best = store.get(bestKey(S.kb, courseKey('manosaba') + (m === 'monster' ? depthKey(Math.min(S.depth || 0, depthOpen())) : ''), m, S.conv, S.punct), null);
     door.querySelector('.bs').innerHTML = !best ? 'まだ記録なし'
       : m === 'monster' ? `いちばん深く<b>地下${best.floor || 0}階</b>` : `いちばん速く<b>${best.cpm}字/分</b>`;
-    const sv = store.get('suspend:yuki-' + m, null), ok = !!(sv && sv.v === 1 && sv.g);
+    const sv = store.get('suspend:yuki-' + m, null), ok = svOk(sv);
     const rs = door.querySelector('.rs');
     rs.hidden = !ok; door.dataset.resume = ok ? '1' : '';
     if (ok) { const t = suspendText(sv); rs.textContent = `続きから　${t.where}`; door.setAttribute('aria-label', `${mtxt(MODE_NAME[m])}　続きから　${t.where}`); }
