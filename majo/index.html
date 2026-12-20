@@ -6342,8 +6342,13 @@ async function vsApplyRate(R, delta){
   const bt = RANK.be && RANK.be.battle; if (!bt || !bt.applyRate) return;
   R.rateLine = 'レートを計算しています…';
   // the loser's progress (f) must be on the server before its rating goes down
-  await new Promise(r => setTimeout(r, 900));
-  const x = await bt.applyRate(R.live.k, R.live.code, delta, getNick()).catch(() => null);
+  // and a win counts only once the other side's 600 is there, which can come a little later: try again a few times
+  let x = null;
+  for (const wait of [900, 1500, 3000, 6000]) {
+    await new Promise(r => setTimeout(r, wait));
+    x = await bt.applyRate(R.live.k, R.live.code, delta, getNick()).catch(() => null);
+    if (x) break;
+  }
   vsLiveDone(R.live.code);
   if (x) { VS.rates[R.live.k] = { r:x.r, n:x.n }; store.set('vsRates', VS.rates); const d = x.r - x.before; R.rateLine = `レート ${x.before} → ${x.r}（${d >= 0 ? '+' : ''}${d}）`; }
   else R.rateLine = 'レートは変わりませんでした';
