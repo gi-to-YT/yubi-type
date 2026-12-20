@@ -63,7 +63,8 @@ service cloud.firestore {
       // 進み具合。自分の分だけ書ける
       match /pl/{uid} {
         allow read: if request.auth != null;
-        allow write: if request.auth != null && request.auth.uid == uid
+        // 書けるのはその部屋の二人だけ。終わりの時間 f は、同じ対戦（sid）の中では一度決めたら変えられない
+        allow write: if request.auth != null && request.auth.uid == uid && plOk(code, uid)
           && request.resource.data.keys().hasOnly(['sid', 'n', 'd', 'f', 'at', 'o', 'x', 'h', 'rt', 'cp'])
           // o：（使っていない・0）、x：体力戦で与えたダメージ（合計）、h：自分の体力
           // rt：5点先取で、ことばごとに打ち切るまでの秒（相手が先なら0）、cp：いまのことばを何字まで打ったか
@@ -85,6 +86,19 @@ service cloud.firestore {
     match /rate/{k}/users/{uid} {
       allow read: if true;
       allow create, update: if request.auth != null && request.auth.uid == uid && k in ['flick', 'qwerty', 'flick-hp', 'qwerty-hp'] && rateOk(k, uid);
+      // レートに入れた部屋の印。作るだけで、書き換え・消すことはできない（同じ部屋で二度上げられないように）
+      match /used/{room} {
+        allow create: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time
+          && getAfter(/databases/$(database)/documents/rate/$(k)/users/$(uid)).data.last == room;
+      }
+    }
+    function plOk(code, uid) {
+      let room = get(/databases/$(database)/documents/rooms/$(code)).data;
+      return (room.h == uid || room.g == uid)
+        && request.resource.data.sid == room.sid
+        && (resource == null || resource.data.sid != request.resource.data.sid || resource.data.f == 0
+            || request.resource.data.f == resource.data.f);
     }
     function rateOk(k, uid) {
       let d = request.resource.data;
@@ -93,12 +107,16 @@ service cloud.firestore {
       let opp = room.h == uid ? room.g : room.h;
       let me = get(/databases/$(database)/documents/rooms/$(d.last)/pl/$(uid)).data.f;
       let them = get(/databases/$(database)/documents/rooms/$(d.last)/pl/$(opp)).data.f;
-      let won = me > 0 && me < 600 && them > 0 && (them == 600 || me < them);
+      // 5点先取では、負けた人は必ず 600 を書く。勝ちになるのは、相手が 600 のときだけ（体力戦は時間でくらべる）
+      let won = me > 0 && me < 600 && them > 0 && (them == 600 || (room.get('m', 'race') == 'hp' && me < them));
       return d.keys().hasOnly(['name', 'r', 'n', 'last', 'at', 'ic'])
         && (!('ic' in d) || (d.ic is string && d.ic.size() <= 24))
         && d.name is string && d.name.size() >= 1 && d.name.size() <= 12
         && d.r is number && d.n == before.n + 1 && d.at == request.time
         && d.last is string && d.last.matches('^r[0-9a-z]{10}$') && d.last != before.last
+        // その部屋をレートに入れるのは一度だけ（印がまだ無く、同じ書き込みで印を作る）
+        && !exists(/databases/$(database)/documents/rate/$(k)/users/$(uid)/used/$(d.last))
+        && existsAfter(/databases/$(database)/documents/rate/$(k)/users/$(uid)/used/$(d.last))
         && (room.h == uid || room.g == uid) && opp != null
         && room.k + (room.get('m', 'race') == 'hp' ? '-hp' : '') == k
         && d.r - before.r <= 32 && before.r - d.r <= 32

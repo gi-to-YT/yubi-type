@@ -293,6 +293,15 @@ html[data-kb-style="flat"] .cands{background:var(--key)}
 .chip{display:inline-flex;align-items:baseline;gap:4px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 11px;font-size:13px;color:var(--mute)}
 .chip b{font:700 17px var(--font-mono);color:var(--miss)}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* Japanese lines break between phrases, not in the middle of a word (a long one still breaks anywhere) */
+.disp,.note,.ds,.vsbig,.sub{word-break:auto-phrase;overflow-wrap:anywhere}
+/* the result's two buttons stay at the bottom while the page scrolls */
+#v-result .wrap{padding-bottom:0}
+#v-result .actions{position:sticky;bottom:0;z-index:2;margin-top:-8px;padding:10px 0 12px;background:var(--paper);box-shadow:0 -1px 0 var(--line)}
+/* a battle's result: who won is the headline, the speed rank comes after */
+#v-result.xhead .rextra{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px}
+#v-result.xhead .rextra .vsbig{font-size:22px}
+#v-result.live #rNext,#v-result.live #rBest{display:none}
 
 /* ---- menu additions ---- */
 .seg.rules{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -349,7 +358,7 @@ a.secondary{display:flex;align-items:center;justify-content:center;text-decorati
 .gauge.atk i{background:var(--marker);transition:none;width:0}
 .gauge.you i{background:var(--ok)}
 .fxl{position:absolute;inset:0;pointer-events:none}
-.chip.ach-chip b{color:var(--accent);font-family:var(--font-ui);font-size:14px}
+.chip.ach-chip b{color:var(--accent);font-family:var(--font-ui);font-size:14px;white-space:nowrap;flex:none}
 @keyframes fadeq{0%,80%{opacity:1}100%{opacity:0}}
 .arena.hurt{animation:hurt .32s}
 @keyframes hurt{30%{box-shadow:0 0 0 3px var(--miss)}}
@@ -632,7 +641,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .ghost .gl .ic,.vshp .who .ic{--s:16px;margin-right:4px}
 .vsrules{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 6px}
 .vsrules .door{min-height:132px;padding:14px 12px 12px}
-.vsrules .door .nm{font-size:26px}
+.vsrules .door .nm{font-size:26px;white-space:nowrap}
 .vsrules .door .ds{max-width:none;font-size:12px}
 .vsrules .door[aria-pressed="true"]::before{border-color:var(--shu);border-width:3.5px;background:var(--accent-soft)}
 .vsrules .door[aria-pressed="true"] .nm{color:var(--shu)}
@@ -1499,11 +1508,19 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
       <h2 class="label">挑戦状</h2>
       <p class="vsbig" id="vsChTxt"></p>
       <p class="note">同じ10問を打って、相手より早く打ち終えたら勝ち。相手の進み具合が「影」で見えます。</p>
+      <p class="note" id="vsChKb"></p>
       <button class="primary" id="vsAccept" type="button">受けて立つ</button>
+      <button class="linkbtn" id="vsChMenu" type="button">ほかの対戦（だれかと・友だちと）を見る</button>
     </div>
     <div id="vsMenu">
       <p class="note">友だちや、だれかと打ち合います。まずルールを選んでください。相手の進み具合は、画面の上に見えます。名前はランキングと同じものを使います。</p>
       <p class="note" id="vsName"></p>
+      <form class="nickform" id="vsNickForm" hidden>
+        <label for="vsNickInput">名前（対戦の相手とランキングに出る名前・12文字まで）</label>
+        <div class="nickrow"><input id="vsNickInput" maxlength="12" autocomplete="nickname" enterkeyhint="done"><button class="primary small" type="submit">決める</button></div>
+        <p class="note">本名は使わないでください。</p>
+        <p class="msg" id="vsNickMsg" hidden></p>
+      </form>
       <div class="vsrules" role="group" aria-label="ルール">
         <button class="door" type="button" data-vsm="race" aria-pressed="true"><span class="nm">5点先取</span><span class="ds">同じことばを二人で打ち、先に打ち切った方に1点。先に5点取った方の勝ち。お邪魔なしの真剣勝負</span><span class="sel">えらぶ</span></button>
         <button class="door" type="button" data-vsm="hp" aria-pressed="false"><span class="nm">体力戦</span><span class="ds">60秒・体力100。打った字が攻撃になり、相手の体力を先に0にした方が勝ち</span><span class="sel">えらぶ</span></button>
@@ -2806,6 +2823,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 let VIEW = 'home';
+const BACK = { armed:false, skip:false };      // the back key (see backStep)
 let YROOM = false;       // in the hidden room, or in a game started from it
 /*@main*/
 const MAJO = false;      // true on the hidden room's own page (majo/index.html, made by _tools/build.py from _src/index.html)
@@ -2837,6 +2855,7 @@ function show(v){
   if (MAJO && v === 'home') { location.href = './'; return; }   // the room's own page has no menu: back to the main page
   for (const id of ['home','setup','custom','play','result','records','rank','meta','zukan','dan','shuin','yuki','books','dojo','vs']) { const e = $('#v-' + id); if (e) e.hidden = id !== v; }
   VIEW = v; document.documentElement.dataset.view = v;
+  if (v === 'home') backDisarm(); else backArm();
   if (v === 'home') YROOM = false;
   if (v === 'yuki') YROOM = true;
   document.documentElement.classList.toggle('night', YROOM);
@@ -3000,6 +3019,7 @@ function openCoursePick(m){
   renderCourses();
   $('#startMsg').hidden = true;
   $('#coursePick').hidden = false;
+  backArm(true);              // the back key closes this sheet
   const on = $('#courses [aria-pressed="true"]'); if (on) on.focus();
 }
 function closeCoursePick(){ $('#coursePick').hidden = true; PICK_MODE = null; }
@@ -3535,9 +3555,9 @@ function restoreGame(slot){
 function openPause(){
   if (!G || G.ended || (G.lay && G.lay.o.pause)) return;
   if (G.course === 'vs' && (G.started || G.live)) {
-    openLay(G.live ? '対戦をやめる？' : '挑戦をやめる？', G.live ? '対戦中は止められません。やめると負けになります。' : '挑戦中は時間を止められません。', [{ icon:'go', name:'つづける' }, { icon:'quit', name:'やめる' }], i => {
+    openLay(G.live ? '対戦をやめる？' : '挑戦をやめる？', G.live ? '対戦中は時計が止まりません。やめると負けになります。' : '挑戦中も時計は止まりません。', [{ icon:'go', name:'つづける' }, { icon:'quit', name:'やめる' }], i => {
       if (i === 0) resumeRun(); else { vsLeave(); goHome(); }
-    }, { pause:true, hideHp:true });
+    }, { pause:true, hideHp:true, run:true });
     return;
   }
   if (!G.started && !G.resumed) { goHome(); return; }
@@ -3558,6 +3578,8 @@ function openPause(){
   }, { pause:true, hideHp:!mon });
 }
 document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && G && G.live && !G.ended) G.live.hidAt = performance.now();
+  if (document.visibilityState === 'visible' && G && G.live && G.live.hidAt) { if (performance.now() - G.live.hidAt > 10000) G.live.away = true; G.live.hidAt = 0; }
   // leaving the app (a call, another app) pauses the game, so no attack lands while you are away
   if (document.visibilityState === 'hidden' && VIEW === 'play' && G && !G.ended && (G.started || G.resumed) && G.course !== 'vs') openPause();
 });
@@ -3776,7 +3798,7 @@ function tick(){
   G.raf = requestAnimationFrame(tick);
 }
 function press(id, dir){
-  if (!G || G.ended || G.paused) return;
+  if (!G || G.ended || G.paused || G.lay) return;
   if (id[0] === '@') return fnKey(id.slice(1));
   if (G.kb === 'qwerty') onRoma(id); else onFlick(id, dir || 'c');
 }
@@ -3907,8 +3929,11 @@ function finish(){
   adBreakCount(G);
   if (G.live) {
     vsSendProgress(true);
-    store.set('vsLive', null);
-    if (G.live.rated) { if (G.live.lostGone) vsQuitToast(vsQuitMark(), true); else vsQuitReset(); }
+    if (G.live.rated) {
+      const v = store.get('vsLive', null);
+      if (v && v.code === G.live.code) store.set('vsLive', Object.assign(v, { end:1, f:G.live.myF }));
+      if (G.live.lostGone) vsQuitToast(vsQuitMark(), true); else vsQuitReset();
+    } else store.set('vsLive', null);
   }
   setTimeout(() => { if (G && G.ended) adBreakThen(G.course === 'vs' ? 'none' : 'result', () => { if (G && G.ended && LAST === R) { renderResult(R); renderExtra(R); show('result'); rankAfterGame(R); } }); }, 650);
 }
@@ -4390,7 +4415,7 @@ function runBegin(){
 /* one panel over the stage and keyboard for every choice between fights */
 function openLay(title, sub, opts, onPick, o){
   o = o || {};
-  pauseRun();
+  if (!o.run) pauseRun();          // run: a battle or a challenge goes on under the layer
   const lay = $('#runLay');
   lay.style.top = $('#stage').offsetTop + 'px';
   title = mtxt(title); sub = mtxt(sub);
@@ -5647,13 +5672,20 @@ async function firebaseBackend(){
         },
         // レート: rate/<flick|qwerty>/users/<uid> = { name, r, n (games), last (the room), at }
         async getRate(k){ const x = await F.getDoc(F.doc(db, 'rate', k, 'users', uid)); return x.exists() ? { r:+x.data().r || 1500, n:+x.data().n || 0 } : { r:1500, n:0 }; },
+        // the mark used/<room> lets the rules count a room once; if the rules in use do not know the mark yet,
+        // the rating is written without it (the newer rules refuse that, so nothing is lost there)
         async applyRate(k, code, delta, name){
+          try { return await this.rateTx(k, code, delta, name, true); }
+          catch(e) { if (e && e.code === 'permission-denied') return this.rateTx(k, code, delta, name, false); throw e; }
+        },
+        rateTx(k, code, delta, name, mark){
           return F.runTransaction(db, async tx => {
             const ref = F.doc(db, 'rate', k, 'users', uid), cur = await tx.get(ref);
             const r0 = cur.exists() ? +cur.data().r || 1500 : 1500, n0 = cur.exists() ? +cur.data().n || 0 : 0;
             if (cur.exists() && cur.data().last === code) return { r:r0, n:n0, before:r0 };
             const r = r0 + delta;
             tx.set(ref, Object.assign({ name:String(name).slice(0, 12), r, n:n0 + 1, last:code, at:F.serverTimestamp() }, myIcon() ? { ic:myIcon() } : {}));
+            if (mark) tx.set(F.doc(db, 'rate', k, 'users', uid, 'used', code), { at:F.serverTimestamp() });
             return { r, n:n0 + 1, before:r0 };
           });
         },
@@ -6028,8 +6060,12 @@ const r1 = x => Math.round(x * 10) / 10;
 function vsOutcomeOf(mine, theirs){ const a = r1(mine), b = r1(theirs); return a === b ? 'draw' : a < b ? 'win' : 'lose'; }
 const vsGap = (mine, theirs) => Math.abs(r1(mine) - r1(theirs)).toFixed(1);
 function renderExtra(R){
-  const box = $('#rExtra'), btns = $('#rExtraBtns');
+  const box = $('#rExtra'), btns = $('#rExtraBtns'), v = $('#v-result'), sb = v.querySelector('.scorebox');
   box.hidden = true; box.classList.remove('win'); btns.textContent = '';
+  // a battle, a challenge or the dojo: its outcome goes above the big number
+  const head = R.course === 'vs' || R.course === 'dojo';
+  v.classList.toggle('xhead', head); v.classList.toggle('live', !!(R.course === 'vs' && R.live));
+  if (head) sb.before(box); else sb.after(box);
   box.querySelectorAll('.vstitle').forEach(x => x.remove());
   const btn = (label, fn, cls) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls || 'secondary small'; b.textContent = label; b.addEventListener('click', fn); btns.appendChild(b); };
   if (R.course === 'dojo') {
@@ -6051,7 +6087,7 @@ function renderExtra(R){
     $('#shareX').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText(R));
     return;
   }
-  if (R.course === 'vs' && R.live) { renderLiveResult(R); vsResultWho(R); return; }
+  if (R.course === 'vs' && R.live) { $('#again').textContent = 'もう一度対戦'; renderLiveResult(R); vsResultWho(R); return; }
   if (R.mode === 'count' && R.items && R.trace && R.trace.length > 2 && R.done >= R.items.length && !['dan', 'book'].includes(R.course) && !MAJO) {
     $('#rExtraH').textContent = '友だちに挑戦状を送る';
     $('#rExtraP').textContent = 'いまの10問と、あなたの打つ速さ（影）をリンクにします。開いた人は、同じ10問であなたの影と競います。';
@@ -6141,21 +6177,37 @@ function openVs(){
     const c = PENDING_CH;
     $('#vsChallenge').hidden = false;
     $('#vsChTxt').textContent = `${c.name}さんから：10問を ${c.el.toFixed(1)}秒（${c.cpm}字/分・${KB_NAME[c.kb]}）`;
+    // a challenge link shows only the challenge; the rest is one tap away
+    $('#vsMenu').hidden = true;
+    const mine = matchMedia('(pointer:fine)').matches && S.kb === 'qwerty' ? 'pc' : S.kb;
+    $('#vsChKb').textContent = c.kb === mine ? `${c.name}さんと同じ${KB_NAME[c.kb]}で打ちます。`
+      : `${c.name}さんは${KB_NAME[c.kb]}で打ちました。あなたはいまの設定の${KB_NAME[mine]}で打ちます（打ち方がちがうと、速さもちがってきます）。`;
   } else $('#vsChallenge').hidden = true;
-  const n = getNick();
-  $('#vsName').innerHTML = n ? `あなたの名前：<b>${esc(n)}</b>（設定で変えられます）` : '対戦には名前が要ります。設定の「ランキングでの名前」で決めてください。';
+  vsNameLine();
   VS.board = vsKbClass();
   vsRenderRule();
   vsQuitNote();
   vsLoadRates();
 }
 $('#openVs').addEventListener('click', openVs);
-$('#vsBack').addEventListener('click', () => { vsLeave(); menuView(); });
+$('#vsBack').addEventListener('click', () => { PENDING_CH = null; vsLeave(); menuView(); });
 $('#vsAccept').addEventListener('click', () => { const c = PENDING_CH; PENDING_CH = null; if (c) startChallenge(c); });
-async function vsBackend(){
-  if (!(await rankInit()) || !RANK.be || !RANK.be.battle) { vsErr(inClaude() ? 'ここ（claude.ai）では対戦できません。公開しているページで遊んでください。' : 'いまは対戦の場所につながっていません。ネットにつながっているか確かめてください。'); return null; }
+$('#vsChMenu').addEventListener('click', () => { PENDING_CH = null; openVs(); });
+// the name used in a battle, set right here (it is the ranking's name too)
+function vsNameLine(){
   const n = getNick();
-  if (!n || badNick(n)) { vsErr('対戦には名前が要ります。設定の「ランキングでの名前」で決めてください。'); return null; }
+  $('#vsName').innerHTML = n ? `あなたの名前：<b>${esc(n)}</b>　<button class="linkbtn" type="button" id="vsNickEdit">変える</button>` : '対戦には名前が要ります。下の欄で決めてください。';
+  $('#vsNickForm').hidden = !!n; $('#vsNickMsg').hidden = true;
+}
+$('#vsName').addEventListener('click', e => { if (e.target.id === 'vsNickEdit') { $('#vsNickInput').value = getNick(); $('#vsNickForm').hidden = false; $('#vsNickInput').focus(); } });
+$('#vsNickForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (saveNick($('#vsNickInput'), $('#vsNickMsg'))) { $('#vsNickInput').blur(); vsNameLine(); vsErr(''); toast('名前を決めました'); }
+});
+async function vsBackend(){
+  const n = getNick();
+  if (!inClaude() && (!n || badNick(n))) { vsErr('対戦には名前が要ります。上の「名前」の欄で決めてください。'); $('#vsNickForm').hidden = false; $('#vsNickInput').focus(); return null; }
+  if (!(await rankInit()) || !RANK.be || !RANK.be.battle) { vsErr(inClaude() ? 'ここ（claude.ai）では対戦できません。公開しているページで遊んでください。' : 'いまは対戦の場所につながっていません。ネットにつながっているか確かめてください。'); return null; }
   return RANK.be.battle;
 }
 const vsMe = () => { const t = curTitle(); return { title:t ? t.name : '', icon:myIcon() }; };
@@ -6209,7 +6261,14 @@ async function vsRandom(){
   if (found && found.ok) { Object.assign(VS, { code:found.code, sid:found.sid, role:'guest', me:bt.uid }); vsMsg('相手が見つかりました'); vsWatch(bt); return; }
   vsHost(true);
 }
+// a guest whose host never starts (its page has gone): give up after 15 seconds
+function vsGuestWait(){
+  clearTimeout(VS.startWait);
+  const code = VS.code;
+  VS.startWait = setTimeout(() => { if (VS.code === code && !VS.started && VIEW === 'vs') { vsLeave(); openVs(); vsErr('相手の準備ができませんでした。もう一度ためしてください。'); } }, 15000);
+}
 function vsWatch(bt){
+  if (VS.role === 'guest') vsGuestWait();
   VS.offRoom = bt.watchRoom(VS.code, room => {
     if (!room || room.sid !== VS.sid) { if (VIEW === 'vs' && VS.code) { vsReset(); openVs(); vsErr('相手が部屋を閉じました。'); } return; }
     VS.room = room;
@@ -6217,7 +6276,8 @@ function vsWatch(bt){
     if (room.s === 'go' && !VS.started) vsCountdown(room);
   });
   VS.offPl = bt.watchPlayers(VS.code, list => {
-    const o = list.find(p => p.uid !== VS.me && p.sid === VS.sid);
+    const oppUid = VS.room ? (VS.role === 'host' ? VS.room.g : VS.room.h) : null;
+    const o = list.find(p => p.uid !== VS.me && p.sid === VS.sid && (!oppUid || p.uid === oppUid));
     if (!o) return;
     VS.opp = o;
     if (G && G.live && G.live.code === VS.code) { G.live.opp = o; vsIncoming(o); if (VIEW === 'play') updateBar(); }
@@ -6237,6 +6297,12 @@ function vsCardsHTML(room){
 }
 function vsCountdown(room){
   VS.started = true;
+  clearInterval(VS.look); clearInterval(VS.keep); clearTimeout(VS.startWait);
+  // a rated game counts from the countdown: leaving now (or closing the app) is leaving
+  if (/^r/.test(VS.code)) {
+    const host = VS.role === 'host', m = room.m === 'hp' ? 'hp' : 'race';
+    store.set('vsLive', { code:VS.code, sid:VS.sid, k:rateKey(room.k === 'flick' ? 'flick' : 'qwerty', m), myR:+(host ? room.hr : room.gr) || 1500, oppR:+(host ? room.gr : room.hr) || 1500, at:Date.now(), end:0 });
+  }
   const oppName = shownName(VS.role === 'host' ? room.gn : room.hn);
   $('#vsCards').innerHTML = vsCardsHTML(room); $('#vsCards').hidden = false; $('#vsCards').style.flexWrap = 'wrap';
   let n = 3;
@@ -6258,8 +6324,7 @@ function vsCountdown(room){
              streak:0, shield:0, sent:0, x:0, seenX:0, hp:100, oppHp:100, myF:0,
              // 5点先取: my time for each word (0 = the other one finished it first), the start of this word, points
              rt:[], rStart:0, pt:[0, 0], ptWait:0, oppAt:0, oppSeen:performance.now(), gone:false, nItems:items.length } });
-    if (m !== 'hp') begin();
-    if (rated) store.set('vsLive', { code:VS.code, sid:VS.sid, k:rateKey(room.k === 'flick' ? 'flick' : 'qwerty', m), at:Date.now() });
+    begin();
   };
   tick();
 }
@@ -6350,6 +6415,10 @@ function vsRoundEnd(mine){
 }
 function vsRoundTick(){
   const L = G.live; if (!G.started || G.ended) return;
+  // a long gap between frames: this page was in the background
+  const now = performance.now();
+  if (L.lastTick && now - L.lastTick > 10000) L.away = true;
+  L.lastTick = now;
   const o = L.opp || {}, ort = Array.isArray(o.rt) ? o.rt : [], i = L.rt.length;
   // the other one finished this word in less time than I have spent on it: on to the next
   if (+ort[i] > 0 && G.elapsed - L.rStart >= +ort[i]) { vsRoundEnd(false); return; }
@@ -6366,7 +6435,10 @@ function vsScore(){
   }
   // they closed the game as a win because nothing came from me for a while (the app was in the background): a loss
   if (+o.f > 0 && +o.f < 600 && me < VS_WIN && op < VS_WIN && ort.length < L.nItems) {
-    L.pt = [me, op]; L.lostGone = true; vsFx('通信が切れていたので、負けになりました');
+    L.pt = [me, op];
+    // not away here: their end does not add up (a broken or altered page); it ends as their leaving, no rating
+    if (!L.away) { L.gone = true; vsFx(`${L.oppName}さんの結果が合いません`); setTimeout(() => { if (G && G.live === L && !G.ended) finish(); }, 50); return; }
+    L.lostGone = true; vsFx('通信が切れていたので、負けになりました');
     setTimeout(() => { if (G && G.live === L && !G.ended) finish(); }, 50);
     return;
   }
@@ -6432,7 +6504,7 @@ function renderLiveResult(R){
   box.classList.toggle('win', R.vsOutcome === 'win');
   if (R.live.rated && !R.rateAsked) {
     R.rateAsked = true;
-    if (R.live.gone) R.rateLine = 'レートは変わりません（相手が抜けたため）';
+    if (R.live.gone) { R.rateLine = 'レートは変わりません（相手が抜けたため）'; vsLiveDone(R.live.code); }
     else vsApplyRate(R, R.live.lostGone ? -VS_PEN : eloDelta(R.live.myR, R.live.oppR, R.vsOutcome === 'win' ? 1 : R.vsOutcome === 'draw' ? 0.5 : 0));
   }
   if (R.rateLine) $('#rExtraP').textContent += `\n${R.rateLine}`;
@@ -6440,12 +6512,15 @@ function renderLiveResult(R){
   $('#rExtraBtns').appendChild(b);
   if (R.vsOutcome) $('#shareX').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText(R));
 }
+// the rating of that game is written (or will not be): nothing left to do on the next start
+function vsLiveDone(code){ const v = store.get('vsLive', null); if (v && v.code === code) store.set('vsLive', null); }
 async function vsApplyRate(R, delta){
   const bt = RANK.be && RANK.be.battle; if (!bt || !bt.applyRate) return;
   R.rateLine = 'レートを計算しています…';
   // the loser's progress (f) must be on the server before its rating goes down
   await new Promise(r => setTimeout(r, 900));
   const x = await bt.applyRate(R.live.k, R.live.code, delta, getNick()).catch(() => null);
+  vsLiveDone(R.live.code);
   if (x) { VS.rates[R.live.k] = { r:x.r, n:x.n }; store.set('vsRates', VS.rates); const d = x.r - x.before; R.rateLine = `レート ${x.before} → ${x.r}（${d >= 0 ? '+' : ''}${d}）`; }
   else R.rateLine = 'レートは変わりませんでした';
   if (VIEW === 'result' && LAST === R) renderLiveResult(R);
@@ -6480,7 +6555,7 @@ function renderHpResult(R, o, nm){
   $('#rExtra').classList.toggle('win', R.vsOutcome === 'win');
   if (R.live.rated && R.vsOutcome && !R.rateAsked) {
     R.rateAsked = true;
-    if (R.vsGone) R.rateLine = 'レートは変わりません（相手が抜けたため）';
+    if (R.vsGone) { R.rateLine = 'レートは変わりません（相手が抜けたため）'; vsLiveDone(R.live.code); }
     else vsApplyRate(R, eloDelta(R.live.myR, R.live.oppR, R.vsOutcome === 'win' ? 1 : R.vsOutcome === 'draw' ? 0.5 : 0));
   }
   if (R.rateLine) $('#rExtraP').textContent += `
@@ -6491,7 +6566,7 @@ ${R.rateLine}`;
 }
 function vsReset(){
   if (VS.offRoom) VS.offRoom(); if (VS.offPl) VS.offPl();
-  clearInterval(VS.keep); clearInterval(VS.look); clearTimeout(VS.timer);
+  clearInterval(VS.keep); clearInterval(VS.look); clearTimeout(VS.timer); clearTimeout(VS.startWait);
   Object.assign(VS, { code:null, sid:'', role:'', room:null, offRoom:null, offPl:null, opp:null, keep:0, look:0, started:false });
 }
 function vsLeave(){
@@ -6503,31 +6578,46 @@ function vsLeave(){
     store.set('vsLive', null);
     bt.progress(code, L.sid, n, d, 600, Object.assign({ o:L.sent, x:L.x, h:L.hp }, L.rt ? { rt:L.rt.slice(0, 20), cp:0 } : {})).then(() => L.rated && bt.applyRate ? bt.applyRate(L.k, code, -VS_PEN, getNick()).then(x => { if (x) { VS.rates[L.k] = { r:x.r, n:x.n }; store.set('vsRates', VS.rates); } }) : null).catch(() => {});
     if (L.rated) vsQuitToast(vsQuitMark(), true);
+  } else if (bt && code && started && VS.sid && !(G && G.live && G.live.code === code)) {
+    // the countdown had begun (the other one is already shown): that is leaving the game
+    const rated = /^r/.test(code), v = store.get('vsLive', null);
+    store.set('vsLive', null);
+    bt.progress(code, VS.sid, 0, 0, 600, { o:0, x:0, h:0 }).then(() => rated && v && v.code === code && bt.applyRate ? bt.applyRate(v.k, code, -VS_PEN, getNick()).then(x => { if (x) { VS.rates[v.k] = { r:x.r, n:x.n }; store.set('vsRates', VS.rates); } }) : null).catch(() => {});
+    if (rated) vsQuitToast(vsQuitMark(), true);
   }
   vsReset();
   if (bt && code && host && !started) bt.close(code).catch(() => {});
 }
-$('#vsRandom').addEventListener('click', vsRandom);
-$('#vsMake').addEventListener('click', () => vsHost(false));
+// one press at a time: a second press while the first is on its way would make a second room
+async function vsOnce(f){
+  if (VS.busy || VS.code) return;
+  VS.busy = true;
+  document.querySelectorAll('#vsRandom,#vsMake,#vsJoinForm button').forEach(b => b.setAttribute('aria-busy', 'true'));
+  try { await f(); } finally { VS.busy = false; document.querySelectorAll('#vsRandom,#vsMake,#vsJoinForm button').forEach(b => b.removeAttribute('aria-busy')); }
+}
+$('#vsRandom').addEventListener('click', () => vsOnce(vsRandom));
+$('#vsMake').addEventListener('click', () => vsOnce(() => vsHost(false)));
 // the code may come in full-width digits (a Japanese keyboard) or with spaces
 const vsCodeOf = v => String(v || '').replace(/[０-９]/g, d => String.fromCharCode(d.charCodeAt(0) - 0xFEE0)).replace(/\D/g, '');
 $('#vsCode').addEventListener('input', e => { const c = vsCodeOf(e.target.value).slice(0, 4); if (!e.isComposing && e.target.value !== c) e.target.value = c; });
 $('#vsCode').addEventListener('compositionend', e => { e.target.value = vsCodeOf(e.target.value).slice(0, 4); });
-$('#vsJoinForm').addEventListener('submit', e => { e.preventDefault(); const c = vsCodeOf($('#vsCode').value); if (c.length !== 4) { vsErr('合言葉は4けたの数字です。'); return; } vsJoin(c); });
+$('#vsJoinForm').addEventListener('submit', e => { e.preventDefault(); const c = vsCodeOf($('#vsCode').value); if (c.length !== 4) { vsErr('合言葉は4けたの数字です。'); return; } vsOnce(() => vsJoin(c)); });
 $('#vsCancel').addEventListener('click', () => { vsLeave(); openVs(); });
 // a rated game left by closing the app (or a reload): on the next start it counts as leaving
 async function vsLeftCheck(){
   const v = store.get('vsLive', null);
   if (!v || typeof v !== 'object') return;
   store.set('vsLive', null);
-  const q = vsQuitMark();
-  setTimeout(() => vsQuitToast(q, true), 1200);
+  // a game that ended: only a loss that never reached the rating is written now (not leaving)
+  if (v.end && !(+v.f >= 600)) return;
+  if (v.end) setTimeout(() => toast('前の対戦の負けを、レートに入れました'), 1200);
+  else { const q = vsQuitMark(); setTimeout(() => vsQuitToast(q, true), 1200); }
   if (!v.code || Date.now() - (+v.at || 0) > 30 * 60000 || !/^r[0-9a-z]{10}$/.test(String(v.code))) return;
   if (!(await rankInit()) || !RANK.be || !RANK.be.battle || !RANK.be.battle.applyRate) return;
   const bt = RANK.be.battle;
   try {
     await bt.progress(v.code, String(v.sid || ''), 0, 0, 600, { o:0, x:0, h:0 });
-    const x = await bt.applyRate(String(v.k), v.code, -VS_PEN, getNick());
+    const x = await bt.applyRate(String(v.k), v.code, v.end ? eloDelta(+v.myR || 1500, +v.oppR || 1500, 0) : -VS_PEN, getNick());
     if (x) { VS.rates[v.k] = { r:x.r, n:x.n }; store.set('vsRates', VS.rates); }
   } catch(e) {}
 }
@@ -6918,10 +7008,40 @@ const againOpts = () => LAST ? { course:LAST.course, mode:LAST.mode } : {};
 function playAgain(){
   if (LAST && LAST.course === 'book') { startBook(LAST.bookId, LAST.bookEnd); return; }
   if (LAST && LAST.course === 'dojo') { startDojo(LAST.dojoId); return; }
-  if (LAST && LAST.course === 'vs') { if (LAST.vs && !LAST.live) startChallenge(LAST.vs); else openVs(); return; }
+  if (LAST && LAST.course === 'vs') { if (LAST.vs && !LAST.live) startChallenge(LAST.vs); else { vsLeave(); openVs(); } return; }
   startGame(againOpts());
 }
 $('#again').addEventListener('click', () => { unlockAudio(); adBreakThen('next', playAgain); });
+
+/* Android の戻る（ブラウザーの戻る）: away from the home screen, one extra step is kept in the history,
+   so the back key comes here and goes back one screen inside the app instead of closing it.
+   On the home screen it leaves as before. (A step added without a tap is skipped by Chrome, so it is
+   added again at the next tap.) */
+function backArm(force){ if (BACK.armed || (VIEW === 'home' && !force)) return; try { history.pushState({ yubi:1 }, ''); BACK.armed = true; } catch(e) {} }
+function backDisarm(){ if (!BACK.armed) return; BACK.armed = false; BACK.skip = true; try { history.back(); } catch(e) { BACK.skip = false; } }
+window.addEventListener('popstate', () => {
+  if (BACK.skip) { BACK.skip = false; return; }      // our own step taken away on the way home
+  BACK.armed = false;
+  if (!backStep()) history.back();                   // on the home screen: leave
+});
+document.addEventListener('pointerdown', () => { if (!BACK.armed && (VIEW !== 'home' || !$('#coursePick').hidden)) setTimeout(() => backArm(true), 0); }, true);
+// one step back inside the app; false on the home screen
+function backStep(){
+  if (!$('#cardModal').hidden) { $('#cardModal').hidden = true; return true; }
+  if (!$('#coursePick').hidden) { closeCoursePick(); return true; }
+  if (VIEW === 'home') return false;
+  if (VIEW === 'play') {
+    if (G && !G.ended) { if (G.lay && G.lay.o.pause) layPick(0); else openPause(); }
+    else goHome();
+    return true;
+  }
+  if (VIEW === 'result') { goHome(); return true; }
+  if (VIEW === 'custom') { $('#customCancel').click(); return true; }
+  if (VIEW === 'vs' && VS.code && !VS.started) { $('#vsCancel').click(); return true; }
+  const b = $(`#v-${VIEW} .viewhead .barbtn`);
+  if (b) b.click(); else menuView();
+  return true;
+}
 
 /* physical keyboard (QWERTY mode, for PC or a Bluetooth keyboard) */
 document.addEventListener('keydown', e => {
