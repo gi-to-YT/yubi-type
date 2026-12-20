@@ -564,6 +564,13 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .seal b{font-weight:400}
 .howline{appearance:none;border:0;border-bottom:1.5px solid var(--line);background:none;padding:4px 0 11px;display:flex;align-items:baseline;gap:10px;font-size:13px;color:var(--mute);cursor:pointer;text-align:left;width:100%}
 .howline b{color:var(--ink);font-size:14px;min-width:0}
+/* the guide for a first visit: one step at a time, closed for good with one tap */
+.welcome{border:1.5px solid var(--accent);border-radius:12px;background:var(--card);padding:14px 14px 10px;display:flex;flex-direction:column;gap:8px}
+.welcome .wl-h{margin:0;font-size:16px;line-height:1.4}
+.welcome .note{font-size:13.5px;color:var(--ink)}
+.welcome .wl-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.welcome .wl-btns .primary{grid-column:1 / -1}
+.welcome .wl-close{align-self:flex-end;color:var(--mute);font-weight:500;font-size:12px}
 .howline u{margin-left:auto;color:var(--accent);font-weight:700;text-underline-offset:4px;text-decoration-thickness:2px;flex:none}
 .doors{display:flex;flex-direction:column;gap:12px}
 .door{appearance:none;-webkit-appearance:none;position:relative;isolation:isolate;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;padding:16px 16px 14px;min-height:100px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;touch-action:manipulation}
@@ -1061,6 +1068,13 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
     </header>
 
     <button class="howline" id="openSetup" type="button"><span>打ち方</span><b id="howNow"></b><u>変える</u></button>
+
+    <section class="welcome" id="welcome" hidden aria-labelledby="wlH">
+      <h2 class="wl-h" id="wlH"></h2>
+      <p class="note" id="wlP"></p>
+      <div class="wl-btns" id="wlBtns"></div>
+      <button class="linkbtn wl-close" id="wlClose" type="button">この案内を閉じる</button>
+    </section>
 
     <div class="doors" role="group" aria-label="遊び方を選ぶ">
       <button class="door deep" type="button" data-door="monster">
@@ -2859,6 +2873,7 @@ function vsDoorText(){
 }
 function renderHome(){
   vsDoorText();
+  renderWelcome();
   { const ic = myIcon(), h = $('#homeIc'); if (h) { h.hidden = !ic; h.innerHTML = ic ? iconHTML(ic, 40) : ''; } }
   if (S.course === 'daily') { S.course = 'words'; saveS(); }     // 今日のお題 has its own entrance now
   if (S.course === 'manosaba') { S.course = 'words'; saveS(); }   // it has a room of its own now
@@ -2970,6 +2985,30 @@ function renderCourses(){
     box.appendChild(b);
   }
 }
+/* 初回の案内: before the first game, it points to 10問 and says how to type; after it, it shows the other ways to play.
+   It goes away after three games, or when closed. */
+const plays = () => Math.max(store.get('history', []).length, +store.get('tot', {}).plays || 0);
+function renderWelcome(){
+  const box = $('#welcome'); if (!box) return;
+  const n = plays();
+  if (MAJO || store.get('welcomeOff', false) || n >= 3) { box.hidden = true; return; }
+  box.hidden = false; const btns = $('#wlBtns'); btns.textContent = '';
+  const btn = (label, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = label; b.addEventListener('click', fn); btns.appendChild(b); };
+  if (!n) {
+    $('#wlH').textContent = 'はじめての方へ';
+    $('#wlP').textContent = 'まずは「10問」で、いまの速さを測ってみましょう。上に出ることばの読みを、下のキーで打ちます。'
+      + (S.kb === 'flick' ? 'テンキーは、キーにふれて赤い札の向きへはらうと、その字が出ます。' : '読みをローマ字で打ちます。次に押すキーが光ります。')
+      + '打ち方（テンキー・QWERTY）は、上の「変える」で選べます。';
+    btn('10問を打ってみる', 'primary', () => { unlockAudio(); PICK_MODE = 'count'; pickCourse('words'); });
+  } else {
+    $('#wlH').textContent = n === 1 ? '1回目、おつかれさまでした' : 'ほかの遊び方も';
+    $('#wlP').textContent = 'ほかにも遊び方があります。60秒でどれだけ打てるか、地下へ進むモンスター戦、友だちや、だれかとの対戦。記録は下の「記録」にたまります。';
+    btn('60秒', 'secondary small', () => $('[data-door="time"]').click());
+    btn('モンスター戦', 'secondary small', () => $('[data-door="monster"]').click());
+    btn('対戦', 'secondary small', () => openVs());
+  }
+}
+$('#wlClose').addEventListener('click', () => { store.set('welcomeOff', true); $('#welcome').hidden = true; toast('案内を閉じました'); });
 function openCoursePick(m){
   PICK_MODE = m;
   $('#pickTitle').textContent = `${MODE_NAME[m]}　コースを選ぶ`;
@@ -3463,7 +3502,10 @@ function playView(){
   $('#ready').textContent = G.resumed ? 'キーを押すと続きから' : 'キーを押すとスタート';
   // 今週の縛り: the rule is said before the start, so a missing guide or reading does not look like a fault
   if (G.course === 'shibari') { const r = SHIBARI.find(x => x.id === G.shibId) || weekRule(); $('#ready').textContent = `今週の縛り「${r.name}」　${r.desc}\n${$('#ready').textContent}`; }
-  $('#ready').classList.toggle('long', G.course === 'shibari');
+  // the very first game: one line on how to type, before the start
+  const first = !G.resumed && !MAJO && G.course !== 'shibari' && G.course !== 'vs' && !plays();
+  if (first) $('#ready').textContent = (G.kb === 'flick' ? 'キーにふれて、赤い札の向きへはらうと、その字が出ます' : '読みをローマ字で打ちます。光るキーが次のキーです') + '\n' + $('#ready').textContent;
+  $('#ready').classList.toggle('long', G.course === 'shibari' || first);
   $('#ready').hidden = false;
   $('#fanPlay').hidden = G.course !== 'manosaba';
   $('#stage').classList.remove('ended', 'miss');
