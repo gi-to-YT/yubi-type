@@ -216,6 +216,11 @@ html[data-kb-style="flat"] .cands{background:var(--key)}
 
 /* ---- keyboard ---- */
 .kb{background:var(--tray);padding:8px max(4px, env(safe-area-inset-right,0px)) 8px max(4px, env(safe-area-inset-left,0px));touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;flex:none}
+/* a wide screen (PC, tablet across): the keys keep a keyboard's width in the middle, the tray goes edge to edge */
+@media (min-width:760px){
+  .kb{padding-left:max(4px, calc((100% - 720px) / 2));padding-right:max(4px, calc((100% - 720px) / 2))}
+  .runlay{padding-left:max(var(--gut-l), calc((100% - 560px) / 2));padding-right:max(var(--gut-r), calc((100% - 560px) / 2))}
+}
 .kb.qw{display:flex;flex-direction:column;gap:9px}
 .kb.qw .row{display:flex;gap:5px;height:var(--kb-row)}
 .kb.fl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(4,var(--kb-row));gap:6px}
@@ -313,8 +318,9 @@ a.secondary{display:flex;align-items:center;justify-content:center;text-decorati
 .foe-name.boss span{color:#FFC9C9}
 .foe-top .gauge{background:rgba(10,14,24,.45)}
 /* the monster's two bars say what they are: its strength left, and the time until it hits */
-.foe-bar{display:grid;grid-template-columns:2.4em minmax(0,1fr);align-items:center;gap:4px}
-.foe-bar small{font-size:10px;line-height:1;font-weight:700;color:var(--mute);white-space:nowrap}
+.foe-bar{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:5px}
+/* on a chip of its own, so it reads on the dark floors too */
+.foe-bar small{font-size:11px;line-height:1;font-weight:700;color:#fff;white-space:nowrap;background:rgba(10,14,24,.55);padding:2px 5px;border-radius:4px}
 .foe-slot{position:absolute;left:0;right:0;top:48px;bottom:32px;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
 .foe-slot::before{content:"";position:absolute;bottom:-5px;left:30%;right:30%;height:10px;border-radius:50%;background:rgba(0,0,0,.28)}
 .foe-art svg{filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
@@ -583,7 +589,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .welcome .note{font-size:13.5px;color:var(--ink)}
 .welcome .wl-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
 .welcome .wl-btns .primary{grid-column:1 / -1}
-.welcome .wl-close{align-self:flex-end;color:var(--mute);font-weight:500;font-size:12px}
+.welcome .wl-close{align-self:flex-end;color:var(--mute);font-weight:500;font-size:13px;min-height:44px;padding:0 4px}
 .howline u{margin-left:auto;color:var(--accent);font-weight:700;text-underline-offset:4px;text-decoration-thickness:2px;flex:none}
 .doors{display:flex;flex-direction:column;gap:12px}
 .door{appearance:none;-webkit-appearance:none;position:relative;isolation:isolate;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;padding:16px 16px 14px;min-height:100px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;touch-action:manipulation}
@@ -622,7 +628,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .icrow{display:flex;align-items:center;gap:10px;margin:8px 0}
 .icrow input{flex:1;min-width:0;font:700 20px var(--font-ui);text-align:center;padding:6px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 .icopts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-.icopts button{appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:5px 10px;font:700 13px var(--font-ui);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.icopts button{appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:5px 12px;min-height:44px;font:700 13px var(--font-ui);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .icopts button[aria-pressed="true"]{border-color:var(--shu);box-shadow:inset 0 0 0 1.5px var(--shu)}
 .icopts .dot{width:14px;height:14px;border-radius:50%;background:var(--icc)}
 .iclocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
@@ -692,7 +698,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .ranklist .rt{font:700 15px var(--font-mono)}
 .vscode{font:800 44px var(--font-mono);letter-spacing:.25em;color:var(--accent);margin:8px 0 18px}
 .vswait #vsCodeShare{display:block;margin:-8px auto 16px}
-.rextra .note{white-space:pre-line}
+.rextra .note,#runSub{white-space:pre-line}
 .rextra .share{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
 .rextra .share button{flex:1 1 auto;min-width:150px;white-space:nowrap}
 .rextra.win .vsbig{color:var(--accent)}
@@ -862,8 +868,9 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .rank-report{color:var(--mute)}
 .rank-report a{color:var(--mute)}
 .ranklist .nmbtn{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;text-align:left;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:baseline;-webkit-tap-highlight-color:transparent}
-.nickset .rank-del{align-self:flex-start;font-size:12px;color:var(--mute)}
+.rank-del{align-self:flex-start;font-size:13px;color:var(--mute);min-height:44px}
 .pickhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pickhead .barbtn{white-space:nowrap;flex:none}
 .pickhead h2{margin:0;font:400 24px/1.2 var(--font-brush)}
 .pick #editCustom{align-self:flex-start;font-size:13px}
 .modal-in img{border-radius:4px}
@@ -1180,7 +1187,6 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
         <label for="nickInput3">名前（ランキングに出す名前・12文字まで）</label>
         <div class="nickrow"><input id="nickInput3" maxlength="12" autocomplete="nickname" enterkeyhint="done"><button class="primary small" type="submit">決める</button></div>
         <p class="msg" id="nickMsg3" hidden></p>
-        <button class="linkbtn rank-del" id="rankDelete" type="button">ランキングから自分の記録を消す</button>
       </form>
       <div class="iconed" id="iconEd">
         <h3 class="sublabel">アイコン（名前の横に出る印）</h3>
@@ -1226,6 +1232,8 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
       <div class="optbox setrows" id="installBox" hidden>
         <div class="setrow"><span class="lt">ホーム画面に追加<small id="installNote">アプリのように開けて、電波がなくても遊べます</small></span><button class="secondary small" id="installBtn" type="button" hidden>追加する</button></div>
       </div>
+      <!-- away from the name's 決める: a link that deletes is not one to hit by mistake -->
+      <button class="linkbtn rank-del" id="rankDelete" type="button">ランキングから自分の記録を消す</button>
     </div>
 
     <button class="linkbtn setjump" id="toSetup" type="button">キーボード・変換・キーの高さは「打ち方」へ</button>
@@ -1544,7 +1552,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
       <button class="opt" data-rper="week" type="button"><b>今週</b><span id="weekTxt"></span></button>
       <button class="opt" data-rper="all" type="button"><b>これまで</b><span>はじめからの記録</span></button>
     </div>
-    <p class="note">PC は、本物のキーボードで打った記録です。スマホの画面で打った記録とは分けています。</p>
+    <p class="note" id="rankPcNote">PC は、本物のキーボードで打った記録です。スマホの画面で打った記録とは分けています。</p>
     <p class="note" id="rankWhat"></p>
     <p class="fanmade" id="rankFan" hidden></p>
     <p class="note" id="nickLine" hidden>ランキングでの名前：<b id="nickNow"></b>　<button class="linkbtn" id="nickEdit" type="button">変える</button></p>
@@ -2655,6 +2663,8 @@ function show(v){
   // a finger still typing when the game ends must not press something on the result screen
   if (v === 'result') { const r = $('#v-result'); r.style.pointerEvents = 'none'; clearTimeout(show.guard); show.guard = setTimeout(() => { r.style.pointerEvents = ''; }, 500); }
   if (v !== 'play') { $('#keyPop').hidden = true; $('#flickPop').hidden = true; }
+  // confetti of a result does not fall on the next screen
+  try { if (v !== 'result' && BIG && BIG.parts.length) { BIG.parts = []; cancelAnimationFrame(BIG.raf); BIG.raf = 0; BIG.ctx.clearRect(0, 0, BIG.w, BIG.h); } } catch(e) {}
   if (v !== 'result') $('#cardModal').hidden = true;
   const sc = $('#v-' + v); if (sc) sc.scrollTop = 0;
   if (v === 'home') loadAd('menu', 60000);
@@ -2809,8 +2819,8 @@ function renderWelcome(){
   const btn = (label, cls, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = label; b.addEventListener('click', fn); btns.appendChild(b); };
   if (!n) {
     $('#wlH').textContent = 'はじめての方へ';
-    $('#wlP').textContent = 'まずは「10問」で、いまの速さを測ってみましょう。上に出ることばの読みを、下のキーで打ちます。'
-      + (S.kb === 'flick' ? 'テンキーは、キーにふれて赤い札の向きへはらうと、その字が出ます。' : '読みをローマ字で打ちます。次に押すキーが光ります。')
+    $('#wlP').textContent = 'まずは「10問」で、いまの速さを測ってみましょう。'
+      + (S.kb === 'flick' ? '上に出ることばの読みを、下のキーで打ちます。テンキーは、キーにふれて赤い札の向きへはらうと、その字が出ます。' : '上に出ることばの読みを、ローマ字で打ちます。次に押すキーが光ります。')
       + '打ち方（テンキー・QWERTY）は、上の「変える」で選べます。';
     // a 10問 paused on the way is picked up again, not thrown away by starting over
     if (svOk(store.get('suspend:count', null))) btn('10問の続きを打つ', 'primary', () => { unlockAudio(); restoreGame('count'); });
@@ -2904,13 +2914,17 @@ function openCustom(){
 const backFromCustom = () => { const m = PICK_MODE; show('home'); renderHome(); if (m) openCoursePick(m); };
 $('#customCancel').addEventListener('click', backFromCustom);
 $('#customReset').addEventListener('click', () => { $('#customText').value = CUSTOM_DEFAULT; $('#customErr').hidden = true; });
+const CUSTOM_MAX = 20000;   // じぶんで追加: about 1,000 sentences; far more than a game uses
 $('#customSave').addEventListener('click', () => {
   const v = $('#customText').value;
   const r = parseCustom(v);
   const err = $('#customErr');
   if (r.errors.length) { err.textContent = r.errors.slice(0, 3).join(' '); err.hidden = false; return; }
   if (!r.items.length) { err.textContent = '1行以上書いてください。'; err.hidden = false; return; }
+  if (v.length > CUSTOM_MAX) { err.textContent = `長すぎます（${v.length.toLocaleString()}字）。${CUSTOM_MAX.toLocaleString()}字までにしてください。`; err.hidden = false; return; }
   store.set('customText', v);
+  // the browser may refuse to keep it (its storage is full): say so, and stay
+  if (store.get('customText', '') !== v) { err.textContent = '保存できませんでした（この端末の保存できる量をこえました）。短くしてください。'; err.hidden = false; return; }
   backFromCustom();
 });
 
@@ -3383,6 +3397,9 @@ function saveSuspend(){
     g.chars = G.item0.chars; g.keys = G.item0.keys + (G.misses - G.item0.misses);
     // the same monster gets back the hits of this problem (a monster beaten already stays beaten)
     if (G.mon && G.item0.mon === G.mon && G.item0.monHp > G.mon.hp) { g.damage = Math.max(0, G.damage - (G.item0.monHp - G.mon.hp)); g.mon = Object.assign({}, G.mon, { hp:G.item0.monHp }); }
+    // the gauge, the combo and the specials too (a special used on this problem comes back with its hits taken back);
+    // not after a monster was beaten on this problem, or its gauge would be spent twice
+    if ((!G.mon || G.item0.mon === G.mon) && G.item0.sp != null) { g.sp = G.item0.sp; g.combo = G.item0.combo; g.specials = G.item0.specials; }
   }
   store.set('suspend:' + slotOf(G), JSON.parse(JSON.stringify({ v:1, at:Date.now(), g })));
 }
@@ -3393,7 +3410,7 @@ function suspendText(sv){
   const g = sv.g;
   const where = g.mode === 'monster' ? `地下${g.floor}階・体力 ${g.you}/${g.maxHp}` + (Object.keys(g.pw || {}).length ? `・${mtxt('ちから')}${Object.values(g.pw).reduce((a, b) => a + b, 0)}つ` : '')
     : g.mode === 'time' ? `のこり ${Math.max(0, LIMIT - g.elapsed).toFixed(1)}秒・${g.chars}字`
-    : `${g.done}/${CNT(g)}問`;
+    : `打ち終えた問題 ${g.done}/${CNT(g)}`;
   return { head:g.course === 'daily' ? '今日のダンジョン' : g.course === 'shibari' ? '今週の縛り' : `${mtxt(MODE_NAME[g.mode])}（${KB_NAME[g.kb]}・${courseById(g.course).name}）`, where };
 }
 function restoreGame(slot){
@@ -3429,7 +3446,7 @@ function restoreGame0(slot){
 function openPause(){
   if (!G || G.ended || (G.lay && G.lay.o.pause)) return;
   if (G.course === 'vs' && (G.started || G.live)) {
-    openLay(G.live ? '対戦をやめる？' : '挑戦をやめる？', G.live ? '対戦中は時計が止まりません。やめると負けになります。' : '挑戦中も時計は止まりません。', [{ icon:'go', name:'つづける' }, { icon:'quit', name:'やめる' }], i => {
+    openLay(G.live ? '対戦をやめる？' : '挑戦をやめる？', G.live ? '対戦中は時計が止まりません。やめると負けになります。' + (G.live.rated ? `\nだれかと対戦では、レートが${VS_PEN}下がります。続けて${VS_QUIT_MAX}回やめると、しばらく「だれかと対戦」ができなくなります。` : '') : '挑戦中も時計は止まりません。', [{ icon:'go', name:'つづける' }, { icon:'quit', name:'やめる' }], i => {
       if (i === 0) resumeRun(); else { vsLeave(); goHome(); }
     }, { pause:true, hideHp:true, run:true });
     return;
@@ -3439,7 +3456,7 @@ function openPause(){
   const mon = G.mode === 'monster';
   const sub = mon ? `いま地下${G.floor}階。中断すると、メニューから同じところの続きができます。`
     : G.mode === 'time' ? `のこり ${Math.max(0, LIMIT - G.elapsed).toFixed(1)}秒。中断すると、メニューから続きができます。`
-    : `${G.done}/${CNT(G)}問。中断すると、メニューから続きができます。`;
+    : `打ち終えた問題は ${G.done}/${CNT(G)}。中断すると、メニューから続きができます。`;
   const dan = G.course === 'dan', book = G.course === 'book';
   const opts = [{ icon:'go', name:'つづける' }];
   if (!dan && !book) opts.push({ icon:'mark', name:'中断する', desc:'メニューにもどる。あとで、ここから続けられます' });
@@ -3489,7 +3506,7 @@ function tierBag(t){
 }
 function nextItem(){
   G.lastKeyAt = null; G.itemMiss0 = G.misses;      // the first kana of a new problem waits for the reading of it, not a hesitation
-  G.item0 = { chars:G.chars, keys:G.keys, misses:G.misses, mon:G.mon, monHp:G.mon ? G.mon.hp : 0, damage:G.damage };   // where the counts stood when this problem began
+  G.item0 = { chars:G.chars, keys:G.keys, misses:G.misses, mon:G.mon, monHp:G.mon ? G.mon.hp : 0, damage:G.damage, sp:G.sp, combo:G.combo, specials:G.specials };   // where the counts stood when this problem began
   while (G.queue.length - G.qi < 2) {
     const more = shuffleR(G.pool.slice(), dayRng('q' + G.queue.length));
     if (more.length > 1 && more[0] === G.queue[G.queue.length - 1]) [more[0], more[1]] = [more[1], more[0]];
@@ -3850,6 +3867,22 @@ function results(){
 }
 
 /* ================= rendering ================= */
+// a short word (one line meant) that is still wider than the stage: a little smaller, not one letter on a line of its own
+function fitDisp(el, text){
+  el.style.fontSize = '';
+  if ([...text].length > 11) return;                    // sentences wrap as they should
+  const st = el.parentNode, cs = getComputedStyle(st);
+  const avail = st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  const key = text + '|' + el.className.replace(' pop', '') + '|' + avail;
+  if (G.dispFit && G.dispFit.key === key) { if (G.dispFit.fs) el.style.fontSize = G.dispFit.fs; return; }
+  el.style.whiteSpace = 'nowrap'; el.style.maxWidth = 'none';
+  const w = el.offsetWidth;                             // offsetWidth: not changed by the pop animation's scale
+  el.style.whiteSpace = ''; el.style.maxWidth = '';
+  let fs = '';
+  if (avail > 0 && w > avail) fs = Math.max(14, Math.floor(parseFloat(getComputedStyle(el).fontSize) * avail / w * 0.97)) + 'px';
+  G.dispFit = { key, fs };
+  if (fs) el.style.fontSize = fs;
+}
 function sizeCls(s){ const n = [...s].length; return n <= 6 ? 's1' : n <= 11 ? 's2' : n <= 18 ? 's3' : 's4'; }
 /* the reading-from-kanji tricks and 走り書き take the romaji and the key light away */
 const noGuide = () => !!G && (G.gimNow === 'yomi' || G.gimNow === 'datsu' || (G.mode === 'monster' && P('scribble') > 0) || !!(shibOf() && (shibOf().noGuide || kanaHidden())));
@@ -3864,6 +3897,7 @@ function renderPrompt(){
   disp.innerHTML = G.chunks.map((c, j) => j < nDone ? `<span class="w${j >= prevDone ? ' fresh' : ''}">${esc(c.d)}</span>` : j === nDone ? `<span class="now">${esc(c.d)}</span>` : esc(c.d)).join('');
   G.dispDone = nDone;
   disp.className = 'disp ' + sizeCls(it.disp) + (disp.classList.contains('pop') ? ' pop' : '');
+  fitDisp(disp, it.disp);
   const d = tp, e = tp + (G.re ? G.re.curLen() : 1);
   const pend = G.fe && G.fe.st.pending ? G.fe.st.pending.ch : null;
   const k = $('#kana'); k.textContent = '';
@@ -3992,7 +4026,7 @@ function renderResult(R){
   $('#rNext').textContent = R.next ? `あと ${R.next.need} 文字/分で「${R.next.name}」` : 'いちばん上のランクです';
   const bk = R.course === 'book' && BOOKS.find(b => b.id === R.bookId);
   $('#again').textContent = bk ? (R.bookEnd ? 'もう一度書き写す' : '続きを打つ') : 'もう一度';
-  $('#toMenu').textContent = bk ? '書き写し帳' : 'メニュー';
+  $('#toMenu').textContent = bk ? '書き写し帳' : R.course === 'vs' ? '対戦の画面へ' : R.course === 'dojo' ? '道場の一覧へ' : 'メニュー';   // where it really goes
   if (bk) {
     $('#rBest').textContent = '';
     $('#rNext').textContent = R.bookEnd ? `『${bk.title}』を書き終えました` + (R.bookFirst ? '。書き写し帳に朱の印が押されました' : '')
@@ -4038,7 +4072,10 @@ function renderResult(R){
     ? R.hes.map(h => `<span class="chip"><b>${esc(h.k)}</b>${h.n}回・最長${h.max.toFixed(1)}秒</span>`).join('')
     : '<span class="note">' + (R.chars >= 20 ? '迷わずに打てました。' : '打った字が少ないので、まだ分かりません。') + '</span>';
   $('#rAchBox').hidden = !R.newAch.length;
-  $('#rAch').innerHTML = R.newAch.map(a => `<span class="chip ach-chip"><b>${esc(a.name)}</b>${esc(achLine(a.desc))}</span>`).join('');
+  // many at once (the first games): the names only, so the lists below stay in sight; the conditions are in 朱印帳
+  const many = R.newAch.length > 2;
+  $('#rAch').innerHTML = R.newAch.map(a => many ? `<span class="chip ach-chip"><b>${esc(a.name)}</b></span>` : `<span class="chip ach-chip"><b>${esc(a.name)}</b>${esc(achLine(a.desc))}</span>`).join('')
+    + (many ? '<span class="note ach-more">押すと、朱印帳で条件が見られます</span>' : '');
   $('#shareX').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText(R));
   $('#shareFallback').hidden = true;
   $('#rRankBox').textContent = ''; $('#rRankList').textContent = '';
@@ -4691,7 +4728,7 @@ function spawnMonster(n, type){
   // a boss gives you a moment to read the warning before it starts attacking; 先手 delays every first attack
   G.mon = { n, boss, elite, name:t.name, kind:t.kind, color:t.color, c2:t.c2, hp, max:hp, atk, every, delay:(boss ? 1.5 : 0) + 3 * P('first'), gim:boss ? t.gim : null };
   zkMon(t.name, false);
-  if (G.item0) { G.item0.mon = G.mon; G.item0.monHp = hp; G.item0.damage = G.damage; }   // a new monster: its hits are counted from here
+  if (G.item0) { G.item0.mon = G.mon; G.item0.monHp = hp; G.item0.damage = G.damage; G.item0.sp = G.sp; G.item0.combo = G.combo; G.item0.specials = G.specials; }   // a new monster: its hits are counted from here
   G.freeMiss = P('revise');
   G.mon.next = G.started ? G.elapsed + G.mon.every + G.mon.delay : null;
   showMon(G.mon);
@@ -5713,6 +5750,7 @@ async function renderRankView(){
   cb.querySelector('b').textContent = YROOM ? courseById('manosaba').name : 'いまの組み合わせ';
   cb.querySelector('span').textContent = YROOM ? 'このコースで、ルールを選んで見る' : 'ルールとコースを選んで見る';
   $('#rankPick').hidden = RTAB !== 'combo';
+  $('#rankPcNote').hidden = RKB !== 'pc';
   $('#rankCourses').hidden = !!YROOM;
   document.querySelectorAll('[data-rmode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.rmode === bd.mode)));
   document.querySelectorAll('[data-rcourse]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.rcourse === bd.course)));
@@ -5891,10 +5929,12 @@ function renderExtra(R){
     return;
   }
   if (R.course === 'vs' && R.live) { $('#again').textContent = 'もう一度対戦'; renderLiveResult(R); vsResultWho(R); return; }
-  if (R.mode === 'count' && R.items && R.trace && R.trace.length > 2 && R.done >= R.items.length && !['dan', 'book'].includes(R.course) && !MAJO) {
+  if (R.mode === 'count' && R.items && R.trace && R.trace.length > 2 && R.done >= R.items.length && !['dan', 'book'].includes(R.course) && !MAJO && R.items.every(x => String(x).length <= 80)) {
+    // an offer, not the result: below the score's details, and not in the color of the main button
+    $('#rHes').closest('.group').after(box);
     $('#rExtraH').textContent = '友だちに挑戦状を送る';
     $('#rExtraP').textContent = 'いまの10問と、あなたの打つ速さ（影）をリンクにします。開いた人は、同じ10問であなたの影と競います。';
-    btn('挑戦状を送る', () => sendChallenge(R), 'primary small');
+    btn('挑戦状を送る', () => sendChallenge(R));
     box.hidden = false;
   }
 }
@@ -5904,8 +5944,9 @@ const VS = { code:null, sid:'', role:'', room:null, offRoom:null, offPl:null, op
 // the rating board of a keyboard and a rule: flick, qwerty, flick-hp, qwerty-hp
 const rateKey = (kb, mode) => kb + (mode === 'hp' ? '-hp' : '');
 const myRate = () => VS.rates[rateKey(vsKbClass(), VS.mode)] || { r:1500, n:0 };
-const VS_RULE = { race:'5点先取：二人とも同じことばを打ちます。先に打ち切った方に1点、もう一人もそこで次のことばへ進みます。先に5点取った方の勝ち。お邪魔の字もボーナスもない、速さと正確さだけの勝負です。相手がそのことばをどこまで打ったかは、画面の上に出ます。',
-  hp:'体力戦：正しく打った字が1ずつ攻撃に、ノーミスで1問打ち切ると一撃（4）。ミスすると自分に2。60秒たてば体力の多い方の勝ち。\nノーミスで続けて打ち切るとボーナス：2連続で攻撃が増え、3連続で「守りの札」（次の攻撃を1回防ぐ）、5連続ごとに「大技」。' };
+// what the rule cards above don't say (the cards have the short version)
+const VS_RULE = { race:'くわしく：相手が先に打ち切ると、自分もそこで次のことばへ進みます。相手がいまのことばをどこまで打ったかは、画面の上に出ます。お邪魔の字もボーナスもありません。',
+  hp:'くわしく：正しく打った字が1ずつ攻撃に、ノーミスで1問打ち切ると一撃（4）。ミスすると自分に2。60秒たてば体力の多い方の勝ち。\nノーミスで続けて打ち切るとボーナス：2連続で攻撃が増え、3連続で「守りの札」（次の攻撃を1回防ぐ）、5連続ごとに「大技」。' };
 const VS_WIN = 5;      // 5点先取
 /* 途中で抜けると（だれかと対戦だけ）: the rating goes down by 32, and 3 times in a row means a rest:
    10 minutes, then 30 minutes for each more. Playing a game to the end sets the count back to 0.
@@ -6498,6 +6539,7 @@ function icPreview(){
   document.querySelectorAll('[data-icg] [data-icv]').forEach(b => b.setAttribute('aria-pressed', String(IC_EDIT[b.parentNode.dataset.icg] === b.dataset.icv)));
   // say plainly whether this is the icon in use, or only a draft
   const sv = icSaved(), draft = !sv || sv.t !== t;
+  $('#icClear').hidden = !sv;
   $('#icPrev').classList.toggle('draft', draft);
   const st = $('#icState'); st.classList.toggle('draft', draft);
   st.textContent = !sv ? 'まだ決めていません（いまは名前の横に印は出ません）。字を入れて「決める」を押すと、この印になります。'
@@ -6574,7 +6616,7 @@ $('#bookList').addEventListener('click', e => {
 });
 $('#openBooks').addEventListener('click', () => { show('books'); renderBooks(); });
 $('#booksBack').addEventListener('click', menuView);
-function startDan(kb){ S.kb = kb; saveS(); unlockAudio(); startGame({ course:'dan', mode:'count', conv:false, punct:true }); }
+function startDan(kb){ unlockAudio(); startGame({ kb, course:'dan', mode:'count', conv:false, punct:true }); }   // the keyboard of this test only: the everyday one stays
 $('#danQwerty').addEventListener('click', () => startDan('qwerty'));
 $('#danFlick').addEventListener('click', () => startDan('flick'));
 $('#danBack').addEventListener('click', menuView);
@@ -6582,7 +6624,9 @@ $('#danBack').addEventListener('click', menuView);
 const sealTilt = id => ((hashStr(id) % 9) - 4) * 0.9;
 function renderShuin(){
   const got = store.get('ach', {}), cur = curTitle();
-  const list = ACH.filter(a => a.id !== 'tester' || got.tester || !LAUNCHED);   // after the launch, the testers' seal shows only to those who have it
+  let list = ACH.filter(a => a.id !== 'tester' || got.tester || !LAUNCHED);   // after the launch, the testers' seal shows only to those who have it
+  // not got (most who play on the web can't get it): last, not the first thing seen
+  if (!got.tester) list = list.filter(a => a.id !== 'tester').concat(list.filter(a => a.id === 'tester'));
   const n = Object.keys(got).filter(id => list.some(a => a.id === id)).length;
   $('#shuinCount').textContent = `${n} / ${list.length} の印`;
   $('#shuinGrid').innerHTML = list.map(a => {
@@ -6838,7 +6882,7 @@ document.addEventListener('keydown', e => {
     }
     if (G.paused) return;
     if (G.mode === 'monster' && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); special(); return; }
-    if (G.conv && /^[1-9]$/.test(e.key)) { e.preventDefault(); unlockAudio(); G.hw++; pick(G.cands[+e.key - 1]); return; }
+    if (G.conv && /^[1-9]$/.test(e.key)) { e.preventDefault(); unlockAudio(); if (G.kb === 'qwerty') G.hw++; pick(G.cands[+e.key - 1]); return; }   // テンキー typed on the screen stays テンキー
     if (G.kb !== 'qwerty') return;
     if (e.key === 'Backspace') { e.preventDefault(); fnKey('bs'); return; }
     if (e.key.length === 1) {
