@@ -3225,6 +3225,12 @@ function saveSuspend(){
   const g = {};
   for (const k of SNAP) g[k] = G[k];
   g.qi = Math.max(0, G.qi - 1);   // the problem on screen starts again from its beginning
+  // …so what was typed of it is taken back, or it would count twice when typed again (its misses stay)
+  if (G.item0) {
+    g.chars = G.item0.chars; g.keys = G.item0.keys + (G.misses - G.item0.misses);
+    // the same monster gets back the hits of this problem (a monster beaten already stays beaten)
+    if (G.mon && G.item0.mon === G.mon && G.item0.monHp > G.mon.hp) { g.damage = Math.max(0, G.damage - (G.item0.monHp - G.mon.hp)); g.mon = Object.assign({}, G.mon, { hp:G.item0.monHp }); }
+  }
   store.set('suspend:' + slotOf(G), JSON.parse(JSON.stringify({ v:1, at:Date.now(), g })));
 }
 // a saved game that cannot even be described (broken data) is not offered
@@ -3330,6 +3336,7 @@ function tierBag(t){
 }
 function nextItem(){
   G.lastKeyAt = null; G.itemMiss0 = G.misses;      // the first kana of a new problem waits for the reading of it, not a hesitation
+  G.item0 = { chars:G.chars, keys:G.keys, misses:G.misses, mon:G.mon, monHp:G.mon ? G.mon.hp : 0, damage:G.damage };   // where the counts stood when this problem began
   while (G.queue.length - G.qi < 2) {
     const more = shuffleR(G.pool.slice(), dayRng('q' + G.queue.length));
     if (more.length > 1 && more[0] === G.queue[G.queue.length - 1]) [more[0], more[1]] = [more[1], more[0]];
@@ -4528,6 +4535,7 @@ function spawnMonster(n, type){
   // a boss gives you a moment to read the warning before it starts attacking; 先手 delays every first attack
   G.mon = { n, boss, elite, name:t.name, kind:t.kind, color:t.color, c2:t.c2, hp, max:hp, atk, every, delay:(boss ? 1.5 : 0) + 3 * P('first'), gim:boss ? t.gim : null };
   zkMon(t.name, false);
+  if (G.item0) { G.item0.mon = G.mon; G.item0.monHp = hp; G.item0.damage = G.damage; }   // a new monster: its hits are counted from here
   G.freeMiss = P('revise');
   G.mon.next = G.started ? G.elapsed + G.mon.every + G.mon.delay : null;
   showMon(G.mon);
