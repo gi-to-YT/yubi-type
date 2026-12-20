@@ -3021,17 +3021,35 @@ function runsOf(d){
   }
   return runs;
 }
+// splits the reading over the runs of the shown text: kanji runs (and katakana, when loose) take any 1+ chars,
+// kana and punctuation must match as they are. The candidates are tried in the same order a regex
+// (.+? or, with greedy, .+) would try them, and a run/position that already failed is not tried again,
+// so a broken or hostile item (a challenge link, a battle room) can't make it run for minutes
 function alignPart(d, r, greedy, loose){
-  const runs = runsOf(d), g = greedy ? '(.+)' : '(.+?)';
-  let re = '^';
+  const runs = runsOf(d), toks = [];
   for (const u of runs) {
-    if (u.t === 'c' || (u.t === 'k' && loose)) re += g;
-    else if (u.t === 'k') re += '(' + reEsc(toHira(u.s)) + ')';
-    else if (u.t === 'h') re += reEsc(u.s);
-    else if (u.t === 'p') re += reEsc(PUNCT_N[u.s]);
+    if (u.t === 'c' || (u.t === 'k' && loose)) toks.push({ any:true });
+    else if (u.t === 'k') toks.push({ lit:toHira(u.s), cap:true });
+    else if (u.t === 'h') toks.push({ lit:u.s });
+    else if (u.t === 'p') toks.push({ lit:PUNCT_N[u.s] });
   }
-  const m = new RegExp(re + '$').exec(r);
-  if (!m) return null;
+  const n = r.length, failed = new Set(), caps = [];
+  const go = (i, pos) => {
+    if (i === toks.length) return pos === n;
+    const key = i * (n + 1) + pos; if (failed.has(key)) return false;
+    const t = toks[i];
+    if (!t.any) {
+      if (r.startsWith(t.lit, pos) && go(i + 1, pos + t.lit.length)) { if (t.cap) caps[i] = t.lit; return true; }
+    } else {
+      let max = 0; while (pos + max < n && !/[\n\r\u2028\u2029]/.test(r[pos + max])) max++;   // "." stops at a line break
+      for (let k = greedy ? max : 1; greedy ? k >= 1 : k <= max; k += greedy ? -1 : 1) {
+        if (go(i + 1, pos + k)) { caps[i] = r.slice(pos, pos + k); return true; }
+      }
+    }
+    failed.add(key); return false;
+  };
+  if (!go(0, 0)) return null;
+  const m = [null]; toks.forEach((t, i) => { if (t.any || t.cap) m.push(caps[i]); });   // m[1..] as a regex match would give
   const out = []; let gi = 1;
   for (const u of runs) {
     if (u.t === 'c' || u.t === 'k') out.push({ d:u.s, r:m[gi++], conv:true });
@@ -3626,7 +3644,7 @@ function fnKey(name){
     case 'confirm': if (G.fe) G.fe.confirm(); break;
     case 'bs': if (G.re) G.re.reset(); if (G.fe) G.fe.clear(); renderAll(); break;
     case 'special': special(); break;
-    case 'skip': if (Date.now() - skipArm < 1500) { armSkip(false); skip(); } else armSkip(true); break;
+    case 'skip': if (G.course === 'vs' && !G.live) { skip(); break; } if (Date.now() - skipArm < 1500) { armSkip(false); skip(); } else armSkip(true); break;
   }
 }
 let skipArm = 0, skipT = 0;
@@ -3714,6 +3732,7 @@ function itemDone(){
 }
 function skip(){
   if (G.live && G.live.m !== 'hp') return;       // 5点先取: no skipping a word
+  if (G.course === 'vs' && !G.live) { toast('挑戦状では、パスはできません'); return; }   // the same 10 words as the challenger
   if (G.started) {
     G.skipped++; G.done++;
     bookSave();
@@ -4059,7 +4078,7 @@ const dayRng = tag => G && G.seedBase ? seeded(hashStr(G.seedBase + '|' + tag)) 
 /* ================= achievements (称号) ================= */
 const achLine = d => d.replace(/・\n/g, '・').replace(/\n/g, ' ');   // a title's text on one line (the 朱印帳 keeps the breaks)
 const speedAch = (id, name, ri) => ({ id, name, desc:`1分あたり\nテンキー${RANK_MIN.flick[ri]}・\nQWERTY${RANK_MIN.qwerty[ri]}・\nPC${RANK_MIN.pc[ri]}字`,
-  test:c => c.cpm >= RANK_MIN[scaleOf(c.src)][ri] });
+  test:c => c.course !== 'custom' && c.cpm >= RANK_MIN[scaleOf(c.src)][ri] });   // not with one's own words (「あ」だけ, etc.)
 const ACH = [
   { id:'tester',  name:'初代テスター',     seal:'試', desc:'Android アプリのテストに参加する（製品版の公開まで）', test:c => TESTER },
   { id:'first',   name:'はじめの一歩',     desc:'1回遊ぶ',                                test:c => true },
@@ -5577,13 +5596,21 @@ async function rankAfterGame(R){
   ol.textContent = ''; box.textContent = 'ランキングを確かめています…';
   $('#nickForm').hidden = true;
   if (R.course === 'book') { box.textContent = '書き写しは、ランキングには載りません。'; return; }
+  // じぶんで追加 (anyone's own words) and 苦手特訓 (each one's own misses) can't be compared with others
+  if (R.course === 'custom' || R.course === 'weak') { box.textContent = R.course === 'custom' ? '「じぶんで追加」の記録は、ランキングには載りません。' : '苦手特訓の記録は、ランキングには載りません。'; return; }
   if (R.course === 'dojo' || R.course === 'vs') { box.textContent = R.course === 'dojo' ? 'フリック道場は、ランキングには載りません。' : '対戦と挑戦状は、ランキングには載りません。'; return; }
   if (!navigator.onLine && R.chars > 0 && !inClaude()) { outboxPut(R); box.textContent = 'いまはネットにつながっていません。つながったときに、この点をランキングに送ります。'; return; }
-  if (!(await rankInit())) { box.textContent = rankOffText(); return; }
+  if (!(await rankInit())) {
+    RANK.ready = null;                                    // connect again next time (a weak signal at the start is not for good)
+    if (R.chars > 0 && FIREBASE_CONFIG && !inClaude()) { outboxPut(R); box.textContent = 'ランキングにつなげませんでした。つながったときに、この点を送ります。'; }
+    else box.textContent = rankOffText();
+    return;
+  }
   const be = RANK.be, [key, wkey] = boardKeysOf(R);
   let sent = 'kept';
   if (R.chars > 0) { sent = await be.submit(R, key); if (wkey && sent !== 'needname' && sent !== 'nowrite') await be.submit(R, wkey); }
   if (sent === 'error') outboxPut(R);   // the connection dropped: try again later
+  else setTimeout(outboxFlush, 1500);    // connected: send what an earlier game kept for later
   let res = null, wres = null;
   try { [res, wres] = await withTimeout(Promise.all([be.fetch(key), wkey ? be.fetch(wkey) : null]), 10000); } catch(e) {}
   if (LAST !== R) return;
@@ -6682,11 +6709,15 @@ function menuView(){ if (YROOM) { show('yuki'); renderYuki(); } else { show('hom
 $('#quitBtn').addEventListener('click', () => { if (G && !G.ended) openPause(); else goHome(); });
 $('#spBtn').addEventListener('click', () => { unlockAudio(); special(); });
 $('#toMenu').addEventListener('click', goHome);
-const againOpts = () => LAST ? { course:LAST.course, mode:LAST.mode } : {};
+// もう一度: the same course, rule, conversion and punctuation as the game just played
+// (今週の縛り and 段位認定 have rules of their own, set when they start: never the settings of the moment)
+const againOpts = () => LAST ? { course:LAST.course, mode:LAST.mode, conv:LAST.conv, punct:LAST.punct } : {};
 function playAgain(){
   if (LAST && LAST.course === 'book') { startBook(LAST.bookId, LAST.bookEnd); return; }
   if (LAST && LAST.course === 'dojo') { startDojo(LAST.dojoId); return; }
   if (LAST && LAST.course === 'vs') { if (LAST.vs && !LAST.live) startChallenge(LAST.vs); else { vsLeave(); openVs(); } return; }
+  if (LAST && LAST.course === 'dan') { startDan(LAST.kb); return; }
+  if (LAST && LAST.course === 'shibari') { const rule = weekRule(); startGame({ course:'shibari', mode:'time', conv:!!rule.conv, punct:true }); return; }
   startGame(againOpts());
 }
 $('#again').addEventListener('click', () => { unlockAudio(); adBreakThen('next', playAgain); });

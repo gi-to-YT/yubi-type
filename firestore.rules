@@ -59,7 +59,9 @@ service cloud.firestore {
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['s', 'w', 'at'])
             && request.resource.data.s in ['wait', 'go', 'end'] && request.resource.data.w is bool && request.resource.data.at == request.time)
       );
-      allow delete: if request.auth != null && resource.data.h == request.auth.uid;
+      // 消せるのは部屋を作った人だけで、始まる前（だれも入っていない・まだ始めていない）だけ。
+      // 終わった部屋を消して、勝った人のレートが入らないようにすることはできない
+      allow delete: if request.auth != null && resource.data.h == request.auth.uid && resource.data.s == 'wait';
       // 進み具合。自分の分だけ書ける
       match /pl/{uid} {
         allow read: if request.auth != null;
@@ -82,7 +84,7 @@ service cloud.firestore {
     }
     // レート（だれかと対戦）。rate/<flick|qwerty|flick-hp|qwerty-hp>/users/<ID>（-hp は体力戦）。だれでも読める（レートの表）
     // 書けるのは自分の分だけ。1回の対戦（r で始まる部屋）で1度、動くのは±32まで。
-    // 上げられるのは、その部屋に残った二人の時間で勝っているときだけ（相手が途中でやめた 600 も勝ち）
+    // 上げられるのは、相手が 600（負け・やめた）を書いたときだけ。引き分けは二人とも 60 のときだけで、動くのは±16まで
     match /rate/{k}/users/{uid} {
       allow read: if true;
       allow create, update: if request.auth != null && request.auth.uid == uid && k in ['flick', 'qwerty', 'flick-hp', 'qwerty-hp'] && rateOk(k, uid);
@@ -107,8 +109,14 @@ service cloud.firestore {
       let opp = room.h == uid ? room.g : room.h;
       let me = get(/databases/$(database)/documents/rooms/$(d.last)/pl/$(uid)).data.f;
       let them = get(/databases/$(database)/documents/rooms/$(d.last)/pl/$(opp)).data.f;
-      // 5点先取では、負けた人は必ず 600 を書く。勝ちになるのは、相手が 600 のときだけ（体力戦は時間でくらべる）
-      let won = me > 0 && me < 600 && them > 0 && (them == 600 || (room.get('m', 'race') == 'hp' && me < them));
+      // 負けた人（体力が0・時間切れで体力が少ない・5点取られた・やめた）は、どちらのルールでも必ず 600 を書く。
+      // 勝ちになるのは、相手が 600 のときだけ（相手の時間を見てから自分の時間を書き直しても、勝ちにはならない）
+      let won = me > 0 && me < 600 && them == 600;
+      // 引き分けは、時間切れで並んだときだけ。二人とも 60 を書く
+      let draw = me == 60 && them == 60;
+      // 引き分けで動く向き：レートの低い方が上がり、高い方が下がる（部屋に書いた、始める前の二人のレートでくらべる）
+      let myR = room.h == uid ? room.hr : room.gr;
+      let oppR = room.h == uid ? room.gr : room.hr;
       return d.keys().hasOnly(['name', 'r', 'n', 'last', 'at', 'ic'])
         && (!('ic' in d) || (d.ic is string && d.ic.size() <= 24))
         && d.name is string && d.name.size() >= 1 && d.name.size() <= 12
@@ -120,8 +128,9 @@ service cloud.firestore {
         && (room.h == uid || room.g == uid) && opp != null
         && room.k + (room.get('m', 'race') == 'hp' ? '-hp' : '') == k
         && d.r - before.r <= 32 && before.r - d.r <= 32
-        // 引き分け（同じ時間）は、二人とも打ち終えたときだけ
-        && ((me == them && me > 0 && me < 600) || (won ? d.r >= before.r : d.r <= before.r));
+        && (draw
+            ? (d.r - before.r <= 16 && before.r - d.r <= 16 && (myR <= oppR ? d.r >= before.r : d.r <= before.r))
+            : (won ? d.r >= before.r : d.r <= before.r));
     }
     function newRoom(code) {
       return (code.matches('^[0-9]{4}$') || code.matches('^r[0-9a-z]{10}$'))
