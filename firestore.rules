@@ -27,6 +27,23 @@ service cloud.firestore {
       // 消せるのは自分の記録だけ（設定の「ランキングから自分の記録を消す」）。ほかは管理者がコンソールで消す
       allow delete: if request.auth != null && request.auth.uid == uid;
     }
+    // 機種変更の合言葉。transfer/<合言葉12文字>。前の端末の保存データ（文字列）を置き、新しい端末が合言葉で1回だけ読む。
+    // 一覧は取れない（合言葉を知っている人だけが読める）。7日を過ぎたものは読めない。読んだ端末が消す。
+    // 使われなかったものは、Firestore の TTL（コンソールの「TTL」で、コレクション グループ transfer・項目 exp）で自動で消える
+    match /transfer/{code} {
+      allow get: if request.auth != null && (resource == null || resource.data.at > request.time - duration.value(7, 'd'));
+      allow create: if request.auth != null
+        && code.matches('^[A-HJ-NP-Z2-9]{12}$')
+        && request.resource.data.keys().hasOnly(['d', 'v', 'by', 'at', 'exp'])
+        && request.resource.data.exp is timestamp
+        && request.resource.data.exp > request.time + duration.value(6, 'd')
+        && request.resource.data.exp < request.time + duration.value(8, 'd')
+        && request.resource.data.d is string && request.resource.data.d.size() <= 900000
+        && request.resource.data.v == 1
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.at == request.time;
+      allow delete: if request.auth != null;
+    }
     // ランキングの名前の報告（名前を押して「知らせる」）。書けるだけで、ページからは読めない。管理者がコンソールで見る
     // reports/<報告した人のID>_<報告された人のID>。同じ人を2回は報告できない（作るだけで上書きできない）
     match /reports/{rid} {

@@ -522,6 +522,12 @@ a.secondary{display:flex;align-items:center;justify-content:center;text-decorati
 .nickform{display:flex;flex-direction:column;gap:6px;padding:12px;border:1.5px solid var(--accent);border-radius:12px;background:var(--card)}
 .nickform label{font-size:13px;font-weight:700}
 .nickrow{display:flex;gap:8px}
+.move-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.move-btns button{min-height:44px}
+.move-out{margin-top:10px}
+.move-code{margin:0;font:800 24px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--ink);user-select:all;word-break:break-all}
+.move-in{margin-top:10px}
+#moveMsg{margin-top:8px}
 .nickrow input{flex:1;min-width:0;font:16px var(--font-ui);padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
 .primary.small{font-size:15px;padding:8px 16px;width:auto;letter-spacing:.06em}
 .foot a{color:var(--mute)}
@@ -574,6 +580,15 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .seal b{font-weight:400}
 .howline{appearance:none;border:0;border-bottom:1.5px solid var(--line);background:none;padding:4px 0 11px;display:flex;align-items:baseline;gap:10px;font-size:13px;color:var(--mute);cursor:pointer;text-align:left;width:100%}
 .howline b{color:var(--ink);font-size:14px;min-width:0}
+/* the days you played, the last seven (no warning when a run of days ends) */
+.streak{display:flex;align-items:center;gap:10px;margin:10px 0 0;font-size:13px;color:var(--mute)}
+.streak b{font:800 17px var(--font-mincho);color:var(--ink)}
+.streak .cnt{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.streak small{font-size:11px;white-space:nowrap}
+.streak .wk{display:flex;gap:4px;margin-left:auto}
+.streak .wk i{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);font:700 10px/1 var(--font-sans,inherit);font-style:normal;color:var(--mute)}
+.streak .wk i.on{background:var(--shu);border-color:var(--shu);color:#fff}
+.streak .wk i.today{border-color:var(--ink)}
 /* the guide for a first visit: one step at a time, closed for good with one tap */
 .welcome{border:1.5px solid var(--accent);border-radius:12px;background:var(--card);padding:14px 14px 10px;display:flex;flex-direction:column;gap:8px}
 .welcome .wl-h{margin:0;font-size:16px;line-height:1.4}
@@ -899,6 +914,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .zk.unseen .art svg{filter:brightness(0);opacity:.14}
 .zk b{font:800 14px var(--font-mincho)}
 .zk .gim{font-size:11.5px;font-weight:700;color:var(--accent)}
+.zk .gim.taste{color:var(--ink)}
 .zk p,.zkp p{margin:0;font-size:11.5px;color:var(--mute);line-height:1.55}
 .zk small,.zkp small{font:800 11px var(--font-mincho);color:var(--mute)}
 .zk-pows{display:flex;flex-direction:column;gap:8px;margin-top:6px}
@@ -1084,6 +1100,8 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 
     <button class="howline" id="openSetup" type="button"><span>打ち方</span><b id="howNow"></b><u>変える</u></button>
 
+    <p class="streak" id="streakRow" hidden></p>
+
     <section class="welcome" id="welcome" hidden aria-labelledby="wlH">
       <h2 class="wl-h" id="wlH"></h2>
       <p class="note" id="wlP"></p>
@@ -1262,6 +1280,22 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
       </div>
       <!-- away from the name's 決める: a link that deletes is not one to hit by mistake -->
       <button class="linkbtn rank-del" id="rankDelete" type="button">ランキングから自分の記録を消す</button>
+    </div>
+
+    <div class="group" id="moveGroup">
+      <h2 class="label">機種変更</h2>
+      <p class="note">記録・称号・アイコン・図鑑・かけら・設定を、新しい端末に移せます。合言葉は7日間、1回だけ使えます。</p>
+      <div class="move-btns"><button class="secondary small" id="moveMake" type="button">合言葉を作る</button><button class="secondary small" id="moveTake" type="button">合言葉で引き継ぐ</button></div>
+      <div class="move-out" id="moveOut" hidden>
+        <p class="move-code" id="moveCode"></p>
+        <button class="linkbtn" id="moveCopy" type="button">合言葉をコピーする</button>
+        <p class="note">新しい端末で、この「設定」の「合言葉で引き継ぐ」に入れてください。対戦のレートと、ランキングに載っている点は移りません（新しい端末で遊ぶと、あらためて載ります）。</p>
+      </div>
+      <form class="nickform move-in" id="moveIn" hidden>
+        <label for="moveInput">合言葉（12文字）</label>
+        <div class="nickrow"><input id="moveInput" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="ABCD-EFGH-JKLM"><button class="primary small" type="submit">引き継ぐ</button></div>
+      </form>
+      <p class="msg" id="moveMsg" hidden></p>
     </div>
 
     <button class="linkbtn setjump" id="toSetup" type="button">キーボード・変換・キーの高さは「打ち方」へ</button>
@@ -2387,12 +2421,173 @@ const danTab = src => DAN_MIN[src === 'pc' ? 'pc' : src === 'flick' ? 'flick' : 
 const DAN_ACC = 90;
 const danOf = (cpm, acc, src) => { if (acc < DAN_ACC) return -1; let i = -1; danTab(src).forEach(([v], j) => { if (cpm >= v) i = j; }); return i; };
 const yukiOn = () => !APP && getNick() === YUKI;
+/* 季節のことば: the course follows the season (冬 Dec–Feb, 春 Mar–May, 夏 Jun–Aug, 秋 Sep–Nov); not on the boards */
+const SEASON_WORDS = {
+  winter:{ name:'冬のことば', text:`雪だるま|ゆきだるま
+こたつ|こたつ
+年越しそば|としこしそば
+大掃除|おおそうじ
+初詣|はつもうで
+お年玉|おとしだま
+鏡餅|かがみもち
+門松|かどまつ
+書き初め|かきぞめ
+雪合戦|ゆきがっせん
+手袋|てぶくろ
+冬至|とうじ
+ゆず湯|ゆずゆ
+除夜の鐘|じょやのかね
+大晦日|おおみそか
+福袋|ふくぶくろ
+お雑煮|おぞうに
+おせち料理|おせちりょうり
+七草がゆ|ななくさがゆ
+節分|せつぶん
+豆まき|まめまき
+恵方巻|えほうまき
+霜柱|しもばしら
+樹氷|じゅひょう
+湯たんぽ|ゆたんぽ
+焼き芋|やきいも
+みかん|みかん
+クリスマスツリー|くりすますつりー
+サンタクロース|さんたくろーす
+初日の出|はつひので
+羽根つき|はねつき
+雪化粧|ゆきげしょう
+吐く息が白くなってきました。|はくいきがしろくなってきました。
+こたつでみかんを食べるのが好きです。|こたつでみかんをたべるのがすきです。
+今年も残りわずかになりました。|ことしものこりわずかになりました。
+朝起きたら、外は一面の雪でした。|あさおきたら、そとはいちめんのゆきでした。
+風邪をひかないように気をつけてね。|かぜをひかないようにきをつけてね。
+大晦日は家族で年越しそばを食べます。|おおみそかはかぞくでとしこしそばをたべます。` },
+  spring:{ name:'春のことば', text:`桜前線|さくらぜんせん
+花見|はなみ
+入学式|にゅうがくしき
+卒業式|そつぎょうしき
+新学期|しんがっき
+菜の花|なのはな
+春一番|はるいちばん
+ひな祭り|ひなまつり
+菱餅|ひしもち
+花粉症|かふんしょう
+つくし|つくし
+たんぽぽ|たんぽぽ
+うぐいす|うぐいす
+新生活|しんせいかつ
+春休み|はるやすみ
+こいのぼり|こいのぼり
+柏餅|かしわもち
+ゴールデンウィーク|ごーるでんうぃーく
+新緑|しんりょく
+若葉|わかば
+潮干狩り|しおひがり
+花吹雪|はなふぶき
+入社式|にゅうしゃしき
+春風|はるかぜ
+種まき|たねまき
+雪解け|ゆきどけ
+お花見弁当|おはなみべんとう
+ちょうちょ|ちょうちょ
+桜が満開になりました。|さくらがまんかいになりました。
+新しいクラスにはもう慣れましたか。|あたらしいくらすにはもうなれましたか。
+暖かい日が続いていますね。|あたたかいひがつづいていますね。
+週末は公園でお花見をしよう。|しゅうまつはこうえんでおはなみをしよう。
+春から新しい仕事を始めます。|はるからあたらしいしごとをはじめます。` },
+  summer:{ name:'夏のことば', text:`花火大会|はなびたいかい
+風鈴|ふうりん
+かき氷|かきごおり
+夏祭り|なつまつり
+浴衣|ゆかた
+海水浴|かいすいよく
+麦わら帽子|むぎわらぼうし
+夏休み|なつやすみ
+自由研究|じゆうけんきゅう
+七夕|たなばた
+短冊|たんざく
+入道雲|にゅうどうぐも
+夕立|ゆうだち
+ひまわり|ひまわり
+朝顔|あさがお
+熱中症|ねっちゅうしょう
+扇風機|せんぷうき
+冷やし中華|ひやしちゅうか
+すいか割り|すいかわり
+線香花火|せんこうはなび
+盆踊り|ぼんおどり
+梅雨|つゆ
+あじさい|あじさい
+蚊取り線香|かとりせんこう
+流しそうめん|ながしそうめん
+日焼け止め|ひやけどめ
+打ち水|うちみず
+金魚すくい|きんぎょすくい
+毎日暑い日が続いていますね。|まいにちあついひがつづいていますね。
+夏休みは海に行く予定です。|なつやすみはうみにいくよていです。
+こまめに水分をとってください。|こまめにすいぶんをとってください。
+夜空に大きな花火が上がった。|よぞらにおおきなはなびがあがった。
+せみの声が聞こえてきました。|せみのこえがきこえてきました。` },
+  autumn:{ name:'秋のことば', text:`紅葉狩り|もみじがり
+お月見|おつきみ
+月見団子|つきみだんご
+十五夜|じゅうごや
+運動会|うんどうかい
+読書の秋|どくしょのあき
+食欲の秋|しょくよくのあき
+栗ご飯|くりごはん
+さつまいも|さつまいも
+落ち葉|おちば
+どんぐり|どんぐり
+秋刀魚|さんま
+松茸|まつたけ
+稲刈り|いねかり
+赤とんぼ|あかとんぼ
+鈴虫|すずむし
+コスモス|こすもす
+ハロウィン|はろうぃん
+文化祭|ぶんかさい
+秋晴れ|あきばれ
+衣替え|ころもがえ
+新米|しんまい
+銀杏並木|いちょうなみき
+台風|たいふう
+敬老の日|けいろうのひ
+うろこ雲|うろこぐも
+朝晩はすっかり涼しくなりました。|あさばんはすっかりすずしくなりました。
+山の紅葉がきれいな季節ですね。|やまのこうようがきれいなきせつですね。
+今夜は月がとてもきれいです。|こんやはつきがとてもきれいです。
+秋は読書にぴったりの季節です。|あきはどくしょにぴったりのきせつです。
+新米で炊いたご飯はおいしい。|しんまいでたいたごはんはおいしい。` }
+};
+const seasonNow = (d = new Date()) => ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'][d.getMonth()];
+/* 年賀状: greetings to type, from December 1 to January 15 only */
+const NENGA = `謹賀新年|きんがしんねん
+迎春|げいしゅん
+賀正|がしょう
+元旦|がんたん
+あけましておめでとうございます。|あけましておめでとうございます。
+旧年中は大変お世話になりました。|きゅうねんちゅうはたいへんおせわになりました。
+本年もどうぞよろしくお願いいたします。|ほんねんもどうぞよろしくおねがいいたします。
+皆様のご健康とご多幸をお祈り申し上げます。|みなさまのごけんこうとごたこうをおいのりもうしあげます。
+新春のお喜びを申し上げます。|しんしゅんのおよろこびをもうしあげます。
+謹んで新年のお祝いを申し上げます。|つつしんでしんねんのおいわいをもうしあげます。
+本年もよろしくお願い申し上げます。|ほんねんもよろしくおねがいもうしあげます。
+今年は一緒に旅行に行きたいですね。|ことしはいっしょにりょこうにいきたいですね。
+寒い日が続きますので、お体を大切に。|さむいひがつづきますので、おからだをたいせつに。
+昨年はありがとう。今年もよろしくね。|さくねんはありがとう。ことしもよろしくね。
+素敵な一年になりますように。|すてきないちねんになりますように。
+笑顔あふれる一年になりますように。|えがおあふれるいちねんになりますように。
+ご無沙汰しておりますが、お元気ですか。|ごぶさたしておりますが、おげんきですか。
+お正月はゆっくり休めましたか。|おしょうがつはゆっくりやすめましたか。`;
+const nengaTime = (d = new Date()) => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 15);
 const lines = s => s.trim().split('\n').map(x => x.trim()).filter(Boolean);
 const COURSES = [
   { id:'words',     name:'単語',       unit:'語', items: lines(WORDS) },
   { id:'proverbs',  name:'ことわざ',   unit:'句', items: lines(PROVERBS) },
   { id:'sentences', name:'文章',       unit:'文', items: lines(SENTENCES) },
   { id:'random',    name:'ランダム',   unit:'問', items: [...lines(WORDS), ...lines(PROVERBS), ...lines(SENTENCES)] },
+  { id:'season',    get name(){ return SEASON_WORDS[seasonNow()].name; }, unit:'問', get items(){ return lines(SEASON_WORDS[seasonNow()].text); } },
+  { id:'nenga',     name:'年賀状',     unit:'文', items: lines(NENGA) },
   { id:'daily',     name:'今日のダンジョン', unit:'問', items: null },
   { id:'weak',      name:'苦手特訓',   unit:'問', items: null },
   { id:'custom',    name:'じぶんで追加', unit:'件', items: null },
@@ -2703,7 +2898,7 @@ function parseCustom(text){
   return { items, errors };
 }
 const customText = () => store.get('customText', CUSTOM_DEFAULT);
-const itemsOf = id => id === 'custom' ? parseCustom(customText()).items : id === 'daily' ? dailyItems() : id === 'weak' ? weakItems(S.kb) : id === 'shibari' ? courseById(weekRule().course).items : id === 'book' ? BOOKS.flatMap(b => lines(b.text)) : courseById(id).items || [];
+const itemsOf = id => id === 'custom' ? parseCustom(customText()).items : id === 'daily' ? dailyItems() : id === 'weak' ? weakItems(S.kb) : id === 'shibari' ? shibItems(weekRule()) : id === 'book' ? BOOKS.flatMap(b => lines(b.text)) : courseById(id).items || [];
 
 /* ================= sound & haptics ================= */
 let AC = null, OUT = null, NOISE = null;
@@ -2932,6 +3127,7 @@ function vsDoorText(){
 function renderHome(){
   vsDoorText();
   renderWelcome();
+  renderStreak();
   { const ic = myIcon(), h = $('#homeIc'); if (h) { h.hidden = !ic; h.innerHTML = ic ? iconHTML(ic, 40) : ''; } }
   if (S.course === 'daily') { S.course = 'words'; saveS(); }     // 今日のお題 has its own entrance now
   if (S.course === 'manosaba') { S.course = 'words'; saveS(); }   // it has a room of its own now
@@ -3021,7 +3217,7 @@ document.querySelectorAll('[data-door]').forEach(b => b.addEventListener('click'
 }));
 /* the course is chosen after the entrance: each entrance remembers the course it was last played with */
 let PICK_MODE = null;
-const pickable = c => !(c.id === 'daily' || c.special || c.hidden);
+const pickable = c => !(c.id === 'daily' || c.special || c.hidden || (c.id === 'nenga' && !nengaTime()));
 function courseFor(m){
   const id = (S.courseOf && S.courseOf[m]) || S.course || 'words', c = COURSES.find(x => x.id === id);
   return c && pickable(c) ? id : 'words';
@@ -3618,7 +3814,7 @@ function playView(){
 /* ---------- 中断: leave a game halfway and pick it up later (one save per rule) ---------- */
 const SNAP = ['kb','course','courseKey','mode','conv','punct','pool','queue','qi','elapsed','keys','misses','chars','done','skipped','missMap',
   'combo','convOne','convMissed','maxConvWords','defeated','bosses','damage','you','maxHp','mon','bossPool','fever','sp','specials',
-  'hw','floor','path','pw','shards','revives','freeMiss','ml','pending','hes','shibId','depth'];
+  'hw','floor','path','pw','shards','revives','freeMiss','ml','pending','hes','shibId','depth','adRevived'];
 const slotOf = g => g.course === 'daily' ? 'daily' : g.course === 'shibari' ? 'shibari' : g.course === 'book' ? 'book' : g.course === 'manosaba' ? 'yuki-' + g.mode : g.mode;
 function dropSuspend(slot){ try { localStorage.removeItem('yubi:suspend:' + slot); } catch(e) {} }
 function saveSuspend(){
@@ -3739,6 +3935,22 @@ function tierBag(t){
   }
   return bag;
 }
+/* the bag for this length, with the foe's favourite on top 7 times in 10 (when the bag or the length has one) */
+function tasteBag(t){
+  const bag = tierBag(t), T = G.mon && !G.mon.boss && tasteOf(G.mon.name);
+  if (!T || !bag.length) return bag;
+  const ok = x => { const [d, r] = splitItem(x); return T.test(d, r); };
+  if (ok(bag[bag.length - 1]) || dayRng('taste' + G.floor + '-' + G.qi)() >= TASTE_P) return bag;
+  let i = bag.length - 2;
+  while (i >= 0 && !ok(bag[i])) i--;
+  if (i >= 0) [bag[i], bag[bag.length - 1]] = [bag[bag.length - 1], bag[i]];
+  else {
+    // this bag has run out of them: borrow one again from the whole length (not the one just typed)
+    const all = G.tiers[t].filter(x => ok(x) && x !== G.lastRaw);
+    if (all.length) bag.push(all[Math.floor(dayRng('taste2' + G.floor + '-' + G.qi)() * all.length)]);
+  }
+  return bag;
+}
 function nextItem(){
   G.lastKeyAt = null; G.itemMiss0 = G.misses;      // the first kana of a new problem waits for the reading of it, not a hesitation
   G.item0 = { chars:G.chars, keys:G.keys, misses:G.misses, mon:G.mon, monHp:G.mon ? G.mon.hp : 0, damage:G.damage, sp:G.sp, combo:G.combo, specials:G.specials };   // where the counts stood when this problem began
@@ -3747,7 +3959,7 @@ function nextItem(){
     if (more.length > 1 && more[0] === G.queue[G.queue.length - 1]) [more[0], more[1]] = [more[1], more[0]];
     G.queue.push(...more);
   }
-  let raw = G.tiers ? tierBag(tierNow()).pop() : G.queue[G.qi];
+  let raw = G.tiers ? tasteBag(tierNow()).pop() : G.queue[G.qi];
   G.qi++;
   // a boss's trick for this problem (宇宙タイプ大王 picks a different one each time)
   const mg = G.mode === 'monster' && G.mon && G.mon.boss ? G.mon.gim : null;
@@ -3770,7 +3982,7 @@ function nextItem(){
   G.R = G.item.R; G.chunks = G.item.chunks; G.cs = G.item.cs;
   G.fake = G.gimNow === 'yomi' ? misread(G.item, dayRng('yomi' + G.floor + '-' + G.qi)) : null;
   G.gone = G.gimNow === 'datsu' ? dropKana(G.R, dayRng('datsu' + G.floor + '-' + G.qi)) : null;
-  G.peek = clean(splitItem(G.tiers ? tierBag(tierNow()).slice(-1)[0] : G.queue[G.qi])[0]);
+  G.peek = clean(splitItem(G.tiers ? tasteBag(tierNow()).slice(-1)[0] : G.queue[G.qi])[0]);
   G.re = null; G.fe = null; G.romaPrefix = ''; G.ci = 0; G.co = 0; G.dispDone = 0; G.kanaDone = 0;
   startEngine(0);
   autoCommit();
@@ -4052,6 +4264,8 @@ function finish(){
   st.classList.add('ended');
   if (G.live) G.live.myF = vsMyF();      // the result below takes this time along
   const R = results();
+  // 今日のダンジョン: the first run of each day is marked, for sharing (everyone has the same map that day)
+  if (G.course === 'daily' && G.started && G.chars > 0 && store.get('dailyFirst', '') !== G.courseKey) { store.set('dailyFirst', G.courseKey); R.dailyFirst = true; }
   R.newAch = G.started && G.chars > 0 ? recordGame(R) : [];
   LAST = R;
   adBreakCount(G);
@@ -4093,7 +4307,7 @@ function results(){
            defeated:G.defeated, bosses:G.bosses, floor:G.floor, shards:G.shards, pw:Object.assign({}, G.pw),
            powers:Object.values(G.pw).reduce((a, b) => a + b, 0),
            cursed:POWERS.some(p => p.curse && G.pw[p.id]),
-           path:(G.path || []).slice(), died:G.you <= 0,
+           path:(G.path || []).slice(), died:G.you <= 0, adRevived:!!G.adRevived,
            danIdx:G.course === 'dan' ? danOf(cpm, acc, G.hw > 0 ? 'pc' : G.kb) : null,
            items:G.mode === 'count' ? G.queue.slice(0, CNT(G)) : null, trace:G.mode === 'count' && G.trace ? G.trace.concat([G.chars]) : null,
            dojoId:G.dojoId || null, vs:G.vs || null, live:G.live ? { code:G.live.code, sid:G.live.sid, oppName:G.live.oppName, oppIcon:G.live.oppIcon, oppTitle:G.live.oppTitle, rated:!!G.live.rated, k:G.live.k, m:G.live.m, myR:G.live.myR, oppR:G.live.oppR, myF:G.live.myF, hp:G.live.hp, oppHp:G.live.oppHp, pt:G.live.pt ? G.live.pt.slice() : null, rounds:G.live.rt ? G.live.rt.length : 0, gone:!!G.live.gone, draw:!!G.live.draw, lostGone:!!G.live.lostGone } : null,
@@ -4319,7 +4533,7 @@ function renderResult(R){
 /* ================= history, weak points, totals ================= */
 const todayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const dayNum = k => { const [y, m, d] = k.split('-').map(Number); return Date.UTC(y, m - 1, d) / 86400000; };
-const courseKey = c => c === 'daily' ? 'daily-' + todayKey() : c === 'shibari' ? 'shibari-' + weekKey() : c;
+const courseKey = c => c === 'daily' ? 'daily-' + todayKey() : c === 'shibari' ? 'shibari-' + weekKey() : c === 'season' ? 'season-' + seasonNow() : c;
 /* 今週の縛り: one rule a week, the same for everyone, with a board of its own (60秒; the rule sets the course, 変換 and 句読点) */
 const SHIBARI = [
   { id:'miss3',   name:'ミス3回で終わり', desc:'単語を60秒。3回まちがえたら、そこで終わり', course:'words', missMax:3 },
@@ -4327,9 +4541,26 @@ const SHIBARI = [
   { id:'noguide', name:'お手本なし',      desc:'単語を60秒。ローマ字のお手本と次のキーの光なし', course:'words', noGuide:true },
   { id:'proverb', name:'ことわざだけ',    desc:'ことわざを60秒', course:'proverbs' },
   { id:'conv',    name:'変換あり',        desc:'単語を60秒。漢字・カタカナに変換しながら', course:'words', conv:true },
-  { id:'nokana',  name:'漢字を読んで打つ', desc:'単語を60秒。読みがなを隠す（2回まちがえると出る）', course:'words', hideKana:true }
+  { id:'nokana',  name:'漢字を読んで打つ', desc:'単語を60秒。読みがなを隠す（2回まちがえると出る）', course:'words', hideKana:true },
+  // added 2026-12: a part of a course, picked out by the kind of word (the same tests as the monsters' favourites)
+  { id:'kata',    name:'カタカナ語だけ',  desc:'カタカナのことばを60秒', course:'words', only:'kata' },
+  { id:'daku',    name:'濁点だらけ',      desc:'濁点の多いことばと文を60秒', course:'random', only:'daku' },
+  { id:'small',   name:'小さい字',        desc:'「ゃ・ゅ・ょ・っ」のあることばを60秒', course:'words', only:'small' },
+  { id:'nn',      name:'「ん」づくし',    desc:'「ん」の多いことばと文を60秒', course:'random', only:'n' },
+  { id:'sentmiss', name:'文章でミス3回',  desc:'文章を60秒。3回まちがえたら、そこで終わり', course:'sentences', missMax:3 }
 ];
-const weekRule = (wk = weekKey()) => { const [y, w] = wk.split('-w').map(Number); return SHIBARI[(y * 53 + w) % SHIBARI.length]; };
+const SHIB_ONLY = { small:(d, r) => /[ゃゅょっ]/.test(r) };
+const shibItems = r => { const all = courseById(r.course).items, f = r.only && (SHIB_ONLY[r.only] || TASTE[r.only].test); return f ? all.filter(x => f(...splitItem(x))) : all; };
+/* until 2026-w52 the six first rules took turns by the week number; from 2026-w53 all eleven go round in this order,
+   so a week's rule (and its board) never changes under it */
+const SHIB_FROM = '2026-w53', SHIB_ORDER = ['kata', 'punct', 'daku', 'noguide', 'small', 'proverb', 'sentmiss', 'conv', 'nn', 'nokana', 'miss3'];
+const isoMonday = (y, w) => { const j4 = Date.UTC(y, 0, 4) / 86400000, wd = new Date(j4 * 86400000).getUTCDay() || 7; return j4 - (wd - 1) + (w - 1) * 7; };
+const weekRule = (wk = weekKey()) => {
+  const [y, w] = wk.split('-w').map(Number);
+  if (wk < SHIB_FROM) return SHIBARI[(y * 53 + w) % 6];
+  const [y0, w0] = SHIB_FROM.split('-w').map(Number), n = Math.round((isoMonday(y, w) - isoMonday(y0, w0)) / 7);
+  return SHIBARI.find(r => r.id === SHIB_ORDER[n % SHIB_ORDER.length]);
+};
 const shibOf = () => G && G.shibId ? SHIBARI.find(r => r.id === G.shibId) || null : null;
 const kanaHidden = () => { const r = shibOf(); return !!(r && r.hideKana && G.misses - (G.itemMiss0 || 0) < 2); };
 /* the week (Monday to Sunday, local time) as 2026-w46; a weekly board is the same board with the week in its name */
@@ -4346,6 +4577,24 @@ const KB_NAME = { qwerty:'QWERTY', flick:'テンキー', pc:'PC（キーボー�
 const metaText = R => mtxt(metaText0(R));   // the hidden course renames the modes
 const metaText0 = R => metaText1(R) + (R.depth ? `・深層${R.depth}` : '');
 const metaText1 = R => R.course === 'dojo' ? `テンキー・フリック道場「${(DOJO.find(l => l.id === R.dojoId) || { name:'' }).name}」` : R.course === 'vs' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・${R.live ? (R.live.m === 'hp' ? '体力戦（60秒）' : '対戦（5点先取）') : '挑戦状（10問）'}` : R.course === 'book' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・書き写し『${(BOOKS.find(b => b.id === R.bookId) || { title:'' }).title}』` : R.course === 'shibari' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・今週の縛り「${(SHIBARI.find(x => x.id === R.shibId) || weekRule()).name}」` : R.course === 'daily' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・今日のダンジョン` + (R.conv ? '・変換あり' : '') + (R.punct ? '' : '・句読点なし') : `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・${courseById(R.course).name}・${MODE_NAME[R.mode]}` + (R.conv ? '・変換あり' : '') + (R.punct ? '' : '・句読点なし');
+/* home: how many days in a row, and the last seven days as marks. Only good news: a broken run shows the days played in all */
+const STREAK_GOALS = [3, 7, 14, 30, 100];
+function renderStreak(){
+  const el = $('#streakRow'); if (!el) return;
+  const days = store.get('days', []), set = new Set(days.map(dayNum)), today = dayNum(todayKey()), n = streakDays();
+  if (!days.length || !$('#welcome').hidden) { el.hidden = true; return; }
+  const WD = '日月火水木金土', wk = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = today - i, on = set.has(d), w = WD[new Date(d * 86400000).getUTCDay()];
+    wk.push(`<i class="${on ? 'on' : ''}${i === 0 ? ' today' : ''}" aria-hidden="true">${w}</i>`);
+  }
+  const next = STREAK_GOALS.find(g => g > n);
+  const txt = n >= 2 ? `<span class="cnt"><span><b>${n}</b>日つづけて</span>${next && next - n <= 3 ? `<small>あと${next - n}日で「${ACH.find(a => a.id === 'streak' + next).name}」</small>` : ''}</span>`
+    : `<span class="cnt"><span>遊んだ日　<b>${set.size}</b>日</span></span>`;
+  el.innerHTML = txt + `<span class="wk">${wk.join('')}</span>`;
+  el.setAttribute('aria-label', n >= 2 ? `${n}日つづけて遊んでいます` : `遊んだ日は合わせて${set.size}日`);
+  el.hidden = false;
+}
 function streakDays(){
   const set = new Set(store.get('days', []).map(dayNum));
   let d = dayNum(todayKey()), n = 0;
@@ -4399,6 +4648,9 @@ const ACH = [
   { id:'bigconv', name:'まとめ変換',       desc:'3語以上を1回で変換する',                 test:c => c.maxConvWords >= 3 },
   { id:'streak3', name:'三日坊主卒業',     desc:'3日続けて遊ぶ',                          test:c => c.streak >= 3 },
   { id:'streak7', name:'七日連続',         desc:'7日続けて遊ぶ',                          test:c => c.streak >= 7 },
+  { id:'streak14', name:'二週間皆勤',      desc:'14日続けて遊ぶ',                         test:c => c.streak >= 14 },
+  { id:'streak30', name:'ひと月皆勤',      desc:'30日続けて遊ぶ',                         test:c => c.streak >= 30 },
+  { id:'streak100', name:'百日修行',       desc:'100日続けて遊ぶ',                        test:c => c.streak >= 100 },
   // the speed titles: the bar is the result rank of the same name, on the scale of the keyboard you typed with
   // (一人前・達人・剣豪・神業・伝説; on a PC these are the old 90・150・240・300・400)
   speedAch('cpm120', '一人前の指', 4), speedAch('cpm180', '達人の指', 7), speedAch('cpm240', '剣豪の指', 11),
@@ -4716,6 +4968,27 @@ const AREAS = [
       { name:'青い火の玉',       kind:'flame',    desc:'冷たく燃える火の玉。打ちすぎ火の玉の遠い親せき。' } ],
     boss:{ name:'宇宙タイプ大王', kind:'king',     gim:'all',   desc:'すべての誤字の祖。読み違え・脱字・早打ち・句読点の術をぜんぶ使う。' } }
 ];
+/* each ordinary foe has a favourite kind of word, after its name: while it is out, its words come up more often
+   (not in 今日のダンジョン or 段位認定, whose problems are the same for everyone) */
+const TASTE = {
+  daku:  { short:'濁点',     label:'濁点の多いことば',  test:(d, r) => (r.match(/[がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽゔ]/g) || []).length >= 2 },
+  tsu:   { short:'小さいっ', label:'小さい「っ」のあることば',  test:(d, r) => r.includes('っ') },
+  you:   { short:'ゃゅょ',   label:'「ゃ・ゅ・ょ」のあることば', test:(d, r) => /[ゃゅょ]/.test(r) },
+  kanji: { short:'漢字',     label:'漢字の多いことば',          test:d => (d.match(/[\u4e00-\u9fff々]/g) || []).length >= 3 },
+  kata:  { short:'カタカナ', label:'カタカナのことば',          test:d => (d.match(/[\u30a1-\u30fa]/g) || []).length >= 3 },
+  punct: { short:'句読点',   label:'句読点のある文',            test:(d, r) => /[、。！？]/.test(r) },
+  n:     { short:'ん',       label:'「ん」の多いことば',        test:(d, r) => (r.match(/ん/g) || []).length >= 2 }
+};
+const MON_TASTE = {
+  '押し間違いガニ':'you', '誤変換キノコ':'kanji', '二度打ちモグラ':'tsu', '濁点ゴーレム':'daku', '変換ミスおばけ':'kanji',
+  '打ちすぎ火の玉':'n', 'マグマガニ':'punct', '溶岩ゴーレム':'kanji', '炎の変換魔神':'kanji',
+  '氷の誤字マシン':'kata', '自動修正ロボ':'kata', '予測変換UFO':'kanji', '青い火の玉':'n',
+  'つまみ食いモグラ':'tsu', '疑いの火の玉':'n', '揚げ足ガニ':'you', '矛盾ゴーレム':'daku', '棒読み人形':'kanji'
+};
+const tasteOf = name => TASTE[MON_TASTE[name]] || null;
+const TASTE_P = 0.7;
+/* shown only when this course has such words at this depth (ことわざ has no カタカナ語) */
+const tasteHere = m => { const T = !m.boss && G.tiers && tasteOf(m.name); return !!T && G.tiers[tierNow()].some(x => { const [d, r] = splitItem(x); return T.test(d, r); }); };
 /* the bosses' tricks, each a kind of typing mistake */
 const GIM = {
   yomi:  { name:'読み違え', call:'赤い読みはウソだ！',       desc:'読みがなの一部がわざと間違って出る（朱の字）。漢字を見て正しく打つ' },
@@ -5141,7 +5414,33 @@ function monAttack(why){
     setTimeout(() => { if (G && !G.ended) { banner('再版！　立ち直った', 'ok'); sfx('fanfare'); } }, 300);
   }
   renderArena();
-  if (G.you <= 0) finish();
+  if (G.you <= 0) { if (rewardDue()) offerRevive(); else finish(); }
+}
+/* やられたとき: watch an ad to the end, and go on once with half the 体力. Only when an ad company is set up
+   (AD_REWARD.provider), from 地下3階, never in 今日のダンジョン or 段位認定; such a run is not sent to the boards */
+function endNow(){ if (G && G.paused) { G.t0 += performance.now() - G.pauseAt; G.paused = false; } finish(); }
+function offerRevive(){
+  const pv = rewardDue();
+  openLay('やられた…', '広告を最後まで見ると、体力が半分もどって、1回だけ続けられます。続けた回は、ランキングには載りません。', [
+    { icon:'go', name:'広告を見て続ける', desc:'1回の挑戦で1度だけ' },
+    { icon:'quit', name:'ここで終わる', desc:'結果を見る' }
+  ], i => {
+    if (i === 1) { endNow(); return; }
+    const g = G;
+    let over = false, got = false;
+    const end = () => {
+      if (over) return; over = true; clearTimeout(t);
+      try { if (AC && AC.state === 'suspended') AC.resume(); } catch(e) {}
+      if (G !== g || G.ended) return;
+      if (!got) { toast('広告が出なかったか、最後まで見なかったので、ここで終わります'); endNow(); return; }
+      G.adRevived = true; G.you = Math.ceil(G.maxHp / 2);
+      if (G.mon) G.mon.next = G.elapsed + G.mon.every + 1.5;     // a moment to put the thumbs back
+      renderArena(); resumeRun();
+      setTimeout(() => { if (G === g && !G.ended) { banner('復活！　もう一度', 'ok'); sfx('fanfare'); } }, 200);
+    };
+    const t = setTimeout(end, 90000);
+    try { pv({ before:() => { try { if (AC) AC.suspend(); } catch(e) {} }, reward:() => { got = true; }, done:end }); } catch(e) { end(); }
+  }, { pause:true });
 }
 /* a conversion is a special move: one hit per word, bigger when several words go at once */
 function convAttack(total, words){
@@ -5164,7 +5463,7 @@ function renderArena(){
     $('#foeName').textContent = m.name;
     $('#foeName').classList.toggle('boss', m.boss);
     $('#foeName').classList.toggle('elite', !!m.elite);
-    $('#foeLv').textContent = (m.boss ? 'BOSS ' : m.elite ? mtxt('強敵') + ' ' : '') + 'Lv.' + m.n + (m.gim ? '・' + gimOf(m.gim).name : '');
+    $('#foeLv').textContent = (m.boss ? 'BOSS ' : m.elite ? mtxt('強敵') + ' ' : '') + 'Lv.' + m.n + (m.gim ? '・' + gimOf(m.gim).name : tasteHere(m) ? '・好物 ' + tasteOf(m.name).short : '');
     const w = Math.max(0, m.hp / m.max * 100) + '%';
     $('#foeHp').style.width = w; $('#foeHpGhost').style.width = w;
     $('#foeHpN').textContent = Math.max(0, Math.ceil(m.hp)) + '/' + m.max;
@@ -5395,6 +5694,8 @@ function pathLayout(path, x0, x1, cy){
   const n = Math.max(path.length, 1), dx = n > 1 ? (x1 - x0) / (n - 1) : 0;
   return path.map((t, i) => ({ t, f:i + 1, x:x0 + i * dx, y:cy + (i % 2 ? 5 : -5) }));
 }
+const ROUTE_GLYPH = { b:'⬜', e:'🟧', r:'🟩', t:'🟨', B:'🟥' };
+const routeLines = path => { const g = path.map(t => ROUTE_GLYPH[t] || '⬜'), out = []; for (let i = 0; i < g.length; i += 5) out.push(g.slice(i, i + 5).join('')); return out.join('\n'); };
 function pathSvg(path, died){
   const W = 340, H = 46, pts = pathLayout(path, 10, W - 14, 20);
   const line = pts.map((p, i) => (i ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1)).join('');
@@ -5786,6 +6087,15 @@ async function firebaseBackend(){
       }
       return n;
     },
+    // 機種変更: transfer/<code> holds this device's saved data for 7 days, read once with the code
+    async putMove(code, d){ await F.setDoc(F.doc(db, 'transfer', code), { d, v:1, by:uid, at:F.serverTimestamp(), exp:F.Timestamp.fromMillis(Date.now() + 7 * 86400000) }); return true; },
+    async takeMove(code){
+      const ref = F.doc(db, 'transfer', code), x = await F.getDoc(ref);
+      if (!x.exists()) return null;
+      const d = x.data().d;
+      await F.deleteDoc(ref).catch(() => {});
+      return typeof d === 'string' ? d : null;
+    },
     async fetch(key){
       const snap = await F.getDocs(F.query(col(key), F.orderBy('s', 'desc'), F.limit(50)));
       const rows = snap.docs.map(d => rankRow(d.id, d.data())).filter(r => isFinite(r.s));
@@ -5805,6 +6115,53 @@ async function firebaseBackend(){
     }
   };
 }
+/* ================= 機種変更: the yubi: data of this browser, through a one-time code ================= */
+const MOVE_SKIP = ['yubi:vsLive', 'yubi:adBreak', 'yubi:outbox', 'yubi:dailyFirst'];
+const MOVE_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';     // no I, O, 0, 1
+function moveCode(){ const a = new Uint32Array(12); crypto.getRandomValues(a); return Array.from(a, n => MOVE_ABC[n % 32]).join(''); }
+const moveShow = c => c.replace(/(.{4})(?=.)/g, '$1-');
+const moveNorm = t => String(t || '').toUpperCase().replace(/[^A-Z0-9]/g, '').replace(/O/g, '0').replace(/I/g, '1');
+function moveMsg(t, ok){ const m = $('#moveMsg'); m.textContent = t || ''; m.hidden = !t; m.classList.toggle('ok', !!ok); }
+function moveData(){
+  const o = {};
+  for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('yubi:') && !MOVE_SKIP.includes(k)) o[k] = localStorage.getItem(k); }
+  return JSON.stringify({ v:1, t:Date.now(), o });
+}
+$('#moveMake').addEventListener('click', async () => {
+  $('#moveIn').hidden = true; moveMsg('合言葉を作っています…');
+  if (!(await rankInit()) || !RANK.be || !RANK.be.putMove) { RANK.ready = null; moveMsg('つなげませんでした。ネットにつながっているときに、もう一度押してください。'); return; }
+  const d = moveData();
+  if (d.length > 900000) { moveMsg('保存しているものが多すぎて、合言葉にできません。「じぶんで追加」の文を短くしてから、もう一度ためしてください。'); return; }
+  const code = moveCode();
+  try { await RANK.be.putMove(code, d); }
+  catch(e) { moveMsg(/permission/i.test(String(e && e.code)) ? 'まだ合言葉を使えません（準備中です）。' : 'つなげませんでした。もう一度押してください。'); return; }
+  moveMsg('');
+  $('#moveCode').textContent = moveShow(code); $('#moveOut').hidden = false;
+});
+$('#moveCopy').addEventListener('click', async () => {
+  const c = $('#moveCode').textContent;
+  try { await navigator.clipboard.writeText(c); toast('合言葉をコピーしました'); } catch(e) { toast('合言葉を選んで、コピーしてください'); }
+});
+$('#moveTake').addEventListener('click', () => { $('#moveOut').hidden = true; $('#moveIn').hidden = false; moveMsg(''); $('#moveInput').focus(); });
+$('#moveIn').addEventListener('submit', async e => {
+  e.preventDefault();
+  const code = moveNorm($('#moveInput').value);
+  if (code.length !== 12 || [...code].some(ch => !MOVE_ABC.includes(ch))) { moveMsg('合言葉は、英字と数字の12文字です（ハイフンはあってもなくてもかまいません）。'); return; }
+  if (!confirm('この端末の記録・称号・設定は、引き継いだものに置きかわります。よろしいですか？')) return;
+  moveMsg('引き継いでいます…');
+  if (!(await rankInit()) || !RANK.be || !RANK.be.takeMove) { RANK.ready = null; moveMsg('つなげませんでした。ネットにつながっているときに、もう一度ためしてください。'); return; }
+  let raw = null;
+  try { raw = await RANK.be.takeMove(code); } catch(e) { raw = null; }
+  let pack = null; try { pack = raw && JSON.parse(raw); } catch(e) { pack = null; }
+  if (!pack || !pack.o || typeof pack.o !== 'object') { moveMsg('この合言葉は見つかりませんでした。打ちまちがい、使用済み、または7日を過ぎた合言葉です。'); return; }
+  const keep = {}; for (const k of MOVE_SKIP) { const v = localStorage.getItem(k); if (v != null) keep[k] = v; }
+  try {
+    for (const k of Object.keys(localStorage)) if (k.startsWith('yubi:')) localStorage.removeItem(k);
+    for (const [k, v] of Object.entries(pack.o)) if (k.startsWith('yubi:') && typeof v === 'string' && !MOVE_SKIP.includes(k)) localStorage.setItem(k, v);
+    for (const [k, v] of Object.entries(keep)) if (k !== 'yubi:dailyFirst') localStorage.setItem(k, v);
+  } catch(err) { moveMsg('この端末に保存できませんでした（保存できる量をこえました）。'); return; }
+  toast('引き継ぎました'); setTimeout(() => location.reload(), 600);
+});
 function rankInit(){
   if (RANK.ready) return RANK.ready;
   RANK.ready = (async () => {
@@ -5916,6 +6273,8 @@ async function rankAfterGame(R){
   $('#nickForm').hidden = true;
   if (R.course === 'book') { box.textContent = '書き写しは、ランキングには載りません。'; return; }
   // じぶんで追加 (anyone's own words) and 苦手特訓 (each one's own misses) can't be compared with others
+  if (R.adRevived) { box.textContent = '広告で続けた回は、ランキングには載りません。'; return; }
+  if (R.course === 'season' || R.course === 'nenga') { box.textContent = '季節のことばと年賀状の記録は、ランキングには載りません。'; return; }
   if (R.course === 'custom' || R.course === 'weak') { box.textContent = R.course === 'custom' ? '「じぶんで追加」の記録は、ランキングには載りません。' : '苦手特訓の記録は、ランキングには載りません。'; return; }
   if (R.course === 'dojo' || R.course === 'vs') { box.textContent = R.course === 'dojo' ? 'フリック道場は、ランキングには載りません。' : '対戦と挑戦状は、ランキングには載りません。'; return; }
   if (!navigator.onLine && R.chars > 0 && !inClaude()) { outboxPut(R); box.textContent = 'いまはネットにつながっていません。つながったときに、この点をランキングに送ります。'; return; }
@@ -6898,7 +7257,7 @@ function renderZukan(){
     box.innerHTML = AR.map((a, ai) => `<h3 class="zk-area">${esc(a.name)}<small>地下${ai * 5 + 1}〜${ai * 5 + 5}階</small></h3><div class="zk-grid">` + [...a.mons, a.boss].map(t => {
       const e = z.m[t.name], boss = t === a.boss;
       return `<div class="zk${e ? '' : ' unseen'}${boss ? ' boss' : ''}"><div class="art">${monSvg({ name:t.name, kind:t.kind })}</div>`
-        + (e ? `<b>${esc(t.name)}</b>${boss ? `<span class="gim">特技：${esc(gimOf(t.gim).name)}</span>` : ''}<p>${esc(t.desc)}</p><small>出会った ${e.s}・たおした ${e.b}</small>`
+        + (e ? `<b>${esc(t.name)}</b>${boss ? `<span class="gim">特技：${esc(gimOf(t.gim).name)}</span>` : tasteOf(t.name) ? `<span class="gim taste">好物：${esc(tasteOf(t.name).label)}</span>` : ''}<p>${esc(t.desc)}</p><small>出会った ${e.s}・たおした ${e.b}</small>`
              : `<b>？？？</b><p>${boss ? 'この階のボス。まだ出会っていない。' : 'まだ出会っていない。'}</p>`) + '</div>';
     }).join('') + '</div>').join('');
   } else {
@@ -6931,6 +7290,18 @@ const adsOn = () => !MAJO && !inClaude() && location.hostname === 'gi-to-yt.gith
    出す所：at が 'result' なら結果を出す前、'next' なら「もう一度」を押したとき。
    出さない所：打っている最中、アプリを開いた直後、裏コースの部屋、段位認定。every 回遊ぶごとに1回まで、前の広告から gapSec 秒は空ける */
 const AD_BREAK = { provider:null, at:'result', every:3, gapSec:120 };
+/* 見て選ぶ広告（リワード広告）: モンスター戦でやられたときに、見ると1回だけ復活。provider が null のあいだは出さない。
+   provider(h) は広告を出し、最後まで見たら h.reward()、終わったら（見なくても、出なくても）h.done() を呼ぶ。
+   例（AdSense の H5 ゲーム広告）:
+     AD_REWARD.provider = h => adBreak({ type:'reward', name:'revive', beforeAd:h.before, beforeReward:show => show(), adViewed:h.reward, adDismissed:() => {}, adBreakDone:h.done }); */
+const AD_REWARD = { provider:null, minFloor:3 };
+function rewardDue(){
+  const pv = AD_REWARD.provider || window.__yubiAdReward;
+  if (typeof pv !== 'function') return null;
+  if (AD_REWARD.provider && !adsOn()) return null;
+  if (!G || G.mode !== 'monster' || !G.started || G.adRevived || YROOM || G.course === 'daily' || G.course === 'dan' || G.floor < AD_REWARD.minFloor) return null;
+  return pv;
+}
 function adBreakCount(g){
   if (!g || !g.started || !(g.chars > 0) || YROOM || g.course === 'dan') return;
   const a = store.get('adBreak', { n:0, at:0 }); a.n = (a.n || 0) + 1; store.set('adBreak', a);
@@ -7166,7 +7537,7 @@ $('#candsIn').addEventListener('click', e => {
 });
 
 /* test hook for the engines (no UI effect) */
-window.__yubi = { makeNodes, dojo:DOJO, readChallenge, makeChallenge, vs:VS, adBreak:AD_BREAK, buildUnits, createRomaji, createFlick, parseCustom, chunkify, prepare, lists:{ WORDS, PROVERBS, SENTENCES }, game:() => G, audio:() => ({ ctx:AC, out:OUT, bgm:BGM.on, key:BGM.key }) };
+window.__yubi = { makeNodes, dojo:DOJO, readChallenge, makeChallenge, vs:VS, adBreak:AD_BREAK, buildUnits, createRomaji, createFlick, parseCustom, chunkify, prepare, lists:{ WORDS, PROVERBS, SENTENCES }, game:() => G, mon:{ nextItem, spawnMonster, tasteOf, splitItem, goHome, weekRule, weekKey, itemsOf, SHIBARI, shibItems, SEASON_WORDS, NENGA, shareText, finish }, last:() => LAST, audio:() => ({ ctx:AC, out:OUT, bgm:BGM.on, key:BGM.key }) };
 
 applyHeight();
 // the room's own page: open the room (the name is the key), else back to the main page (always so in the Play app)
