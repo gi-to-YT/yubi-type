@@ -121,6 +121,6 @@ Play Console の「アプリのコンテンツ」→「データ セーフティ
 ## 4. 出す前にやること（PC で）
 
 1. Firestore のルールを貼り直す（`firestore.rules`。合言葉の `transfer` を足した版）。
-2. Firestore の TTL を作る：コンソールの Firestore →「TTL」→ コレクション グループ `transfer`、項目 `exp`。
+2. （済み）使わなかった合言葉は、作った端末が7日後に消す。TTL は Blaze プランが要るので使っていない。
 3. 上の画像を Play Console に入れる。
 4. 連絡先のメールアドレスを入れる。

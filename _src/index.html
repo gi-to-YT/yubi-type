@@ -1326,7 +1326,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 
     <div class="group" id="moveGroup">
       <h2 class="label">機種変更</h2>
-      <p class="note">記録・称号・アイコン・図鑑・かけら・設定を、新しい端末に移せます。合言葉は7日間、1回だけ使えます。</p>
+      <p class="note">記録・称号・アイコン・図鑑・かけら・設定を、新しい端末に移せます。合言葉は7日間、1回だけ使えます。使わなかった合言葉は、7日を過ぎてからこの端末で開いたときに消します。</p>
       <div class="move-btns"><button class="secondary small" id="moveMake" type="button">合言葉を作る</button><button class="secondary small" id="moveTake" type="button">合言葉で引き継ぐ</button></div>
       <div class="move-out" id="moveOut" hidden>
         <p class="move-code" id="moveCode"></p>
@@ -6268,6 +6268,7 @@ async function firebaseBackend(){
     },
     // 機種変更: transfer/<code> holds this device's saved data for 7 days, read once with the code
     async putMove(code, d){ await F.setDoc(F.doc(db, 'transfer', code), { d, v:1, by:uid, at:F.serverTimestamp(), exp:F.Timestamp.fromMillis(Date.now() + 7 * 86400000) }); return true; },
+    async dropMove(code){ await F.deleteDoc(F.doc(db, 'transfer', code)); return true; },
     async takeMove(code){
       const ref = F.doc(db, 'transfer', code), x = await F.getDoc(ref);
       if (!x.exists()) return null;
@@ -6295,7 +6296,20 @@ async function firebaseBackend(){
   };
 }
 /* ================= 機種変更: the yubi: data of this browser, through a one-time code ================= */
-const MOVE_SKIP = ['yubi:vsLive', 'yubi:adBreak', 'yubi:outbox', 'yubi:dailyFirst'];
+const MOVE_SKIP = ['yubi:vsLive', 'yubi:adBreak', 'yubi:outbox', 'yubi:dailyFirst', 'yubi:moveMine'];
+// the codes this device made: { c:code, t:ms }. A code nobody used is deleted by this device once its 7 days are over
+// (the next time the app opens with a connection), and the last one when a new code is made
+const MOVE_DAYS = 7 * 86400000;
+const moveMine = () => store.get('moveMine', []).filter(x => isRec(x) && typeof x.c === 'string' && /^[A-HJ-NP-Z2-9]{12}$/.test(x.c) && isFinite(x.t));
+async function moveSweep(all){
+  const mine = moveMine(), due = mine.filter(x => all || Date.now() - x.t >= MOVE_DAYS);
+  if (!due.length || !navigator.onLine || inClaude()) return;
+  if (RANK.ready && !(await RANK.ready)) RANK.ready = null;
+  if (!(await rankInit()) || !RANK.be || !RANK.be.dropMove) return;
+  const gone = new Set();
+  for (const x of due) { try { await RANK.be.dropMove(x.c); gone.add(x.c); } catch(e) {} }
+  store.set('moveMine', moveMine().filter(x => !gone.has(x.c)));
+}
 const MOVE_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';     // no I, O, 0, 1
 function moveCode(){ const a = new Uint32Array(12); crypto.getRandomValues(a); return Array.from(a, n => MOVE_ABC[n % 32]).join(''); }
 const moveShow = c => c.replace(/(.{4})(?=.)/g, '$1-');
@@ -6311,8 +6325,9 @@ $('#moveMake').addEventListener('click', async () => {
   if (!(await rankInit()) || !RANK.be || !RANK.be.putMove) { RANK.ready = null; moveMsg('つなげませんでした。ネットにつながっているときに、もう一度押してください。'); return; }
   const d = moveData();
   if (d.length > 900000) { moveMsg('保存しているものが多すぎて、合言葉にできません。「じぶんで追加」の文を短くしてから、もう一度ためしてください。'); return; }
+  await moveSweep(true);      // the code made before on this device is no longer needed
   const code = moveCode();
-  try { await RANK.be.putMove(code, d); }
+  try { await RANK.be.putMove(code, d); store.set('moveMine', moveMine().concat({ c:code, t:Date.now() }).slice(-10)); }
   catch(e) { moveMsg(/permission/i.test(String(e && e.code)) ? 'まだ合言葉を使えません（準備中です）。' : 'つなげませんでした。もう一度押してください。'); return; }
   moveMsg('');
   $('#moveCode').textContent = moveShow(code); $('#moveOut').hidden = false;
@@ -6421,6 +6436,8 @@ async function outboxFlush(){
 }
 window.addEventListener('online', () => setTimeout(outboxFlush, 1500));
 setTimeout(outboxFlush, 4000);
+setTimeout(() => moveSweep(false), 6000);
+window.addEventListener('online', () => setTimeout(() => moveSweep(false), 3000));
 
 // every board this device may have written to: the ones it remembers, and the ones its history points to
 function myBoardKeys(){
