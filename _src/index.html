@@ -572,6 +572,7 @@ a.secondary{display:flex;align-items:center;justify-content:center;text-decorati
 .adslot{display:flex;flex-direction:column;align-items:center;gap:4px}
 .adlabel{margin:0;font-size:11px;color:var(--mute);letter-spacing:.1em}
 .adslot iframe{display:block;border:0;width:100%;max-width:336px;background:transparent}
+.adslot [id^="im-"]{min-height:50px;max-width:336px;width:100%;display:flex;justify-content:center}
 /*@main*/
 .adslot ins.adsbygoogle{width:100%;max-width:336px}
 /*/@main*/
@@ -1199,6 +1200,16 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
     </nav>
 
     <div class="adslot" id="ad-menu" hidden><p class="adlabel">広告</p></div>
+<!--@main-->
+<!-- i-mobile「メニュー画面_320x50」（スマートフォンのサイト用）。タグは管理画面のまま、1字も変えない。
+     スマホのブラウザーで開いたときだけ、このまま上の広告の場所に写す（PC・タブレット・Play のアプリは忍者AdMax のまま） -->
+<template id="im-menu">
+<div id="im-6f54cbecf87745c18d50032c733409d4">
+  <script async src="https://imp-adedge.i-mobile.co.jp/script/v1/spot.js?20220104"></script>
+  <script>(window.adsbyimobile=window.adsbyimobile||[]).push({pid:85934,mid:599661,asid:1958948,type:"banner",display:"inline",elementid:"im-6f54cbecf87745c18d50032c733409d4"})</script>
+</div>
+</template>
+<!--/@main-->
     <p class="foot">記録・称号・設定は、この端末のブラウザーにだけ保存されます。ランキングに載せる場合も、送るのは各組み合わせのいちばん良い点だけです。<br><a href="https://gi-to-yt.github.io/yubi-type/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a></p>
   </div>
 </section>
@@ -7535,11 +7546,23 @@ function loadAd(slot, minGap){
   const box = $('#ad-' + slot);
   const now = Date.now();
   if (!box) return;
+  if (slot === 'menu' && imMenu(box)) return;
   if (adLast[slot] && now - adLast[slot] < minGap) { if (box.querySelector('iframe, ins')) box.hidden = false; return; }
   adLast[slot] = now;
   box.hidden = false;
   box.querySelectorAll('iframe, ins').forEach(e => e.remove());
   if (GADS[slot]) loadGAd(slot, box, () => loadAdMax(slot, box)); else loadAdMax(slot, box);
+}
+/* i-mobile (2026-12-23): the menu banner, for a phone's browser only. Its tag is registered for the smartphone site,
+   so not on a PC or a tablet, and not in the Play app (whether that counts as an in-app WebView is not settled yet).
+   The tag is copied unchanged from the <template>, once per page: it stays in place, and is not reloaded like the others */
+const IM_PHONE = /iPhone|iPod|Android.+Mobile/.test(navigator.userAgent) && !/iPad|Tablet/.test(navigator.userAgent);
+function imMenu(box){
+  const tpl = document.getElementById('im-menu');
+  if (!tpl || !IM_PHONE || APP) return false;
+  if (!box.querySelector('[id^="im-"]')) { box.querySelectorAll('iframe, ins').forEach(e => e.remove()); box.appendChild(document.importNode(tpl.content, true)); }
+  box.hidden = false;
+  return true;
 }
 /*@majo*/
 const GADS = {};   // the hidden room's page has no ads at all

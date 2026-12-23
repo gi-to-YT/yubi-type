@@ -537,6 +537,7 @@ a.secondary{display:flex;align-items:center;justify-content:center;text-decorati
 .adslot{display:flex;flex-direction:column;align-items:center;gap:4px}
 .adlabel{margin:0;font-size:11px;color:var(--mute);letter-spacing:.1em}
 .adslot iframe{display:block;border:0;width:100%;max-width:336px;background:transparent}
+.adslot [id^="im-"]{min-height:50px;max-width:336px;width:100%;display:flex;justify-content:center}
 #ad-menu iframe{height:50px}
 #ad-result iframe{height:250px}
 
@@ -7356,11 +7357,23 @@ function loadAd(slot, minGap){
   const box = $('#ad-' + slot);
   const now = Date.now();
   if (!box) return;
+  if (slot === 'menu' && imMenu(box)) return;
   if (adLast[slot] && now - adLast[slot] < minGap) { if (box.querySelector('iframe, ins')) box.hidden = false; return; }
   adLast[slot] = now;
   box.hidden = false;
   box.querySelectorAll('iframe, ins').forEach(e => e.remove());
   if (GADS[slot]) loadGAd(slot, box, () => loadAdMax(slot, box)); else loadAdMax(slot, box);
+}
+/* i-mobile (2026-12-23): the menu banner, for a phone's browser only. Its tag is registered for the smartphone site,
+   so not on a PC or a tablet, and not in the Play app (whether that counts as an in-app WebView is not settled yet).
+   The tag is copied unchanged from the <template>, once per page: it stays in place, and is not reloaded like the others */
+const IM_PHONE = /iPhone|iPod|Android.+Mobile/.test(navigator.userAgent) && !/iPad|Tablet/.test(navigator.userAgent);
+function imMenu(box){
+  const tpl = document.getElementById('im-menu');
+  if (!tpl || !IM_PHONE || APP) return false;
+  if (!box.querySelector('[id^="im-"]')) { box.querySelectorAll('iframe, ins').forEach(e => e.remove()); box.appendChild(document.importNode(tpl.content, true)); }
+  box.hidden = false;
+  return true;
 }
 const GADS = {};   // the hidden room's page has no ads at all
 function loadGAd(){}
