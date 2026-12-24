@@ -596,6 +596,12 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .welcome .note{font-size:13.5px;color:var(--ink)}
 .welcome .wl-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
 .welcome .wl-btns .primary{grid-column:1 / -1}
+.recruit{border:1px solid var(--line, rgba(0,0,0,.18));border-radius:12px;background:var(--card);padding:12px 14px 6px;display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.recruit .rc-h{margin:0;font-size:15px;line-height:1.4}
+.recruit .note{font-size:13px;color:var(--ink);margin:0}
+.recruit .rc-steps{margin:0;padding-left:1.4em;font-size:13px;line-height:1.6;display:flex;flex-direction:column;gap:4px}
+.recruit .rc-steps a{color:var(--accent);font-weight:700}
+.recruit .rc-close{align-self:flex-end;color:var(--mute);font-weight:500;font-size:13px;min-height:44px;padding:0 4px}
 .welcome .wl-close{align-self:flex-end;color:var(--mute);font-weight:500;font-size:13px;min-height:44px;padding:0 4px}
 .howline u{margin-left:auto;color:var(--accent);font-weight:700;text-underline-offset:4px;text-decoration-thickness:2px;flex:none}
 .doors{display:flex;flex-direction:column;gap:12px}
@@ -1157,6 +1163,16 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
       <button type="button" id="openSettings"><b>設定</b><small>名前・アイコン・音</small></button>
     </nav>
 
+    <section class="recruit" id="recruit" hidden aria-labelledby="rcH">
+      <h2 class="rc-h" id="rcH">Android 版のテスターを募集しています</h2>
+      <p class="note">Google Play で公開する前の、14日間のテストです。参加すると、称号「初代テスター」と朱印「試」がもらえて、新しい打鍵音とキーの色を先に使えます。評価やレビューは要りません。</p>
+      <ol class="rc-steps">
+        <li><a href="https://groups.google.com/g/yubitype-testers" target="_blank" rel="noopener">テスターのグループに参加する</a>（Google アカウントが要ります）</li>
+        <li><a href="https://play.google.com/apps/testing/io.github.gi_to_yt.yubitype" target="_blank" rel="noopener">テストに参加する</a>を開いて「テスターになる」を押し、Google Play から入れる</li>
+        <li>14日間、アプリを消さずにおく（ときどき遊んでもらえるとうれしいです）</li>
+      </ol>
+      <button class="linkbtn rc-close" id="rcClose" type="button">この案内を閉じる</button>
+    </section>
     <div class="adslot" id="ad-menu" hidden><p class="adlabel">広告</p></div>
     <p class="foot">記録・称号・設定は、この端末のブラウザーにだけ保存されます。ランキングに載せる場合も、送るのは各組み合わせのいちばん良い点だけです。<br><a href="https://gi-to-yt.github.io/yubi-type/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a></p>
   </div>
@@ -3125,10 +3141,18 @@ function vsDoorText(){
   const r = store.get('vsRates', {}), k = S.kb === 'flick' ? 'flick' : 'qwerty', a = r[k], h = r[k + '-hp'];
   el.innerHTML = a && a.n || h && h.n ? `レート${a && a.n ? `<b>${a.r}</b>` : ''}${h && h.n ? `体力戦 ${h.r}` : ''}` : 'レート戦・合言葉で友だちと';
 }
+/* テスターの募集（製品版を出すまで）：Android のスマホのブラウザーで、1日以上遊んだ人にだけ、ホームの下に出す。
+   アプリの中・テスター本人・裏コース・閉じた人には出さない */
+function renderRecruit(){
+  const box = $('#recruit'); if (!box) return;
+  box.hidden = LAUNCHED || MAJO || APP || TESTER || store.get('recruitOff', false)
+    || !/Android.+Mobile/.test(navigator.userAgent) || !store.get('days', []).length;
+}
 function renderHome(){
   vsDoorText();
   renderWelcome();
   renderStreak();
+  renderRecruit();
   { const ic = myIcon(), h = $('#homeIc'); if (h) { h.hidden = !ic; h.innerHTML = ic ? iconHTML(ic, 40) : ''; } }
   if (S.course === 'daily') { S.course = 'words'; saveS(); }     // 今日のお題 has its own entrance now
   if (S.course === 'manosaba') { S.course = 'words'; saveS(); }   // it has a room of its own now
@@ -3265,6 +3289,7 @@ function renderWelcome(){
     btn('対戦', 'secondary small', () => openVs());
   }
 }
+$('#rcClose').addEventListener('click', () => { store.set('recruitOff', true); $('#recruit').hidden = true; toast('案内を閉じました'); });
 $('#wlClose').addEventListener('click', () => { store.set('welcomeOff', true); $('#welcome').hidden = true; toast('案内を閉じました'); });
 function openCoursePick(m){
   PICK_MODE = m;
