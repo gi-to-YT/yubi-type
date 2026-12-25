@@ -122,7 +122,9 @@ Play Console の「アプリのコンテンツ」→「データ セーフティ
 
 個人の新しいアカウントは、製品版に出す前にクローズド テストで **12人以上が14日間つづけて参加** している必要がある。途中で抜ける人もいるので、15〜20人に声をかける。
 
-- テスターのグループ：https://groups.google.com/g/yubitype-testers （**「誰でも参加できる」になっているか、出す前に確かめる**）
+- テスターのグループ：https://groups.google.com/g/yubitype-testers （2026-12-25 に「誰でも参加できる」になっていると確認）
+- 配るときのグループのリンク：https://accounts.google.com/ServiceLogin?continue=https%3A%2F%2Fgroups.google.com%2Fg%2Fyubitype-testers%2Fabout
+  グループの住所をそのまま配ると、ログインしていない人には「アクセスする権限がありません」とだけ出て、参加ボタンが出ない。上の形なら、先にログイン画面を通ってから、参加ボタンのあるページへ進む。
 - テストへの参加：https://play.google.com/apps/testing/io.github.gi_to_yt.yubitype
 - サイトの中の案内（2026-12-24 から）：Android のスマホのブラウザーで1日以上遊んだ人のホームの下に、募集の案内と上の2つのリンクを出す。アプリの中・テスター本人・閉じた人には出さない。製品版を出して `LAUNCHED` を true にすると消える。
 - 特典は「参加のお礼」で、評価やレビューと結びつけない（Google Play の決まり）。
@@ -133,7 +135,7 @@ Play Console の「アプリのコンテンツ」→「データ セーフティ
 スマホの指で打つ日本語タイピング「ゆびタイプ」の Android 版テスターを募集しています（公開前の14日間テスト）。
 モンスター戦・友だちとの対戦・毎日のダンジョンが遊べます。
 参加のお礼に、限定の称号「初代テスター」と朱印、新しい打鍵音とキーの色を先に使えます。
-①グループに参加 https://groups.google.com/g/yubitype-testers
+①グループに参加 https://accounts.google.com/ServiceLogin?continue=https%3A%2F%2Fgroups.google.com%2Fg%2Fyubitype-testers%2Fabout
 ②テストに参加 https://play.google.com/apps/testing/io.github.gi_to_yt.yubitype
 ```
 
@@ -152,7 +154,7 @@ Google Play では、公開の前に12人以上で14日間のテストをする�
 
 ■ 参加のしかた
 1. Google グループに参加する（Google アカウントが要ります）
-　https://groups.google.com/g/yubitype-testers
+　https://accounts.google.com/ServiceLogin?continue=https%3A%2F%2Fgroups.google.com%2Fg%2Fyubitype-testers%2Fabout
 2. 下のリンクを開いて「テスターになる」を押す
 　https://play.google.com/apps/testing/io.github.gi_to_yt.yubitype
 3. Google Play から「ゆびタイプ」を入れる
