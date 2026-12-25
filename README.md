@@ -40,6 +40,8 @@
 
 `index.html` は手で直さず、`_src/index.html` を直してから `python _tools/build.py` で作り直します（`_` で始まるフォルダーは公開されません）。
 
+`guide/` は読みもの（遊び方・フリック入力のコツ・ローマ字入力のコツ・段位と速さの目安・よくある質問）です。build.py では作らず、HTML をそのまま直します。段位の基準・遊び方の決まり・問題の数を変えたら、ここの数字も合わせます。
+
 ## プライバシーポリシー
 
 https://gi-to-yt.github.io/yubi-type/privacy.html

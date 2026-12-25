@@ -1,0 +1,62 @@
+/* ゆびタイプの読み物：色と書体はゲームと同じ（墨・和紙・朱） */
+:root{--paper:#F1EBDD;--card:#FAF6EC;--ink:#1D1A16;--mute:#6A6357;--line:#D3C9B6;--accent:#B8371F;--shu:#C0412A;--shu-ink:#FFF6EA;--key:#FBF8F0;--key-edge:#B3A78F;--bar:#1D1A16;
+  --ui:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;
+  --mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;--brush:"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif}
+@media (prefers-color-scheme:dark){:root{--paper:#16130F;--card:#211D18;--ink:#ECE4D3;--mute:#A89E8C;--line:#3A3329;--accent:#EE7A57;--key:#2C2720;--key-edge:#080706;--bar:#ECE4D3;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.9 var(--ui);-webkit-text-size-adjust:100%;line-break:strict;overflow-wrap:anywhere}
+.wrap{max-width:680px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--shu);text-decoration-thickness:2px;text-underline-offset:5px}
+a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;border-bottom:1px solid var(--line)}
+.top .name{font:400 24px/1.2 var(--brush);letter-spacing:.08em;text-decoration:none}
+.play{display:inline-block;background:var(--shu);color:var(--shu-ink);font-weight:700;text-decoration:none;border:1px solid transparent;border-radius:6px;padding:8px 18px;line-height:1.5;white-space:nowrap}
+.play:hover{color:var(--shu-ink);background:#A83722}
+main{padding-block:36px 24px}
+h1{font:800 clamp(26px,7vw,34px)/1.45 var(--mincho);margin:0 0 20px;text-wrap:balance;word-break:auto-phrase}
+h2{font:800 22px/1.5 var(--mincho);margin:60px 0 12px;text-wrap:balance;word-break:auto-phrase}
+h3{font-size:17px;line-height:1.6;margin:32px 0 6px}
+p{margin:0 0 16px}
+p,li,dd,figcaption,.list span{text-wrap:pretty}
+.note{font-size:14px;line-height:1.8;color:var(--mute)}
+ol,ul{margin:0 0 16px;padding-left:1.6em}
+li{margin-bottom:10px}
+li::marker{color:var(--accent);font-weight:700}
+dl{margin:0 0 16px}
+dt{font-weight:700;margin-top:14px}
+dd{margin:0}
+.k{display:inline-block;min-width:1.9em;padding:0 .45em;text-align:center;background:var(--key);border:1px solid var(--line);border-bottom:2px solid var(--key-edge);border-radius:5px;line-height:1.6;font-weight:700}
+.ro{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:1.02em}
+figure{margin:24px 0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}
+figcaption{font-size:14px;line-height:1.7;color:var(--mute);margin-top:8px}
+.one{max-width:300px;margin-inline:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two figure{margin:0}
+.pair{margin:24px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0 20px;font-size:15px;line-height:1.7}
+th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+thead th{font-size:14px;color:var(--mute);font-weight:500;border-bottom:2px solid var(--ink)}
+tbody th{font-weight:700;min-width:4em}
+.bars th,.num th{white-space:nowrap}
+td:last-child,th:last-child{padding-right:0}
+.num td,.num thead th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.bars td.b{width:58%}
+.bars i{forced-color-adjust:none;display:block;height:14px;margin-top:6px;background:var(--bar)}
+.bars tr.hi i{background:var(--shu)}
+.bars td.v{white-space:nowrap;font-variant-numeric:tabular-nums}
+.list{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.list li{margin:0;border-bottom:1px solid var(--line)}
+.list a{display:block;padding:14px 0;text-decoration:none}
+.list b{display:block;text-decoration:underline;text-decoration-color:var(--shu);text-decoration-thickness:2px;text-underline-offset:5px}
+.list span{display:block;font-size:14px;line-height:1.7;color:var(--mute);margin-top:4px}
+.last{margin-top:48px}
+footer{margin-block:40px 0;padding-block:20px 48px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer p{margin:0 0 6px}
+.hero{padding-block:12px 8px}
+.hero h1{margin-left:-.06em;font:400 clamp(46px,15vw,68px)/1.2 var(--brush);letter-spacing:.06em;margin-bottom:12px}
+.hero .lead{font-size:18px}
+.hero .play{font-size:18px;padding:13px 28px;margin:8px 0 14px}
+@media (forced-colors:active){.bars i,.bars tr.hi i{background:CanvasText}}
+@media (max-width:420px){table{font-size:14px}th,td{padding-right:8px}}
