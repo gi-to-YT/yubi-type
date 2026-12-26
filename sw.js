@@ -1,7 +1,9 @@
 /* ゆびタイプ: keeps the game on the phone, so it opens and plays without a connection.
    The page itself: the network first (a new version arrives as soon as there is one), the kept copy when offline.
    Fonts, icons and the Firebase library: the kept copy first, refreshed in the background.
-   Ads and the ranking server are never kept. */
+   Ads and the ranking server are never kept.
+   The English page (en/) uses this same worker, and puts itself in the kept copies when it is opened: the name V is
+   written there too (_src/index.html), so change both together. */
 const V = 'yubi-v1';
 const CORE = ['./', './index.html', './privacy.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {

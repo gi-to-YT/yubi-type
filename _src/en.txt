@@ -1,0 +1,1220 @@
+# 英語版（en/）の訳：_src/index.html にある日本語の文と、英語の画面に出す文の組。README の「英語版」も見る
+#
+# 書き方（1行に1つ）：  日本語 ⇒ English
+#   左は _src/index.html にあるとおりに書く（「`...`」の中の ${...} もそのまま。右では、${...} の順を変えたり省いたりできる）
+#   js: html: css: を左の先頭に付けると、その場所の文だけに効く（同じ文を、場所で訳し分けるとき）
+#   右が = だけ       日本語のまま出す
+#   name: と data:    称号・敵・段位の名前など、両方の言語で要るもの（name: は英語に替え、data: はコードの中を日本語のまま残す。
+#                     どちらも、ページの enName()・jaName() の表に入る）
+#   <<< と === と >>> で囲んだ所は、訳だけでは足りない所のコードの書き換え（=== の上が元、下が英語版）
+#   # で始まる行はメモ
+# 足りない訳の一覧：python _tools/en.py　　使われなくなった訳の一覧：python _tools/en.py --stale
+#
+# 決まり：遊び方・画面・称号の名前は Title Case、文とボタンは文の頭だけ大文字。引用符は “ ” と ’、省略は ...
+#   文字/分 は kana/min、打/秒 は keys/s。押すは press。テンキーは Flick
+
+# home, input, settings, my phrases
+おわり ⇒ Finish
+オフ ⇒ off
+オン ⇒ on
+css:は ⇒ :
+会心 ⇒ Crit
+ゆびタイプ ⇒ Yubi Type
+ことばの迷宮 ⇒ A labyrinth of Japanese words
+自分のアイコン。設定で変える ⇒ Your icon. Change it in Settings
+いまの称号。記録・称号を開く ⇒ Your title. Open the Seal Book
+打ち方 ⇒ Input
+変える ⇒ Change
+この案内を閉じる ⇒ Close this
+遊び方を選ぶ ⇒ Choose a mode
+モンスター戦 ⇒ Monster Battle
+道を選んで地下へ。やられたら最初から ⇒ Pick your way down. Fall, and it’s back to the start
+中断した回を消して、はじめから ⇒ Delete the saved game and start over
+60秒 ⇒ 60 Seconds
+時間内にどれだけ打てるか ⇒ How much can you type in a minute?
+10問 ⇒ 10 Phrases
+打ち終えるまでの速さ ⇒ How fast can you finish?
+対戦 ⇒ Versus
+友だちや、だれかと打ち合う。5点先取と体力戦 ⇒ Play a friend, or anyone. First to 5 or HP Battle
+今日 ⇒ Today
+今日のダンジョン ⇒ Daily Dungeon
+全員同じ条件 ⇒ Same for everyone
+今週 ⇒ This week
+今週の縛り ⇒ Weekly Rule
+ほかの画面 ⇒ More screens
+記録 ⇒ Records
+これまでの記録 ⇒ Your history
+朱印帳 ⇒ Seal Book
+称号と印 ⇒ Titles and seals
+フリック道場 ⇒ Flick Dojo
+テンキーの練習 ⇒ Learn flick input
+書き写し ⇒ Copybook
+名作を打つ ⇒ Type the classics
+段位認定 ⇒ Dan Exam
+段位を受ける ⇒ Earn a grade
+ランキング ⇒ Rankings
+みんなの順位 ⇒ Everyone’s best
+図鑑 ⇒ Bestiary
+出会った敵 ⇒ Foes you’ve met
+かけら ⇒ Shards
+ちからを強める ⇒ Buy upgrades
+設定 ⇒ Settings
+名前・アイコン・音 ⇒ Name, icon, sound
+広告 ⇒ Advertisements
+記録・称号・設定は、この端末のブラウザーにだけ保存されます。ランキングに載せる場合も、送るのは各組み合わせのいちばん良い点だけです。 ⇒ Your records, titles and settings are kept only in this browser, on this device. If you join the rankings, only your best score for each combination is sent.
+プライバシーポリシー ⇒ Privacy policy
+日本語 ⇒ =
+もどる ⇒ Back
+キーボード ⇒ Keyboard
+ローマ字入力 ⇒ Romaji input
+テンキー ⇒ Flick
+フリック・トグル入力 ⇒ 12-key kana pad: flick or multi-tap
+ローマ字の表示 ⇒ Romaji in the guide
+お手本に出すつづりを選べます。打つときは、どのつづりでも正解です。 ⇒ Pick the spellings the guide shows. When you type, every spelling is right.
+変換と句読点 ⇒ Kanji conversion and punctuation
+漢字・カタカナに変換する ⇒ Convert to kanji and katakana
+よみを打ったら、キーボードの上に出る候補から正しい字を選びます ⇒ Type the reading, then pick the right word from the row above the keyboard
+句読点を打つ ⇒ Type punctuation
+オフにすると「、。！？」は打たずに進みます ⇒ When off, 、。！？ are skipped for you
+キーボードの形と助け ⇒ Keyboard shape and help
+次のキーを光らせる ⇒ Light up the next key
+キーボードの上で、次に押すキーを示します ⇒ Shows which key to press next
+トグル入力 ⇒ Multi-tap
+テンキーで、同じキーを続けて押すと「あ→い→う」と進みます ⇒ On the flick pad, tapping one key again and again goes あ→い→う
+キーの色 ⇒ Key color
+試 ⇒ =
+テスター先行。製品版で全員に開きます ⇒ Testers get it first. It opens to everyone at launch
+標準 ⇒ Standard
+藍 ⇒ Indigo
+若竹 ⇒ Bamboo
+桜 ⇒ Sakura
+キーのすき間 ⇒ Gaps between keys
+「なし」はスマホのキーボードのように線だけで区切ります。QWERTY は下の段も同じ並びに（空白・→・↵ は飾り） ⇒ “No” leaves only thin lines, like a phone’s own keyboard. The bottom row of QWERTY then looks the same too (space, → and ↵ are just for show)
+あり ⇒ Yes
+なし ⇒ No
+キーの高さ ⇒ Key height
+押しやすい大きさに ⇒ Whatever is easy to hit
+低め ⇒ Low
+html:ふつう ⇒ Medium
+js:ふつう ⇒ Normal
+高め ⇒ High
+名前・アイコン・音は「設定」へ ⇒ Name, icon and sound are in Settings
+名前とアイコン ⇒ Name and icon
+名前（ランキングに出す名前・12文字まで） ⇒ Name (shown in the rankings, up to 12 characters)
+決める ⇒ Save
+アイコン（名前の横に出る印） ⇒ Icon (the seal next to your name)
+好きな1〜2字で、自分の印を作れます。ランキング・レートの表・対戦で、名前の横に出ます。 ⇒ Make your own seal from one or two characters. It stands next to your name in the rankings, the rating table and battles.
+1〜2字 ⇒ 1–2 characters
+印の字（1〜2字） ⇒ Characters on the seal (1 or 2)
+色 ⇒ Color
+形 ⇒ Shape
+字体 ⇒ Lettering
+特別な字（称号を取ると使える） ⇒ Special characters (unlocked by titles)
+アイコンをやめる ⇒ Remove icon
+音と振動 ⇒ Sound and vibration
+効果音 ⇒ Sound effects
+キーを押したときとミスしたときの音 ⇒ When you press a key, and when you miss
+打鍵音 ⇒ Key sound
+キーを押したときの音 ⇒ The sound of each key press
+筆 ⇒ Brush
+木 ⇒ Wood
+紙 ⇒ Paper
+太鼓 ⇒ Taiko
+木琴 ⇒ Xylophone
+モンスター戦で、エリアごとに和風の曲を流します ⇒ Japanese-style music for each area of Monster Battle
+ミスで振動 ⇒ Vibrate on a miss
+Android のみ。iPhone は振動しません ⇒ Android only. iPhones don’t vibrate
+そのほか ⇒ Other
+ゴースト ⇒ Ghost
+60秒と10問で、自分のベストの回の「影」と競います ⇒ In 60 Seconds and 10 Phrases, race the ghost of your own best run
+ホーム画面に追加 ⇒ Add to Home Screen
+アプリのように開けて、電波がなくても遊べます ⇒ Opens like an app, and works offline too
+追加する ⇒ Add
+ランキングから自分の記録を消す ⇒ Delete my scores from the rankings
+機種変更 ⇒ Moving to a new device
+記録・称号・アイコン・図鑑・かけら・設定を、新しい端末に移せます。合言葉は7日間、1回だけ使えます。使わなかった合言葉は、7日を過ぎてからこの端末で開いたときに消します。 ⇒ Take your records, titles, icon, bestiary, shards and settings to a new device. A transfer code works only once, and only for 7 days. A code nobody used is deleted when you next open the game on this device after those 7 days.
+合言葉を作る ⇒ Make a transfer code
+合言葉で引き継ぐ ⇒ Use a transfer code
+合言葉をコピーする ⇒ Copy the code
+新しい端末で、この「設定」の「合言葉で引き継ぐ」に入れてください。対戦のレートと、ランキングに載っている点は移りません（新しい端末で遊ぶと、あらためて載ります）。 ⇒ On the new device, enter it under “Use a transfer code” here in Settings. Your battle rating and the scores already in the rankings don’t move (play on the new device to get back on the rankings).
+合言葉（12文字） ⇒ Transfer code (12 characters)
+引き継ぐ ⇒ Transfer
+キーボード・変換・キーの高さは「打ち方」へ ⇒ Keyboard, kanji conversion and key height are in Input
+じぶんで追加 ⇒ My Phrases
+1行に1つ書きます。漢字があるときは ⇒ Write one phrase per line. If it has kanji, write it as
+表示する文/よみ ⇒ phrase/reading
+の形にします。ひらがな・カタカナだけなら、そのまま書けば大丈夫です。使えるのは、かな・ー・、。！？ です。 ⇒ (猫/ねこ). Phrases in only hiragana or katakana can be written as they are. The reading can use kana, ー and 、。！？.
+追加する文 ⇒ Your phrases
+例にもどす ⇒ Reset to the examples
+保存する ⇒ Save
+
+# play, result, records, upgrades, bestiary, seal book, dojo, versus, copybook, dan exam, rankings
+影 ⇒ Ghost
+あなた ⇒ You
+相手 ⇒ Opponent
+キーを押すとスタート ⇒ Press a key to start
+体力 ⇒ HP
+攻撃 ⇒ Attack
+必殺技（ゲージがたまると使えます） ⇒ Special (ready when the gauge is full)
+必殺技 ⇒ Special
+入力した文 ⇒ What you typed
+変換の候補 ⇒ Conversion candidates
+1分あたりの文字数 ⇒ kana per minute
+ベスト更新 ⇒ New best
+通った道 ⇒ Your path
+新しい称号 ⇒ New titles
+称号の一覧を開く ⇒ Open the list of titles
+集めたちから ⇒ Powers you collected
+かけらで強くなる ⇒ Shard Upgrades
+ミスした字 ⇒ What you missed
+迷った字 ⇒ Kana that made you pause
+打ち始めるまでに、いつもの2倍より長く止まった字です。 ⇒ You took more than twice your usual time before starting on these.
+結果をシェア ⇒ Share your result
+結果をコピー ⇒ Copy the text
+X に投稿 ⇒ Post on X
+画像で保存 ⇒ Save as image
+シェアする文 ⇒ Text to share
+ランキングに出す名前（12文字まで） ⇒ Name for the rankings (up to 12 characters)
+名前と点数は、誰でも見られるランキングに載ります。本名は使わないでください。 ⇒ Your name and score go on a ranking anyone can see. Please don’t use your real name.
+ランキングを見る ⇒ See the rankings
+メニュー ⇒ Menu
+もう一度 ⇒ Play again
+記録・称号 ⇒ Records and Titles
+日ごとのベスト（1分あたりの文字数） ⇒ Best of each day (kana per minute)
+グラフ。左右の矢印キーで日を選べます ⇒ Chart. Pick a day with the left and right arrow keys
+表で見る ⇒ Show as a table
+苦手キーの地図 ⇒ Weak-key map
+ミスが多いキーほど濃い墨で塗ります（最近のミスほど重く数えます）。 ⇒ The more you miss a key, the darker its ink (recent misses count for more).
+この打ち方で苦手特訓（60秒） ⇒ Weak-Spot Drill on this keyboard (60 seconds)
+苦手な字（多い順） ⇒ Weak spots (most missed first)
+「苦手特訓」コースは、ここに出ている字が多い問題を選んで出します。 ⇒ The Weak-Spot Drill course picks phrases with many of these.
+称号　 ⇒ Titles&ensp;
+朱印帳をひらく ⇒ Open the Seal Book
+記録を消す ⇒ Delete records
+ことばのかけら ⇒ Word shards
+モンスター戦で敵を倒すと、かけらが手に入ります。やられても、かけらはなくなりません。ここで使った強さは、次の冒険からずっと続きます。 ⇒ Defeat foes in Monster Battle to earn shards. You keep them even if you fall. What you buy here stays with you on every run from then on.
+図鑑の種類 ⇒ Kind of entry
+モンスター ⇒ Monsters
+ちから ⇒ Powers
+　押した印をタップすると、いまの称号にできます。 ⇒ &ensp;Press a seal you have earned to wear it as your title.
+テンキーのフリック入力を、行ごとに覚えます。1つの段は10問。キーの光る所と向きを見ながら打ちます。正確率90%以上で、飛ばさずに打ち切ると合格で、次の段が開きます。 ⇒ Learn flick input one row of kana at a time. A lesson is 10 phrases: watch which key lights up and which way to flick. Finish without skipping, with 90% accuracy or better, to pass and open the next lesson.
+挑戦状 ⇒ Challenge
+同じ10問を打って、相手より早く打ち終えたら勝ち。相手の進み具合が「影」で見えます。 ⇒ Type the same 10 phrases. Finish faster than your opponent to win. Their progress shows as a ghost.
+受けて立つ ⇒ Accept
+ほかの対戦（だれかと・友だちと）を見る ⇒ Other ways to battle (anyone, or a friend)
+友だちや、だれかと打ち合います。まずルールを選んでください。相手の進み具合は、画面の上に見えます。名前はランキングと同じものを使います。 ⇒ Battle a friend, or anyone. Pick the rules first. The top of the screen shows how far along your opponent is. Your name is the one you use in the rankings.
+名前（対戦の相手とランキングに出る名前・12文字まで） ⇒ Name (shown to opponents and in the rankings, up to 12 characters)
+本名は使わないでください。 ⇒ Please don’t use your real name.
+ルール ⇒ Rules
+5点先取 ⇒ First to 5
+同じことばを二人で打ち、先に打ち切った方に1点。先に5点取った方の勝ち。お邪魔なしの真剣勝負 ⇒ You both type the same word, and whoever finishes first gets a point. First to 5 points wins. No tricks, only speed
+えらぶ ⇒ Choose
+体力戦 ⇒ HP Battle
+60秒・体力100。打った字が攻撃になり、相手の体力を先に0にした方が勝ち ⇒ 60 seconds, 100 HP each. What you type becomes damage. Bring your opponent to 0 first and you win
+だれかと対戦 ⇒ Battle anyone
+部屋を作る（友だちと） ⇒ Make a room (for a friend)
+合言葉（4けた） ⇒ Room code (4 digits)
+合言葉で入る ⇒ Join with a code
+レート（だれかと対戦） ⇒ Rating (Battle anyone)
+「だれかと対戦」の勝ち負けで、レートが上下します（始めは1500）。友だちとの対戦は、レートに入りません。 ⇒ Wins and losses in “Battle anyone” move your rating (it starts at 1500). Battles with friends don’t count.
+レートの打ち方 ⇒ Keyboard for the rating
+挑戦状：10問を遊んだあと、結果の画面から友だちに送れます。相手は、あなたの「影」と競います。 ⇒ Challenges: after 10 Phrases, you can send one to a friend from the result screen. They race your ghost.
+合言葉を友だちに送る ⇒ Send the code to a friend
+やめる ⇒ Quit
+名作の冒頭を、5文ずつ打ち進めます。途中でやめても、次は続きから。最後まで打つと、朱の印が押されます。 ⇒ Type the openings of famous works, five lines at a time. Stop whenever you like: next time you carry on from there. Finish one, and it gets a red seal.
+本文は青空文庫（著作権の切れた作品）から。表記は青空文庫のままです。 ⇒ The works are out of copyright. The texts come from Aozora Bunko, spelled as they are there.
+決まった10問（変換なし・句読点あり）を打ちます。1分あたりの文字数で段位が決まり、正確率は90%以上が必要です。合格すると朱印の認定証を画像で残せます。段位は打ち方ごと（QWERTY・テンキー・PC）です。 ⇒ Ten set phrases, with punctuation and without kanji conversion. Your speed (kana per minute) decides the grade, and you need 90% accuracy or better. Pass, and you can keep a certificate with a red seal as an image. QWERTY, Flick and PC each have a grade of their own.
+QWERTY で受ける ⇒ Take it on QWERTY
+テンキーで受ける ⇒ Take it on Flick
+段位の目安（1分あたりの文字数） ⇒ What each grade takes (kana per minute)
+テンキー・QWERTY・本物のキーボード（PC）で、目安が違います。QWERTY はローマ字で1字に約1.7回押すので、フリック（約1.15回）のテンキーより低めです。 ⇒ Flick, QWERTY and a real keyboard (PC) have different targets. Romaji on QWERTY takes about 1.7 presses a kana and a flick about 1.15, so QWERTY’s targets are lower than Flick’s.
+ランキングの種類 ⇒ Which ranking
+毎日かわる迷宮。全員同じ条件 ⇒ A new dungeon every day, the same for everyone
+週ごとにかわる決まり ⇒ The rule changes every week
+いまの組み合わせ ⇒ By mode
+ルールとコースを選んで見る ⇒ Pick a mode and a course
+コース ⇒ Course
+単語 ⇒ Words
+ことわざ ⇒ Proverbs
+文章 ⇒ Sentences
+ランダム ⇒ Random
+期間 ⇒ Period
+これまで ⇒ All time
+はじめからの記録 ⇒ From the very start
+PC は、本物のキーボードで打った記録です。スマホの画面で打った記録とは分けています。 ⇒ PC is for scores typed on a real keyboard. They are kept apart from scores typed on a phone’s screen.
+ランキングでの名前： ⇒ Your name in the rankings:&ensp;
+　 ⇒ &ensp;
+ふさわしくない名前は、その名前を押すと知らせられます（この端末では見えなくなります）。ほかの連絡は ⇒ If a name is inappropriate, press it to report it (it then disappears on this device). For anything else, write to
+GitHub の Issues ⇒ GitHub Issues
+この端末の自己ベスト ⇒ Your bests on this device
+コースを選ぶ ⇒ Choose a course
+とじる ⇒ Close
+「じぶんで追加」の文を編集する ⇒ Edit My Phrases
+結果カード ⇒ Result card
+保存できないときは、画像を長押しして保存してください。 ⇒ If saving doesn’t work, press and hold the image instead.
+閉じる ⇒ Close
+# at the end of the sentence, "write to GitHub Issues."; the title and the headings of the letter are in English too
+# the line above a foe: a boss's trick is in its name already, and the English names are long
+<<<
+(m.boss ? 'BOSS ' : m.elite ? mtxt('強敵') + ' ' : '') + 'Lv.' + m.n + (m.gim ? '・' + gimOf(m.gim).name : tasteHere(m)
+===
+(m.boss ? 'BOSS' : m.elite ? '強敵' : 'Lv.' + m.n) + (m.gim ? '' : tasteHere(m)
+>>>
+<<<
+<a href="https://github.com/gi-to-YT/yubi-type/issues/new?title=%E3%83%A9%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0%E3%81%AE%E5%90%8D%E5%89%8D%E3%81%AE%E5%A0%B1%E5%91%8A&amp;body=%E3%83%A9%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0%E3%81%AE%E7%A8%AE%E9%A1%9E%EF%BC%9A%0A%E5%90%8D%E5%89%8D%EF%BC%9A%0A%E7%90%86%E7%94%B1%EF%BC%9A" target="_blank" rel="noopener">GitHub の Issues</a> へ。</p>
+===
+<a href="https://github.com/gi-to-YT/yubi-type/issues/new?title=Report%20a%20name%20in%20the%20rankings&amp;body=Ranking%3A%0AName%3A%0AReason%3A" target="_blank" rel="noopener">GitHub の Issues</a>.</p>
+>>>
+<<<
+<button class="secondary" id="vsCancel" type="button">やめる</button>
+===
+<button class="secondary" id="vsCancel" type="button">Cancel</button>
+>>>
+
+# grades, courses, ranks, home
+name:五級 ⇒ 5th Kyu
+name:四級 ⇒ 4th Kyu
+name:三級 ⇒ 3rd Kyu
+name:二級 ⇒ 2nd Kyu
+name:一級 ⇒ 1st Kyu
+name:初段 ⇒ 1st Dan
+name:二段 ⇒ 2nd Dan
+name:三段 ⇒ 3rd Dan
+name:四段 ⇒ 4th Dan
+name:五段 ⇒ 5th Dan
+name:六段 ⇒ 6th Dan
+name:七段 ⇒ 7th Dan
+name:八段 ⇒ 8th Dan
+name:九段 ⇒ 9th Dan
+name:十段 ⇒ 10th Dan
+冬のことば ⇒ Winter Words
+春のことば ⇒ Spring Words
+夏のことば ⇒ Summer Words
+秋のことば ⇒ Autumn Words
+語 ⇒  words
+句 ⇒  proverbs
+文 ⇒  sentences
+問 ⇒  phrases
+年賀状 ⇒ New Year Cards
+苦手特訓 ⇒ Weak-Spot Drill
+件 ⇒  saved
+裏コース ⇒ Hidden Course
+${i + 1}行目：よみに「${r.bad}」は使えません。かな・ー・、。！？で書いてください。 ⇒ Line ${i + 1}: the reading can’t have “${r.bad}” in it. Use kana, ー and 、。！？.
+${i + 1}行目：漢字などがあるときは「表示する文/よみ」の形で書いてください。 ⇒ Line ${i + 1}: if it has kanji, write it as “phrase/reading”.
+（ゲージがたまると使えます） ⇒  (ready when the gauge is full)
+name:指ならし ⇒ Warming Up
+name:ひよっこ ⇒ Hatchling
+name:見習い ⇒ Apprentice
+name:駆け出し ⇒ Rookie
+name:一人前 ⇒ Full-Fledged
+name:腕利き ⇒ Skilled
+name:熟練 ⇒ Seasoned
+name:達人 ⇒ Expert
+name:名人 ⇒ Master
+name:鉄人 ⇒ Iron Fingers
+name:匠 ⇒ Virtuoso
+name:剣豪 ⇒ Swordmaster
+name:仙人 ⇒ Sage
+name:神業 ⇒ Divine Skill
+name:神速 ⇒ Godspeed
+name:伝説 ⇒ Legend
+name:超人 ⇒ Superhuman
+name:規格外 ⇒ Off the Charts
+レート${a && a.n ? `<b>${a.r}</b>` : ''}${h && h.n ? `体力戦 ${h.r}` : ''} ⇒ Rating${a && a.n ? ` <b>${a.r}</b>` : ''}${h && h.n ? `${a && a.n ? ' ·' : ''} HP Battle ${h.r}` : ''}
+レート戦・合言葉で友だちと ⇒ Rated battles, or a friend with a room code
+ローマ字で打ちます。shi と si、tsu と tu など、どの打ち方でも正解です。 ⇒ You type in romaji. shi or si, tsu or tu: any spelling is right.
+フリックでも、同じキーを続けて押すトグル入力でも打てます。濁点と小さい字は「小゛゜」キーで。 ⇒ Flick, or tap the same key again and again (multi-tap). Voiced marks and small kana are on the 小゛゜ key.
+変換あり ⇒ kanji conversion on
+変換なし ⇒ kanji conversion off
+・句読点なし ⇒  · no punctuation
+${cn}・まだ記録なし ⇒ ${cn} · no record yet
+${cn}・いちばん深く ⇒ ${cn} · deepest&nbsp;
+地下${best.floor || 0}階 ⇒ Floor ${best.floor || 0}
+${cn}・いちばん速く ⇒ ${cn} · best&nbsp;
+${best.cpm}字/分 ⇒ ${best.cpm} kana/min
+続きから　${t.where} ⇒ Resume: ${t.where}
+${MODE_NAME[m]}　続きから　${t.where} ⇒ ${MODE_NAME[m]}. Resume: ${t.where}
+続きから　${suspendText(dsv).where} ⇒ Resume: ${suspendText(dsv).where}
+${md(todayKey())}の迷宮・強化なし ⇒ For ${md(todayKey())} · no upgrades
+今日の最深 地下${dBest.floor || 0}階 ⇒ Best: Floor ${dBest.floor || 0}
+今週の縛り「${rule.name}」 ⇒ Weekly Rule: ${rule.name}
+続きから　${suspendText(ssv).where} ⇒ Resume: ${suspendText(ssv).where}
+今週 ${sBest.cpm}字/分 ⇒ Best: ${sBest.cpm} kana/min
+# "This week" stands on the left already
+週替わり ⇒ 
+かけら ${k} ⇒ Shards ${k}
+
+# course picker, first visit, keyboards
+n・nn ⇒ n · nn
+小さい字 ⇒ small kana
+${esc(kana)} のつづり ⇒ Spelling of ${esc(kana)}
+・ ⇒  · 
+苦手： ⇒ Weak: 
+ミスした字から問題を作ります ⇒ Made from the kana you miss
+単語・ことわざ・文章をまぜて ⇒ Words, proverbs and sentences, mixed
+はじめての方へ ⇒ New here?
+まずは「10問」で、いまの速さを測ってみましょう。 ⇒ Start with 10 Phrases to see how fast you are now. 
+上に出ることばの読みを、下のキーで打ちます。テンキーは、キーにふれて赤い札の向きへはらうと、その字が出ます。 ⇒ Type the reading of the Japanese phrase with the keys below: touch a key and swipe the way its red tag points. 
+上に出ることばの読みを、ローマ字で打ちます。次に押すキーが光ります。 ⇒ Type the reading of the Japanese phrase in romaji. The spelling is written out and the next key lights up, so you can play even if you can’t read Japanese yet. 
+打ち方（テンキー・QWERTY）は、上の「変える」で選べます。 ⇒ To pick another keyboard (QWERTY or Flick), press Change above.
+10問の続きを打つ ⇒ Resume 10 Phrases
+10問を打ってみる ⇒ Try 10 Phrases
+1回目、おつかれさまでした ⇒ Your first game is done. Nice work!
+ほかの遊び方も ⇒ More ways to play
+ほかにも遊び方があります。60秒でどれだけ打てるか、地下へ進むモンスター戦、友だちや、だれかとの対戦。記録は下の「記録」にたまります。 ⇒ There is more to try: how much you can type in 60 seconds, a monster dungeon that goes deeper and deeper, and battles with a friend or anyone. Your results collect in Records, below.
+案内を閉じました ⇒ Closed
+${MODE_NAME[m]}　コースを選ぶ ⇒ ${MODE_NAME[m]}: choose a course
+中断した回を消して、はじめからにしますか？\n${t}\n消した回は、もどせません。 ⇒ Delete the saved game and start over?\n${t}\nA deleted game can’t be brought back.
+中断した回を消しました ⇒ Deleted the saved game
+名前を決めました ⇒ Name saved
+1行以上書いてください。 ⇒ Write at least one line.
+長すぎます（${v.length.toLocaleString()}字）。${CUSTOM_MAX.toLocaleString()}字までにしてください。 ⇒ That is too long (${v.length.toLocaleString()} characters). Keep it to ${CUSTOM_MAX.toLocaleString()} or less.
+保存できませんでした（この端末の保存できる量をこえました）。短くしてください。 ⇒ Couldn’t save it (this browser’s storage for the game is full). Please make it shorter.
+パス ⇒ Skip
+ガイド ⇒ Guide
+！ ⇒ =
+、 ⇒ =
+。 ⇒ =
+？ ⇒ =
+音 ⇒ Sound
+かな ⇒ =
+小゛゜ ⇒ =
+、。?! ⇒ =
+この問題をパスする ⇒ Skip this phrase
+入力中の字を消す ⇒ Delete the kana you are typing
+ガイドの表示を切り替える ⇒ Turn the guide on or off
+音を切り替える ⇒ Turn the sound on or off
+確定 ⇒ Confirm
+小さい字・濁点・半濁点 ⇒ Small kana, voiced and semi-voiced marks
+句読点 ⇒ Punctuation
+しゃ ⇒ =
+ちゃ ⇒ =
+じゃ ⇒ =
+js:　 ⇒ \u2002
+
+# play screen, pause
+まだミスの記録がありません。ほかのコースで遊ぶと、ミスした字から問題を作ります。 ⇒ No misses on record yet. Play another course, and this one is made from the kana you miss.
+「じぶんで追加」に文がありません。先に追加してください。 ⇒ My Phrases is empty. Add some phrases first.
+秒 ⇒ s
+字 ⇒ kana
+キーを押すと続きから ⇒ Press a key to resume
+今週の縛り「${r.name}」　${r.desc}\n${$('#ready').textContent} ⇒ Weekly Rule: ${r.name}\n${r.desc}\n${$('#ready').textContent}
+キーにふれて、赤い札の向きへはらうと、その字が出ます ⇒ Touch a key and swipe the way its red tag points
+読みをローマ字で打ちます。光るキーが次のキーです ⇒ Type the reading in romaji. The lit key is next
+地下${g.floor}階・体力 ${g.you}/${g.maxHp} ⇒ Floor ${g.floor} · HP ${g.you}/${g.maxHp}
+・${mtxt('ちから')}${Object.values(g.pw).reduce((a, b) => a + b, 0)}つ ⇒  · ${mtxt('Powers')}: ${Object.values(g.pw).reduce((a, b) => a + b, 0)}
+のこり ${Math.max(0, LIMIT - g.elapsed).toFixed(1)}秒・${g.chars}字 ⇒ ${Math.max(0, LIMIT - g.elapsed).toFixed(1)} s left · ${g.chars} kana
+打ち終えた問題 ${g.done}/${CNT(g)} ⇒ Phrases done: ${g.done}/${CNT(g)}
+中断した回が読めなかったので、消しました ⇒ Couldn’t read the saved game, so it was deleted
+対戦をやめる？ ⇒ Quit the battle?
+挑戦をやめる？ ⇒ Quit the challenge?
+対戦中は時計が止まりません。やめると負けになります。 ⇒ The clock keeps running in a battle. If you quit, you lose.
+\nだれかと対戦では、レートが${VS_PEN}下がります。続けて${VS_QUIT_MAX}回やめると、しばらく「だれかと対戦」ができなくなります。 ⇒ \nIn “Battle anyone”, your rating also drops by ${VS_PEN}. Quit ${VS_QUIT_MAX} times in a row, and “Battle anyone” is closed to you for a while.
+挑戦中も時計は止まりません。 ⇒ The clock keeps running in a challenge too.
+つづける ⇒ Keep going
+いま地下${G.floor}階。中断すると、メニューから同じところの続きができます。 ⇒ You are on floor ${G.floor}. Save and exit, and you can carry on from the menu right where you left off.
+のこり ${Math.max(0, LIMIT - G.elapsed).toFixed(1)}秒。中断すると、メニューから続きができます。 ⇒ ${Math.max(0, LIMIT - G.elapsed).toFixed(1)} s left. Save and exit, and you can carry on from the menu.
+打ち終えた問題は ${G.done}/${CNT(G)}。中断すると、メニューから続きができます。 ⇒ ${G.done}/${CNT(G)} phrases done. Save and exit, and you can carry on from the menu.
+中断する ⇒ Save and exit
+メニューにもどる。あとで、ここから続けられます ⇒ Back to the menu. Carry on from here later
+段位認定は1回で受けきります。やめると記録されません ⇒ The Dan Exam is taken in one go. If you quit, nothing is recorded
+打ち終えた文までは書き写し帳に残り、次はその続きから ⇒ The lines you finished stay in the Copybook, and next time you carry on from there
+この回は記録しないで、メニューにもどる ⇒ Back to the menu, without recording this game
+ひと休み ⇒ Taking a break
+段位認定は中断できません。 ⇒ The Dan Exam can’t be saved for later.
+${G.done}/${CNT(G)}文を打ちました。 ⇒ You typed ${G.done}/${CNT(G)} lines.
+中断しました。メニューの「続きから」で再開できます ⇒ Saved. Press “Resume” in the menu to carry on
+
+# while playing
+${rule.missMax}回まちがえたので、ここまで ⇒ ${rule.missMax} misses, so that’s it
+挑戦状では、パスはできません ⇒ You can’t skip in a challenge
+やられた… ⇒ You fell...
+これが最後の問題 ⇒ This is the last one
+つぎ　 ⇒ Next:\u2002
+よみを打つと、ここに変換の候補が出ます ⇒ Type the reading, and the candidates appear here
+地下${KAN(G.floor)}階 ⇒ Floor ${G.floor}
+${G.live.rt.length + 1}語目 ⇒ Word ${G.live.rt.length + 1}
+　ミス${G.misses} ⇒ \u2002${G.misses} miss${G.misses > 1 ? 'es' : ''}
+相手 ${G.ghost.cpm}字/分 ⇒ Opponent: ${G.ghost.cpm} kana/min
+ベスト ${G.ghost.cpm}字/分 ⇒ Best: ${G.ghost.cpm} kana/min
+${who}より +${diff}字 ⇒ ${diff} ahead
+${who}まで ${-diff}字 ⇒ ${-diff} behind
+${((G.keys - G.misses) / ke).toFixed(1)}打/秒 ⇒ ${((G.keys - G.misses) / ke).toFixed(1)} keys/s
+data:変換 ⇒ conversion
+<<<
+k.textContent = on ? 'もう一度' : 'パス';
+===
+k.textContent = on ? 'Sure?' : 'パス';
+>>>
+# floors in kanji numbers are for the Japanese page
+<<<
+const KAN = n => { const d = '〇一二三四五六七八九'; if (n < 10) return d[n]; if (n < 100) { const t = Math.floor(n / 10), o = n % 10; return (t > 1 ? d[t] : '') + '十' + (o ? d[o] : ''); } return String(n); };
+===
+>>>
+
+# result, weekly rules, streak, titles
+name:修行中 ⇒ In Training
+たどり着いた階（地下${R.floor}階） ⇒ Floor reached
+地下${R.prev.floor || 0}階・${R.prev.cpm} 文字/分 ⇒ Floor ${R.prev.floor || 0} · ${R.prev.cpm} kana/min
+${R.prev.cpm} 文字/分 ⇒ ${R.prev.cpm} kana/min
+これまでのベストは ${pv} でした ⇒ Your best before this: ${pv}
+この組み合わせの最初の記録です ⇒ Your first record for this combination
+ベストは ${pv} ⇒ Best: ${pv}
+あと ${R.next.need} 文字/分で「${R.next.name}」 ⇒ ${R.next.need} kana/min more for “${R.next.name}”
+いちばん上のランクです ⇒ That is the highest rank there is
+もう一度書き写す ⇒ Copy it again
+続きを打つ ⇒ Next lines
+書き写し帳 ⇒ Copybook
+対戦の画面へ ⇒ To Versus
+道場の一覧へ ⇒ To the dojo
+『${bk.title}』を書き終えました ⇒ Your copy of “${enName(bk.title)}” is complete
+。書き写し帳に朱の印が押されました ⇒ . It now has a red seal in the Copybook
+『${bk.title}』 ${R.bookN}/${R.bookTotal}文。「続きを打つ」で、次の${Math.min(BOOK_STEP, R.bookTotal - R.bookN)}文へ ⇒ ${enName(bk.title)}: ${R.bookN}/${R.bookTotal} lines. Press “Next lines” for ${Math.min(BOOK_STEP, R.bookTotal - R.bookN)} more
+深層${R.depthOpened}が開きました。モンスター戦の入口の下で選べます ⇒ Abyss ${R.depthOpened} is open. Pick it under Monster Battle in the menu
+深層${R.depthOpened}が開きました ⇒ Abyss ${R.depthOpened} is open
+正確率 ${DAN_ACC}%以上で段位がつきます（いま ${R.acc}%） ⇒ A grade needs ${DAN_ACC}% accuracy or better (this time ${R.acc}%)
+あと ${nx[0] - R.cpm} 文字/分で「${nx[1]}」 ⇒ ${nx[0] - R.cpm} kana/min more for ${nx[1]}
+いちばん上の段位です ⇒ That is the highest grade there is
+昇段！　${R.danPrev >= 0 ? DAN_NAMES[R.danPrev] : '段位なし'} → ${dname} ⇒ Promoted! ${R.danPrev >= 0 ? DAN_NAMES[R.danPrev] : 'No grade'} → ${dname}
+これまでの段位は ${DAN_NAMES[R.danPrev]} ⇒ Your grade so far: ${DAN_NAMES[R.danPrev]}
+認定証を保存 ⇒ Save certificate
+ことばのかけら +${R.shards}（いま ${metaGet().k}個） ⇒ Word shards +${R.shards} (you have ${metaGet().k})
+ちからは集まりませんでした。 ⇒ No powers this time.
+ミスはありませんでした。 ⇒ Not a single miss.
+${h.n}回・最長${h.max.toFixed(1)}秒 ⇒  ×${h.n} · up to ${h.max.toFixed(1)} s
+迷わずに打てました。 ⇒ You never paused. Nicely done.
+打った字が少ないので、まだ分かりません。 ⇒ Too few kana to tell yet.
+押すと、朱印帳で条件が見られます ⇒ Press to see how each one is earned
+ミス3回で終わり ⇒ Three Strikes
+単語を60秒。3回まちがえたら、そこで終わり ⇒ 60 seconds of words. Three misses, and it’s over
+句読点まで打つ ⇒ Punctuation Too
+文章を60秒。句読点も打つ ⇒ 60 seconds of sentences, punctuation and all
+お手本なし ⇒ No Guide
+単語を60秒。ローマ字のお手本と次のキーの光なし ⇒ 60 seconds of words. No romaji to copy, no key lit up
+ことわざだけ ⇒ Proverbs Only
+ことわざを60秒 ⇒ 60 seconds of proverbs
+単語を60秒。漢字・カタカナに変換しながら ⇒ 60 seconds of words, turned into kanji and katakana as you go
+漢字を読んで打つ ⇒ Read the Kanji
+単語を60秒。読みがなを隠す（2回まちがえると出る） ⇒ 60 seconds of words with the readings hidden (they show after two misses)
+カタカナ語だけ ⇒ Katakana Only
+カタカナのことばを60秒 ⇒ 60 seconds of katakana words
+濁点だらけ ⇒ Voiced Kana Galore
+濁点の多いことばと文を60秒 ⇒ 60 seconds of words and sentences full of が, ざ, だ and ば
+「ゃ・ゅ・ょ・っ」のあることばを60秒 ⇒ 60 seconds of words with ゃ, ゅ, ょ or っ in them
+「ん」づくし ⇒ ん Everywhere
+「ん」の多いことばと文を60秒 ⇒ 60 seconds of words and sentences full of ん
+文章でミス3回 ⇒ Three Strikes in Sentences
+文章を60秒。3回まちがえたら、そこで終わり ⇒ 60 seconds of sentences. Three misses, and it’s over
+PC（キーボード） ⇒ PC keyboard
+・深層${R.depth} ⇒  · Abyss ${R.depth}
+テンキー・フリック道場「${(DOJO.find(l => l.id === R.dojoId) || { name:'' }).name}」 ⇒ Flick · Dojo: ${(DOJO.find(l => l.id === R.dojoId) || { name:'' }).name}
+体力戦（60秒） ⇒ HP Battle (60 seconds)
+対戦（5点先取） ⇒ Versus (First to 5)
+挑戦状（10問） ⇒ Challenge (10 Phrases)
+${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・書き写し『${(BOOKS.find(b => b.id === R.bookId) || { title:'' }).title}』 ⇒ ${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]} · Copybook: ${enName((BOOKS.find(b => b.id === R.bookId) || { title:'' }).title)}
+${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・今週の縛り「${(SHIBARI.find(x => x.id === R.shibId) || weekRule()).name}」 ⇒ ${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]} · Weekly Rule: ${(SHIBARI.find(x => x.id === R.shibId) || weekRule()).name}
+${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・今日のダンジョン ⇒ ${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]} · Daily Dungeon
+・変換あり ⇒  · kanji conversion
+日月火水木金土 ⇒ SMTWTFS
+あと${next - n}日で「${ACH.find(a => a.id === 'streak' + next).name}」 ⇒ ${next - n} more day${next - n > 1 ? 's' : ''} to “${ACH.find(a => a.id === 'streak' + next).name}”
+${n}日つづけて遊んでいます ⇒ You have played ${n} days in a row
+遊んだ日は合わせて${set.size}日 ⇒ You have played on ${set.size} day${set.size > 1 ? 's' : ''} in all
+1分あたり\nテンキー${RANK_MIN.flick[ri]}・\nQWERTY${RANK_MIN.qwerty[ri]}・\nPC${RANK_MIN.pc[ri]}字 ⇒ Kana per minute:\nFlick ${RANK_MIN.flick[ri]},\nQWERTY ${RANK_MIN.qwerty[ri]},\nPC ${RANK_MIN.pc[ri]}
+Android アプリのテストに参加する（製品版の公開まで） ⇒ Join the test of the Android app (until its full release)
+1回遊ぶ ⇒ Play once
+10問をミスなしで打ち切る ⇒ Finish 10 Phrases without a miss
+まちがえずに決めた変換が、合わせて20回 ⇒ Get 20 conversions right the first time, in all
+3語以上を1回で変換する ⇒ Convert 3 or more words at once
+3日続けて遊ぶ ⇒ Play 3 days in a row
+7日続けて遊ぶ ⇒ Play 7 days in a row
+14日続けて遊ぶ ⇒ Play 14 days in a row
+30日続けて遊ぶ ⇒ Play 30 days in a row
+100日続けて遊ぶ ⇒ Play 100 days in a row
+正確率100%で50文字以上打つ ⇒ Type 50 kana or more with 100% accuracy
+打った文字が合わせて1,000字 ⇒ Type 1,000 kana in all
+打った文字が合わせて10,000字 ⇒ Type 10,000 kana in all
+モンスター戦で1回に5体たおす ⇒ Defeat 5 foes in one Monster Battle
+モンスター戦でボスをたおす ⇒ Defeat a boss in Monster Battle
+モンスター戦で地下10階にたどり着く ⇒ Reach floor 10 in Monster Battle
+モンスター戦で地下25階にたどり着く ⇒ Reach floor 25 in Monster Battle
+モンスター戦の1回で、ちからを5つ集める ⇒ Collect 5 powers in one Monster Battle
+図鑑のモンスターを10体うめる ⇒ Fill in 10 monsters in the Bestiary
+名作を1作、最後まで書き写す ⇒ Copy one famous work to the end
+深層5以上で地下25階にたどり着く ⇒ Reach floor 25 at Abyss 5 or deeper
+呪いのちからを持ったまま地下10階に着く ⇒ Reach floor 10 with a cursed power
+フリック道場で1つ合格する ⇒ Pass one lesson in the Flick Dojo
+フリック道場をすべて合格する ⇒ Pass every lesson in the Flick Dojo
+段位認定で初段をとる ⇒ Earn 1st Dan in the Dan Exam
+name:初代テスター ⇒ First Tester
+name:はじめの一歩 ⇒ First Step
+name:ノーミス職人 ⇒ No-Miss Artisan
+name:一発変換 ⇒ Right First Time
+name:まとめ変換 ⇒ All in One Go
+name:三日坊主卒業 ⇒ Not a Quitter
+name:七日連続 ⇒ Seven in a Row
+name:二週間皆勤 ⇒ Two Full Weeks
+name:ひと月皆勤 ⇒ A Full Month
+name:百日修行 ⇒ Hundred-Day Training
+name:一人前の指 ⇒ Full-Fledged Fingers
+name:達人の指 ⇒ Expert Fingers
+name:剣豪の指 ⇒ Swordmaster Fingers
+name:神の指 ⇒ Divine Fingers
+name:伝説の指 ⇒ Legendary Fingers
+name:正確無比 ⇒ Dead Accurate
+name:千字の道 ⇒ Road of 1,000 Kana
+name:万字の道 ⇒ Road of 10,000 Kana
+name:モンスターハンター ⇒ Monster Slayer
+name:大王討伐 ⇒ Boss Slayer
+name:地下十階 ⇒ Ten Floors Down
+name:深淵の住人 ⇒ Dweller of the Deep
+name:ちから持ち ⇒ Powerhouse
+name:図鑑づくり ⇒ Bestiary Keeper
+name:写本の徒 ⇒ Copyist
+name:奈落の指 ⇒ Fingers of the Abyss
+name:呪われた指 ⇒ Cursed Fingers
+name:道場入門 ⇒ Dojo Beginner
+name:免許皆伝 ⇒ Full Mastery
+name:有段者 ⇒ Dan Holder
+name:十段の指 ⇒ Tenth-Dan Fingers
+name:二刀流 ⇒ Two-Sword Style
+name:苦手克服 ⇒ Weakness Overcome
+name:今日の冒険 ⇒ Daily Adventurer
+name:夜ふかしタイピスト ⇒ Night Owl Typist
+段位認定で十段をとる ⇒ Earn 10th Dan in the Dan Exam
+QWERTY とテンキーの両方で遊ぶ ⇒ Play with both QWERTY and Flick
+苦手特訓で、正確率95%以上・30文字以上 ⇒ Weak-Spot Drill: 95% accuracy and 30 kana or more
+今日のダンジョンに潜る ⇒ Go down into the Daily Dungeon
+0時から4時のあいだに遊ぶ ⇒ Play between midnight and 4 a.m.
+テスター限定の称号「初代テスター」と朱印「試」を受け取りました ⇒ You received the testers’ own title “First Tester” and its seal 試
+# these two are the names of a rule here, and plain words elsewhere
+<<<
+{ id:'conv',    name:'変換あり',
+===
+{ id:'conv',    name:'With Conversion',
+>>>
+<<<
+{ id:'small',   name:'小さい字',
+===
+{ id:'small',   name:'Small Kana',
+>>>
+<<<
+    ['たおした', R.defeated, '体'],
+    ['ボス', R.bosses, '体'],
+    ['正確率', R.acc, '%'],
+    ['1分あたり', R.cpm, '文字'],
+    ['1秒あたり', R.kps.toFixed(1), '打'],
+    ['時間', R.el.toFixed(1), '秒']
+  ] : [
+    ['正確率', R.acc, '%'],
+    ['ミス', R.misses, '回'],
+    ['打てた文字', R.chars, '字'],
+    ['1秒あたり', R.kps.toFixed(1), '打'],
+    ['問題', R.done - R.skipped, R.skipped ? `問（パス${R.skipped}）` : '問'],
+    ['時間', R.el.toFixed(1), '秒']
+  ];
+===
+    ['Defeated', R.defeated, ''],
+    ['Bosses', R.bosses, ''],
+    ['Accuracy', R.acc, '%'],
+    ['Per minute', R.cpm, ' kana'],
+    ['Per second', R.kps.toFixed(1), ' keys'],
+    ['Time', R.el.toFixed(1), ' s']
+  ] : [
+    ['Accuracy', R.acc, '%'],
+    ['Misses', R.misses, ''],
+    ['Kana typed', R.chars, ''],
+    ['Per second', R.kps.toFixed(1), ' keys'],
+    ['Phrases', R.done - R.skipped, R.skipped ? ` (${R.skipped} skipped)` : ''],
+    ['Time', R.el.toFixed(1), ' s']
+  ];
+>>>
+<<<
+<span><b>${n}</b>日つづけて</span>
+===
+<span><b>${n}</b> days in a row</span>
+>>>
+<<<
+<span>遊んだ日　<b>${set.size}</b>日</span>
+===
+<span><b>${set.size}</b> day${set.size > 1 ? 's' : ''} played</span>
+>>>
+
+# Monster Battle: powers, upgrades, the ways down, foes
+会心の指 ⇒ Critical Fingers
+会心の確率 +8% ⇒ Critical hit chance +8%
+鉄の表紙 ⇒ Iron Cover
+受けるダメージ -2 ⇒ Damage taken -2
+しおり ⇒ Bookmark
+勝つたびに体力 +4 ⇒ HP +4 after every win
+速読 ⇒ Speed Reading
+敵の攻撃が15%ゆっくりになる ⇒ Foes attack 15% slower
+ミスで受けるダメージが半分 ⇒ Misses hurt half as much
+赤ペン ⇒ Red Pen
+1字のダメージ +20% ⇒ Damage per kana +20%
+余白 ⇒ Margin
+最大体力 +10（そのぶん回復も） ⇒ Max HP +10 (and heals as much)
+辞書 ⇒ Dictionary
+必殺ゲージのたまり方 +25% ⇒ Special gauge fills 25% faster
+先手 ⇒ First Move
+戦いの最初の攻撃が3秒おそくなる ⇒ A foe’s first attack comes 3 seconds later
+墨つぎ ⇒ Fresh Ink
+ミスしてもコンボが半分残る ⇒ A miss leaves half your combo
+推敲 ⇒ Second Draft
+1回の戦いで最初のミスはダメージなし ⇒ The first miss of each fight does no damage
+誤字封じ ⇒ Typo Seal
+10コンボごとに敵の攻撃が少しおそくなる ⇒ Every 10 hits in a combo delay the foe’s next attack a little
+再版 ⇒ Reprint
+やられたとき1回だけ、体力半分で立ち直る ⇒ Once, when you fall, you get back up with half your HP
+一気呵成 ⇒ In One Breath
+フィーバーが30コンボで始まる ⇒ Fever starts at a 30-hit combo
+二重線 ⇒ Double Line
+会心のダメージが3倍 ⇒ Critical hits do triple damage
+消しゴム ⇒ Eraser
+1字のダメージ1.5倍。そのかわりミスの反撃が2倍 ⇒ 1.5 times the damage per kana, but misses hurt twice as much
+徹夜 ⇒ All-Nighter
+必殺ゲージが2倍の速さでたまる。そのかわり最大体力 -20 ⇒ Special gauge fills twice as fast, but max HP -20
+走り書き ⇒ Scribble
+会心の確率 +20%。そのかわりローマ字のお手本と次のキーの光が出ない ⇒ Critical hit chance +20%, but no romaji guide and no lit key
+体力の書 ⇒ Book of Health
+最大体力 +10 ⇒ Max HP +10
+いま +${10 * l} ⇒ now +${10 * l}
+会心の書 ⇒ Book of Precision
+会心の確率 +2% ⇒ Critical hit chance +2%
+いま +${2 * l}% ⇒ now +${2 * l}%
+必殺の書 ⇒ Book of Specials
+必殺ゲージが25%たまった状態で始まる ⇒ Start with the special gauge 25% full
+いま ${25 * l}%から ⇒ now ${25 * l}%
+休息の書 ⇒ Book of Rest
+休憩で回復する量 +10% ⇒ A rest heals another 10% of max HP
+いま +${10 * l}% ⇒ now +${10 * l}%
+はじまりの書 ⇒ Book of Beginnings
+最初に「ちから」を1つ選んでから始める ⇒ Choose one power before you set out
+もっている ⇒ owned
+敵の体力 +20% ⇒ Foes’ HP +20%
+休憩の回復が半分 ⇒ A rest heals half as much
+敵の攻撃 +15% ⇒ Foes’ attack +15%
+呪いのちからを1つ持って出発 ⇒ You set out with one cursed power
+ちからの選択肢が2つ ⇒ Only 2 powers to choose from
+最大体力 -20 ⇒ Max HP -20
+敵の攻撃が速くなる ⇒ Foes attack faster
+ボスの体力 +40% ⇒ Bosses’ HP +40%
+戦闘 ⇒ Battle
+勝つと、ちからを3つから1つ・かけら+1 ⇒ Win: choose 1 of 3 powers · shards +1
+強敵 ⇒ Elite
+手ごわい。めずらしいちからが出る・かけら+3 ⇒ Tough. Drops rare powers · shards +3
+休憩 ⇒ Rest
+体力は満タン（${G.you}/${G.maxHp}）。かわりに、ことばのかけら +3 ⇒ HP is full (${G.you}/${G.maxHp}). 3 word shards instead
+体力を${restPct()}%回復（いま ${G.you}/${G.maxHp}） ⇒ Heal ${restPct()}% of max HP (now ${G.you}/${G.maxHp})
+宝箱 ⇒ Treasure
+ちからが1つ入っている・かけら+2 ⇒ One power inside · shards +2
+ボスの部屋 ⇒ Boss Room
+倒すと体力が25%回復・かけら+5 ⇒ Win: heal 25% of max HP · shards +5
+深層${G.depth}：呪いのちから「${powName(c.id)}」を持って出発 ⇒ Abyss ${G.depth}: you set out with the cursed power “${powName(c.id)}”
+： ⇒ : 
+呪い・ ⇒ Cursed: 
+（いま×${P(id)}） ⇒  (now ×${P(id)})
+（${p.max}つまで） ⇒  (up to ${p.max})
+ボスをたおした！ ⇒ Boss defeated!
+勝った！ ⇒ You won!
+ちからはもう持ちきれない。かわりに、ことばのかけら +2 ⇒ You can’t hold any more powers. 2 word shards instead
+先へ進む ⇒ Go on
+はじまりのちからを選ぶ ⇒ Choose a power to start with
+ボスをたおした！　ちからを選ぶ ⇒ Boss defeated! Choose a power
+勝った！　ちからを1つ選ぶ ⇒ You won! Choose a power
+はじまりの書の力で、ひとつ持って出発します。 ⇒ The Book of Beginnings lets you take one with you.
+ことばのかけら +${sh} ⇒ Word shards +${sh}
+・体力が25%回復した ⇒  · healed 25% of max HP
+地下${f}階　ボスの気配がする ⇒ Floor ${f}: you sense a boss
+地下${f}階　どの道を進む？ ⇒ Floor ${f}: which way?
+ひと息ついたので、この階は戦う道だけ ⇒ You just had a breather, so this floor is fights only
+地下${f}階　ひと休み ⇒ Floor ${f}: a short rest
+体力は満タン。かわりに、ことばのかけら +3 ⇒ HP is full. 3 word shards instead
+体力が ${got} 回復した。 ⇒ You healed ${got} HP.
+地下${f}階　宝箱をあけた ⇒ Floor ${f}: you opened a chest
+ことばのかけら +4（ちからはもう持ちきれない） ⇒ Word shards +4 (you can’t hold any more powers)
+このちからが入っていた・ことばのかけら +2 ⇒ This power was inside · word shards +2
+そうげん ⇒ Grassland
+打ちまちがいから生まれた、いちばん弱い妖。ぷるぷるして形が定まらない。 ⇒ Born from typing mistakes, the weakest spirit of all. It wobbles and never settles on a shape.
+となりのキーを押してしまう癖がある。はさみで横の字をつまむ。 ⇒ It can’t help hitting the key next door. Its claws pinch the wrong letter.
+文の中から字をくわえて飛び去る。夜に書いた文章に多い。 ⇒ Snatches a letter out of your text and flies off. Common in things written at night.
+同じ読みの別の字に化ける胞子をまく。「期待」が「機体」になる。 ⇒ Its spores turn a word into another that sounds the same: 期待 (hope) becomes 機体 (airframe).
+読みがなを書き換える草原の王。冠の宝石は朱の誤字でできている。 ⇒ King of the grassland, rewriter of readings. The gem in his crown is a typo in red.
+どうくつ ⇒ Cave
+同じキーを二回たたく。掘った穴は小さい「っ」の形。 ⇒ Hits the same key twice. The holes it digs are shaped like a small っ.
+体じゅうに濁点が刺さった岩の巨人。「は」を「ば」にしてしまう。 ⇒ A giant of rock with voicing marks stuck all over it. It turns は into ば.
+大きな目なのに、肝心の一字だけを見落とす。 ⇒ Such a big eye, and it still misses the one letter that matters.
+確定したとたんに出てくる。気づいたときには送信済み。 ⇒ It appears the moment you confirm. By the time you notice, the message is sent.
+急げば急ぐほど強くなる洞窟の竜。息つく間もなく攻めてくる。 ⇒ A dragon of the cave that grows stronger the more you hurry. It never lets you catch your breath.
+かざん ⇒ Volcano
+勢いあまって一字多く打たせる。燃えだすと止まらない。 ⇒ Makes you type one letter too many. Once it starts burning, it can’t stop.
+熱い殻で句読点を溶かす。押し間違いガニの親せき。 ⇒ Melts punctuation with its hot shell. A relative of the Wrong-Key Crab.
+重たい岩の体。変換候補をぜんぶ溶かして一つにする。 ⇒ A heavy body of rock. It melts all the candidates down into one.
+変換キーを押すたびに笑う。候補のいちばん上は、たいてい外れ。 ⇒ Laughs every time you press the convert key. Its first candidate is nearly always wrong.
+吐く炎で読みがなを焼き消す火山の竜。消えた字は漢字から読むしかない。 ⇒ A volcano dragon whose breath burns the readings away. What is gone can only be read from the kanji.
+ひょうげん ⇒ Ice Field
+誤字を自動で量産する氷の機械。目の光は朱の誤字。 ⇒ A machine of ice that mass-produces typos. The light in its eyes is a typo in red.
+寒さで固まった誤字スライム。打つ指まで冷やしてくる。 ⇒ A Typo Slime frozen solid. It chills even the fingers you type with.
+正しい字まで「修正」してしまう、親切すぎるロボ。 ⇒ A robot too helpful for its own good: it “corrects” what was already right.
+吹雪で画面の字をかすませる。 ⇒ Blurs the letters on the screen with driving snow.
+「、」と「。」を固めて作った雪の主。句読点を打たない者は通さない。 ⇒ Lord of the snow, made of 、 and 。 packed hard. Nobody passes without typing their punctuation.
+うちゅう ⇒ Outer Space
+打ち終わる前に答えを出してくる。たまに大外れ。 ⇒ Gives you the answer before you finish typing. Now and then it is wildly wrong.
+星の数ほど目がある、と言われるが一つしかない。 ⇒ They say it has as many eyes as there are stars. It has one.
+流れ星から落ちた誤字。きらきら光るが、中身は誤字。 ⇒ A typo that fell from a shooting star. It glitters, but it is still a typo inside.
+冷たく燃える火の玉。打ちすぎ火の玉の遠い親せき。 ⇒ A fireball that burns cold. A distant relative of the Overtyping Fireball.
+すべての誤字の祖。読み違え・脱字・早打ち・句読点の術をぜんぶ使う。 ⇒ The ancestor of every typo. It knows all the tricks: misread, rapid fire, dropped kana and punctuation.
+濁点 ⇒ voiced kana
+濁点の多いことば ⇒ words full of voiced kana
+小さいっ ⇒ small っ
+小さい「っ」のあることば ⇒ words with a small っ
+ゃゅょ ⇒ =
+「ゃ・ゅ・ょ」のあることば ⇒ words with ゃ, ゅ or ょ
+漢字 ⇒ kanji
+漢字の多いことば ⇒ words full of kanji
+カタカナ ⇒ katakana
+カタカナのことば ⇒ katakana words
+句読点のある文 ⇒ sentences with punctuation
+「ん」の多いことば ⇒ words full of ん
+読み違え ⇒ Misread
+赤い読みはウソだ！ ⇒ The red readings are lies!
+読みがなの一部がわざと間違って出る（朱の字）。漢字を見て正しく打つ ⇒ Part of the reading is wrong on purpose (in red). Go by the kanji and type the right one. Miss twice, and the right reading shows
+早打ち ⇒ Rapid Fire
+攻撃がどんどん速くなる！ ⇒ Its attacks speed up!
+攻撃するたびに、次の攻撃が速くなる ⇒ Every attack comes sooner than the one before
+脱字 ⇒ Dropped Kana
+消えた字は漢字から読め！ ⇒ Some kana are gone!
+読みがながところどころ消える。漢字を見て打つ ⇒ Kana go missing from the reading here and there. Go by the kanji and type them. Miss twice, and they come back
+句読点も打て！ ⇒ Type the punctuation too!
+句読点を打たない設定でも、句読点まで打つ ⇒ You have to type the punctuation, even if you turned it off
+ぜんぶ ⇒ Everything
+すべての術が来る！ ⇒ Every trick at once!
+早打ちに加えて、問題ごとに読み違え・脱字・句読点のどれか ⇒ Rapid Fire, and on each phrase one more: Misread, Dropped Kana or Punctuation
+data:誤字スライム ⇒ Typo Slime
+data:押し間違いガニ ⇒ Wrong-Key Crab
+data:脱字コウモリ ⇒ Dropped-Kana Bat
+data:誤変換キノコ ⇒ Mix-Up Mushroom
+data:読み違え大王 ⇒ King Misread
+data:二度打ちモグラ ⇒ Double-Tap Mole
+data:濁点ゴーレム ⇒ Dakuten Golem
+data:見落としメダマ ⇒ Overlooking Eye
+data:変換ミスおばけ ⇒ Wrong-Word Ghost
+data:早打ちドラゴン ⇒ Rapid-Fire Dragon
+data:打ちすぎ火の玉 ⇒ Overtyping Fireball
+data:マグマガニ ⇒ Magma Crab
+data:溶岩ゴーレム ⇒ Lava Golem
+data:炎の変換魔神 ⇒ Flame Genie
+data:脱字ドラゴン ⇒ Dropped-Kana Dragon
+data:氷の誤字マシン ⇒ Icy Typo Machine
+data:こおりスライム ⇒ Frozen Slime
+data:自動修正ロボ ⇒ Autocorrect Robot
+data:ふぶきおばけ ⇒ Blizzard Ghost
+data:句読点ゆきだるま ⇒ Punctuation Snowman
+data:予測変換UFO ⇒ Predictive-Text UFO
+data:宇宙メダマ ⇒ Space Eye
+data:星くずスライム ⇒ Stardust Slime
+data:青い火の玉 ⇒ Blue Fireball
+data:宇宙タイプ大王 ⇒ Cosmic Typing King
+<<<
+  punct: { short:'句読点',   label:
+===
+  punct: { short:'punctuation',   label:
+>>>
+
+# Monster Battle: effects; records
+いいね！ ⇒ Nice!
+見事！！ ⇒ Great!!
+神業！！！ ⇒ Divine!!!
+止まらない！！ ⇒ Unstoppable!!
+伝説！！！ ⇒ Legendary!!!
+フィーバー！！ ⇒ Fever!!
+地下${n}階から　${area.name} ⇒ Floor ${n}: ${area.name}
+ボス出現 ⇒ Boss
+主 ⇒ =
+ボス撃破！！ ⇒ Boss down!!
+撃破！ ⇒ Got it!
+推敲！　ダメージなし ⇒ Second Draft! No damage
+再版！　立ち直った ⇒ Reprint! Back on your feet
+広告を最後まで見ると、体力が半分もどって、1回だけ続けられます。続けた回は、ランキングには載りません。 ⇒ Watch an ad to the end to get half your HP back and carry on, just once. A run that carries on this way doesn’t go on the rankings.
+広告を見て続ける ⇒ Watch an ad and carry on
+1回の挑戦で1度だけ ⇒ Only once a run
+ここで終わる ⇒ End here
+結果を見る ⇒ See the result
+広告が出なかったか、最後まで見なかったので、ここで終わります ⇒ The ad didn’t show, or wasn’t watched to the end, so the run ends here
+復活！　もう一度 ⇒ You’re back! Once more
+一気に変換!! ×${words} ⇒ All at once!! ×${words}
+・好物  ⇒  · loves 
+コンボ　×${comboMult()} ⇒ combo ×${comboMult()}
+必殺技、使える！ ⇒ Special ready!
+必殺 ⇒ Special
+必殺！タイプ乱舞 ⇒ Special! Typing Frenzy
+まだ記録がありません。1回遊ぶと、ここに日ごとのベストが線で出ます。 ⇒ Nothing here yet. Play once, and your best of each day shows up here as a line.
+日ごとのベスト記録の折れ線グラフ ⇒ Line chart of your best of each day
+ 文字/分 ⇒  kana/min
+日付 ⇒ Date
+遊んだ回数 ⇒ Games played
+回 ⇒ 
+打った文字 ⇒ Kana typed
+続けて遊んだ日 ⇒ Days in a row
+日 ⇒ 
+いちばん速い記録 ⇒ Fastest
+文字/分 ⇒  kana/min
+まだありません ⇒ None yet
+いまの称号 ⇒ Current title
+asdfghjklー ⇒ =
+!、。? ⇒ =
+まだミスの記録がありません。 ⇒ No misses on record yet.
+表を閉じる ⇒ Close the table
+もう一度押すと、記録と称号をすべて消します ⇒ Press again to delete every record and title
+記録を消しました ⇒ Records deleted
+# the hidden course is not on this page
+<<<
+if (mano()) { banner(`地下${n}階、${area.name}です`, 'area'); sfx('ding'); } else { banner(`地下${n}階から　${area.name}`, 'area'); sfx('milestone'); }
+===
+banner(`地下${n}階から　${area.name}`, 'area'); sfx('milestone');
+>>>
+<<<
+w.innerHTML = mano() ? '<span>開廷</span><i>審</i>' : '<span>ボス出現</span><i>主</i>';
+===
+w.innerHTML = '<span>ボス出現</span><i>主</i>';
+>>>
+
+# sharing, the card
+js:合格 Passed ⇒ =
+js:修行中 In Training ⇒ =
+コピーしました ⇒ Copied
+文を選んだので、コピーしてください ⇒ The text is selected. Please copy it
+結果カードの画像 ⇒ Your result card
+
+# saving, the transfer code, rankings
+保存しました ⇒ Saved
+この画面では保存できませんでした。画像を長押しして保存してください。 ⇒ It couldn’t be saved here. Press and hold the image to save it.
+みんなのランキングは、claude.ai でこのページを開いたときに使えます。 ⇒ The rankings work when this page is open on claude.ai.
+ランキングにつなげませんでした。時間をおいて開き直してください。 ⇒ Couldn’t connect to the rankings. Please open this page again in a while.
+みんなのランキングは準備中です。 ⇒ The rankings aren’t ready yet.
+（表示しない名前） ⇒ (hidden name)
+だれか ⇒ Someone
+合言葉を作っています… ⇒ Making a code...
+つなげませんでした。ネットにつながっているときに、もう一度押してください。 ⇒ Couldn’t connect. Press it again when you are online.
+保存しているものが多すぎて、合言葉にできません。「じぶんで追加」の文を短くしてから、もう一度ためしてください。 ⇒ You have too much saved for one code. Shorten My Phrases, then try again.
+まだ合言葉を使えません（準備中です）。 ⇒ Transfer codes aren’t ready yet.
+つなげませんでした。もう一度押してください。 ⇒ Couldn’t connect. Press it again.
+合言葉をコピーしました ⇒ Code copied
+合言葉を選んで、コピーしてください ⇒ Please select the code and copy it
+合言葉は、英字と数字の12文字です（ハイフンはあってもなくてもかまいません）。 ⇒ A transfer code is 12 letters and digits (with or without the hyphens).
+この端末の記録・称号・設定は、引き継いだものに置きかわります。よろしいですか？ ⇒ The records, titles and settings on this device will be replaced with the ones you bring over. Is that all right?
+引き継いでいます… ⇒ Moving your data...
+つなげませんでした。ネットにつながっているときに、もう一度ためしてください。 ⇒ Couldn’t connect. Try again when you are online.
+この合言葉は見つかりませんでした。打ちまちがい、使用済み、または7日を過ぎた合言葉です。 ⇒ That code wasn’t found. It may be mistyped, already used, or more than 7 days old.
+この端末に保存できませんでした（保存できる量をこえました）。 ⇒ It couldn’t be saved on this device (there is no room left).
+引き継ぎました ⇒ Transfer complete
+（見えなくした名前） ⇒ (name you hid)
+${shown}（あなた） ⇒ ${shown} (you)
+${shown}（押すと、ふさわしくない名前として知らせられます） ⇒ ${shown} (press to report this name)
+${r.s} 文字/分 ⇒ ${r.s} kana/min
+「${r.name}」を、ふさわしくない名前として知らせますか？\nこの端末では、この名前が見えなくなります。 ⇒ Report “${r.name}” as an inappropriate name?\nIt will also disappear on this device.
+知らせました。この端末では見えなくしました ⇒ Reported. It no longer shows on this device
+この端末では見えなくしました ⇒ It no longer shows on this device
+（このページの共有のしかたでは、あなたの点は送られません） ⇒  (this page is shared in a way that can’t send your score)
+（記録を送れませんでした） ⇒  (your score couldn’t be sent)
+この端末で送ったランキングの記録を、すべて消します。この端末の記録・称号は残ります。よろしいですか？ ⇒ This deletes every ranking score sent from this device. The records and titles on this device stay. Is that all right?
+消しています… ⇒ Deleting...
+いまはランキングにつながっていません ⇒ Not connected to the rankings right now
+ここでは消せません。GitHub の Issues から連絡してください ⇒ Your scores can’t be deleted here. Please ask on GitHub Issues
+消せませんでした。GitHub の Issues から連絡してください ⇒ Couldn’t delete your scores. Please ask on GitHub Issues
+ランキングから自分の記録を消しました ⇒ Your scores are off the rankings
+ランキングを確かめています… ⇒ Checking the rankings...
+書き写しは、ランキングには載りません。 ⇒ The Copybook has no ranking.
+広告で続けた回は、ランキングには載りません。 ⇒ A run carried on with an ad doesn’t go on the rankings.
+季節のことばと年賀状の記録は、ランキングには載りません。 ⇒ Seasonal words and New Year Cards have no ranking.
+「じぶんで追加」の記録は、ランキングには載りません。 ⇒ My Phrases has no ranking.
+苦手特訓の記録は、ランキングには載りません。 ⇒ The Weak-Spot Drill has no ranking.
+フリック道場は、ランキングには載りません。 ⇒ The Flick Dojo has no ranking.
+対戦と挑戦状は、ランキングには載りません。 ⇒ Battles and challenges have no ranking.
+いまはネットにつながっていません。つながったときに、この点をランキングに送ります。 ⇒ You are offline. This score goes to the rankings when you are back online.
+ランキングにつなげませんでした。つながったときに、この点を送ります。 ⇒ Couldn’t connect to the rankings. This score will be sent the next time the game connects.
+ランキングを読み込めませんでした。 ⇒ Couldn’t load the rankings.
+PC（キーボードで打った人）の中で  ⇒ Among players on a real keyboard (PC): 
+${res.total}人中 ${res.meRow.place}位 ⇒ #${res.meRow.place} of ${res.total}
+${res.total}人が記録しています ⇒ ${res.total} player${res.total === 1 ? '' : 's'} so far
+まだだれも記録していません ⇒ Nobody is here yet
+。今週は ${wres.total}人中 ${wres.meRow.place}位 ⇒ . This week: #${wres.meRow.place} of ${wres.total}
+。名前を決めると、この点がランキングに載ります ⇒ . Choose a name, and this score goes on the rankings
+1文字以上で入れてください。 ⇒ Enter at least one character.
+その名前は使えません。ほかの名前にしてください。 ⇒ That name can’t be used. Please choose another one.
+名前を変えました。次に記録を更新したときから、この名前で載ります ⇒ Name changed. The rankings will show it the next time you beat your best
+
+# rankings, upgrades, dan exam, dojo, challenge
+。毎週リセット ⇒ . Resets every week
+「 ⇒ “
+」 ⇒ ”
+このコースで、ルールを選んで見る ⇒ Pick a rule to see its ranking
+・今週（${weekLabel()}） ⇒  · this week (${weekLabel()})
+・正確率${h.acc}% ⇒  · ${h.acc}% accuracy
+まだ記録がありません ⇒ No records yet
+読み込んでいます… ⇒ Loading...
+下は、この端末に残っている自分の記録です。 ⇒  Below are your own records on this device.
+まだ決めていません ⇒ not chosen yet
+${res.total}人が記録しています。 ⇒ ${res.total} player${res.total === 1 ? '' : 's'} so far.
+このページの共有のしかたでは、あなたの記録は送られません。 ⇒  This page is shared in a way that can’t send your scores.
+まだだれも記録していません。遊ぶと、ここに載ります。 ⇒ Nobody is here yet. Play, and you will be.
+（ ⇒  (
+） ⇒ )
+いっぱい ⇒ Maxed
+かけら ${cost} ⇒ ${cost} shards
+${uName}で強くなりました ⇒ You got stronger with the ${uName}
+無段 ⇒ =
+まだ受けていない ⇒ Not taken yet
+段位 ⇒ Grade
+${DAN_MIN.flick[i]}字〜 ⇒ ${DAN_MIN.flick[i]}+
+${DAN_MIN.qwerty[i]}字〜 ⇒ ${DAN_MIN.qwerty[i]}+
+${DAN_MIN.pc[i]}字〜 ⇒ ${DAN_MIN.pc[i]}+
+合格 ${md(d.at)}・${d.cpm}字/分 ⇒ Passed ${md(d.at)} · ${d.cpm} kana/min
+まだ ⇒ Not passed yet
+「${DOJO[i - 1].name}」に合格すると開く ⇒ Opens when you pass “${DOJO[i - 1].name}”
+いろいろな文 ⇒ All kinds of sentences
+合格 ⇒ Passed
+合 ⇒ =
+前の段に合格すると開きます ⇒ Pass the lesson before it to open this one
+ゆびタイプの10問で勝負！ わたしは${R.el.toFixed(1)}秒（${R.cpm}字/分）。同じ10問で、わたしの影に勝てる？ ⇒ I challenge you to 10 phrases of Yubi Type! It took me ${R.el.toFixed(1)} s (${R.cpm} kana/min). Can you beat my ghost on the same 10 phrases?
+挑戦状のリンクをコピーしました。友だちに送ってください ⇒ Copied the challenge link. Send it to a friend
+下の文をコピーして送ってください ⇒ Copy the text below and send it
+合格！「${l.name}」 ⇒ Passed: ${l.name}!
+もう一歩「${l.name}」 ⇒ Almost: ${l.name}
+次の段「${DOJO.find(x => x.id === R.dojoNext).name}」が開きました。 ⇒ The next lesson, “${DOJO.find(x => x.id === R.dojoNext).name}”, is open.
+フリック道場をすべて合格しました。免許皆伝です。 ⇒ You passed every lesson of the Flick Dojo. Full mastery!
+合格は、正確率90%以上で、飛ばさずに10問打ち切ること（今回は正確率${R.acc}%${R.skipped ? `・${R.skipped}問飛ばした` : ''}）。 ⇒ To pass, type all 10 phrases without skipping, with 90% accuracy or better (this time ${R.acc}% accuracy${R.skipped ? `, ${R.skipped} skipped` : ''}).
+次の段「${DOJO.find(x => x.id === R.dojoNext).name}」へ ⇒ Next lesson: ${DOJO.find(x => x.id === R.dojoNext).name}
+<<<
+${di >= 0 ? esc(DAN_NAMES[di]) : '無段'}</span><b>${nm}</b><small>${d ? `${d.cpm}字/分・${md(d.at)}` : 'まだ受けていない'}</small>
+===
+${di >= 0 ? esc(jaName(DAN_NAMES[di])) : '無段'}</span><b>${nm}</b><small>${di >= 0 ? `<b>${DAN_NAMES[di]}</b><br>` : ''}${d ? `${d.cpm} kana/min · ${md(d.at)}` : 'まだ受けていない'}</small>
+>>>
+
+# versus
+勝ち！ ${R.vs.name}より ${d}秒はやい ⇒ You win! ${d} s faster than ${R.vs.name}
+引き分け ⇒ Draw
+負け… ${R.vs.name}まで あと${d}秒 ⇒ You lose... ${d} s behind ${R.vs.name}
+${R.vs.name}：${r1(R.vs.el).toFixed(1)}秒（${R.vs.cpm}字/分）　あなた：${r1(R.el).toFixed(1)}秒（${R.cpm}字/分） ⇒ ${R.vs.name}: ${r1(R.vs.el).toFixed(1)} s (${R.vs.cpm} kana/min) · You: ${r1(R.el).toFixed(1)} s (${R.cpm} kana/min)
+この回で挑戦状を送り返す ⇒ Send this back as a challenge
+もう一度対戦 ⇒ Battle again
+友だちに挑戦状を送る ⇒ Challenge a friend
+いまの10問と、あなたの打つ速さ（影）をリンクにします。開いた人は、同じ10問であなたの影と競います。 ⇒ Your 10 phrases and your speed (your ghost) go into a link. Whoever opens it races your ghost on the same 10 phrases.
+挑戦状を送る ⇒ Send a challenge
+くわしく：相手が先に打ち切ると、自分もそこで次のことばへ進みます。相手がいまのことばをどこまで打ったかは、画面の上に出ます。お邪魔の字もボーナスもありません。 ⇒ In detail: when your opponent finishes first, you move on to the next word too. The top of the screen shows how far they are into the word. No obstacles, no bonuses.
+くわしく：正しく打った字が1ずつ攻撃に、ノーミスで1問打ち切ると一撃（4）。ミスすると自分に2。60秒たてば体力の多い方の勝ち。\nノーミスで続けて打ち切るとボーナス：2連続で攻撃が増え、3連続で「守りの札」（次の攻撃を1回防ぐ）、5連続ごとに「大技」。 ⇒ In detail: every right kana does 1 damage, and a phrase without a miss lands a blow (4). A miss costs you 2. After 60 seconds, whoever has more HP wins.\nPhrases in a row without a miss bring bonuses: 2 for extra damage, 3 for a guard (blocks one attack), and every 5 for a big move.
+${m}分${t % 60 ? (t % 60) + '秒' : ''} ⇒ ${m} min${t % 60 ? ' ' + (t % 60) + ' s' : ''}
+${t}秒 ⇒ ${t} s
+「だれかと対戦」は、あと${vsMinSec(left)}お休みです（続けて${q.n}回、途中で抜けたため）。友だちとの対戦はできます。 ⇒ “Battle anyone” is closed to you for another ${vsMinSec(left)} (you quit ${q.n} times in a row). You can still battle a friend.
+続けて途中で抜けた回数：${q.n}回（${VS_QUIT_MAX}回でお休み）。最後まで打つと0回にもどります。 ⇒ Battles quit in a row: ${q.n} (at ${VS_QUIT_MAX}, you have to take a break). Play one battle to the end and it goes back to 0.
+続けて${q.n}回抜けたので、${vsMinSec(q.until - Date.now())}「だれかと対戦」はお休みです ⇒ You quit ${q.n} times in a row, so “Battle anyone” is closed for ${vsMinSec(q.until - Date.now())}
+途中で抜けたので、レートが${VS_PEN}下がりました（続けて${q.n}回） ⇒ You quit, so your rating went down by ${VS_PEN} (battles quit in a row: ${q.n})
+このルールで対戦 ⇒ Selected
+あなたのレート（${k === 'flick' ? 'テンキー' : 'QWERTY'}・${VS.mode === 'hp' ? '体力戦' : '5点先取'}）：${me.r}（${me.n}戦）。「だれかと対戦」の勝ち負けで上下します。途中で抜けると${VS_PEN}下がり、続けて3回抜けると10分間お休みです。友だちとの対戦は、レートに入りません。 ⇒ Your rating (${k === 'flick' ? 'Flick' : 'QWERTY'}, ${VS.mode === 'hp' ? 'HP Battle' : 'First to 5'}): ${me.r} (${me.n} battle${me.n === 1 ? '' : 's'}). It moves with wins and losses in “Battle anyone”. Quitting costs ${VS_PEN}, and quitting 3 times in a row means a 10-minute break. Battles with friends don’t count.
+まだだれもレート戦をしていません ⇒ Nobody has played a rated battle yet
+（あなた） ⇒  (you)
+　${r.n}戦 ⇒ \u2002${r.n} battle${r.n === 1 ? '' : 's'}
+ゆびタイプで対戦しよう！「対戦」→「合言葉で入る」に ${code} を入れてね ⇒ Let’s battle in Yubi Type! Open Versus, then enter ${code} under “Join with a code”
+合言葉の案内をコピーしました。友だちに送ってください ⇒ Copied an invitation with the code. Send it to your friend
+合言葉は ${code} です。友だちに伝えてください ⇒ The code is ${code}. Tell it to your friend
+${c.name}さんから：10問を ${c.el.toFixed(1)}秒（${c.cpm}字/分・${KB_NAME[c.kb]}） ⇒ From ${c.name}: 10 phrases in ${c.el.toFixed(1)} s (${c.cpm} kana/min, ${KB_NAME[c.kb]})
+${c.name}さんと同じ${KB_NAME[c.kb]}で打ちます。 ⇒ You type with the same input as ${c.name}: ${KB_NAME[c.kb]}.
+${c.name}さんは${KB_NAME[c.kb]}で打ちました。あなたはいまの設定の${KB_NAME[mine]}で打ちます（打ち方がちがうと、速さもちがってきます）。 ⇒ ${c.name}’s input: ${KB_NAME[c.kb]}. Yours: ${KB_NAME[mine]}, from your settings (a different input means a different pace).
+あなたの名前： ⇒ Your name:&ensp;
+対戦には名前が要ります。下の欄で決めてください。 ⇒ You need a name to battle. Choose one below.
+対戦には名前が要ります。上の「名前」の欄で決めてください。 ⇒ You need a name to battle. Choose one under “Name” above.
+ここ（claude.ai）では対戦できません。公開しているページで遊んでください。 ⇒ You can’t battle here (claude.ai). Please play on the public page.
+いまは対戦の場所につながっていません。ネットにつながっているか確かめてください。 ⇒ Can’t reach the battle server right now. Please check that you are online.
+だれかを待っています… ⇒ Waiting for someone...
+部屋を作っています… ⇒ Making a room...
+この合言葉を友だちに伝えてください ⇒ Tell this code to your friend
+相手が見つかりました ⇒ Found an opponent
+部屋を作れませんでした。少し待ってから、もう一度ためしてください。 ⇒ Couldn’t make a room. Wait a little, then try again.
+部屋に入っています… ⇒ Entering the room...
+その部屋は、もう対戦が始まっています。 ⇒ The battle in that room has already begun.
+その合言葉の部屋が見つかりません。 ⇒ There is no room with that code.
+相手を待っています… ⇒ Waiting for your opponent...
+いまは「だれかと対戦」をお休み中です（あと${vsMinSec(vsLockLeft())}）。 ⇒ You are on a break from “Battle anyone” (${vsMinSec(vsLockLeft())} left).
+相手をさがしています… ⇒ Looking for an opponent...
+相手の準備ができませんでした。もう一度ためしてください。 ⇒ Your opponent wasn’t ready in time. Please try again.
+相手が部屋を閉じました。 ⇒ Your opponent closed the room.
+称号なし ⇒ No title
+・レート ${p.rate || 1500} ⇒  · Rating ${p.rate || 1500}
+対 ⇒ vs
+・レート戦 ⇒  · rated
+・友だちと ⇒  · with a friend
+${oppName}さんと対戦　${n} ⇒ Battle with ${oppName} in ${n}
+この部屋の問題が読めませんでした。 ⇒ Couldn’t read this room’s phrases.
+守りの札！ ⇒ Guard up!
+ノーミス${s}連続　大技！ ⇒ ${s} clean in a row! Big move!
+ノーミス${s}連続！ ⇒ ${s} clean in a row!
+守りの札 ×${L.shield} ⇒ Guard ×${L.shield}
+ノーミス${L.streak}連続 ⇒ ${L.streak} clean in a row
+守りの札で防いだ ⇒ Your guard blocked it
+体力が0に… ⇒ You’re out of HP...
+相手の体力を0にした！ ⇒ Your opponent is out of HP!
+${L.oppName}さんが先に打ち切った ⇒ ${L.oppName} finished first
+${L.oppName}さんの通信が切れました ⇒ Lost the connection to ${L.oppName}
+${L.oppName}さんの結果が合いません ⇒ The result from ${L.oppName} doesn’t add up
+通信が切れていたので、負けになりました ⇒ Your connection dropped, so you lose
+1点！　${me} − ${op} ⇒ Point! ${me} − ${op}
+${L.oppName}さんに1点　${me} − ${op} ⇒ Point to ${L.oppName}! ${me} − ${op}
+${L.oppName}さんがやめました ⇒ ${L.oppName} quit
+${me} − ${op}　勝ち！ ⇒ ${me} − ${op} You win!
+${me} − ${op}　負け… ⇒ ${me} − ${op} You lose...
+やめました ⇒ Quit
+打ち切った！ ⇒ Finished it!
+つぎのことばへ ⇒ On to the next word
+ひとつ前のことばを打っています ⇒ Still on the word before
+負け（通信が切れて、途中で抜けたことになりました） ⇒ You lose (your connection dropped, which counts as quitting)
+勝ち！（${nm}さんが抜けました） ⇒ You win! (${nm} left)
+勝ち！（${nm}さんがとちゅうでやめました） ⇒ You win! (${nm} quit)
+勝ち！ ${sc} ⇒ You win! ${sc}
+引き分け ${sc} ⇒ Draw ${sc}
+負け… ${sc} ⇒ You lose... ${sc}
+負け（とちゅうでやめた） ⇒ You lose (you quit)
+5点先取　あなた ${me}点・${nm} ${op}点（${R.live.rounds}語・${R.el.toFixed(1)}秒） ⇒ First to 5 · You ${me}, ${nm} ${op} (${R.live.rounds} word${R.live.rounds === 1 ? '' : 's'}, ${R.el.toFixed(1)} s)
+レートは変わりません（相手が抜けたため） ⇒ Your rating stays the same (your opponent left)
+もう一度対戦する ⇒ Battle again
+レートを計算しています… ⇒ Working out your rating...
+レート ${x.before} → ${x.r}（${d >= 0 ? '+' : ''}${d}） ⇒ Rating ${x.before} → ${x.r} (${d >= 0 ? '+' : ''}${d})
+レートは変わりませんでした ⇒ Your rating didn’t change
+相手：${esc(R.live.oppName)}「${esc(enName(R.live.oppTitle))}」 ⇒ Opponent: ${esc(R.live.oppName)} “${esc(enName(R.live.oppTitle))}”
+${nm}さんの結果を待っています… ⇒ Waiting for the result from ${nm}...
+あなたの体力 ${Math.max(0, R.live.hp)} ⇒ Your HP: ${Math.max(0, R.live.hp)}
+勝ち！ ${nm}さんの体力を0にした ⇒ You win! ${nm} ran out of HP
+勝ち！ 体力で上回った ⇒ You win! You had more HP left
+負け… 体力が0になった ⇒ You lose... You ran out of HP
+負け… 体力で下回った ⇒ You lose... You had less HP left
+体力　あなた ${Math.max(0, R.live.hp)}・${nm} ${Math.max(0, R.live.oppHp)} ⇒ HP · You ${Math.max(0, R.live.hp)}, ${nm} ${Math.max(0, R.live.oppHp)}
+（${r1(mine).toFixed(1)}秒で決着） ⇒  (over in ${r1(mine).toFixed(1)} s)
+合言葉は4けたの数字です。 ⇒ A room code is 4 digits.
+
+# icon, copybook, seal book, bestiary, abyss, home screen
+前の対戦の負けを、レートに入れました ⇒ Your last battle counted as a loss, and your rating has been updated
+挑戦状のリンクが読めませんでした ⇒ Couldn’t read the challenge link
+朱 ⇒ Vermilion
+墨 ⇒ Ink
+金 ⇒ Gold
+四角 ⇒ Square
+丸 ⇒ Round
+小判 ⇒ Oval
+明朝 ⇒ Mincho
+まだ決めていません（いまは名前の横に印は出ません）。字を入れて「決める」を押すと、この印になります。 ⇒ Not set yet (for now, no seal shows next to your name). Enter a character and press Save to make it your seal.
+字を変えました。「決める」を押すと、この字になります。 ⇒ You changed the character. Press Save to use it.
+決まっています。色・形・字体は、押すとすぐ変わります。 ⇒ Saved. Color, shape and lettering change as soon as you press them.
+1〜2字を入れてください。 ⇒ Enter one or two characters.
+印にできるのは2字までです。 ⇒ A seal holds two characters at most.
+かな・漢字・英数字だけ使えます。 ⇒ Only kana, kanji, letters and digits can be used.
+その字は使えません。ほかの字にしてください。 ⇒ That can’t be used. Please choose something else.
+「${lock}」は、称号「${a ? a.name : ''}」を取ると使えます。 ⇒ You can use “${lock}” once you earn the title “${a ? a.name : ''}”.
+アイコンを決めました ⇒ Icon saved
+その称号を取ると使えます ⇒ Earn that title to use it
+アイコンをやめました ⇒ Icon removed
+書き終えた ${md(pr.done)} ⇒ Finished ${md(pr.done)}
+・${n}/${total}文 ⇒  · ${n}/${total} lines
+・もう一度書き写す ⇒  · copy it again
+${n}/${total}文・続きから ⇒ ${n}/${total} lines · carry on
+${total}文 ⇒ ${total} lines
+書き終えた ⇒ Finished
+写 ⇒ =
+はじめから ⇒ From the start
+${n} / ${list.length} の印 ⇒ ${n} / ${list.length} seals
+いまの称号にしました ⇒ This is your title now
+地下${ai * 5 + 1}〜${ai * 5 + 5}階 ⇒ Floors ${ai * 5 + 1}–${ai * 5 + 5}
+特技：${esc(gimOf(t.gim).name)} ⇒ Trick: ${esc(gimOf(t.gim).name)}
+好物：${esc(tasteOf(t.name).label)} ⇒ Loves ${esc(tasteOf(t.name).label)}
+出会った ${e.s}・たおした ${e.b} ⇒ Met ${e.s} · Defeated ${e.b}
+？？？ ⇒ ???
+この階のボス。まだ出会っていない。 ⇒ The boss of this area. Not met yet.
+まだ出会っていない。 ⇒ Not met yet.
+まだ手に入れていない。 ⇒ Not found yet.
+手に入れた ${n}回 ⇒ Found ${n} time${n === 1 ? '' : 's'}
+ふつうのちから ⇒ Common powers
+めずらしいちから ⇒ Rare powers
+呪いのちから ⇒ Cursed powers
+ことばのかけら +${LAST.shards}（いま ${metaGet().k}個） ⇒ Word shards +${LAST.shards} (you have ${metaGet().k})
+深層 ⇒ Abyss
+深層${cur}：${DEPTH[cur]} ⇒ Abyss ${cur}: ${DEPTH[cur]}
+（深層${cur > 2 ? '1〜' : ''}${cur - 1}の決まりも） ⇒  (and the rules of Abyss ${cur > 2 ? '1–' : ''}${cur - 1})
+地下25階に着くたびに、次の深層が開きます ⇒ Each time you reach floor 25, the next Abyss opens
+Safari の共有ボタン（□に↑）から「ホーム画面に追加」を選びます。アプリのように開けて、電波がなくても遊べます。 ⇒ In Safari, press the Share button (a square with an arrow up) and choose “Add to Home Screen”. It opens like an app, and works offline too.
+ホーム画面に追加しました ⇒ Added to your Home Screen
+<<<
+<span>${on ? esc(`「${ch}」${a ? a.name : ''}`) : esc(`「${ch}」${a ? a.name + 'で開く' : ''}`)}</span>
+===
+<span>${esc(`${ch} · ${a ? a.name : ''}`)}</span>
+>>>
+# the seal is in Japanese, so its English name always goes with it
+<<<
+<small>${on ? (a.seal ? esc(a.name) + '・' : '') + (isCur ?
+===
+<small>${on ? '<b>' + esc(a.name) + '</b>' + (isCur ?
+>>>
+道場の一覧 ⇒ All lessons
+data:走れメロス ⇒ Run, Melos!
+data:太宰治 ⇒ Osamu Dazai
+data:吾輩は猫である ⇒ I Am a Cat
+data:夏目漱石 ⇒ Natsume Sōseki
+data:坊っちゃん ⇒ Botchan
+data:草枕 ⇒ Kusamakura
+data:羅生門 ⇒ Rashōmon
+data:芥川龍之介 ⇒ Ryūnosuke Akutagawa
+data:蜘蛛の糸 ⇒ The Spider’s Thread
+data:注文の多い料理店 ⇒ The Restaurant of Many Orders
+data:宮沢賢治 ⇒ Kenji Miyazawa
+data:ごん狐 ⇒ Gon, the Little Fox
+data:新美南吉 ⇒ Nankichi Niimi
+data:銀河鉄道の夜 ⇒ Night on the Galactic Railroad
+data:檸檬 ⇒ Lemon
+data:梶井基次郎 ⇒ Motojirō Kajii
+data:山月記 ⇒ The Moon Over the Mountain
+data:中島敦 ⇒ Atsushi Nakajima
+<<<
+<span class="bt">${esc(bk.title)}</span><span class="ba">${esc(bk.author)}</span>
+===
+<span class="bt">${esc(enName(bk.title))}</span><span class="ba">${esc(enName(bk.author))} · <span lang="ja">${esc(bk.title)}</span></span>
+>>>
+
+# the page itself
+日本語版 ⇒ =
+<<<
+<html lang="ja">
+===
+<html lang="en">
+>>>
+<<<
+<div id="app" lang="ja">
+===
+<div id="app">
+>>>
+# English lines are longer: more time to read
+<<<
+toastT = setTimeout(() => { t.hidden = true; }, 1800);
+===
+toastT = setTimeout(() => { t.hidden = true; }, Math.max(1800, Math.min(6000, text.length * 60)));
+>>>
+<<<
+https://gi-to-yt.github.io/yubi-type/privacy.html
+===
+https://gi-to-yt.github.io/yubi-type/en/privacy.html
+>>>
+<<<
+        <p class="tag">ことばの迷宮</p>
+===
+        <p class="tag">
+<!--@keep-->
+          <span lang="ja">ゆびタイプ</span>
+<!--/@keep-->
+          ことばの迷宮</p>
+        <p class="ttl" id="curTitleEn" hidden></p>
+>>>
+<<<
+'深層' + d : 'ふつう'
+===
+'Abyss ' + d : 'ふつう'
+>>>
+<<<
+sc.textContent = mode === 'monster' ? `地下${r.s}階・${r.s2}文字/分` : `${r.s} 文字/分`;
+===
+if (mode === 'monster') sc.innerHTML = `Floor ${+r.s}<small>${+r.s2} kana/min</small>`; else sc.textContent = `${r.s} 文字/分`;
+>>>

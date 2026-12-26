@@ -8,6 +8,9 @@
 <meta name="description" content="ゆびタイプは、フリック入力の速さに段位と朱印がつく、スマホの日本語タイピング練習ゲームです。QWERTY（ローマ字）とテンキー（フリック）に対応。60秒・10問・モンスター戦、今日のダンジョン、名作の書き写し、段位認定も。無料・登録なしでブラウザーから遊べます。">
 <link rel="canonical" href="https://gi-to-yt.github.io/yubi-type/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ゆびタイプ","alternateName":["指タイプ","yubi type"],"url":"https://gi-to-yt.github.io/yubi-type/","description":"スマホの指で打つ日本語タイピング練習。QWERTY（ローマ字）とテンキー（フリック）に対応。","inLanguage":"ja","applicationCategory":"EducationalApplication","operatingSystem":"Android, iOS, Windows, macOS","browserRequirements":"JavaScript が動くブラウザー","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"image":"https://gi-to-yt.github.io/yubi-type/icon-512.png"}</script>
+<link rel="alternate" hreflang="ja" href="https://gi-to-yt.github.io/yubi-type/">
+<link rel="alternate" hreflang="en" href="https://gi-to-yt.github.io/yubi-type/en/">
+<link rel="alternate" hreflang="x-default" href="https://gi-to-yt.github.io/yubi-type/en/">
 <meta name="google-adsense-account" content="ca-pub-6484102107977265">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6484102107977265" crossorigin="anonymous"></script>
 <meta property="og:title" content="ゆびタイプ｜フリック入力、1分で何文字？">
@@ -539,6 +542,7 @@ a.secondary{display:flex;align-items:center;justify-content:center;text-decorati
 .nickrow input{flex:1;min-width:0;font:16px var(--font-ui);padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
 .primary.small{font-size:15px;padding:8px 16px;width:auto;letter-spacing:.06em}
 .foot a{color:var(--mute)}
+.lang{display:inline-flex;align-items:center;align-self:flex-start;min-height:32px;margin:-8px 0;font-size:13px;font-weight:700;color:var(--ink);text-decoration-color:var(--shu);text-decoration-thickness:2px;text-underline-offset:4px}
 .guides{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 14px;margin-top:4px;font-size:13px;color:var(--mute)}
 .guides a{display:inline-flex;align-items:center;min-height:44px;color:var(--mute);text-underline-offset:4px}
 .fanmade{margin:0;font-size:12px;line-height:1.6;color:var(--mute)}
@@ -549,6 +553,7 @@ a.secondary{display:flex;align-items:center;justify-content:center;text-decorati
 .adslot iframe{display:block;border:0;width:100%;max-width:336px;background:transparent}
 .adslot [id^="im-"]{min-height:50px;max-width:336px;width:100%;display:flex;justify-content:center}
 .adslot ins.adsbygoogle{width:100%;max-width:336px}
+.adslot.wait .adlabel{display:none}
 #ad-menu iframe{height:50px}
 #ad-result iframe{height:250px}
 
@@ -1042,6 +1047,42 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .warn i{position:absolute;right:16%;top:50%;width:38px;height:38px;margin-top:-22px;display:grid;place-items:center;background:#C0412A;color:#FFF6EA;font:400 24px/1 var(--font-brush);font-style:normal;border-radius:3px;transform:rotate(7deg);filter:url(#rough)}
 @keyframes warnIn{0%{clip-path:inset(0 100% 0 0)}20%{clip-path:inset(0 0 0 0)}82%{opacity:1;clip-path:inset(0 0 0 0)}100%{opacity:0;clip-path:inset(0 0 0 0)}}
 
+/* a monster battle: when a long phrase needs the room, the picture gives way, so that the reading and its romaji stay
+   above the keyboard. The start line stands under the phrase, or on the picture when there is no room (placeReady) */
+.play.monster .arena{flex:0 1 auto;min-height:112px}
+.play.monster .ready.over{bottom:auto;z-index:3;padding-inline:10px;background:var(--paper)}
+@media (max-height:700px){
+  .play.monster.conv .out{display:none}      /* the reading line shows how far you are too */
+  .foe-top{top:4px;gap:2px}
+  .foe-slot{top:42px;bottom:28px}
+}
+/* a low screen (a small phone with the browser's bars showing): smaller letters for the long phrases, and in the other
+   modes the start line stands at the foot, never on the phrase */
+@media (max-height:640px){
+  .stage{gap:6px}
+  .ready,.ready.long{top:auto;bottom:4px;background:var(--paper)}
+  .stage:has(> .ready.long:not([hidden])) .peek{visibility:hidden}
+  .play.monster .stage{gap:4px;padding-top:6px;padding-bottom:6px}
+  .play.monster:not(.conv) .arena{height:clamp(132px,26dvh,166px)}
+  .play.monster .disp.s1{font-size:29px}.play.monster .disp.s2{font-size:25px}
+  .play.monster .kana{line-height:1.45}
+  .play.monster .roma{line-height:1.4}
+}
+@media (max-height:640px) and (max-width:600px){
+  .play.monster .disp.s3{font-size:18px}.play.monster .disp.s4{font-size:17px}
+  .play.monster .kana.long{font-size:16px;line-height:1.4}.play.monster .kana.long + .roma{font-size:13px;line-height:1.35}
+}
+/* the lowest ones with 漢字変換 on: the row of candidates takes its share as well */
+@media (max-height:600px) and (max-width:600px){
+  .play.conv .cands{height:40px}
+  .play.conv .out{display:none}
+  .play.monster.conv .stage{gap:2px;padding-bottom:4px}
+  .play.monster.conv .arena{min-height:92px}
+  .play.monster.conv .foe-slot{top:34px;bottom:22px}
+  .play.monster.conv .disp.s1{font-size:25px}.play.monster.conv .disp.s2{font-size:21px}.play.monster.conv .disp.s3{font-size:17px}.play.monster.conv .disp.s4{font-size:15px}
+  .play.monster.conv .kana{font-size:18px;line-height:1.35}.play.monster.conv .kana.long{font-size:15px}
+  .play.monster.conv .roma{font-size:14px;line-height:1.35}.play.monster.conv .kana.long + .roma{font-size:12px;line-height:1.3}
+}
 @media (max-width:360px){
   .disp.s1{font-size:40px}.disp.s2{font-size:30px}
   .setrow .seg.three{width:170px}
@@ -1078,6 +1119,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
       <button class="homeic" id="homeIc" type="button" hidden aria-label="自分のアイコン。設定で変える"></button>
       <button class="seal" id="curTitle" type="button" hidden aria-label="いまの称号。記録・称号を開く"><b></b></button>
     </header>
+    <a class="lang" id="langTop" data-lang="en" href="en/" hreflang="en" lang="en" hidden>English version</a>
 
     <button class="howline" id="openSetup" type="button"><span>打ち方</span><b id="howNow"></b><u>変える</u></button>
 
@@ -1333,13 +1375,14 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
   <div class="ghost" id="ghost" hidden><span class="gl">影</span><span class="gt"><i class="gs" id="ghostS"></i><i class="gy" id="ghostY"></i></span><b id="ghostT"></b></div>
   <div class="vspt" id="vsPt" hidden aria-live="polite">
     <div class="row"><span class="who">あなた</span><span class="dots me" id="vsPtMe"></span><b class="sc" id="vsPtN">0 − 0</b><span class="dots opp" id="vsPtOpp"></span><span class="who" id="vsPtOppNm">相手</span></div>
-    <div class="cur"><span class="lb" id="vsPtLb">相手</span><span class="kn" id="vsPtKana"></span><span class="pc" id="vsPtPc"></span></div>
+    <div class="cur"><span class="lb" id="vsPtLb">相手</span><span class="kn" id="vsPtKana" lang="ja" translate="no"></span><span class="pc" id="vsPtPc"></span></div>
   </div>
   <div class="vshp" id="vsHp" hidden>
     <span class="who">あなた</span><span class="hpg"><i id="vsHpMe"></i></span><b id="vsHpMeN">100</b>
     <span class="who" id="vsHpOppNm">相手</span><span class="hpg opp"><i id="vsHpOpp"></i></span><b id="vsHpOppN">100</b>
   </div>
   <div class="vsjam" id="vsJam" hidden></div>
+  <!-- translate="no": a browser that translates the page leaves the words to type and the keys as they are -->
   <main class="stage" id="stage">
     <p class="ready" id="ready">キーを押すとスタート</p>
     <p class="fanplay" id="fanPlay" hidden></p>
@@ -1358,14 +1401,14 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
       <div class="cmb" id="cmb" hidden aria-live="off"><b id="cmbN"></b><span id="cmbT"></span></div>
       <div class="fxl" id="fxl" aria-hidden="true"></div>
     </div>
-    <p class="disp" id="disp"></p>
-    <p class="kana" id="kana"></p>
-    <p class="roma" id="roma"></p>
-    <p class="out" id="out" hidden aria-label="入力した文"></p>
-    <p class="peek" id="peek"></p>
+    <p class="disp" id="disp" lang="ja" translate="no"></p>
+    <p class="kana" id="kana" lang="ja" translate="no"></p>
+    <p class="roma" id="roma" translate="no"></p>
+    <p class="out" id="out" lang="ja" translate="no" hidden aria-label="入力した文"></p>
+    <p class="peek" id="peek" translate="no"></p>
   </main>
-  <div class="cands" id="cands" hidden><div class="cands-in" id="candsIn" role="group" aria-label="変換の候補"></div></div>
-  <div class="kb" id="kb"></div>
+  <div class="cands" id="cands" hidden><div class="cands-in" id="candsIn" lang="ja" translate="no" role="group" aria-label="変換の候補"></div></div>
+  <div class="kb" id="kb" lang="ja" translate="no"></div>
   <div class="runlay" id="runLay" role="dialog" aria-modal="true" aria-labelledby="runTitle" hidden>
     <p class="run-hp" id="runHp"></p>
     <h2 id="runTitle"></h2>
@@ -1379,7 +1422,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
   <div class="wrap">
     <div class="scorebox">
       <p class="meta" id="rMeta"></p>
-      <p class="rank" id="rRank"></p>
+      <p class="rank" id="rRank" lang="ja" translate="no"></p>
       <p class="score"><span id="rScore">0</span><small id="rScoreLabel">1分あたりの文字数</small></p>
       <span class="badge" id="rBadge" hidden>ベスト更新</span>
       <p class="sub" id="rBest"></p>
@@ -1661,12 +1704,13 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 </div>
 <div class="toast" id="toast" role="status" hidden></div>
 <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
-<div id="keyPop" hidden></div>
-<div id="flickPop" hidden></div>
+<div id="keyPop" lang="ja" translate="no" hidden></div>
+<div id="flickPop" lang="ja" translate="no" hidden></div>
 
 <script>
 (() => {
 'use strict';
+const HASH0 = location.hash || '';      // the address as it was opened (a challenge link is taken off it later)
 
 /* ================= storage ================= */
 const isRec = x => !!x && typeof x === 'object' && !Array.isArray(x);
@@ -2185,6 +2229,9 @@ const BOOKS = [
 賤吏に甘んずるを潔しとしなかった。|せんりにあまんずるをいさぎよしとしなかった。` }
 ];
 const BOOK_STEP = 5;
+/* names that the English page shows in English and keeps in Japanese for the seals, the saved data and the other
+   players: enName(the Japanese one), jaName(the English one). On the Japanese pages they change nothing */
+const enName = s => s, jaName = s => s;
 /* 段位認定: the same ten problems for everyone, 変換なし・句読点あり, in this order */
 const DAN_ITEMS = `新幹線|しんかんせん
 図書館|としょかん
@@ -2849,7 +2896,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 let VIEW = 'home';
-const BACK = { armed:false, skip:false };      // the back key (see backStep)
+const BACK = { armed:false, skip:false, next:'', at:0 };      // the back key (see backStep)
 let YROOM = false;       // in the hidden room, or in a game started from it
 const MAJO = false;      // true on the hidden room's own page (majo/index.html, made by _tools/build.py from _src/index.html)
 /* the Android app from Google Play opens this page with ?src=twa (and an android-app:// referrer).
@@ -2979,7 +3026,7 @@ function renderHome(){
   const k = metaGet().k;
   $('#openMeta b').textContent = k ? `かけら ${k}` : 'かけら';
   const t = curTitle(), tl = $('#curTitle');
-  tl.hidden = !t; if (t) tl.querySelector('b').textContent = t.name;
+  tl.hidden = !t; if (t) tl.querySelector('b').textContent = jaName(t.name);
   if (document.activeElement !== $('#nickInput3')) $('#nickInput3').value = getNick();
   $('#setSound').checked = S.sound; $('#setBgm').checked = S.bgm; $('#setGhost').checked = S.ghost; $('#setVibe').checked = S.vibe;
   $('#setGuide').checked = S.guide; $('#setToggle').checked = S.toggle;
@@ -3072,6 +3119,11 @@ function renderWelcome(){
   }
 }
 $('#rcClose').addEventListener('click', () => { store.set('recruitOff', true); $('#recruit').hidden = true; toast('案内を閉じました'); });
+// the page in the other language: at the top of the home screen for a browser set to that language. A challenge link goes along
+document.querySelectorAll('#langTop,#langJa').forEach(a => {
+  if (/[#&]vs=/.test(HASH0)) a.href += HASH0;
+  if (a.dataset.lang) a.hidden = /^ja\b/i.test(navigator.language || 'ja') !== (a.dataset.lang === 'ja');
+});
 $('#wlClose').addEventListener('click', () => { store.set('welcomeOff', true); $('#welcome').hidden = true; toast('案内を閉じました'); });
 function openCoursePick(m){
   PICK_MODE = m;
@@ -4140,9 +4192,19 @@ function fitDisp(el, text){
   G.dispFit = { key, fs };
   if (fs) el.style.fontSize = fs;
 }
+/* the start line of a monster battle: under the phrase when there is room, else on the picture, at the foe's feet */
+function placeReady(){
+  const r = $('#ready');
+  r.classList.remove('over'); r.style.top = '';
+  if (r.hidden || G.mode !== 'monster') return;
+  const last = Math.max(...['#kana', '#roma', '#out'].map(s => $(s).offsetTop + $(s).offsetHeight));
+  if ($('#stage').clientHeight - last >= r.offsetHeight + 12) return;
+  const a = $('#arena');
+  r.classList.add('over'); r.style.top = Math.max(0, a.offsetTop + a.offsetHeight - r.offsetHeight - 26) + 'px';
+}
 function sizeCls(s){ const n = [...s].length; return n <= 6 ? 's1' : n <= 11 ? 's2' : n <= 18 ? 's3' : 's4'; }
 /* the reading-from-kanji tricks and 走り書き take the romaji and the key light away */
-const noGuide = () => !!G && (G.gimNow === 'yomi' || G.gimNow === 'datsu' || (G.mode === 'monster' && P('scribble') > 0) || !!(shibOf() && (shibOf().noGuide || kanaHidden())));
+const noGuide = () => !!G && (!!G.fake || !!G.gone || (G.mode === 'monster' && P('scribble') > 0) || !!(shibOf() && (shibOf().noGuide || kanaHidden())));
 function renderAll(){ renderPrompt(); renderHint(); renderCands(); updateBar(); }
 function renderPrompt(){
   const it = G.item;
@@ -4191,6 +4253,7 @@ function renderPrompt(){
   }
   const last = G.mode === 'count' && G.done + 1 >= CNT(G);
   $('#peek').textContent = last ? 'これが最後の問題' : 'つぎ　' + G.peek;
+  if (!$('#ready').hidden) placeReady();
 }
 function renderHint(){
   kbEl.querySelectorAll('.hint').forEach(x => { x.classList.remove('hint'); delete x.dataset.hd; delete x.dataset.hc; });
@@ -4272,7 +4335,7 @@ function renderResult(R){
   $('#rFan').hidden = R.course !== 'manosaba';
   const rk = $('#rRank');
   const dan = R.course === 'dan', dname = dan ? (R.danIdx >= 0 ? DAN_NAMES[R.danIdx] : '修行中') : null;
-  rk.textContent = dan ? dname : R.rank; rk.dataset.len = [...rk.textContent].length;
+  rk.textContent = jaName(dan ? dname : R.rank); rk.dataset.len = [...rk.textContent].length;
   rk.classList.toggle('fail', dan && R.danIdx < 0);
   if (!RM) { rk.classList.remove('stamp'); void rk.offsetWidth; rk.classList.add('stamp'); }
   countUp($('#rScore'), mon ? R.floor : R.cpm, R.newBest);
@@ -4323,10 +4386,10 @@ function renderResult(R){
   ];
   $('#rStats').innerHTML = cells.map(([t, v, u]) => `<div><dt>${esc(t)}</dt><dd>${esc(v)}<small>${esc(u)}</small></dd></div>`).join('');
   $('#rWeak').innerHTML = R.weak.length
-    ? R.weak.map(([k, n]) => `<span class="chip"><b>${esc(k)}</b>×${n}</span>`).join('')
+    ? R.weak.map(([k, n]) => `<span class="chip"><b lang="ja">${esc(enName(k))}</b>×${n}</span>`).join('')
     : '<span class="note">ミスはありませんでした。</span>';
   $('#rHes').innerHTML = R.hes && R.hes.length
-    ? R.hes.map(h => `<span class="chip"><b>${esc(h.k)}</b>${h.n}回・最長${h.max.toFixed(1)}秒</span>`).join('')
+    ? R.hes.map(h => `<span class="chip"><b lang="ja">${esc(enName(h.k))}</b>${h.n}回・最長${h.max.toFixed(1)}秒</span>`).join('')
     : '<span class="note">' + (R.chars >= 20 ? '迷わずに打てました。' : '打った字が少ないので、まだ分かりません。') + '</span>';
   $('#rAchBox').hidden = !R.newAch.length;
   // many at once (the first games): the names only, so the lists below stay in sight; the conditions are in 朱印帳
@@ -4382,6 +4445,7 @@ function weekStart(d = new Date()){ return todayKey(new Date(d.getFullYear(), d.
 const weekLabel = () => { const a = new Date(weekStart().replace(/-/g, '/')), b = new Date(a.getFullYear(), a.getMonth(), a.getDate() + 6); return `${md(todayKey(a))}〜${md(todayKey(b))}`; };
 const MODE_NAME = { time:'60秒', count:'10問', monster:'モンスター戦' };
 const KB_NAME = { qwerty:'QWERTY', flick:'テンキー', pc:'PC（キーボード）' };
+const META_SEP = '・';
 const metaText = R => mtxt(metaText0(R));   // the hidden course renames the modes
 const metaText0 = R => metaText1(R) + (R.depth ? `・深層${R.depth}` : '');
 const metaText1 = R => R.course === 'dojo' ? `テンキー・フリック道場「${(DOJO.find(l => l.id === R.dojoId) || { name:'' }).name}」` : R.course === 'vs' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・${R.live ? (R.live.m === 'hp' ? '体力戦（60秒）' : '対戦（5点先取）') : '挑戦状（10問）'}` : R.course === 'book' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・書き写し『${(BOOKS.find(b => b.id === R.bookId) || { title:'' }).title}』` : R.course === 'shibari' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・今週の縛り「${(SHIBARI.find(x => x.id === R.shibId) || weekRule()).name}」` : R.course === 'daily' ? `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・今日のダンジョン` + (R.conv ? '・変換あり' : '') + (R.punct ? '' : '・句読点なし') : `${KB_NAME[R.src === 'pc' ? 'pc' : R.kb]}・${courseById(R.course).name}・${MODE_NAME[R.mode]}` + (R.conv ? '・変換あり' : '') + (R.punct ? '' : '・句読点なし');
@@ -5198,7 +5262,7 @@ function renderArena(){
   $('#v-play').classList.toggle('lowhp', G.you > 0 && G.you <= G.maxHp * 0.3);
   $('#arena .foe-top').style.visibility = m ? '' : 'hidden';
   if (m) {
-    $('#foeName').textContent = m.name;
+    $('#foeName').textContent = enName(m.name);
     $('#foeName').classList.toggle('boss', m.boss);
     $('#foeName').classList.toggle('elite', !!m.elite);
     $('#foeLv').textContent = (m.boss ? 'BOSS ' : m.elite ? mtxt('強敵') + ' ' : '') + 'Lv.' + m.n + (m.gim ? '・' + gimOf(m.gim).name : tasteHere(m) ? '・好物 ' + tasteOf(m.name).short : '');
@@ -5342,7 +5406,7 @@ function renderRecords(){
   renderHeat();
   $('#recWeak').innerHTML = [['qwerty', 'QWERTY'], ['flick', 'テンキー']].map(([kb, nm]) => {
     const top = weakTop(kb, 8);
-    return `<div class="weakrow"><span class="wk-kb">${nm}</span><div class="weak">${top.length ? top.map(([k, w]) => `<span class="chip"><b>${esc(k)}</b>${Math.max(1, Math.round(w))}</span>`).join('') : '<span class="note">まだありません</span>'}</div></div>`;
+    return `<div class="weakrow"><span class="wk-kb">${nm}</span><div class="weak">${top.length ? top.map(([k, w]) => `<span class="chip"><b lang="ja">${esc(enName(k))}</b>${Math.max(1, Math.round(w))}</span>`).join('') : '<span class="note">まだありません</span>'}</div></div>`;
   }).join('');
   const got = store.get('ach', {}), cur = curTitle();
   $('#achCount').textContent = `${Object.keys(got).filter(id => ACH.some(a => a.id === id)).length} / ${ACH.length}`;
@@ -5584,7 +5648,7 @@ async function makeCard(R){
   x.textAlign = 'right';
   x.fillStyle = C.ink; x.font = `800 26px ${MC}`; x.fillText(todayKey().replace(/-/g, '.'), W - 96, 118);
   // the way of typing has its tag, so the line under the date keeps only the course and the rule
-  x.fillStyle = C.mute; x.font = `500 23px ${F}`; x.fillText(metaText(R).split('・').slice(1).join('・'), W - 96, 156);
+  x.fillStyle = C.mute; x.font = `500 23px ${F}`; x.fillText(metaText(R).split(META_SEP).slice(1).join(META_SEP), W - 96, 156);
   x.font = `800 26px ${MC}`;
   const kw = x.measureText(kbTag).width + 36;
   rr(x, 94, 214, kw, 44, 3); x.fillStyle = C.ink; x.fill();
@@ -6012,7 +6076,7 @@ function fillRankList(ol, rows, mode, max, extra, board){
     const sc = document.createElement('span'); sc.className = 'sc'; sc.textContent = mode === 'monster' ? `地下${r.s}階・${r.s2}文字/分` : `${r.s} 文字/分`;
     // the name and, for a tester, a small 試 right after it
     const nw = document.createElement('span'); nw.className = 'nmw';
-    nw.insertAdjacentHTML('beforeend', iconHTML(r.me ? (r.ic || myIcon()) : r.ic, 20, r.name));
+    if (board) nw.insertAdjacentHTML('beforeend', iconHTML(r.me ? (r.ic || myIcon()) : r.ic, 20, r.name));   // not this device's own list (named by dates)
     nw.append(nm);
     if (r.tb) { const t = document.createElement('span'); t.className = 'tseal'; t.textContent = '試'; t.title = '初代テスター'; t.setAttribute('aria-label', '初代テスター'); nw.append(t); }
     li.append(n, nw, sc); ol.appendChild(li);
@@ -6484,7 +6548,7 @@ async function vsBackend(){
   if (!(await rankInit()) || !RANK.be || !RANK.be.battle) { vsErr(inClaude() ? 'ここ（claude.ai）では対戦できません。公開しているページで遊んでください。' : 'いまは対戦の場所につながっていません。ネットにつながっているか確かめてください。'); return null; }
   return RANK.be.battle;
 }
-const vsMe = () => { const t = curTitle(); return { title:t ? t.name : '', icon:myIcon() }; };
+const vsMe = () => { const t = curTitle(); return { title:t ? jaName(t.name) : '', icon:myIcon() }; };
 function vsItems(mode){ return shuffle(itemsOf('words').filter(x => prepare(x).R.length && prepare(x).R.length <= 8)).slice(0, mode === 'hp' ? 30 : 15); }
 async function vsHost(pub){
   const bt = await vsBackend(); if (!bt) return;
@@ -6566,7 +6630,7 @@ function vsPlayer(room, host){
 function vsCardsHTML(room){
   const me = vsPlayer(room, VS.role === 'host'), op = vsPlayer(room, VS.role !== 'host'), rated = /^r/.test(VS.code);
   const kb = room.k === 'flick' ? 'テンキー' : 'QWERTY', rule = room.m === 'hp' ? '体力戦' : '5点先取';
-  const card = (p, you) => `<div class="vscard">${iconHTML(p.icon, 46, p.name)}<b>${esc(p.name)}${you ? '（あなた）' : ''}</b><small class="tt">${p.title ? '「' + esc(p.title) + '」' : '称号なし'}</small><small>${kb}${rated ? `・レート ${p.rate || 1500}` : ''}</small></div>`;
+  const card = (p, you) => `<div class="vscard">${iconHTML(p.icon, 46, p.name)}<b>${esc(p.name)}${you ? '（あなた）' : ''}</b><small class="tt">${p.title ? '「' + esc(enName(p.title)) + '」' : '称号なし'}</small><small>${kb}${rated ? `・レート ${p.rate || 1500}` : ''}</small></div>`;
   return card(me, true) + '<span class="vsx">対</span>' + card(op, false) + `<p class="note" style="flex-basis:100%;text-align:center;margin:0">${rule}${rated ? '・レート戦' : '・友だちと'}</p>`;
 }
 function vsCountdown(room){
@@ -6808,7 +6872,7 @@ function vsResultWho(R){
   const h = $('#rExtraH');
   if (!h || h.querySelector('.ic')) return;
   h.insertAdjacentHTML('afterbegin', iconHTML(R.live.oppIcon, 30, R.live.oppName) + ' ');
-  if (R.live.oppTitle && !$('#rExtra .vstitle')) $('#rExtraP').insertAdjacentHTML('beforebegin', `<p class="note vstitle">相手：${esc(R.live.oppName)}「${esc(R.live.oppTitle)}」</p>`);
+  if (R.live.oppTitle && !$('#rExtra .vstitle')) $('#rExtraP').insertAdjacentHTML('beforebegin', `<p class="note vstitle">相手：${esc(R.live.oppName)}「${esc(enName(R.live.oppTitle))}」</p>`);
 }
 function renderHpResult(R, o, nm){
   const mine = R.live.myF, theirs = o && o.f ? o.f : 0;
@@ -7052,7 +7116,7 @@ function renderShuin(){
   const n = Object.keys(got).filter(id => list.some(a => a.id === id)).length;
   $('#shuinCount').textContent = `${n} / ${list.length} の印`;
   $('#shuinGrid').innerHTML = list.map(a => {
-    const on = !!got[a.id], isCur = cur && cur.id === a.id, face = a.seal || a.name, len = [...face].length;
+    const on = !!got[a.id], isCur = cur && cur.id === a.id, face = a.seal || jaName(a.name), len = [...face].length;
     const fs = len === 1 ? 46 : len <= 3 ? 24 : len === 4 ? 20 : len <= 6 ? 16 : 13;
     return `<button type="button" class="si${on ? ' on' : ''}${isCur ? ' cur' : ''}" data-ach="${a.id}" ${on ? '' : 'aria-disabled="true"'}>`
       + `<span class="stamp" style="--tilt:${sealTilt(a.id)}deg;--fs:${fs}px">${on ? esc(face) : '？'}</span>`
@@ -7078,7 +7142,7 @@ function renderZukan(){
     box.innerHTML = AR.map((a, ai) => `<h3 class="zk-area">${esc(a.name)}<small>地下${ai * 5 + 1}〜${ai * 5 + 5}階</small></h3><div class="zk-grid">` + [...a.mons, a.boss].map(t => {
       const e = z.m[t.name], boss = t === a.boss;
       return `<div class="zk${e ? '' : ' unseen'}${boss ? ' boss' : ''}"><div class="art">${monSvg({ name:t.name, kind:t.kind })}</div>`
-        + (e ? `<b>${esc(t.name)}</b>${boss ? `<span class="gim">特技：${esc(gimOf(t.gim).name)}</span>` : tasteOf(t.name) ? `<span class="gim taste">好物：${esc(tasteOf(t.name).label)}</span>` : ''}<p>${esc(t.desc)}</p><small>出会った ${e.s}・たおした ${e.b}</small>`
+        + (e ? `<b>${esc(enName(t.name))}</b>${boss ? `<span class="gim">特技：${esc(gimOf(t.gim).name)}</span>` : tasteOf(t.name) ? `<span class="gim taste">好物：${esc(tasteOf(t.name).label)}</span>` : ''}<p>${esc(t.desc)}</p><small>出会った ${e.s}・たおした ${e.b}</small>`
              : `<b>？？？</b><p>${boss ? 'この階のボス。まだ出会っていない。' : 'まだ出会っていない。'}</p>`) + '</div>';
     }).join('') + '</div>').join('');
   } else {
@@ -7194,7 +7258,7 @@ function loadGAd(slot, box, fallback){
   const fall = () => { if (over) return; over = true; ins.remove(); fallback(); };
   const seen = () => {
     const s = ins.getAttribute('data-ad-status');
-    if (s === 'unfilled') fall(); else if (s === 'filled') over = true;
+    if (s === 'unfilled') fall(); else if (s === 'filled') { over = true; box.classList.remove('wait'); }
     return !!s;
   };
   try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch(e) { fall(); return; }
@@ -7290,10 +7354,21 @@ $('#again').addEventListener('click', () => { unlockAudio(); adBreakThen('next',
    so the back key comes here and goes back one screen inside the app instead of closing it.
    On the home screen it leaves as before. (A step added without a tap is skipped by Chrome, so it is
    added again at the next tap.) */
-function backArm(force){ if (BACK.armed || (VIEW === 'home' && !force)) return; try { history.pushState({ yubi:1 }, ''); BACK.armed = true; } catch(e) {} }
-function backDisarm(){ if (!BACK.armed) return; BACK.armed = false; BACK.skip = true; try { history.back(); } catch(e) { BACK.skip = false; } }
+function backArm(force){
+  if (BACK.armed || (VIEW === 'home' && !force)) return;
+  // our own step is just being taken away: the new one waits for that. (Added at once, it was taken away in place of the
+  // old one, and the next way home then left the page.)
+  if (BACK.skip && Date.now() - BACK.at < 3000) { BACK.next = force || BACK.next === 'force' ? 'force' : 'view'; return; }
+  BACK.skip = false;
+  try { history.pushState({ yubi:1 }, ''); BACK.armed = true; } catch(e) {}
+}
+function backDisarm(){ BACK.next = ''; if (!BACK.armed) return; BACK.armed = false; BACK.skip = true; BACK.at = Date.now(); try { history.back(); } catch(e) { BACK.skip = false; } }
 window.addEventListener('popstate', () => {
-  if (BACK.skip) { BACK.skip = false; return; }      // our own step taken away on the way home
+  if (BACK.skip) {      // our own step taken away on the way home
+    const f = BACK.next; BACK.skip = false; BACK.next = '';
+    if (f) backArm(f === 'force' && !$('#coursePick').hidden);
+    return;
+  }
   BACK.armed = false;
   if (!backStep()) history.back();                   // on the home screen: leave
 });

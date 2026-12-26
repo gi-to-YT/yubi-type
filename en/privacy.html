@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy policy | Yubi Type</title>
+<link rel="canonical" href="https://gi-to-yt.github.io/yubi-type/en/privacy.html">
+<link rel="alternate" hreflang="ja" href="https://gi-to-yt.github.io/yubi-type/privacy.html">
+<link rel="alternate" hreflang="en" href="https://gi-to-yt.github.io/yubi-type/en/privacy.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232448D8'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='700' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E3%82%86%3C/text%3E%3C/svg%3E">
+<style>
+:root{--paper:#EEF1F5;--card:#FFFFFF;--ink:#141A24;--mute:#5E6878;--line:#D5DBE4;--accent:#2448D8;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme: dark){:root{--paper:#0E1117;--card:#171B23;--ink:#E8ECF2;--mute:#97A1B1;--line:#2A303B;--accent:#88A3FF;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 var(--font);-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:24px max(16px, env(safe-area-inset-right,0px)) 48px max(16px, env(safe-area-inset-left,0px))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 20px 20px}
+h1{font-size:24px;line-height:1.3;margin:12px 0 4px}
+h2{font-size:16px;margin:24px 0 4px;padding-top:16px;border-top:1px solid var(--line)}
+h2:first-of-type{border-top:0;padding-top:0}
+p,ul{margin:6px 0}
+ul{padding-left:1.3em}
+a{color:var(--accent)}
+.mute{color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p><a href="./">← Back to Yubi Type</a>　<a href="../privacy.html" lang="ja" hreflang="ja">日本語</a></p>
+  <h1>Privacy policy</h1>
+  <p class="mute">How Yubi Type (“this site”) handles information. This is a translation of the Japanese policy. If the two ever differ, the Japanese one applies.</p>
+  <div class="card">
+    <h2>What is kept on your device</h2>
+    <p>Your records, titles, settings, the phrases you add in My Phrases and your name for the rankings are kept only in your browser’s storage (localStorage). They are not sent to anyone, including the people who run this site. The Japanese and English pages of this site share them. If you clear your browser’s data for this site, they are gone too.</p>
+
+    <h2>Rankings</h2>
+    <p>If you join the rankings, the following is stored in Firebase (Cloud Firestore), a Google service, and shown in rankings that anyone can see.</p>
+    <ul>
+      <li>The name you chose for the rankings and, if you made one, your icon (a seal of one or two characters that you make yourself)</li>
+      <li>Your score (kana per minute and accuracy, or in Monster Battle the floor you reached) and the date. The same score is stored twice: on the all-time board and on this week’s board, which resets every week</li>
+      <li>Which ranking it belongs to (the course and rules, and whether you typed with QWERTY, flick or a real keyboard). A real keyboard is recognized only from the kind of key events it sends. Nothing about your device is sent</li>
+      <li>An anonymous ID made automatically for each device (Firebase Authentication’s anonymous sign-in)</li>
+    </ul>
+    <p>Please don’t use your real name. The people who run this site may delete inappropriate names and impossible scores. You can delete your own scores at any time with “Delete my scores from the rankings” in Settings. If that doesn’t work, or if you want scores sent from another device deleted, write to the address below. If you find an inappropriate name, press it in the rankings to report it. When you report a name, your anonymous ID, the reported name and its anonymous ID, the ranking it was in and the date and time are stored in Firebase. Only the people who run this site can see them. The name you reported then disappears on that device.</p>
+
+    <h2>Battles and challenges</h2>
+    <p>During a live battle, the following is stored in Firebase (Cloud Firestore) and shown to your opponent: your ranking name, icon and current title, an anonymous ID for each device, the words of the battle, how many kana each of you has typed, how many words you have finished and how long you took. In First to 5, this also includes the time you took on each word and how far you are into the current one. In HP Battle, it includes the damage you dealt and your remaining HP. While you wait in “Battle anyone”, your name and your input (flick or QWERTY) can be read by other players’ devices, so that an opponent can be found. After 30 minutes, a battle’s room can be overwritten by the next players.</p>
+    <p>“Battle anyone” is rated. For each input (flick, QWERTY) and each set of rules (First to 5, HP Battle), your name, icon, rating, number of battles, the last room you played in, and the numbers and times of the rooms that counted toward your rating (so that no battle counts twice) are stored in Firebase and shown in a rating table that anyone can see. Battles with friends don’t count toward your rating.</p>
+    <p>A challenge puts ten phrases, your typing speed (your ghost) and your name inside a link. What is in the link is not stored on a server (the part of an address after “#” is not sent to the server, even when the page is opened). Whoever receives the link can see what is in it.</p>
+
+    <h2>Transfer codes</h2>
+    <p>If you make a transfer code under “Moving to a new device” in Settings, the records, titles, settings, My Phrases, ranking name, icon and other data kept on this device (see “What is kept on your device”) are stored in Firebase (Cloud Firestore) together with the code, your device’s anonymous ID and the time. Only someone who knows the code can read them, and codes can’t be listed. When you use the code on your new device, the data is copied there and deleted from Firebase. A code nobody used can no longer be read after 7 days, and it is deleted the next time this game is opened on the device that made it. If the game is never opened on that device again, the data stays, and the people who run this site delete such leftovers from time to time. Please don’t tell anyone else your code.</p>
+
+    <h2>The Android app (Google Play)</h2>
+    <p>The Android app opens the same pages as this site. What it keeps and what it sends are as described on this page. The app shows ads too, as described under “Ads” below.</p>
+
+    <h2>Ads</h2>
+    <p>The Japanese page of this site uses two ad services run by third parties, Ninja AdMax and i-mobile. The English page does not use them. Companies that serve ads may use cookies and similar means to show them. For details, please see their own privacy policies. No ads are shown on the screen where you type.</p>
+    <p>When you fall in Monster Battle, the game may offer an ad that you can choose to watch (after it, you can carry on once). You never have to watch it to play.</p>
+    <p>This site, in both languages, may also use Google AdSense, an ad service by Google. Third-party vendors, including Google, use cookies to serve ads based on a user’s earlier visits to this site or other websites. Google’s use of advertising cookies enables it and its partners to serve ads based on visits to this site and other sites on the internet. You can turn off personalized ads in <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google’s Ads Settings</a>. For details, see <a href="https://policies.google.com/technologies/ads?hl=en" target="_blank" rel="noopener">Google’s page on advertising</a>.</p>
+
+    <h2>When you are offline</h2>
+    <p>So that you can play without a connection, this page and its fonts and images are kept on your device (with a service worker). Scores you make while offline are kept on your device and sent to the rankings the next time you are connected. Until then, neither leaves your device.</p>
+
+    <h2>What is loaded from other services</h2>
+    <ul>
+      <li>The text uses Google Fonts. When you open the page, the fonts are loaded from Google’s servers.</li>
+      <li>When you use the rankings, Firebase’s code is loaded from Google’s servers.</li>
+    </ul>
+    <p>When this happens, your device’s IP address and similar information reach those services. This site uses no analytics tools.</p>
+
+    <h2>Contact</h2>
+    <p>Please write in GitHub Issues (you need a GitHub account). English is fine.<br><a href="https://github.com/gi-to-YT/yubi-type/issues">https://github.com/gi-to-YT/yubi-type/issues</a></p>
+
+    <h2>Changes to this policy</h2>
+    <p>This policy may change when needed. Changes are announced on this page.</p>
+    <p class="mute">Run by gi-to-YT. Policy made on November 12, 2026. Last revised on December 27, 2026 (English version added; the English page uses neither Ninja AdMax nor i-mobile). The Japanese page lists the earlier changes.</p>
+  </div>
+</main>
+</body>
+</html>

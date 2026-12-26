@@ -9,6 +9,7 @@
     ogp.png         (no ?kb, or ?kb=flick)  フリック入力    the main page's card
     ogp-qwerty.png  (?kb=qwerty)            ローマ字入力    the card of qwerty/
     ogp-pc.png      (?kb=pc)                PCキーボード    the card of pc/
+    ogp-en.png      (?lang=en)              the English page's card (en/), with a QWERTY number, the way it starts with
   To remake one: open this page in a 1200×630 window and capture it, e.g.
     msedge --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630
            --virtual-time-budget=20000 --screenshot=<repo>\ogp-pc.png "file:///<repo>/_tools/ogp-card.html?kb=pc"
@@ -39,6 +40,15 @@ html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--pa
   box-shadow:inset 0 0 0 12px var(--shu),inset 0 0 0 16px rgba(255,246,234,.85)}
 .per{position:absolute;left:850px;top:398px;width:258px;margin:0;text-align:center;white-space:nowrap;color:var(--ink);font:800 50px/1 var(--font-mincho);font-variant-numeric:tabular-nums}
 .per small{font:400 27px/1 var(--font-brush);margin-left:6px}
+/* the English card: Latin letters in the mincho (the brush font's are too wide apart), the Japanese name in the brush */
+.en .logo{font:800 82px/1 var(--font-mincho);letter-spacing:0;top:70px}
+.en .logo span{font:400 40px/1 var(--font-brush);letter-spacing:.06em;margin-left:26px;vertical-align:8px}
+.en .maze{top:172px;font-size:27px;letter-spacing:.01em}
+.en .hook{top:240px;font-size:86px;letter-spacing:-.01em}
+.en .hook .q::after{bottom:-13px}
+.en .sub{font-size:33px;letter-spacing:0}
+.en .per{top:396px;font-size:40px;line-height:1.25}
+.en .per small{display:block;font:800 30px/1.2 var(--font-mincho);margin:0;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -57,11 +67,21 @@ html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--pa
   <p class="per"><span id="num">96</span><small>字/分</small></p>
 </div>
 <script>
+if (new URLSearchParams(location.search).get('lang') === 'en') {
+  document.documentElement.lang = 'en'; document.querySelector('.card').classList.add('en');
+  const put = (s, h) => { document.querySelector(s).innerHTML = h; };
+  put('.logo', 'Yubi Type<span lang="ja">ゆびタイプ</span>');
+  put('.maze', 'A labyrinth of Japanese words');
+  put('.hook', '<span id="way"></span>How fast can you<br>type <span class="q">Japanese</span>?');
+  put('.sub', 'A typing game with dan grades and red seals');
+  put('.per', 'Expert<small><span id="num"></span> kana/min</small>');
+}
 // the way of typing: its name, and a number inside 達人 on its own scale (テンキー 90–99, QWERTY on the screen 70–79, PC 150–169)
 (() => {
   const WAY = { flick:['フリック入力', 96], qwerty:['ローマ字入力', 74], pc:['PCキーボード', 158] };
-  const w = WAY[new URLSearchParams(location.search).get('kb')] || WAY.flick;
-  document.getElementById('way').textContent = w[0];
+  const q = new URLSearchParams(location.search), en = q.get('lang') === 'en';
+  const w = WAY[en ? 'qwerty' : q.get('kb')] || WAY.flick;
+  if (!en) document.getElementById('way').textContent = w[0];
   document.getElementById('num').textContent = w[1];
 })();
 // washi fibres, the same recipe as the app's result card (520 short strokes of #6B5A40), from a fixed seed

@@ -1,7 +1,10 @@
-"""Make the two pages of ゆびタイプ from _src/index.html.
+"""Make the pages of ゆびタイプ from _src/index.html.
 
   index.html       the main page: keeps the /*@main*/ <!--@main--> blocks, drops the @majo ones
   majo/index.html  the hidden course's own page: keeps the @majo blocks, drops the @main ones
+  en/index.html    the main page with its screens in English (the problems stay in Japanese): the words are in
+                   _src/en.txt and _tools/en.py puts them in. A string that has no English yet stops the build, so
+                   after changing a Japanese string, add its English to _src/en.txt
   qwerty/index.html, pc/index.html
                    the pages a shared result links to when it was typed with QWERTY on the screen or on a real
                    keyboard: a link card of their own (ogp-qwerty.png, ogp-pc.png), then straight on to the game.
@@ -11,14 +14,22 @@
 A block is a marker line, the lines it keeps, and its closing marker line, e.g.
   /*@majo*/  ...  /*/@majo*/      (in <style> and <script>)
   <!--@main-->  ...  <!--/@main-->  (in the HTML)
-Edit _src/index.html only, then run:  python _tools/build.py
+@ja is for the two Japanese pages and @en for the English one; they may stand inside a @main block. What is between
+/*@keep*/ and /*/@keep*/ stays in Japanese on the English page (the problems, the kana tables).
+Edit _src/index.html and _src/en.txt only, then run:  python _tools/build.py
 (_src and _tools start with "_", so GitHub Pages does not publish them.)
 """
 import pathlib, re, sys
 
+sys.dont_write_bytecode = True      # no __pycache__ in the repository
+import en
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / '_src' / 'index.html'
-MARK = re.compile(r'^\s*(?:/\*(/?)@(main|majo)\*/|<!--(/?)@(main|majo)-->)\s*$')
+EN_WORDS = ROOT / '_src' / 'en.txt'
+NAMES = 'main|majo|ja|en|keep'
+MARK = re.compile(rf'^\s*(?:/\*(/?)@({NAMES})\*/|<!--(/?)@({NAMES})-->)\s*$')
+MAIN, MAJO, EN = {'main', 'ja'}, {'majo', 'ja'}, {'main', 'en'}      # the blocks each page keeps
 # the main page knows the hidden course's key only as this number (FNV-1a over UTF-16 code units, as in nameKey)
 KEY = '月代ユキ'
 # words of the hidden course that must never be on the main page (the page with ads)
@@ -73,7 +84,12 @@ def fnv(s):
     return format(h, 'x')
 
 
-def build(text, keep):
+def source():
+    return SRC.read_text(encoding='utf-8').replace('\r\n', '\n')
+
+
+def build(text, page):
+    """The lines of one page. For the English one the @keep marks stay in, for en.translate()."""
     out, stack = [], []
     for n, line in enumerate(text.split('\n'), 1):
         m = MARK.match(line)
@@ -85,11 +101,12 @@ def build(text, keep):
                     sys.exit(f'line {n}: closing @{name} without an opening one')
                 stack.pop()
             else:
-                if stack:
-                    sys.exit(f'line {n}: @{name} inside @{stack[-1]} (blocks do not nest)')
+                if name in stack or (name in ('main', 'majo') and stack):
+                    sys.exit(f'line {n}: @{name} inside @{stack[-1]}')
                 stack.append(name)
-            continue
-        if stack and stack[-1] != keep:
+            if name != 'keep' or 'en' not in page:
+                continue
+        if any(x != 'keep' and x not in page for x in stack):
             continue
         out.append(line)
     if stack:
@@ -97,18 +114,34 @@ def build(text, keep):
     return '\n'.join(out)
 
 
+def english(text):
+    page, missing, stale = en.translate(build(text, EN), EN_WORDS)
+    if missing:
+        print('no English yet (add it to _src/en.txt; "python _tools/en.py" shows the lines):')
+        sys.exit('\n'.join('  ' + raw for raw in dict.fromkeys(raw for raw, _ in missing)))
+    if stale:
+        print(f'_src/en.txt has {len(stale)} entries that nothing uses ("python _tools/en.py --stale" lists them)')
+    return page
+
+
 def main():
-    text = SRC.read_text(encoding='utf-8').replace('\r\n', '\n')
-    main_page = build(text, 'main').replace('@@KEY@@', fnv(KEY))
-    majo_page = build(text, 'majo')
-    left = [w for w in NEVER_ON_MAIN if w in main_page]
-    if left:
-        sys.exit('the main page still has: ' + ', '.join(left))
+    text = source()
+    main_page = build(text, MAIN).replace('@@KEY@@', fnv(KEY))
+    majo_page = build(text, MAJO)
+    en_page = english(text)
+    for name, page in ('main', main_page), ('English', en_page):
+        left = [w for w in NEVER_ON_MAIN if w in page]
+        if left:
+            sys.exit(f'the {name} page still has: ' + ', '.join(left))
     if 'adsbygoogle' in majo_page or 'google-adsense-account' in majo_page:
         sys.exit('the hidden page has an AdSense tag')
     (ROOT / 'index.html').write_text(main_page, encoding='utf-8', newline='\n')
     (ROOT / 'majo').mkdir(exist_ok=True)
     (ROOT / 'majo' / 'index.html').write_text(majo_page, encoding='utf-8', newline='\n')
+    for f in 'en/manifest.webmanifest', 'en/privacy.html', 'ogp-en.png':      # written by hand; the page and its offline copy need them
+        if not (ROOT / f).exists():
+            sys.exit(f'{f} is missing')
+    (ROOT / 'en' / 'index.html').write_text(en_page, encoding='utf-8', newline='\n')
     for d, (way, desc) in SHARE_PAGES.items():
         if f"SHARE_URL + '{d}/'" not in main_page:
             sys.exit(f'the main page does not link shared results to {d}/ (SHARE_KB)')
@@ -117,7 +150,7 @@ def main():
         (ROOT / d).mkdir(exist_ok=True)
         page = SHARE_PAGE.replace('@@WAY@@', way).replace('@@DESC@@', desc).replace('@@DIR@@', d).replace('@@SITE@@', SITE)
         (ROOT / d / 'index.html').write_text(page, encoding='utf-8', newline='\n')
-    print(f'index.html {len(main_page):,} chars / majo/index.html {len(majo_page):,} chars / ' + ', '.join(d + '/' for d in SHARE_PAGES))
+    print(f'index.html {len(main_page):,} chars / en/index.html {len(en_page):,} chars / majo/index.html {len(majo_page):,} chars / ' + ', '.join(d + '/' for d in SHARE_PAGES))
 
 
 if __name__ == '__main__':
