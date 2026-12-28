@@ -347,7 +347,7 @@ a.secondary{display:flex;align-items:center;justify-content:center;text-decorati
 @keyframes ember{to{transform:translateY(-46px)}}
 @keyframes snow{to{transform:translateY(34px)}}
 @keyframes twinkle{50%{opacity:.25}}
-.foe-name small,.hpn{font:500 11px var(--font-mono)}
+.foe-name small,.hpn{font:500 11px var(--font-mono)}.foe-name small i,.hpn b{font:inherit}
 .gauge{display:block;height:8px;border-radius:1px;background:var(--line);overflow:hidden}
 .gauge i{display:block;height:100%;width:100%;transition:width .15s}
 .gauge.hp i{background:var(--miss)}
@@ -1016,8 +1016,10 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .arena[data-area="3"] .scene{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='w' x='-20%25' y='-40%25' width='140%25' height='180%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .07' numOctaves='4' seed='13'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='18'/%3E%3CfeGaussianBlur stdDeviation='.7'/%3E%3C/filter%3E%3Cfilter id='g'%3E%3CfeGaussianBlur stdDeviation='14'/%3E%3C/filter%3E%3C/defs%3E%3Cellipse cx='200' cy='214' rx='150' ry='40' fill='%23C0412A' fill-opacity='.4' filter='url(%23g)'/%3E%3Cpath d='M40 240L170 46C182 32 214 30 228 46L362 240Z' fill='%231D1A16' fill-opacity='0.2' stroke='%231D1A16' stroke-opacity='0.42' stroke-width='3.5' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M176 50C190 40 210 40 224 50L214 70C204 62 196 62 186 70Z' fill='%23C0412A' fill-opacity='0.45' stroke='%23C0412A' stroke-opacity='0.6' stroke-width='2' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M-30 204C90 190 170 206 250 194S380 202 430 192V240H-30Z' fill='%231D1A16' fill-opacity='0.3' stroke='%231D1A16' stroke-opacity='0.52' stroke-width='3' stroke-linejoin='round' filter='url(%23w)'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
 .arena[data-area="4"] .scene{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='w' x='-20%25' y='-40%25' width='140%25' height='180%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .07' numOctaves='4' seed='21'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='18'/%3E%3CfeGaussianBlur stdDeviation='.7'/%3E%3C/filter%3E%3Cfilter id='g'%3E%3CfeGaussianBlur stdDeviation='14'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M-30 130L40 70 90 116 150 60 210 120 270 74 330 112 400 66 430 90V240H-30Z' fill='%23252B31' fill-opacity='0.1' stroke='%23252B31' stroke-opacity='0.26' stroke-width='3' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M-30 196C80 176 170 192 250 180S380 188 430 178V240H-30Z' fill='%23252B31' fill-opacity='0.18' stroke='%23252B31' stroke-opacity='0.4' stroke-width='3' stroke-linejoin='round' filter='url(%23w)'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
 .arena[data-area="5"] .scene{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 220' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='w' x='-20%25' y='-40%25' width='140%25' height='180%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .07' numOctaves='4' seed='34'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='18'/%3E%3CfeGaussianBlur stdDeviation='.7'/%3E%3C/filter%3E%3Cfilter id='g'%3E%3CfeGaussianBlur stdDeviation='14'/%3E%3C/filter%3E%3C/defs%3E%3Ccircle cx='326' cy='58' r='22' fill='%23B8862B' fill-opacity='.5' filter='url(%23g)'/%3E%3Ccircle cx='326' cy='58' r='14' fill='%23B8862B' fill-opacity='.6'/%3E%3Cpath d='M-30-20H430V150C350 120 300 170 220 140S90 160-30 130Z' fill='%23202838' fill-opacity='0.3' stroke='%23202838' stroke-opacity='0.5' stroke-width='3.5' stroke-linejoin='round' filter='url(%23w)'/%3E%3Cpath d='M-30 204C90 192 170 206 250 196S380 202 430 194V240H-30Z' fill='%231D1A16' fill-opacity='0.26' stroke='%231D1A16' stroke-opacity='0.5' stroke-width='3' stroke-linejoin='round' filter='url(%23w)'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .arena .scene{background-color:#ECE4D2} }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .arena .scene{background-color:#ECE4D2}
+  :root:not([data-theme="light"]) .you-bar{margin:0 -5px -2px;padding:2px 5px;border-radius:2px;background:rgba(236,228,210,.9)} }   /* the picture fades into the dark page here: black on black */
 :root[data-theme="dark"] .arena .scene{background-color:#ECE4D2}
+:root[data-theme="dark"] .you-bar{margin:0 -5px -2px;padding:2px 5px;border-radius:2px;background:rgba(236,228,210,.9)}
 .play.fever .arena .scene{animation:none}
 .play.fever .arena{animation:feverGlow 1.2s linear infinite;border-radius:6px}
 /* the enemy's life is drawn in ink; 朱 stays for what you press and for seals */
@@ -1082,6 +1084,130 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
   .play.monster.conv .disp.s1{font-size:25px}.play.monster.conv .disp.s2{font-size:21px}.play.monster.conv .disp.s3{font-size:17px}.play.monster.conv .disp.s4{font-size:15px}
   .play.monster.conv .kana{font-size:18px;line-height:1.35}.play.monster.conv .kana.long{font-size:15px}
   .play.monster.conv .roma{font-size:14px;line-height:1.35}.play.monster.conv .kana.long + .roma{font-size:12px;line-height:1.3}
+}
+/* a phone held sideways (and any wide, low window): the screen is split in two.
+   ローマ字: the clock, the battle's bars and the picture on the left, the phrase on the right, the keys below them.
+   フリック: the phrase and the picture on the left, the keys on the right, under the right thumb.
+   --row is the height of a key; テンキー leaves one key's height free above あ, where the letters of a flick show */
+@media (orientation:landscape) and (min-width:540px) and (max-height:480px){
+  #v-play{--side:calc(var(--gut-l) + clamp(150px,22vw,190px));--low:calc(100dvh - env(safe-area-inset-bottom,0px));display:grid}
+  #v-play.monster,#v-play.duel{--side:calc(var(--gut-l) + clamp(224px,34vw,310px))}
+  #v-play .bar{min-height:34px;padding-top:3px;padding-bottom:2px;gap:4px 6px}
+  #v-play > .bar{grid-row:1}#v-play > .meter{grid-row:2}#v-play > .ghost{grid-row:3}#v-play > .vspt{grid-row:4}#v-play > .vshp{grid-row:5}#v-play > .vsjam{grid-row:6}
+  #v-play .bar .barbtn{min-width:0;white-space:nowrap}
+  #v-play .clock,#v-play.monster .clock{font-size:18px}
+  #v-play .tally{min-width:0;font-size:11px;line-height:1.2}
+  #v-play.duel:not(.monster){--side:calc(var(--gut-l) + clamp(234px,37vw,330px))}
+  #v-play:not(.fl):not(.monster) > .bar{flex-wrap:wrap}#v-play:not(.fl):not(.monster) .tally{margin-left:auto}
+  #v-play .tally b{font-size:14px}
+  #v-play .stage{padding-top:4px;padding-bottom:4px;gap:3px}
+  #v-play .disp.s1{font-size:clamp(30px,11.5dvh,42px)}#v-play .disp.s2{font-size:clamp(25px,9.4dvh,34px)}
+  #v-play .disp.s3{font-size:clamp(19px,7dvh,27px)}#v-play .disp.s4{font-size:clamp(16px,6dvh,22px)}
+  #v-play .disp{line-height:1.25}
+  #v-play .kana{font-size:17px;line-height:1.4}#v-play .kana.long{font-size:clamp(13px,4.8dvh,16px);line-height:1.35}
+  #v-play .roma{font-size:14px;line-height:1.35}#v-play .kana.long + .roma{font-size:clamp(11px,4.2dvh,14px);line-height:1.3}
+  #v-play.conv .out{display:none}
+  #v-play .cands{height:34px;border-top:0}
+  #v-play .cand{font-size:17px}
+  /* the picture lies on its side as well: the foe on the left, the bars on the right. 必殺技 is on the keyboard */
+  #v-play .arena{min-height:0}
+  #v-play .foe-top{left:6px;right:8px;top:3px;gap:3px}
+  #v-play .foe-top .foe-bar{margin-left:42%}
+  #v-play .foe-slot{top:21px;bottom:7px;right:58%;container-type:size}#v-play .foe-art{height:min(100%,88cqw)}
+  #v-play .you-bar{left:calc(42% + 4px);right:8px;bottom:5px}
+  #v-play .sp-btn{display:none}
+  #v-play .cmb{right:auto;left:8px;top:22px;align-items:flex-start}#v-play .cmb b{font-size:25px}
+  /* 5点先取 */
+  #v-play .vspt .row{grid-template-columns:auto auto minmax(max-content,1fr) auto minmax(0,auto);gap:5px}
+  #v-play .vspt .sc{font-size:15px;white-space:nowrap}
+  #v-play .vspt .dots{gap:2px}#v-play .vspt .dots i{width:8px;height:8px}
+  #v-play .vspt .cur{margin-top:2px;padding:2px 8px}#v-play .vspt .cur .kn{font-size:16px}
+  /* a choice or a break covers both halves, with its buttons side by side */
+  #v-play .runlay{justify-content:flex-start;gap:8px;padding-top:8px;padding-bottom:10px}
+  #v-play .runlay h2{font-size:21px}
+  #v-play .run-opts{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+  #v-play .opt.node{padding:10px 12px;gap:10px}
+  #v-play .run-opts:has(> :nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
+  #v-play .run-opts:has(> :nth-child(4)) .opt.node{flex-direction:column;align-items:flex-start;gap:4px;padding:8px 10px}
+  #v-play .run-opts:has(> :nth-child(4)) .opt.node svg{width:24px;height:24px}
+
+  #v-play:not(.fl){--row:clamp(30px,calc(10.4dvh * var(--kb-k,1)),42px);grid-template:repeat(6,auto) minmax(0,1fr) auto auto / var(--side) minmax(0,1fr)}
+  #v-play:not(.fl) > .bar,#v-play:not(.fl) > .meter,#v-play:not(.fl) > .ghost,#v-play:not(.fl) > .vspt,#v-play:not(.fl) > .vshp,#v-play:not(.fl) > .vsjam{grid-column:1;position:relative;z-index:10}
+  #v-play:not(.fl) > .bar,#v-play:not(.fl) > .ghost,#v-play:not(.fl) > .vspt,#v-play:not(.fl) > .vshp{padding-right:0}
+  #v-play:not(.fl) > .meter,#v-play:not(.fl) > .vsjam{margin-right:0}
+  #v-play:not(.fl) > .stage{grid-area:1/1/9/3;display:grid;grid-template:minmax(0,1fr) repeat(5,auto) minmax(0,1fr) / var(--side) minmax(0,1fr);gap:0 14px;justify-items:center;padding-left:0}
+  #v-play:not(.fl) > .stage > .arena{grid-area:1/1/-1/2;place-self:stretch;width:auto;height:auto;margin:38px 0 0 var(--gut-l)}
+  #v-play:not(.fl) .foe-name{font-size:12px;gap:5px;padding:1px 6px}#v-play:not(.fl) .foe-name small{font-size:10px}
+  #v-play:not(.fl) .arena .scene{right:-8px}
+  #v-play:not(.fl) > .stage > .disp{grid-area:2/2}
+  #v-play:not(.fl) > .stage > .kana{grid-area:3/2;margin-top:2px}
+  #v-play:not(.fl) > .stage > .roma{grid-area:4/2}
+  #v-play:not(.fl) > .stage > .peek{grid-area:6/2}
+  #v-play:not(.fl) > .cands{grid-area:8/2;z-index:2;border-radius:6px 0 0 0}
+  #v-play:not(.fl).conv > .stage{grid-template-rows:minmax(0,1fr) repeat(5,auto) minmax(0,1fr) 32px}
+  #v-play:not(.fl) > .kb{grid-area:9/1/10/3}
+  #v-play:not(.fl) .vsfx{left:calc((100% + var(--side)) / 2);top:auto;bottom:4px;font-size:22px}
+  /* with 漢字変換 the candidates stand over the keys, under the phrase: the phrase gets a wider half and smaller letters */
+  #v-play.conv.monster:not(.fl){--side:calc(var(--gut-l) + clamp(200px,30vw,290px))}
+  #v-play.conv:not(.fl) > .cands{height:32px}
+  #v-play.conv:not(.fl) > .stage{column-gap:12px;padding-top:0;padding-bottom:0}
+  #v-play.conv:not(.fl) > .stage > .kana{margin-top:0}
+  #v-play.conv:not(.fl) .foe-name{font-size:11px;gap:4px;padding:1px 4px}
+  #v-play.conv:not(.fl) > .stage > .arena{margin-top:42px}
+  #v-play.conv:not(.fl) .disp{line-height:1.2}
+  #v-play.conv:not(.fl) .disp.s3{font-size:clamp(17px,6.2dvh,25px)}#v-play.conv:not(.fl) .disp.s4{font-size:clamp(15px,5.2dvh,21px)}
+  #v-play.conv:not(.fl) .kana{line-height:1.35}#v-play.conv:not(.fl) .kana.long{font-size:clamp(12px,4.3dvh,16px);letter-spacing:.03em;line-height:1.3}
+  #v-play.conv:not(.fl) .roma{line-height:1.3}#v-play.conv:not(.fl) .kana.long + .roma{font-size:clamp(11px,3.7dvh,13px);letter-spacing:0;line-height:1.25}
+  #v-play:not(.fl) .fanplay{left:var(--gut-l);right:calc(100% - var(--side));top:46px;font-size:10px;line-height:1.35;text-align:left}
+  #v-play:not(.fl).monster .fanplay{left:calc(var(--side) + 14px);right:16px;top:auto;text-align:center}
+  /* the start line: at the foot of the left half, or in a battle under the phrase, or else between the foe's bars and yours */
+  #v-play .ready{z-index:3}
+  #v-play:not(.fl):not(.monster) .ready{left:var(--gut-l);width:calc(var(--side) - var(--gut-l));transform:none;padding-inline:0}
+  #v-play:not(.fl) .ready.long{max-width:none;font-size:11px;line-height:1.4}
+  #v-play:not(.fl).monster .ready{left:calc((100% + var(--side)) / 2);bottom:4px}
+  #v-play:not(.fl).monster.conv .ready{bottom:37px}
+  #v-play:not(.fl).monster .ready.over{left:auto;right:calc(100% - var(--side));bottom:auto;transform:none}
+  #v-play:not(.fl).monster .ready.long.over{width:calc(var(--side) - var(--gut-l))}
+  #v-play.fl.monster .ready.over:not(.long){left:calc(var(--gut-l) + (100% - var(--gut-l) - 12px) * .71)}
+  #v-play .kb.qw .row{height:var(--row)}
+  #v-play .kb.qw:not(.flat){gap:5px;padding-top:5px;padding-bottom:5px}
+
+  #v-play.fl{--kw:calc(clamp(270px,42vw,340px) + env(safe-area-inset-right,0px));--top:38px;grid-template:repeat(6,auto) minmax(0,1fr) / minmax(0,1fr) var(--kw);
+    --row:min(calc((var(--low) - var(--top) - 27px) / 4 * min(1,var(--kb-k,1))),calc((var(--low) - 30px) / 5),62px)}
+  #v-play.fl.conv{--top:72px}
+  #v-play.fl > .bar,#v-play.fl > .meter{grid-column:1/-1}
+  #v-play.fl > .stage{grid-area:7/1;padding-right:12px}
+  #v-play.fl:not(.monster) .disp.s1{font-size:46px}#v-play.fl:not(.monster) .disp.s2{font-size:35px}
+  #v-play.fl:not(.monster) .disp.s3{font-size:clamp(21px,8dvh,27px)}#v-play.fl:not(.monster) .disp.s4{font-size:clamp(19px,7dvh,24px)}
+  #v-play.fl:not(.monster) .kana{font-size:20px}#v-play.fl:not(.monster) .kana.long{font-size:17px}
+  #v-play.fl .arena .scene{right:-12px}
+  #v-play.fl .arena{height:clamp(84px,36dvh,150px)}
+  #v-play.fl > .cands{grid-area:3/2/8/3;align-self:start;z-index:2;padding-left:0}
+  #v-play.fl > .kb{grid-area:3/2/8/3;align-content:end;grid-template-rows:repeat(4,var(--row))}
+  /* the strip under the screen's foot (iPhone) goes on in the colours of the two halves */
+  html[data-view="play"]:has(#v-play.fl){--tr:var(--tray);background:linear-gradient(90deg,var(--paper) calc(100% - clamp(270px,42vw,340px) - env(safe-area-inset-right,0px)),var(--tr) 0)}
+  html[data-view="play"][data-kb-style="flat"]:has(#v-play.fl){--tr:var(--key)}
+  #v-play .kb.fl .key.sm{font-size:15px}#v-play .kb.fl .key.fn{font-size:min(15px,1.9vw)}
+  #v-play .kb.fl .key[data-k="@special"] b{font-size:min(16px,1.9vw)}
+  #v-play.fl .cands-empty{padding:0 10px;font-size:12px;line-height:1.25;white-space:normal;text-align:left}
+  #v-play .kb.fl:not(.flat){gap:5px;padding:5px max(6px,env(safe-area-inset-right,0px)) 6px 6px}
+
+  /* a small phone with ローマ字: the foe's name and its 好物 need the whole line, so its HP number stands at the end of the bar
+     without the "/20", and the Lv. goes (it is the floor, which is written above) */
+  @media (max-width:620px){ #v-play .foe-name small i{display:none} }
+  @media (max-height:275px){ #v-play.conv:not(.fl){--row:29px}#v-play.conv:not(.fl) .disp{line-height:1.12}#v-play.conv:not(.fl) .kana.long + .roma{line-height:1.12} }
+  @media (max-width:860px){
+    #v-play:not(.fl) .foe-name{max-width:calc(100% + 16px)}
+    #v-play:not(.fl) .foe-name small i{display:none}
+    #v-play:not(.fl) .foe-name .hpn{position:absolute;right:0;bottom:17px;padding:0;line-height:15px;background:none}
+    #v-play:not(.fl) .foe-name + .foe-bar{margin-right:27px}
+  }
+  /* the result: the seal beside the score, so that the score is above the buttons at the foot */
+  #v-result .wrap{padding-top:10px}
+  #v-result .scorebox{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;gap:4px 30px;padding-top:0}
+  #v-result .scorebox > *{grid-column:2;justify-self:center}
+  #v-result .scorebox > .meta,#v-result .scorebox > .pathmap{grid-column:1/-1}
+  #v-result .scorebox > .rank{grid-area:2/1/span 6/2;margin:2px 0;zoom:.8}
 }
 @media (max-width:360px){
   .disp.s1{font-size:40px}.disp.s2{font-size:30px}
@@ -1391,7 +1517,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
     <div class="arena" id="arena" data-area="1" hidden>
       <div class="scene" aria-hidden="true"></div>
       <div class="foe-top">
-        <p class="foe-name"><span id="foeName"></span><small id="foeLv"></small><small class="hpn" id="foeHpN"></small></p>
+        <p class="foe-name"><span id="foeName"></span><small id="foeLv"> <i></i> </small><small class="hpn" id="foeHpN"><b></b><i></i></small></p>
         <div class="foe-bar"><small>体力</small><span class="gauge hp"><b id="foeHpGhost"></b><i id="foeHp"></i></span></div>
         <div class="foe-bar" aria-hidden="true"><small>攻撃</small><span class="gauge atk"><i id="foeAtk"></i></span></div>
       </div>
@@ -2704,6 +2830,7 @@ const saveS = () => store.set('settings', S);
 const ROW_H = { s:'43px', m:'50px', l:'58px' };
 const applyHeight = () => {
   document.documentElement.style.setProperty('--kb-row', ROW_H[S.height] || ROW_H.m);
+  document.documentElement.style.setProperty('--kb-k', { s:.9, l:1.1 }[S.height] || 1);     // a phone held sideways: its keys follow the screen's height
   document.documentElement.dataset.kbStyle = S.kbStyle === 'flat' ? 'flat' : 'gap';
   document.documentElement.dataset.keyColor = earlyOpen() && ['ai', 'take', 'sakura'].includes(S.keyColor) ? S.keyColor : 'std';
   document.querySelectorAll('.early').forEach(e => { e.hidden = !earlyOpen(); });
@@ -3648,6 +3775,8 @@ function playView(){
   const pv = $('#v-play');
   pv.classList.toggle('conv', G.conv);
   pv.classList.toggle('monster', mode === 'monster');
+  pv.classList.toggle('fl', G.kb === 'flick');
+  pv.classList.toggle('duel', !!(G.live || G.ghost));
   pv.classList.remove('fever', 'lowhp');
   $('#arena').querySelectorAll('.dmg,.slash,.banner,.warn,.dying').forEach(e => e.remove());
   $('#vig').classList.remove('on');
@@ -4181,7 +4310,8 @@ function fitDisp(el, text){
   el.style.fontSize = '';
   if ([...text].length > 11) return;                    // sentences wrap as they should
   const st = el.parentNode, cs = getComputedStyle(st);
-  const avail = st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+  // held sideways, ローマ字 has the phrase in the right one of two columns
+  const avail = cs.display === 'grid' ? parseFloat(cs.gridTemplateColumns.split(' ').pop()) : st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
   const key = text + '|' + el.className.replace(' pop', '') + '|' + avail;
   if (G.dispFit && G.dispFit.key === key) { if (G.dispFit.fs) el.style.fontSize = G.dispFit.fs; return; }
   el.style.whiteSpace = 'nowrap'; el.style.maxWidth = 'none';
@@ -4196,9 +4326,16 @@ function fitDisp(el, text){
 function placeReady(){
   const r = $('#ready');
   r.classList.remove('over'); r.style.top = '';
+  $('#fanPlay').style.cssText = '';
   if (r.hidden || G.mode !== 'monster') return;
   const last = Math.max(...['#kana', '#roma', '#out'].map(s => $(s).offsetTop + $(s).offsetHeight));
-  if ($('#stage').clientHeight - last >= r.offsetHeight + 12) return;
+  const st = $('#stage'), foot = st.clientHeight - (getComputedStyle(st).display === 'grid' ? $('#cands').offsetHeight : 0);   // held sideways, the candidates lie on the stage's foot
+  const under = foot - last >= r.offsetHeight + 12, f = $('#fanPlay');
+  if (!f.hidden) {   // the line under the phrase that says who made this: over the start line, and only where nothing is under it (it is in the room and on the result too)
+    const b = st.clientHeight - foot + (under ? r.offsetHeight + 8 : 3);
+    f.style.bottom = b + 'px'; f.style.visibility = st.clientHeight - b - f.offsetHeight >= last ? '' : 'hidden';
+  }
+  if (under) return;
   const a = $('#arena');
   r.classList.add('over'); r.style.top = Math.max(0, a.offsetTop + a.offsetHeight - r.offsetHeight - 26) + 'px';
 }
@@ -4684,12 +4821,15 @@ function runBegin(){
   if (G.ml.relic) offerPowers('start', 0);
   else enterNode('battle');
 }
-/* one panel over the stage and keyboard for every choice between fights */
+/* one panel over the stage and keyboard for every choice between fights; やめる stays in reach above it */
+function layTop(){ const b = $('#v-play .bar'); $('#runLay').style.top = Math.max($('#stage').offsetTop, b.offsetTop + b.offsetHeight + 3) + 'px'; }
+// the phone was turned, or the browser's bars came or went
+window.addEventListener('resize', () => { if (!G || VIEW !== 'play') return; if (!$('#runLay').hidden) layTop(); if (G.item && !G.ended) fitDisp($('#disp'), G.item.disp); if (!$('#ready').hidden) placeReady(); });
 function openLay(title, sub, opts, onPick, o){
   o = o || {};
   if (!o.run) pauseRun();          // run: a battle or a challenge goes on under the layer
   const lay = $('#runLay');
-  lay.style.top = $('#stage').offsetTop + 'px';
+  layTop();
   title = mtxt(title); sub = mtxt(sub);
   $('#runTitle').textContent = title;
   $('#runSub').textContent = sub || ''; $('#runSub').hidden = !sub;
@@ -5265,10 +5405,12 @@ function renderArena(){
     $('#foeName').textContent = enName(m.name);
     $('#foeName').classList.toggle('boss', m.boss);
     $('#foeName').classList.toggle('elite', !!m.elite);
-    $('#foeLv').textContent = (m.boss ? 'BOSS ' : m.elite ? mtxt('強敵') + ' ' : '') + 'Lv.' + m.n + (m.gim ? '・' + gimOf(m.gim).name : tasteHere(m) ? '・好物 ' + tasteOf(m.name).short : '');
+    const lv = $('#foeLv'), who = m.boss ? 'BOSS ' : m.elite ? mtxt('強敵') + ' ' : '';
+    lv.firstChild.data = who; lv.children[0].textContent = 'Lv.' + m.n;
+    lv.lastChild.data = (m.gim ? '・' + gimOf(m.gim).name : tasteHere(m) ? '・好物 ' + tasteOf(m.name).short : '');
     const w = Math.max(0, m.hp / m.max * 100) + '%';
     $('#foeHp').style.width = w; $('#foeHpGhost').style.width = w;
-    $('#foeHpN').textContent = Math.max(0, Math.ceil(m.hp)) + '/' + m.max;
+    $('#foeHpN b').textContent = Math.max(0, Math.ceil(m.hp)); $('#foeHpN i').textContent = '/' + m.max;
   }
   const c = $('#cmb'), tier = G.combo >= 100 ? 4 : G.combo >= 50 ? 3 : G.combo >= 30 ? 2 : G.combo >= 10 ? 1 : 0;
   c.hidden = !tier;
