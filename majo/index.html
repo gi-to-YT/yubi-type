@@ -3955,7 +3955,7 @@ function startGame(over){
   if (course === 'shibari') G.shibId = weekRule().id;
   if (course === 'book') { G.countN = items.length; G.bookId = over.book; G.bookStart = over.bookStart || 0; G.courseKey = over.ck; }
   if (course === 'dojo' || course === 'vs') { G.countN = items.length; G.courseKey = over.ck; G.dojoId = over.dojo || null; G.vs = over.vs || null; G.live = over.live || null; }
-  if (course === 'uchi') { G.countN = items.length; G.courseKey = over.ck; G.ink = { ev:[], at:[], last:null }; }
+  if (course === 'uchi') { G.countN = items.length; G.courseKey = over.ck; G.ink = { ev:[], at:[], last:null, W:items.length - 1 }; }
   G.trace = [];
   const gh = mode !== 'monster' && S.ghost && course !== 'book' && course !== 'vs' ? store.get('ghost:' + bestKey(G.kb, G.courseKey, mode, G.conv, G.punct), null) : null;
   G.ghost = course === 'vs' ? (over.ghost || null) : gh && Array.isArray(gh.t) && gh.t.length > 2 ? gh : null;
@@ -4879,7 +4879,7 @@ const speedAch = (id, name, ri) => ({ id, name, desc:`1分あたり\nテンキ�
   test:c => c.course !== 'custom' && c.cpm >= RANK_MIN[scaleOf(c.src)][ri] });   // not with one's own words (「あ」だけ, etc.)
 const ACH = [
   { id:'tester',  name:'初代テスター',     seal:'試', desc:'Android アプリのテストに参加する（製品版の公開まで）', test:c => TESTER },
-  { id:'uchi27',  name:'打ち初め',         seal:'未', desc:'2027年の正月に、打ち初めを3枚書く（1月7日まで）', until:'2027-01-07', test:c => false },
+  { id:'uchi27',  name:'打ち初め',         seal:'未', desc:'2027年の正月に、打ち初めを3日書く（1月7日まで）', until:'2027-01-07', test:c => false },
   { id:'first',   name:'はじめの一歩',     desc:'1回遊ぶ',                                test:c => true },
   { id:'nomiss',  name:'ノーミス職人',     desc:'10問をミスなしで打ち切る',               test:c => c.mode === 'count' && c.done - c.skipped >= 10 && c.misses === 0 },
   { id:'conv20',  name:'一発変換',         desc:'まちがえずに決めた変換が、合わせて20回', test:c => c.tot.convOne >= 20 },
@@ -6363,7 +6363,7 @@ async function firebaseBackend(){
   };
 }
 /* ================= 機種変更: the yubi: data of this browser, through a one-time code ================= */
-const MOVE_SKIP = ['yubi:vsLive', 'yubi:adBreak', 'yubi:outbox', 'yubi:dailyFirst', 'yubi:moveMine'];
+const MOVE_SKIP = ['yubi:vsLive', 'yubi:adBreak', 'yubi:outbox', 'yubi:dailyFirst', 'yubi:moveMine', 'yubi:uchiIm'];
 // the codes this device made: { c:code, t:ms }. A code nobody used is deleted by this device once its 7 days are over
 // (the next time the app opens with a connection), and the last one when a new code is made
 const MOVE_DAYS = 7 * 86400000;
@@ -7505,7 +7505,9 @@ $('#shuinGrid').addEventListener('click', e => {
   const b = e.target.closest('.si.on'); if (!b) return;
   S.title = b.dataset.ach; saveS(); renderShuin(); toast('いまの称号にしました');
 });
-function openShuin(){ show('shuin'); renderShuin(); }
+function openShuin(){
+  show('shuin'); renderShuin();
+}
 $('#shuinBack').addEventListener('click', menuView);
 $('#openShuin2').addEventListener('click', openShuin);
 let ZTAB = 'mon';
@@ -7553,16 +7555,15 @@ const adsOn = () => !MAJO && !inClaude() && location.hostname === 'gi-to-yt.gith
    出す所：at が 'result' なら結果を出す前、'next' なら「もう一度」を押したとき。
    出さない所：打っている最中、アプリを開いた直後、裏コースの部屋、段位認定。every 回遊ぶごとに1回まで、前の広告から gapSec 秒は空ける */
 const AD_BREAK = { provider:null, at:'result', every:3, gapSec:120 };
-/* 見て選ぶ広告（リワード広告）: モンスター戦でやられたときに、見ると1回だけ復活。provider が null のあいだは出さない。
+/* 見て選ぶ広告（リワード広告）: モンスター戦でやられたときに、見ると1回だけ復活。打ち初めの半紙がなくなったときに、見ると5枚もらえる（h.name が 'hanshi'）。provider が null のあいだは、どちらも出さない。
    provider(h) は広告を出し、最後まで見たら h.reward()、終わったら（見なくても、出なくても）h.done() を呼ぶ。
    例（AdSense の H5 ゲーム広告）:
-     AD_REWARD.provider = h => adBreak({ type:'reward', name:'revive', beforeAd:h.before, beforeReward:show => show(), adViewed:h.reward, adDismissed:() => {}, adBreakDone:h.done }); */
+     AD_REWARD.provider = h => adBreak({ type:'reward', name:h.name || 'revive', beforeAd:h.before, beforeReward:show => show(), adViewed:h.reward, adDismissed:() => {}, adBreakDone:h.done }); */
 const AD_REWARD = { provider:null, minFloor:3 };
+const rewardPv = () => { const pv = AD_REWARD.provider || window.__yubiAdReward; return typeof pv === 'function' && !YROOM && !(AD_REWARD.provider && !adsOn()) ? pv : null; };
 function rewardDue(){
-  const pv = AD_REWARD.provider || window.__yubiAdReward;
-  if (typeof pv !== 'function') return null;
-  if (AD_REWARD.provider && !adsOn()) return null;
-  if (!G || G.mode !== 'monster' || !G.started || G.adRevived || YROOM || G.course === 'daily' || G.course === 'dan' || G.floor < AD_REWARD.minFloor) return null;
+  const pv = rewardPv();
+  if (!pv || !G || G.mode !== 'monster' || !G.started || G.adRevived || YROOM || G.course === 'daily' || G.course === 'dan' || G.floor < AD_REWARD.minFloor) return null;
   return pv;
 }
 function adBreakCount(g){
