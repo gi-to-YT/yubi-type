@@ -746,6 +746,41 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .dseg{display:flex;flex-wrap:wrap;gap:6px}
 .dseg button{appearance:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 12px var(--font-ui);padding:5px 10px;border-radius:3px;cursor:pointer}
 .dseg button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+/* 打ち初め（正月） */
+.uchi-card{appearance:none;display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 2px;padding:13px 14px;border:2px solid var(--ink);border-radius:3px;background:var(--card);color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.uchi-card .st{flex:none;background:var(--shu);color:var(--shu-ink);font:400 19px/1.1 var(--font-brush);padding:7px 6px;writing-mode:vertical-rl;letter-spacing:.06em;filter:url(#rough)}
+.uchi-card .tt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.uchi-card b{font:400 23px/1.25 var(--font-brush)}
+.uchi-card .tt span{font-size:13px;line-height:1.5;color:var(--mute)}
+.uchi-card .tt .n{font:800 20px/1.2 var(--font-mincho);color:var(--ink);font-variant-numeric:tabular-nums}
+#uchiBody{display:flex;flex-direction:column;gap:16px}
+#uchiBody .label{margin:0 0 8px}
+.uc-cd{margin:6px 0 0;text-align:center;display:flex;flex-direction:column;gap:2px}
+.uc-cd small{font-size:13px;color:var(--mute)}
+.uc-cd b{font:800 40px/1.2 var(--font-mincho);font-variant-numeric:tabular-nums}
+.uc-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.uc-two figure{margin:0}
+.uc-two canvas,.uc-sheet canvas{display:block;width:100%;height:auto;background:#DDD2BC;border-radius:2px}
+.uc-two figcaption{margin-top:6px;font-size:13px;text-align:center}
+.uc-sheet{position:relative;max-width:460px;width:100%;margin:0 auto}
+.uc-sheet .note{position:absolute;inset:0;display:grid;place-items:center;color:#5E5546;margin:0}
+.uc-share{justify-content:center}
+.uc-how,.uc-tell{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.uc-how li,.uc-tell li{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.55}
+.uc-how b{flex:0 0 8.6em;font-weight:700}
+.uc-tell b{flex:none;font:400 27px/1.1 var(--font-brush);min-width:1.1em}
+.uc-words{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.uc-words button{appearance:none;border:1.5px solid var(--line);border-radius:3px;background:var(--card);color:var(--ink);font:400 20px/1.2 var(--font-brush);min-height:48px;padding:8px 4px;cursor:pointer;white-space:nowrap}
+.uc-words button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+#uchiGo:disabled{opacity:.45;cursor:default}
+.uc-kb{margin:-6px 0 0;font-size:13px;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:8px}
+.uc-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.uc-slot{appearance:none;border:0;background:none;padding:0;color:var(--ink);font:inherit;display:flex;flex-direction:column;gap:4px;align-items:center}
+button.uc-slot{cursor:pointer}
+.uc-slot canvas{width:100%;height:auto;background:#DDD2BC;border-radius:2px}
+.uc-slot i{width:100%;aspect-ratio:3/4;border:1.5px dashed var(--line);border-radius:2px;display:grid;place-items:center;font-style:normal;font-size:13px;color:var(--mute)}
+.uc-slot small{font-size:12px;color:var(--mute)}
+#uchiBody .actions>:only-child{grid-column:1 / -1}
 .today{appearance:none;border:0;border-top:1.5px solid var(--line);border-bottom:1.5px solid var(--line);background:none;display:flex;align-items:center;gap:10px;padding:11px 0;font-size:13px;color:var(--ink);cursor:pointer;text-align:left;width:100%}
 .today .st{background:var(--shu);color:var(--shu-ink);font:400 14px/1.2 var(--font-brush);padding:3px 6px;border-radius:2px;filter:url(#rough);flex:none}
 .today b{font:800 16px var(--font-mincho);flex:none}
@@ -903,6 +938,13 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .pickhead h2{margin:0;font:400 24px/1.2 var(--font-brush)}
 .pick #editCustom{align-self:flex-start;font-size:13px}
 .modal-in img{border-radius:4px}
+#cardModal .modal-in{max-height:calc(100dvh - 32px);overflow-y:auto}
+@media (orientation:landscape) and (max-height:480px){
+  #cardModal .modal-in{display:grid;grid-template-columns:auto minmax(168px,220px);grid-template-rows:1fr auto auto;width:auto;max-width:100%;gap:10px 16px}
+  #cardModal .cardimg{grid-row:1 / 4;align-self:center}
+  #cardModal .cardimg img{display:block;width:auto;max-width:56vw;max-height:calc(100dvh - 66px)}
+  #cardModal .note{align-self:end}#cardModal .msg,#cardModal .actions{grid-column:2}#cardModal .actions{grid-template-columns:1fr}
+}
 .toast{border-radius:3px}
 .chart{border-radius:4px}
 .ach{border-radius:4px}
@@ -1251,6 +1293,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 
     <p class="streak" id="streakRow" hidden></p>
 
+    <button class="uchi-card" id="uchiCard" type="button" hidden><span class="st" id="uchiTag"></span><span class="tt"><b id="uchiB"></b><span class="n" id="uchiN" hidden></span><span id="uchiS"></span></span></button>
     <section class="welcome" id="welcome" hidden aria-labelledby="wlH">
       <h2 class="wl-h" id="wlH"></h2>
       <p class="note" id="wlP"></p>
@@ -1490,6 +1533,13 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
   </div>
 </section>
 
+
+<section id="v-uchi" class="view scroll" hidden>
+  <div class="wrap">
+    <div class="viewhead"><button class="barbtn" id="uchiBack" type="button">もどる</button><h2>打ち初め</h2></div>
+    <div id="uchiBody"></div>
+  </div>
+</section>
 
 <section id="v-play" class="view play" hidden>
   <header class="bar">
@@ -3048,7 +3098,7 @@ const earlyOpen = () => LAUNCHED || TESTER;
 const EARLY_SND = ['taiko', 'mokkin'];
 function show(v){
   if (MAJO && v === 'home') { location.href = './'; return; }   // the room's own page has no menu: back to the main page
-  for (const id of ['home','setup','settings','custom','play','result','records','rank','meta','zukan','dan','shuin','yuki','books','dojo','vs']) { const e = $('#v-' + id); if (e) e.hidden = id !== v; }
+  for (const id of ['home','setup','settings','custom','play','result','records','rank','meta','zukan','dan','shuin','yuki','books','dojo','vs','uchi']) { const e = $('#v-' + id); if (e) e.hidden = id !== v; }
   VIEW = v; document.documentElement.dataset.view = v;
   if (v === 'home') backDisarm(); else backArm();
   if (v === 'home') YROOM = false;
@@ -3109,6 +3159,7 @@ function renderHome(){
   renderWelcome();
   renderStreak();
   renderRecruit();
+  renderUchiCard();
   { const ic = myIcon(), h = $('#homeIc'); if (h) { h.hidden = !ic; h.innerHTML = ic ? iconHTML(ic, 40) : ''; } }
   if (S.course === 'daily') { S.course = 'words'; saveS(); }     // 今日のお題 has its own entrance now
   if (S.course === 'manosaba') { S.course = 'words'; saveS(); }   // it has a room of its own now
@@ -3302,7 +3353,10 @@ $('#openSetup').addEventListener('click', () => openSetup(false));
 $('#openSettings').addEventListener('click', () => openSetup(true));
 $('#toSettings').addEventListener('click', () => openSetup(true, 'setup'));
 $('#toSetup').addEventListener('click', () => { if (settingsLeaveOk()) openSetup(false, 'settings'); });
-$('#setupBack').addEventListener('click', () => { if (SET_FROM === 'settings') openSetup(true); else menuView(); });
+$('#setupBack').addEventListener('click', () => {
+  if (SET_FROM === 'uchi') { openUchi(); return; }
+  if (SET_FROM === 'settings') openSetup(true); else menuView();
+});
 // leaving 設定 with a name or icon letters typed but not decided: they are saved now (as the switches are),
 // and if they can't be (a name that is not allowed), the page stays and says why
 function settingsLeaveOk(){
@@ -3411,6 +3465,7 @@ function updateFnKeys(){
 const active = new Map();
 const keyPop = $('#keyPop'), flickPop = $('#flickPop');
 let popOwner = null;
+let INK_BY = null;      // 打ち初め: the touch (or the real key) that the key press now being read came from
 function showKeyPop(rec){
   const r = rec.el.getBoundingClientRect();
   const w = Math.max(44, r.width * 1.3), h = r.height * 1.1;
@@ -3449,11 +3504,12 @@ kbEl.addEventListener('pointerdown', e => {
   unlockAudio();
   const id = el.dataset.k;
   const flick = G && G.kb === 'flick' && id[0] !== '@';
-  const rec = { el, id, x:e.clientX, y:e.clientY, dir:'c', flick };
+  const rec = { el, id, x:e.clientX, y:e.clientY, dir:'c', flick, t:performance.now() };
+  if (G && G.ink) { const b = el.getBoundingClientRect(); rec.ox = (e.clientX - b.left) / b.width * 2 - 1; rec.oy = (e.clientY - b.top) / b.height * 2 - 1; }   // 打ち初め: where the finger landed on the key
   active.set(e.pointerId, rec);
   el.classList.add('down');
   if (flick) showFlickPop(rec);
-  else { if (id[0] !== '@') showKeyPop(rec); press(id); }
+  else { if (id[0] !== '@') showKeyPop(rec); INK_BY = rec; press(id); INK_BY = null; }
 });
 kbEl.addEventListener('pointermove', e => {
   const rec = active.get(e.pointerId);
@@ -3461,6 +3517,7 @@ kbEl.addEventListener('pointermove', e => {
   const dx = e.clientX - rec.x, dy = e.clientY - rec.y, th = 16;
   let dir = 'c';
   if (dx * dx + dy * dy > th * th) dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'l' : 'r') : (dy < 0 ? 'u' : 'd');
+  rec.ds = Math.hypot(dx, dy);
   if (dir !== rec.dir) { rec.dir = dir; updateFlickPop(rec); }
 });
 function endPointer(e, cancel){
@@ -3468,7 +3525,8 @@ function endPointer(e, cancel){
   active.delete(e.pointerId);
   rec.el.classList.remove('down');
   if (popOwner === rec) { keyPop.hidden = true; flickPop.hidden = true; popOwner = null; }
-  if (rec.flick && !cancel) press(rec.id, rec.dir);
+  if (rec.ev) rec.ev.h = (performance.now() - rec.t) / 1000;
+  if (rec.flick && !cancel) { INK_BY = rec; press(rec.id, rec.dir); INK_BY = null; }
 }
 kbEl.addEventListener('pointerup', e => endPointer(e, false));
 kbEl.addEventListener('pointercancel', e => endPointer(e, true));
@@ -3723,7 +3781,7 @@ function startGame(over){
     m.hidden = false; if (VIEW !== 'home') { show('home'); renderHome(); m.hidden = false; } return;
   }
   G = freshG({ kb:over.kb || S.kb, course, courseKey:courseKey(course), mode, conv:over.conv != null ? over.conv : S.conv, punct:over.punct != null ? over.punct : S.punct,
-        pool:items.slice(), queue:['daily', 'dan', 'book', 'dojo', 'vs'].includes(course) ? items.slice() : shuffle(items.slice()),
+        pool:items.slice(), queue:['daily', 'dan', 'book', 'dojo', 'vs', 'uchi'].includes(course) ? items.slice() : shuffle(items.slice()),
         // 今日のダンジョン is the same for everyone: no upgrades bought with かけら
         ml:course === 'daily' ? {} : metaGet().lv });
   G.seedBase = course === 'daily' ? 'yubi-' + G.courseKey : null;
@@ -3732,6 +3790,7 @@ function startGame(over){
   if (course === 'shibari') G.shibId = weekRule().id;
   if (course === 'book') { G.countN = items.length; G.bookId = over.book; G.bookStart = over.bookStart || 0; G.courseKey = over.ck; }
   if (course === 'dojo' || course === 'vs') { G.countN = items.length; G.courseKey = over.ck; G.dojoId = over.dojo || null; G.vs = over.vs || null; G.live = over.live || null; }
+  if (course === 'uchi') { G.countN = items.length; G.courseKey = over.ck; G.ink = { ev:[], at:[], last:null }; }
   G.trace = [];
   const gh = mode !== 'monster' && S.ghost && course !== 'book' && course !== 'vs' ? store.get('ghost:' + bestKey(G.kb, G.courseKey, mode, G.conv, G.punct), null) : null;
   G.ghost = course === 'vs' ? (over.ghost || null) : gh && Array.isArray(gh.t) && gh.t.length > 2 ? gh : null;
@@ -3804,10 +3863,10 @@ function playView(){
 const SNAP = ['kb','course','courseKey','mode','conv','punct','pool','queue','qi','elapsed','keys','misses','chars','done','skipped','missMap',
   'combo','convOne','convMissed','maxConvWords','defeated','bosses','damage','you','maxHp','mon','bossPool','fever','sp','specials',
   'hw','floor','path','pw','shards','revives','freeMiss','ml','pending','hes','shibId','depth','adRevived'];
-const slotOf = g => g.course === 'daily' ? 'daily' : g.course === 'shibari' ? 'shibari' : g.course === 'book' ? 'book' : g.course === 'manosaba' ? 'yuki-' + g.mode : g.mode;
+const slotOf = g => ['uchi', 'dojo', 'vs', 'dan'].includes(g.course) ? g.course : g.course === 'daily' ? 'daily' : g.course === 'shibari' ? 'shibari' : g.course === 'book' ? 'book' : g.course === 'manosaba' ? 'yuki-' + g.mode : g.mode;
 function dropSuspend(slot){ try { localStorage.removeItem('yubi:suspend:' + slot); } catch(e) {} }
 function saveSuspend(){
-  if (!G || G.ended || ['dan', 'book', 'dojo', 'vs'].includes(G.course)) return;   // 書き写し keeps its place line by line
+  if (!G || G.ended || ['dan', 'book', 'dojo', 'vs', 'uchi'].includes(G.course)) return;   // 書き写し keeps its place line by line
   if (G.started && !G.paused) G.elapsed = (performance.now() - G.t0) / 1000;
   const g = {};
   for (const k of SNAP) g[k] = G[k];
@@ -3872,6 +3931,10 @@ function openPause(){
     return;
   }
   if (!G.started && !G.resumed) { goHome(); return; }
+  if (G.ink) {
+    openLay('ひと休み', '打ち初めは中断できません。やめると、墨をするところからになります。', [{ icon:'go', name:'つづける' }, { icon:'quit', name:'やめる', desc:'この1枚は、まだ書いていないことになります' }], i => { if (i === 0) resumeRun(); else goHome(); }, { pause:true, hideHp:true });
+    return;
+  }
   saveSuspend();                 // a checkpoint, in case the page is closed from here
   const mon = G.mode === 'monster';
   const sub = mon ? `いま地下${G.floor}階。中断すると、メニューから同じところの続きができます。`
@@ -3977,6 +4040,7 @@ function nextItem(){
   autoCommit();
   const d = $('#disp'); d.classList.remove('pop'); void d.offsetWidth; d.classList.add('pop');
   renderAll();
+  if (G.ink) uchiLine();
 }
 /* the typing engines work on the reading from `pos` on; a predictive pick can jump ahead */
 function tpos(){ return G.off + (G.re ? G.re.kanaDone() : G.fe.st.i); }
@@ -4175,9 +4239,10 @@ function onRoma(k){
   if (blocked()) { needConvert(); return; }
   if (!G.paused && G.re.st.buf === '') { const u = G.re.units[G.re.st.ui]; hesMark(u && u.kana); }
   const exp = G.re.parts().rest[0] || k;
-  const before = tpos();
+  const before = tpos(), ink = G.ink ? uchiKeyIn(k) : null;
   const ok = G.re.feed(k);
   begin(); G.keys++;
+  if (ink) uchiKeyOut(ink, ok ? 'ok' : 'miss');
   if (!ok) { registerMiss(KEY_LABEL[exp] || exp); return; }
   addChars(tpos() - before);
   if (G.ended) return;
@@ -4188,10 +4253,11 @@ function onFlick(keyId, dir){
   if (blocked()) { if (FK[keyId] && FK[keyId][dir]) needConvert(); return; }
   if (FK[keyId] && !G.fe.st.pending) hesMark(G.fe.target());
   const t = G.fe.target();
-  const before = tpos();
+  const before = tpos(), ink = G.ink ? uchiKeyIn(keyId, dir) : null;
   const r = G.fe.input(keyId, dir);
   if (r === 'none') return;
   begin(); G.keys++;
+  if (ink) uchiKeyOut(ink, r);
   if (r === 'miss') { registerMiss(t || '？'); return; }
   addChars(tpos() - before);
   if (G.ended) return;
@@ -4225,6 +4291,7 @@ function itemDone(){
 }
 function skip(){
   if (G.live && G.live.m !== 'hp') return;       // 5点先取: no skipping a word
+  if (G.ink) { toast('打ち初めでは、パスはできません'); return; }
   if (G.course === 'vs' && !G.live) { toast('挑戦状では、パスはできません'); return; }   // the same 10 words as the challenger
   if (G.started) {
     G.skipped++; G.done++;
@@ -4235,6 +4302,7 @@ function skip(){
 }
 function finish(){
   if (G.ended) return;
+  if (G.ink) { uchiFinish(); return; }
   G.ended = true;
   cancelAnimationFrame(G.raf);
   dropSuspend(slotOf(G));
@@ -4651,6 +4719,7 @@ const speedAch = (id, name, ri) => ({ id, name, desc:`1分あたり\nテンキ�
   test:c => c.course !== 'custom' && c.cpm >= RANK_MIN[scaleOf(c.src)][ri] });   // not with one's own words (「あ」だけ, etc.)
 const ACH = [
   { id:'tester',  name:'初代テスター',     seal:'試', desc:'Android アプリのテストに参加する（製品版の公開まで）', test:c => TESTER },
+  { id:'uchi27',  name:'打ち初め',         seal:'未', desc:'2027年の正月に、打ち初めを3枚書く（1月7日まで）', until:'2027-01-07', test:c => false },
   { id:'first',   name:'はじめの一歩',     desc:'1回遊ぶ',                                test:c => true },
   { id:'nomiss',  name:'ノーミス職人',     desc:'10問をミスなしで打ち切る',               test:c => c.mode === 'count' && c.done - c.skipped >= 10 && c.misses === 0 },
   { id:'conv20',  name:'一発変換',         desc:'まちがえずに決めた変換が、合わせて20回', test:c => c.tot.convOne >= 20 },
@@ -4685,6 +4754,8 @@ const ACH = [
   { id:'daily',   name:'今日の冒険',       desc:'今日のダンジョンに潜る',                 test:c => c.course === 'daily' },
   { id:'night',   name:'夜ふかしタイピスト', desc:'0時から4時のあいだに遊ぶ',             test:c => c.hour < 4 }
 ];
+// a title of one New Year is listed until its last day, and after that only for those who have it
+const achList = got => ACH.filter(a => !a.until || got[a.id] || todayKey() <= a.until);
 function checkAch(ctx){
   const got = store.get('ach', {}), fresh = [];
   for (const a of ACH) if (!got[a.id]) { let ok = false; try { ok = a.test(ctx); } catch(e) {} if (ok) { got[a.id] = todayKey(); fresh.push(a); } }
@@ -4809,6 +4880,7 @@ function pauseRun(){
 function resumeRun(){
   if (!G || !G.paused || G.ended) return;
   G.lastKeyAt = null;
+  if (G.ink) uchiResume();
   G.paused = false;
   if (G.started) { G.t0 += performance.now() - G.pauseAt; tick(); }
 }
@@ -5551,8 +5623,8 @@ function renderRecords(){
     return `<div class="weakrow"><span class="wk-kb">${nm}</span><div class="weak">${top.length ? top.map(([k, w]) => `<span class="chip"><b lang="ja">${esc(enName(k))}</b>${Math.max(1, Math.round(w))}</span>`).join('') : '<span class="note">まだありません</span>'}</div></div>`;
   }).join('');
   const got = store.get('ach', {}), cur = curTitle();
-  $('#achCount').textContent = `${Object.keys(got).filter(id => ACH.some(a => a.id === id)).length} / ${ACH.length}`;
-  $('#achList').innerHTML = ACH.map(a => {
+  $('#achCount').textContent = `${Object.keys(got).filter(id => ACH.some(a => a.id === id)).length} / ${achList(got).length}`;
+  $('#achList').innerHTML = achList(got).map(a => {
     const on = !!got[a.id], isCur = cur && cur.id === a.id;
     return `<button type="button" class="ach${on ? ' on' : ''}${isCur ? ' cur' : ''}" data-ach="${a.id}" ${on ? '' : 'disabled'}><b>${esc(a.name)}</b><span>${esc(achLine(a.desc))}</span>${on ? `<small>${isCur ? 'いまの称号' : got[a.id].replace(/-/g, '/')}</small>` : ''}</button>`;
   }).join('');
@@ -7252,7 +7324,7 @@ $('#danBack').addEventListener('click', menuView);
 const sealTilt = id => ((hashStr(id) % 9) - 4) * 0.9;
 function renderShuin(){
   const got = store.get('ach', {}), cur = curTitle();
-  let list = ACH.filter(a => a.id !== 'tester' || got.tester || !LAUNCHED);   // after the launch, the testers' seal shows only to those who have it
+  let list = achList(got).filter(a => a.id !== 'tester' || got.tester || !LAUNCHED);   // after the launch, the testers' seal shows only to those who have it
   // not got (most who play on the web can't get it): last, not the first thing seen
   if (!got.tester) list = list.filter(a => a.id !== 'tester').concat(list.filter(a => a.id === 'tester'));
   const n = Object.keys(got).filter(id => list.some(a => a.id === id)).length;
@@ -7468,6 +7540,7 @@ function countUp(el, to, best){
 function goHome(){
   const was = G ? G.course : VIEW === 'result' && LAST ? LAST.course : null;
   if (was === 'vs') vsLeave();
+  if (was === 'uchi') { if (G) { G.ended = true; cancelAnimationFrame(G.raf); } G = null; openUchi(); return; }
   if (was === 'dojo' || was === 'vs') { if (G) { G.ended = true; cancelAnimationFrame(G.raf); } G = null; if (was === 'dojo') openDojo(); else openVs(); return; }
   const book = (G && G.course === 'book') || (VIEW === 'result' && LAST && LAST.course === 'book');
   if (G) { G.ended = true; cancelAnimationFrame(G.raf); }
@@ -7533,7 +7606,619 @@ function backStep(){
   return true;
 }
 
+/* ================= 打ち初め（正月だけ）: the way you typed becomes the brush =================
+   Two warm-up lines (墨をする) and then one word, once a day. Every key leaves its time, how long it was held, where the
+   finger landed and, for a miss, which key it was. uchiRead turns that into numbers, uchiLook the numbers into ink,
+   uchiName the misses into a nickname. Nothing is sent anywhere: the sheets stay in this browser */
+const UCHI_Y = 2027, UCHI_LAST = 7, UCHI_NEED = 3;      // January 1 to 7 (松の内), one sheet a day, three sheets for the 朱印
+const UCHI_WARM = ['明_けましておめでとうございます|あ_けましておめでとうございます', '今年_もよろしくお願_いします|ことし_もよろしくおねが_いします'];
+const UCHI_WORDS = `謹_賀_新_年|きん_が_しん_ねん
+初_志_貫_徹|しょ_し_かん_てつ
+一_念_発_起|いち_ねん_ほっ_き
+日_進_月_歩|にっ_しん_げっ_ぽ
+七_転_八_起|しち_てん_はっ_き
+有_言_実_行|ゆう_げん_じっ_こう
+心_機_一_転|しん_き_いっ_てん
+無_病_息_災|む_びょう_そく_さい
+健_康_第_一|けん_こう_だい_いち
+一_期_一_会|いち_ご_いち_え
+温_故_知_新|おん_こ_ち_しん
+千_客_万_来|せん_きゃく_ばん_らい
+一_攫_千_金|いっ_かく_せん_きん
+貯_金_成_功|ちょ_きん_せい_こう
+早_寝_早_起|はや_ね_はや_おき
+定_時_退_社|てい_じ_たい_しゃ
+締_切_厳_守|しめ_きり_げん_しゅ
+積_読_消_化|つん_どく_しょう_か
+課_金_我_慢|か_きん_が_まん
+二_度_寝_禁_止|に_ど_ね_きん_し
+脱_三_日_坊_主|だつ_みっ_か_ぼう_ず
+推_し_活_全_力|お_し_かつ_ぜん_りょく
+焼_肉_定_食|やき_にく_てい_しょく
+現_状_維_持|げん_じょう_い_じ`.split('\n');
+
+/* ---------- まちがい方: which key was pressed instead of which ---------- */
+const UCHI_QP = {};      // the middle of each letter on the screen keyboard, in keys
+['qwertyuiop', 'asdfghjkl-', ' zxcvbnm'].forEach((r, y) => [...r].forEach((k, i) => { if (k !== ' ') UCHI_QP[k] = [i + (y === 2 ? .5 : 0), y]; }));
+UCHI_QP[','] = [3, 3]; UCHI_QP['.'] = [6, 3]; UCHI_QP['?'] = [8, 3]; UCHI_QP['!'] = [1.5, 3];
+const UCHI_MIR = {}; ['qp', 'wo', 'ei', 'ru', 'sl', 'dk', 'fj', 'vm'].forEach(p => { UCHI_MIR[p[0]] = p[1]; UCHI_MIR[p[1]] = p[0]; });
+const UCHI_FP = { a:[0, 0], ka:[1, 0], sa:[2, 0], ta:[0, 1], na:[1, 1], ha:[2, 1], ma:[0, 2], ya:[1, 2], ra:[2, 2], mod:[0, 3], wa:[1, 3], pu:[2, 3] };
+const UCHI_DV = { c:[0, 0], l:[-1, 0], r:[1, 0], u:[0, -1], d:[0, 1] };
+const UCHI_DN = { c:'押すだけ', l:'左', r:'右', u:'上', d:'下' };
+// what a key was about to do, taken just before it is typed
+function uchiKeyIn(k, dir){
+  const o = { q:G.qi - 1, p0:tpos(), k, d:dir || '', by:INK_BY };
+  if (G.re) {
+    const u = G.re.units[G.re.st.ui], rest = G.re.parts().rest;
+    o.e = rest[0] || ''; o.nx = rest[1] || ''; o.n = !!(u && u.n && G.re.st.buf === 'n');
+    if (u) for (const c of u.cands) if (c.startsWith(G.re.st.buf) && c[G.re.st.buf.length] === k) o.e = k;
+  } else {
+    const t = G.fe.target(), pd = G.fe.st.pending, of = c => c && DIRECT[c] ? DIRECT[c] : c && DIRECT[baseOf(c)] || null;
+    const b = of(t), nx = of(G.R[tpos() + 1]);
+    o.t = t || ''; o.ek = b ? b.key : ''; o.ed = b ? b.dir : ''; o.nk = nx ? nx.key + nx.dir : ''; o.pd = !!pd; o.wm = !!(pd && modReach(pd.ch, t));
+  }
+  return o;
+}
+function uchiKeyOut(o, r){
+  const I = G.ink, by = o.by, now = performance.now(), e = { q:o.q, t:now / 1000, p0:o.p0, p1:tpos(), r, k:o.k, d:o.d };
+  if (I.cut) { e.cut = true; I.cut = false; }
+  if (by) {
+    if (by.ox != null) { e.ox = by.ox; e.oy = by.oy; }
+    if (by.flick) { e.h = (now - by.t) / 1000; e.ds = by.ds || 0; } else by.ev = e;      // a letter key types on the way down: its length is known when it is let go
+  }
+  if (r === 'miss') Object.assign(e, uchiMiss(o, I.last));
+  else if (r === 'pend' && o.pd && o.d === 'c' && o.k !== 'mod') e.tg = true;            // the same key again: トグル入力
+  I.last = r === 'miss' ? null : { k:o.k, d:o.d };
+  I.ev.push(e);
+}
+// the kind of a miss, the way from the right key to the wrong one (vx, vy, in keys), and both names for the words
+function uchiMiss(o, last){
+  const near = (dx, dy) => Math.abs(dy) < .5 && Math.abs(dx) < 1.3 ? 'tonari' : Math.abs(dy) < 1.5 && Math.abs(dx) <= 1 ? 'dan' : '';
+  if (o.ek == null) {
+    const A = UCHI_QP[o.e] || [5, 1], B = UCHI_QP[o.k] || [5, 1], vx = B[0] - A[0], vy = B[1] - A[1], up = c => c === '-' ? 'ー' : c.toUpperCase();
+    const ty = o.n ? 'n' : last && last.k === o.k ? 'niju' : o.nx === o.k && o.nx !== o.e ? 'saki' : o.e === 'r' && o.k === 'l' ? 'lr'
+      : near(vx, vy) || (/[aiueo]/.test(o.e) && /[aiueo]/.test(o.k) ? 'boin' : UCHI_MIR[o.e] === o.k ? 'kagami' : 'tohi');
+    return { ty, vx, vy, E:up(o.e), P:up(o.k) };
+  }
+  const fk = (FK[o.k] || {}), P = o.k === 'mod' ? '小゛゜' : fk[o.d] || '', E = o.t, ed = o.ed || 'c', pd = o.d || 'c';
+  let vx, vy, ty;
+  if (o.k === o.ek) { const a = UCHI_DV[ed], b = UCHI_DV[pd]; vx = (b[0] - a[0]) * .8; vy = (b[1] - a[1]) * .8; }
+  else { const A = UCHI_FP[o.ek] || [1, 1], B = UCHI_FP[o.k] || [1, 1]; vx = B[0] - A[0]; vy = B[1] - A[1]; }
+  if (o.wm && o.k !== 'mod') ty = SMALL[baseOf(o.t)] === o.t ? 'chiisai' : 'ten';
+  else if (o.k === 'mod') ty = 'mod';
+  else if (last && last.k === o.k && last.d === o.d && !(o.k === o.ek)) ty = 'niju';
+  else if (o.k === o.ek) ty = ed === 'c' ? 'suberi' : pd === 'c' ? 'hajikanai' : 'lr'.includes(ed) && 'lr'.includes(pd) ? 'sayu' : 'ud'.includes(ed) && 'ud'.includes(pd) ? 'joge' : 'naname';
+  else if (o.nk && o.nk === o.k + pd) ty = 'saki';
+  else ty = near(vx, vy) || 'tohi';
+  return { ty, vx, vy, E, P, ed, pd };
+}
+
+/* ---------- 二つ名: level 1 for one miss, 2 for two or three, 3 for more ---------- */
+const UCHI_NAMES = {
+  tonari:[['となりにあいさつする指', '{E} のはずが、となりの {P}。年始のあいさつまわりなら正解でした。'], ['いつも一軒となりの人', '{E} のとなりの {P} など、となりのキーを{n}回。表札をよく見てください。'], ['となりの家に住みついた指', 'となりのキーを{n}回。来年の年賀状は、となりの住所に届きます。']],
+  dan:[['段をふみはずした指', '{E} の1段{v}、{P} を押しました。新年早々、階段には気をつけてください。'], ['段ちがいの人', '1段ずれたキーを{n}回。段ちがいの腕前です。悪い意味で。'], ['階を数えられない人', '{n}回も段がずれています。エレベーターに乗せたら、別の会社に出社します。']],
+  boin:[['母音があいまいな人', '{E} のはずが {P}。母音は5つしかありません。'], ['あいうえおからやり直しの人', '母音を{n}回まちがえました。5つしかないのに。'], ['あいうえおに勝てない人', '母音だけで{n}回のミス。相手はたった5つです。']],
+  lr:[['ら行を L で打つ人', 'ら行は R です。L で打っても、発音はよくなりません。'], ['L で日本語を話す人', 'ら行を L で{n}回。帰国子女のふりは、すぐにばれます。'], ['R の存在を知らない人', '{n}回とも L でした。R は、E のとなりにずっといます。']],
+  niju:[['念を押しすぎる指', '{P} を1回よけいに押しました。ちゃんと届いています。'], ['ボタンを連打する人', 'よけいな連打が{n}回。押しても、エレベーターは早く来ません。'], ['連打でなんとかする人', 'よけいな連打が{n}回。昔のテレビではないので、たたいても直りません。']],
+  saki:[['気がはやい指', '{E} より先に {P} を押しました。もう来年の年賀状を書いていそうです。'], ['1文字先を生きる人', 'つぎの字を先に打つこと{n}回。未来は見えても、いまが見えていません。'], ['順番が待てない人', '{n}回の割りこみです。初詣の列には、ちゃんと並んでください。']],
+  kagami:[['右手と左手がけんか中', '{E} のはずが、反対の手の {P}。年内に仲直りしてほしかったです。'], ['左右の手が入れかわった人', '反対の手で打つこと{n}回。手ぶくろ、逆にはめていませんか。'], ['鏡の国から来た人', '反対の手で{n}回。左右が全部、裏返しです。']],
+  tohi:[['たまに消息を絶つ指', '{E} のはずが {P}。ずいぶん遠くまで行きましたね。'], ['あてずっぽうの名人', '{E} のはずが {P} など、見当ちがいが{n}回。かすってもいません。'], ['目をつぶって打つ人', '見当ちがいが{n}回。福笑いの会場は、となりです。']],
+  n:[['「ん」でつまずいた人', '「ん」は N を2回。今年はこれだけ覚えて帰ってください。'], ['「ん」に勝てない人', '「ん」で{n}回まちがえました。しりとりでも、まっさきに負けます。'], ['「ん」に人生をくるわされた人', '「ん」だけで{n}回。もう、「ん」のない国でくらしたほうがいいです。']],
+  sayu:[['右と左があやしい人', '「{E}」は{e}。{p}へはじいて「{P}」にしました。お箸を持つ手を思い出してください。'], ['左右がわからない人', '左右の逆が{n}回。車の運転は、だれかに代わってもらってください。'], ['左右という考えがない人', '左右の逆が{n}回。もう、だれも道案内をたのみません。']],
+  joge:[['上と下がさかさまの人', '「{E}」は{e}。{p}へはじいて「{P}」にしました。床と天井は見分けられますか。'], ['天井を歩いている人', '上下の逆が{n}回。ひとりだけ、重力が反対です。'], ['宇宙から参加している人', '上下の逆が{n}回。そちらに、床はありますか。']],
+  naname:[['方向音痴の指', '「{E}」は{e}なのに、{p}へはじいて「{P}」。指にもナビをつけてください。'], ['地図が読めない指', 'はじく向きのまちがいが{n}回。ナビの声も聞いていません。'], ['初詣にたどり着けない人', 'はじく向きのまちがいが{n}回。この調子だと、神社に着くのは節分です。']],
+  hajikanai:[['はじく気がない指', '「{E}」は{e}へはじく字。押しただけなので「{P}」です。正月でも横着はいけません。'], ['横着が指に出る人', 'はじく字を、押すだけですませること{n}回。まず、こたつから出てください。'], ['こたつから出ない指', 'はじかずにすませた字が{n}回。みかんを取るときは、あんなに動くのに。']],
+  suberi:[['正月からすべった人', '「{E}」は押すだけの字。{p}へすべって「{P}」になりました。受験生には見せられません。'], ['すべり芸の人', '押すだけの字で{n}回すべりました。ここまで来ると、芸です。'], ['指がスケートリンクの人', '押すだけの字で{n}回すべりました。着地は、一度も決まっていません。']],
+  ten:[['点々を忘れる人', '「{E}」の点々を忘れました。あの2つは、かざりではありません。'], ['濁ることを知らない人', '点や丸を{n}回忘れました。心だけは、きれいなようです。'], ['点々と絶交した人', '点や丸を{n}回も無視しました。何があったのか、話は聞きます。']],
+  chiisai:[['小さい字も大きく出る人', '「{E}」は小さい字です。態度の大きさが、指に出ました。'], ['小さくなれない人', '小さい字を{n}回、大きいまま通そうとしました。年始くらいは、ひかえめに。'], ['なんでも大盛りの人', '小さい字を大きいまま{n}回。「小」のボタンは、おせちの重箱ではありません。']],
+  mod:[['点だけ先に打つ人', '点をつける字がまだないのに「小゛゜」を押しました。あわてないでください。'], ['点々をばらまく人', '字がないところに「小゛゜」を{n}回。豆まきは、来月です。'], ['点々の押し売り', 'いらない「小゛゜」が{n}回。どの字も、けっこうですと言っています。']],
+  hashiri:[['ふりかえらない人', 'まちがえたまま、{r}打も進みました。うしろに車がつかえています。'], ['まちがえたまま走る人', '{r}打も気づかずに進みました。電車なら、もう3駅乗りすごしています。'], ['ブレーキのない人', '気づかずに{r}打。箱根駅伝なら、コースの外を走っています。']]
+};
+const UCHI_REST = {
+  fuku:['まちがいの福袋', '{k}種類のまちがいを、もれなく詰め合わせました。返品はできません。'],
+  kuro:['半紙を黒くする人', 'ミス{n}回。白い所をさがすほうが、むずかしい作品です。'],
+  gara:['ガラケーの魂が宿る人', '同じキーを何度も押して、字を出しています。指だけ2005年です。'],
+  ocha:['途中でお茶を飲んだ人', '「{c}」の前で{x}秒。お茶と、みかんも食べましたね。'],
+  // no miss at all: what stands out most in the way of pressing
+  robo:['人間か疑わしい人', '速くて、ミスなし。「私はロボットではありません」に、チェックを入れてください。'],
+  koori:['1か所だけ凍った人', '「{c}」の前で{x}秒。ほかは順調でした。その字と、何かありましたか。'],
+  meri:['キーにめりこむ指', 'ミスなし。ただ、1打が{h}ミリ秒。そんなに押さえなくても、字は逃げません。'],
+  sawa:['さわったか疑われる指', 'ミスなし。でも、1打がたった{h}ミリ秒。キーのほうも、押された自信がありません。'],
+  enjin:['エンジンが遅い人', 'ミスなし。ただ、本気を出したのは後半から。前半は、まだ年末でしたね。'],
+  mikka:['三日坊主の予告編', 'ミスなし。でも、後半で{p}%遅くなりました。1月4日のあなたが見えます。'],
+  soso:['落ち着きのない無傷の人', '走ったり止まったり。それでもミスなしなのが、少しくやしいです。'],
+  kanpeki:['おもしろみのない完璧な人', 'ミスなし、乱れなし。いじる所がなくて、こちらが困ります。'],
+  ishi:['石橋をたたいて帰る人', 'ミスなし。ただ、慎重すぎて年が明けるところでした。'],
+  yori:['壁ぎわを歩く指', 'ミスなし。でも、ずっとキーの{o}はしを押しています。あと少しで、となりの家です。'],
+  ooge:['羽根つきをしている指', 'ミスなし。ただ、はじき方が大げさすぎます。つづきは、外でどうぞ。'],
+  iki:['息つぎをしない人', 'ミスなし。字と字のあいだに、休みがありません。ときどき呼吸してください。'],
+  kamae:['書く前がいちばん長い人', '筆をとってから{k}秒、動きませんでした。冬休みの宿題も、そうでしたね。'],
+  yuto:['かわいげのない優等生', 'ミスなし。来年はもう少し、すきを見せてください。']
+};
+// miss: the misses of all three lines, each with .rn = its place in a run of misses (1 = the first)
+function uchiName(ev, R){
+  const ms = ev.filter(e => e.r === 'miss'), tot = ms.length, by = {};
+  let run = 0;
+  for (const e of ms) { const w = e.rn > 1 ? .3 : 1; const b = by[e.ty] || (by[e.ty] = { w:0, n:0, l:[] }); b.w += w; b.n++; b.l.push(e); run = Math.max(run, e.rn); }
+  const put = ([t, c], o) => [t, c].map(s => s.replace(/\{(\w)\}/g, (_, k) => o[k] == null ? '' : o[k]).replace(/」 /g, '」').replace(/ 「/g, '「'));
+  const kinds = Object.keys(by).length, tg = ev.filter(e => e.tg).length, long = R.mx.t >= 4;
+  if (tot >= 14 && tot / ev.length >= .28) return put(UCHI_REST.kuro, { n:tot });
+  if (kinds >= 5 || (kinds === 4 && tot >= 6)) return put(UCHI_REST.fuku, { k:kinds });
+  if (tg >= 6 && tot <= 2) return put(UCHI_REST.gara, {});
+  if (long && tot <= 1) return put(UCHI_REST.ocha, { c:R.mx.c, x:R.mx.t.toFixed(1) });
+  if (!tot) {
+    const lv = Math.log2(Math.max(.15, R.V)), hd = Math.log2(R.hd / R.hr), ox = R.ox || 0, z = { robo:(lv - .75) * 1.1, koori:R.mx.t > 1.3 && R.mx.t > R.med * 3.5 ? .25 + (R.mx.t - 1.3) * .3 : 0, meri:hd * 1.1 - .3, sawa:-hd * 1.1 - .3, enjin:-R.ac * 1.9 - .25, mikka:R.ac * 1.9 - .25,
+      soso:(R.un - .47) * 3, kanpeki:(.29 - R.un) * 5, ishi:-lv * .9 - .5, yori:(Math.abs(ox) - .2) * 2, ooge:((R.ds || 0) - 46) / 25, iki:R.s.filter(c => c.lk > .15).length >= 2 ? .3 : 0, kamae:(R.km - 2.4) * .3, yuto:.1 };
+    return put(UCHI_REST[Object.entries(z).sort((a, b) => b[1] - a[1])[0][0]], { c:R.mx.c, x:R.mx.t.toFixed(1), h:Math.round(R.hd * 1000), p:Math.round((Math.pow(2, R.ac) - 1) * 100), o:ox < 0 ? '左' : '右', k:R.km.toFixed(1) });
+  }
+  if (run >= 4) by.hashiri = { w:run * .8, n:run, l:[ms.find(e => e.rn === run)] };
+  // the kind that happened most; between equals, the one that says more about the person
+  const fun = ['hashiri', 'sayu', 'joge', 'lr', 'n', 'chiisai', 'ten', 'suberi', 'hajikanai', 'naname', 'kagami', 'mod', 'dan', 'boin', 'niju', 'saki', 'tonari', 'tohi'];
+  const [ty, b] = Object.entries(by).sort((x, y) => y[1].w - x[1].w || fun.indexOf(x[0]) - fun.indexOf(y[0]))[0];
+  const n = ty === 'hashiri' ? (run >= 9 ? 4 : run >= 6 ? 2 : 1) : b.n, e = b.l[0], g = b.l[Math.floor(b.l.length / 2)] || e;
+  const q = g.ed && !['sayu', 'joge', 'naname', 'hajikanai', 'suberi', 'ten', 'chiisai'].includes(ty) ? k => `「${k}」` : k => k;      // kana in 「」, letters as they are
+  return put(UCHI_NAMES[ty][n >= 4 ? 2 : n >= 2 ? 1 : 0], { E:q(g.E), P:q(g.P), n:b.n, r:run + 1, v:g.vy < 0 ? '上' : '下', e:UCHI_DN[g.ed], p:UCHI_DN[g.pd] });
+}
+
+/* ---------- 打相: the kind of brush, from the pace alone ---------- */
+const UCHI_SO = {
+  shippu:['疾風の筆', 'いきおいで書ききる型'], inazuma:['稲妻の筆', '急に走って、急に止まる型'], chinshi:['沈思の筆', '考えてから、一気に動く型'],
+  fudo:['不動の筆', '何があっても調子を変えない型'], taiki:['大器晩成の筆', 'あとになるほど速くなる型'], ryuto:['竜頭蛇尾の筆', '出だしだけ、すごい型'],
+  gowan:['剛腕の筆', '一打ずつ、深く押しこむ型'], hane:['羽根の筆', 'ふれるだけで打つ型'], gyuho:['牛歩の筆', 'ゆっくりでも、足は止めない型'],
+  sumi:['墨だまりの筆', '何度も立ち止まる型'], kimagure:['気まぐれの筆', '次の一打が読めない型'], nagare:['流水の筆', '字と字が、つながって流れる型']
+};
+function uchiSo(R){
+  const lv = Math.log2(Math.max(.15, R.V)), un = R.un, hd = Math.log2(R.hd / R.hr), pr = R.mx.t / Math.max(.12, R.med), ps = R.s.filter(c => c.m > R.med * 3 && c.m > .7).length, lk = R.s.filter(c => c.lk).length / Math.max(1, R.s.length - 1);
+  const p = { shippu:lv * .72 - .08 - Math.max(0, un - .5), inazuma:(un - .44) * 2.2 + lv * .55, chinshi:Math.min(1.4, (pr - 3.4) * .2) - ps * .22, fudo:(.32 - un) * 4.2 + .1, taiki:-R.ac * 2 - .25, ryuto:R.ac * 2 - .25,
+    gowan:hd * 1.35 - .32, hane:-hd * 1.35 - .32, gyuho:-lv * .8 - .2 - Math.max(0, un - .45) * 2, sumi:ps * .5 - .5, kimagure:(un - .45) * 2.6 - Math.abs(lv) * .25, nagare:lk * .95 - .2 };
+  return Object.entries(p).sort((a, b) => b[1] - a[1])[0][0];
+}
+
+/* ---------- 記録を読む ---------- */
+const uchiMed = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : 0; };
+const uchiAvg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const uchi3 = v => v == null ? null : Math.round(v * 1000) / 1000;
+// ink: { ev, at (when each line was shown) }; item: the word, prepared; src: qwerty, flick or pc; ref: 達人's speed on that keyboard
+function uchiRead(ink, item, src, ref){
+  const ev = ink.ev, W = 2; let prev = null, rn = 0;
+  for (const e of ev) {
+    e.g = prev && prev.q === e.q && !e.cut ? Math.max(.001, e.t - prev.t) : null;
+    rn = e.r === 'miss' ? (prev && prev.r === 'miss' && prev.q === e.q ? rn + 1 : 1) : 0; e.rn = rn; prev = e;
+  }
+  const gs = ev.filter(e => e.g != null), med = uchiMed(gs.filter(e => e.r !== 'miss').map(e => e.g)) || .4;
+  const lg = gs.map(e => Math.max(-1.6, Math.min(1.9, Math.log2(e.g / med)))), lm = uchiAvg(lg) || 0, un = Math.sqrt(uchiAvg(lg.map(v => (v - lm) ** 2)) || 0) * .6;
+  const kana = ev.reduce((a, e) => a + (e.p1 - e.p0), 0), time = gs.reduce((a, e) => a + Math.min(e.g, 6), 0) || 1, cpm = kana / time * 60;
+  const wu = gs.filter(e => e.q < W), hf = wu.length >> 1, ac = hf > 5 ? Math.log2(uchiAvg(wu.slice(hf).map(e => Math.min(e.g, med * 4))) / uchiAvg(wu.slice(0, hf).map(e => Math.min(e.g, med * 4)))) : 0;
+  const hs = ev.filter(e => e.h > .01 && e.h < 1.2).map(e => e.h), hr = src === 'flick' ? .105 : src === 'pc' ? .095 : .085;
+  // the characters of the word, and the keys that belong to each
+  const cs = [];
+  item.chunks.forEach((c, i) => { const d = [...c.d]; d.forEach((ch, j) => cs.push({ c:ch, a:item.cs[i] + c.r.length * j / d.length, b:item.cs[i] + c.r.length * (j + 1) / d.length })); });
+  const we = ev.filter(e => e.q === W);
+  for (let i = 0; i < we.length;) {      // きゃ, って and the like are one unit of several keys: they are shared out over its kana
+    let j = i; while (j < we.length - 1 && we[j].p1 === we[j].p0) j++;
+    const n = j - i + 1, L = Math.max(1, we[j].p1 - we[i].p0); for (let k = i; k <= j; k++) we[k].kp = we[i].p0 + Math.min(L - 1, Math.floor((k - i) * L / n)); i = j + 1;
+  }
+  const s = cs.map(c => {
+    const l = we.filter(e => e.kp >= c.a - .001 && e.kp < c.b - .001), g = l.filter(e => e.g != null), ok = g.filter(e => e.r !== 'miss').map(e => e.g);
+    return { c:c.c, g:uchi3(uchiAvg(ok.map(v => Math.min(v, med * 6))) || med), m:uchi3(g.length ? Math.max(...g.map(e => e.g)) : 0), t:uchi3(g.reduce((a, e) => a + e.g, 0)),
+      h:uchi3(uchiAvg(l.filter(e => e.h > .01 && e.h < 1.5).map(e => e.h))), x:uchi3(uchiAvg(l.filter(e => e.ox != null).map(e => e.ox))), y:uchi3(uchiAvg(l.filter(e => e.oy != null).map(e => e.oy))), d:uchi3(uchiAvg(l.filter(e => e.ds > 8).map(e => e.ds))),
+      f:g.length ? uchi3(g[0].g) : null, ms:l.filter(e => e.r === 'miss').slice(0, 12).map(e => ({ ty:e.ty, x:uchi3(e.vx), y:uchi3(e.vy), E:e.E, P:e.P })) };
+  });
+  s.forEach((c, i) => { c.lk = i > 0 && c.f != null && c.f < med * .85 && !c.ms.length ? uchi3(1 - c.f / med) : 0; });
+  const mi = s.reduce((b, c, i) => c.m > s[b].m ? i : b, 0);
+  const R = { v:1, w:item.disp, src, V:uchi3(cpm / ref), cpm:Math.round(cpm), med:uchi3(med), un:uchi3(un), ac:uchi3(ac), hd:uchi3(uchiMed(hs) || hr), hr, ox:uchi3(uchiAvg(ev.filter(e => e.ox != null).map(e => e.ox))), oy:uchi3(uchiAvg(ev.filter(e => e.oy != null).map(e => e.oy))),
+    ds:uchi3(uchiAvg(ev.filter(e => e.ds > 8).map(e => e.ds))), km:uchi3(we.length && ink.at[W] ? Math.max(0, we[0].t - ink.at[W]) : 0), s, nm:ev.filter(e => e.r === 'miss').length, nw:we.filter(e => e.r === 'miss').length,
+    um:ev.filter(e => e.r === 'miss' && e.q < W).slice(0, 40).map(e => [uchi3(e.vx), uchi3(e.vy)]), mx:{ c:s[mi].c, i:mi, t:s[mi].m } };
+  [R.nt, R.nc] = uchiName(ev, R); R.so = uchiSo(R);
+  return R;
+}
+
+/* ---------- 数字から筆へ ---------- */
+const uchiCl = (v, a, b) => Math.max(a, Math.min(b, v));
+function uchiLook(R){
+  const lv = Math.log2(uchiCl(R.V, .15, 4)), base = uchiCl(.20 + .20 * (lv + .5), .02, .60), H = Math.log2(R.hd / R.hr); let ink = 1;
+  return R.s.map((c, i) => {
+    const rel = Math.log2(uchiCl(c.g / R.med, .3, 5)), ex = c.m - Math.max(.38, R.med * 1.9), stop = ex > 0 ? 1 - Math.exp(-ex / 1.5) : 0;
+    if (i && (stop > .3)) ink = 1;                                   // a rest long enough to dip the brush again
+    const km = i ? 0 : (1 - Math.exp(-Math.max(0, R.km - 1.1) / 3.5)) * .5, wet = uchiCl(Math.max(stop, km), 0, 1);
+    const dry = uchiCl((base - rel * .30 + (1 - ink) * .42) * (1 - wet * .85), 0, .93), h = c.h ? Math.log2(c.h / R.hr) : H;
+    const had = ink; ink = Math.max(0, ink - .17 - dry * .16);
+    return { dry, wet, ink:had, tone:uchiCl(1.05 - Math.max(0, R.un - .22) * .55, .62, 1), w:uchiCl(h * 9 + H * 3 + wet * 5 - dry * 4, -9, wet > .3 ? 10 : 15),
+      slant:uchiCl(.03 + .075 * (lv + .5), -.05, .20), rot:uchiCl((c.x || 0) * .13 - rel * .025, -.16, .16), wob:uchiCl((R.un - .30) * 17, 0, 9), sz:uchiCl(1 + rel * .075 + ((c.d || R.ds || 30) - 30) / 420, .84, 1.17),
+      ox:uchiCl((c.x == null ? rel * .3 : c.x) * 34, -40, 40), oy:uchiCl((c.y || 0) * 20, -24, 24), drip:c.m > 2.6 ? uchiCl(40 + (c.m - 2.6) * 42, 40, 300) : 0, lk:c.lk || 0, stop };
+  });
+}
+// what to say about each character, the strongest thing first
+function uchiTell(R){
+  const L = uchiLook(R);
+  return R.s.map((c, i) => {
+    const p = L[i], rel = R.med / c.g, a = [], v = c.ms.length && c.ms[c.ms.length - 1];
+    if (v) a.push(`ミス${c.ms.length}回。墨が${Math.abs(v.x) + Math.abs(v.y) < .3 ? 'その場' : (Math.abs(v.x) > .45 ? (v.x < 0 ? '左' : '右') : '') + (Math.abs(v.y) > .45 ? (v.y < 0 ? '上' : '下') : '')}に飛びました`);
+    if (p.stop > .3) a.push(`${c.m.toFixed(1)}秒止まって、墨がにじみました` + (p.drip ? '（たれています）' : ''));
+    else if (rel > 1.25) a.push(`ふだんの${rel.toFixed(1)}倍の速さ。かすれています`);
+    else if (rel < .8) a.push(`ふだんより${Math.round((1 / rel - 1) * 100)}%ゆっくり。墨がのっています`);
+    if (c.h && c.h / R.hd > 1.3) a.push('キーを長く押したので、太くなりました'); else if (c.h && c.h / R.hd < .75) a.push('キーにふれるだけで、細くなりました');
+    if (p.lk > .25 && a.length < 2) a.push('前の字から、続けて書いています');
+    if (!a.length) a.push(p.dry < .42 ? 'いつもの調子で書けています' : p.ink > .7 ? '全体に速いので、かすれています' : '墨が少なくなって、かすれました');
+    return [c.c, a.slice(0, 2).join('。')];
+  });
+}
+
+/* ---------- 作品 ---------- */
+const UCHI_W = 1080, UCHI_H = 1440;
+const UCHI_BR = '"Yuji Syuku","Hiragino Mincho ProN",serif', UCHI_F = '"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif', UCHI_MC = '"Shippori Mincho B1","Hiragino Mincho ProN",serif';
+function uchiCells(n){
+  if (n <= 3) { const h = 980 / n, sz = Math.min(430, h * .98); return Array.from({ length:n }, (_, i) => ({ x:600, y:56 + h * (i + .5), sz })); }
+  const rows = n <= 4 ? 2 : 3, h = 984 / rows, sz = rows === 2 ? 405 : 318;
+  return Array.from({ length:n }, (_, i) => ({ x:i < rows ? 797 : 390, y:56 + h * (i % rows + .5), sz }));
+}
+// one drop of ink with an uneven edge
+function uchiBlob(x, X, Y, r, st, a, rnd){
+  x.save(); x.translate(X, Y); x.rotate(a); x.beginPath(); const n = r > 5 ? 14 : 8, k = []; for (let i = 0; i < n; i++) k.push(r * (.84 + rnd() * .32));
+  const at = i => { const t = i / n * Math.PI * 2, q = k[(i + n) % n] * 1.12; return [Math.cos(t) * q * st, Math.sin(t) * q]; };
+  for (let i = 0; i < n; i++) { const a = at(i), b = at(i + 1), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; if (!i) { const z = at(-1); x.moveTo((z[0] + a[0]) / 2, (z[1] + a[1]) / 2); } x.quadraticCurveTo(a[0], a[1], mx, my); }
+  x.closePath(); x.fill(); x.restore();
+}
+// the ink of one miss: it flies from the character towards the wrong key, further for a key further away
+function uchiSplash(x, cx, cy, sz, m, rnd){
+  const d = Math.hypot(m.x, m.y), a0 = d > .2 ? Math.atan2(m.y, m.x) : rnd() * 6.28, sp = d > .2 ? .42 : 3.1, far = Math.min(1, d / 4);
+  x.fillStyle = x.strokeStyle = '#1B1814';
+  const at = (r, a, s, st) => uchiBlob(x, cx + Math.cos(a) * r, cy + Math.sin(a) * r, s, st, a, rnd);
+  if (m.ty === 'niju') { const a = rnd() * 6.28; at(sz * .5, a, 13, 1); at(sz * .5 + 4, a + .16, 12, 1); }
+  else at(sz * (.44 + rnd() * .06), a0 + (rnd() - .5) * .3, 13 + far * 12 + rnd() * 6, 1.1 + far * .5);
+  const n = 9 + Math.round(d * 5);
+  for (let i = 0; i < n; i++) { const t = rnd(), a = a0 + (rnd() + rnd() - 1) * sp; at(sz * (.36 + t * (.24 + far * .34)), a, 1.1 + Math.pow(rnd(), 3) * (8 + far * 4), 1 + t * (1 + far * 1.6)); }
+}
+function uchiSealOn(x, cx, cy, size, code, nick, rnd){
+  const o = icParse(code) || { t:Array.from(nick || '')[0] || '指', c:'shu', sh:'sq', f:'br' }, ch = Array.from(o.t), col = IC_COLORS[o.c][1];
+  x.save(); x.translate(cx, cy); x.rotate(-.035); x.fillStyle = col; x.strokeStyle = 'rgba(255,250,240,.9)'; x.lineWidth = 3;
+  const w = o.sh === 'ov' ? size * .82 : size, path = k => { if (o.sh === 'sq') roughPath(x, -size / 2 + k, -size / 2 + k, size - 2 * k, size - 2 * k, rnd, 2.4); else { x.beginPath(); x.ellipse(0, 0, w / 2 - k, size / 2 - k, 0, 0, 7); } };
+  path(0); x.fill(); path(8); x.stroke();
+  const fs = ch.length > 1 ? size * .40 : size * .62; x.fillStyle = '#FFF8EC'; x.font = `${o.f === 'mi' ? 800 : 400} ${fs}px ${o.f === 'mi' ? UCHI_MC : UCHI_BR}`; x.textAlign = 'center'; x.textBaseline = 'middle';
+  ch.forEach((c, i) => x.fillText(c, 0, (i - (ch.length - 1) / 2) * fs * 1.02 + size * .02)); x.restore();
+}
+const UCHI_DAY = d => { const n = +d.slice(8, 10); return '二〇二七年' + (n === 1 ? '元日' : '一月' + ' 一二三四五六七八九十'[n] + '日'); };
+// the parts of a sheet: everything is drawn once here, and uchiPaint puts them together at any moment of the writing
+async function uchiArt(R){
+  const L = uchiLook(R), cells = uchiCells(R.s.length), so = UCHI_SO[R.so], U0 = cells[0].sz, U = Math.round(U0 * 1.52), k = U0 / 300;
+  const all = R.w + R.nt + so[0] + '打相ゆびタイプ初め二〇七年元日一月三四五六' + (R.nk || '') + (icParse(R.ic) || { t:'指' }).t;
+  try { await Promise.all([document.fonts.load(`400 40px "Yuji Syuku"`, all), document.fonts.load(`700 40px "Zen Kaku Gothic New"`, R.nc + so[1] + '#0123456789'), document.fonts.load(`800 40px "Shippori Mincho B1"`, all)]); } catch(e) {}
+  const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+  const base = mk(UCHI_W, UCHI_H), x = base.getContext('2d'), sd = hashStr(JSON.stringify([R.w, R.s, R.med, R.at]));
+  const rnd = seeded(sd);
+  x.fillStyle = '#DDD2BC'; x.fillRect(0, 0, UCHI_W, UCHI_H);
+  x.save(); x.shadowColor = 'rgba(70,52,24,.30)'; x.shadowBlur = 22; x.shadowOffsetY = 7; x.fillStyle = '#FCFAF3'; x.fillRect(40, 40, 1000, 1010); x.restore();
+  x.strokeStyle = '#7A6A4C'; for (let i = 0; i < 420; i++) { const px = 40 + rnd() * 1000, py = 40 + rnd() * 1010, l = 8 + rnd() * 34, a = rnd() * 6.3; x.globalAlpha = .03 + rnd() * .07; x.lineWidth = .6 + rnd(); x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + Math.cos(a) * l * .5 + rnd() * 8, py + Math.sin(a) * l * .5, px + Math.cos(a) * l, py + Math.sin(a) * l); x.stroke(); }
+  x.globalAlpha = 1;
+  // the date and the name, down the left edge
+  x.fillStyle = '#1B1814'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  const col = (t, X, y1, fs) => { x.font = `400 ${fs}px ${UCHI_BR}`; const l = [...t]; l.forEach((c, i) => { x.save(); x.translate(X, y1 - (l.length - 1 - i) * fs * 1.06); if (/[ー〜]/.test(c)) x.rotate(Math.PI / 2); x.fillText(c, 0, 0); x.restore(); }); return l.length * fs * 1.06; };
+  const nk = R.nk || ''; if (nk) col(nk, 104, 886, Math.min(40, 330 / [...nk].length)); col(UCHI_DAY(R.dt), nk ? 158 : 112, nk ? 640 : 880, 30);
+  x.textBaseline = 'alphabetic'; x.fillStyle = '#5E5546'; x.font = `400 32px ${UCHI_BR}`; x.textAlign = 'left'; x.fillText('ゆびタイプ　打ち初め', 48, 1410); x.textAlign = 'right'; x.font = `700 27px ${UCHI_F}`; x.fillText(`#打ち初め${UCHI_Y}`, UCHI_W - 48, 1408);
+  // the plate under the sheet: the kind of brush, the nickname and why. It comes last, after the seal
+  const plate = mk(UCHI_W, UCHI_H - 1066), z = plate.getContext('2d'); z.translate(0, -1066);
+  const fit = (t, w, fs, f, min) => { do { z.font = f.replace('%', fs); if (z.measureText(t).width <= w || fs <= min) break; fs -= 2; } while (true); return fs; };
+  z.textBaseline = 'alphabetic'; z.fillStyle = '#5E5546'; z.textAlign = 'center';
+  const tag = `打相「${so[0]}」　${so[1]}`; fit(tag, 960, 32, `700 %px ${UCHI_F}`, 22); z.fillText(tag, UCHI_W / 2, 1116);
+  z.fillStyle = '#B23A24'; fit(R.nt, 980, 88, `400 %px ${UCHI_BR}`, 50); z.fillText(R.nt, UCHI_W / 2, 1222);
+  // the reason, broken between sentences only, into two lines of about the same length
+  const sn = R.nc.match(/[^。]+。/g) || [R.nc], len = s => [...s].length, cut = sn.map((_, i) => [sn.slice(0, i).join(''), sn.slice(i).join('')]).sort((a, b) => Math.max(...a.map(len)) - Math.max(...b.map(len)))[0];
+  const ln = len(R.nc) <= 24 ? [R.nc] : cut.filter(Boolean);
+  z.fillStyle = '#1B1814'; let fs = 34; for (const s of ln) fs = Math.min(fs, fit(s, 1000, 34, `700 %px ${UCHI_F}`, 24)); z.font = `700 ${fs}px ${UCHI_F}`; ln.forEach((s, i) => z.fillText(s, UCHI_W / 2, 1286 + i * 48));
+  // the characters
+  const items = []; let t = .25;
+  const tot = R.s.reduce((a, c) => a + c.t, 0) + Math.min(1.2, R.km), q = Math.min(1, 6.5 / Math.max(.1, tot));
+  for (let i = 0; i < R.s.length; i++) {
+    const c = R.s[i], p = L[i], cell = cells[i], sz = cell.sz * p.sz, r2 = seeded(sd + i * 7919);
+    const cv = uchiChar(c.c, U, { size:sz, w:p.w * k, dry:p.dry, wet:p.wet, tone:p.tone, slant:p.slant, rot:p.rot, wob:p.wob * k }, r2, UCHI_BR);
+    const rest = Math.max(0, (i ? c.f || 0 : Math.min(1.2, R.km)) * q), dur = Math.max(.22, (c.t - (i ? c.f || 0 : 0)) * q);
+    t += rest; items.push({ cv, x:cell.x + p.ox * k, y:cell.y + p.oy * k, sz, U, t0:t, t1:t + dur, p, ms:c.ms, sd:sd + i * 104729, prev:i && Math.abs(cells[i - 1].x - cell.x) < 5 ? i - 1 : -1 }); t += dur;
+    await new Promise(r => setTimeout(r, 0));                         // the page stays alive while the ink is made
+  }
+  return { R, base, plate, items, sd, sealAt:t + .35, nameAt:t + .95, total:t + 1.4 };
+}
+// the lowest (or highest) point of ink of a character, from the middle of its square
+function uchiTip(cv, low){
+  const U = cv.width, d = cv.getContext('2d').getImageData(0, 0, U, U).data;
+  for (let k = 0; k < U; k++) { const y = low ? U - 1 - k : k; let n = 0, sx = 0; for (let X = Math.round(U * (low ? .34 : .30)); X < U * (low ? .74 : .64); X++) if (d[(y * U + X) * 4 + 3] > 190) { n++; sx += X; } if (n > 5) return [sx / n - U / 2, y - U / 2 + (low ? -7 : 7)]; }
+  return [0, low ? U * .3 : -U * .3];
+}
+function uchiPaint(x, A, t){
+  x.drawImage(A.base, 0, 0);
+  x.save(); x.beginPath(); x.rect(0, 0, UCHI_W, 1066); x.clip();      // the ink may leave the sheet, but not reach the words under it
+  const tmp = A.tmp || (A.tmp = document.createElement('canvas'));
+  A.R.um.forEach(([vx, vy], i) => {          // the misses of the warm-up: small spots along the edges
+    const r = seeded(A.sd + 31 * i), side = Math.abs(vx) >= Math.abs(vy) ? (vx < 0 ? 0 : 1) : (vy < 0 ? 2 : 3); x.fillStyle = x.strokeStyle = 'rgba(27,24,20,.88)';
+    const X = side === 0 ? 48 + r() * 22 : side === 1 ? 1032 - r() * 34 : 70 + r() * 940, Y = side === 2 ? 48 + r() * 26 : side === 3 ? 1042 - r() * 28 : 70 + r() * 950;
+    for (let j = 0; j < 4; j++) uchiBlob(x, X + (j ? (r() - .5) * 46 : 0), Y + (j ? (r() - .5) * 46 : 0), j ? 1 + r() * 2 : 3 + r() * 4, 1, 0, r);
+  });
+  A.items.forEach((o, i) => {
+    if (t < o.t0) return;
+    const u = Math.min(1, (t - o.t0) / (o.t1 - o.t0)), X = o.x - o.U / 2, Y = o.y - o.U / 2;
+    if (o.p.lk > .12 && o.prev >= 0) {       // 連綿: hardly any time between two characters, so the brush never left the paper
+      const b = A.items[o.prev], r = seeded(o.sd + 3), p0 = b.lo || (b.lo = uchiTip(b.cv, true)), p1 = o.hi || (o.hi = uchiTip(o.cv, false)), x0 = b.x + p0[0], y0 = b.y + p0[1], x1 = o.x + p1[0], y1 = o.y + p1[1], n = 18; x.fillStyle = 'rgba(27,24,20,.93)';
+      const w = 6 + o.p.lk * 16, bow = (r() < .5 ? -1 : 1) * (12 + r() * 30); x.beginPath(); const at = s => [x0 + (x1 - x0) * s + Math.sin(s * Math.PI) * bow, y0 + (y1 - y0) * s], wd = s => w * (.45 + .55 * Math.pow(Math.abs(s * 2 - 1), 1.5));
+      for (let j = 0; j <= n; j++) { const [a, c] = at(j / n); if (j) x.lineTo(a - wd(j / n) / 2, c); else x.moveTo(a - wd(0) / 2, c); } for (let j = n; j >= 0; j--) { const [a, c] = at(j / n); x.lineTo(a + wd(j / n) / 2, c); } x.fill();
+    }
+    if (u >= 1) x.drawImage(o.cv, X, Y);
+    else {
+      tmp.width = tmp.height = o.U; const y = tmp.getContext('2d'); y.drawImage(o.cv, 0, 0); y.globalCompositeOperation = 'destination-in';
+      const s = o.U, e = -.15 + u * 1.3, g = y.createLinearGradient(0, 0, s * .62, s); g.addColorStop(uchiCl(e, 0, 1), '#000'); g.addColorStop(uchiCl(e + .12, 0, 1), 'rgba(0,0,0,0)'); y.fillStyle = g; y.fillRect(0, 0, s, s); x.drawImage(tmp, X, Y);
+    }
+    if (o.p.drip && u >= 1) {                // rested so long that the ink ran
+      const r = seeded(o.sd + 9), q = o.lo || (o.lo = uchiTip(o.cv, true)), dx = o.x + q[0], y0 = o.y + q[1] - 4, l = o.p.drip * uchiCl((t - o.t1) / .8, .02, 1), w = 7 + r() * 4; x.fillStyle = x.strokeStyle = '#1B1814';
+      x.beginPath(); x.moveTo(dx - w, y0); x.quadraticCurveTo(dx - w * .35, y0 + l * .3, dx - w * .42, y0 + l); x.lineTo(dx + w * .42, y0 + l); x.quadraticCurveTo(dx + w * .35, y0 + l * .3, dx + w, y0); x.fill(); uchiBlob(x, dx, y0 + l, w * .72, 1, 0, r);
+    }
+    o.ms.forEach((m, j) => { if (t >= o.t0 + (o.t1 - o.t0) * (j + .6) / (o.ms.length + .6)) uchiSplash(x, o.x, o.y, o.sz, m, seeded(o.sd + 17 * (j + 1))); });
+  });
+  x.restore();
+  if (t >= A.sealAt) { const s = 1 + Math.max(0, .5 - (t - A.sealAt) * 4); uchiSealOn(x, 108, 976, 92 * s, A.R.ic, A.R.nk, seeded(A.sd + 5)); }
+  if (t >= A.nameAt) { x.globalAlpha = Math.min(1, (t - A.nameAt) / .35); x.drawImage(A.plate, 0, 1066); x.globalAlpha = 1; }
+}
+
+/* ---------- 筆: one character of the font turned into brush writing ----------
+   The glyph gives the shape. The direction of each stroke is read from the shape itself (structure tensor), and a noise
+   smeared along that direction gives the hairs of the brush, so the dry parts run along the strokes as on real paper */
+function uchiBlur(a, w, h, r){
+  r = Math.round(r); if (r < 1) return a;
+  let s = a, d = new Float32Array(a.length);
+  for (let p = 0; p < 2; p++) {
+    for (let y = 0; y < h; y++) { let t = 0; const o = y * w; for (let x = -r; x <= r; x++) t += s[o + Math.min(w - 1, Math.max(0, x))]; for (let x = 0; x < w; x++) { d[o + x] = t / (2 * r + 1); t += s[o + Math.min(w - 1, x + r + 1)] - s[o + Math.max(0, x - r)]; } }
+    const e = new Float32Array(a.length);
+    for (let x = 0; x < w; x++) { let t = 0; for (let y = -r; y <= r; y++) t += d[Math.min(h - 1, Math.max(0, y)) * w + x]; for (let y = 0; y < h; y++) { e[y * w + x] = t / (2 * r + 1); t += d[Math.min(h - 1, y + r + 1) * w + x] - d[Math.max(0, y - r) * w + x]; } }
+    s = e;
+  }
+  return s;
+}
+const uchiStep = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+// soft noise, 0..1, about `cell` pixels to a patch
+function uchiNoise(rnd, w, h, cell){
+  const gw = Math.ceil(w / cell) + 2, gh = Math.ceil(h / cell) + 2, g = new Float32Array(gw * gh); for (let i = 0; i < g.length; i++) g[i] = rnd();
+  return (x, y) => { const u = x / cell, v = y / cell, i = u | 0, j = v | 0, fx = u - i, fy = v - j, o = j * gw + i, sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy); return (g[o] * (1 - sx) + g[o + 1] * sx) * (1 - sy) + (g[o + gw] * (1 - sx) + g[o + gw + 1] * sx) * sy; };
+}
+// p: size (px), w (weight, px added to the lines; below 0 thinner), dry 0..1, wet 0..1, tone 0..1, slant, rot, wob (px)
+function uchiChar(ch, U, p, rnd, font){
+  const c = document.createElement('canvas'); c.width = c.height = U;
+  const x = c.getContext('2d', { willReadFrequently:true });
+  x.translate(U / 2, U / 2); x.rotate(p.rot || 0); x.transform(1, -(p.slant || 0) * .55, -(p.slant || 0), 1, 0, 0);
+  x.font = `400 ${p.size}px ${font}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineJoin = 'round';
+  x.fillText(ch, 0, p.size * .02);
+  if (p.w > 0) { x.lineWidth = p.w; x.strokeText(ch, 0, p.size * .02); }
+  else if (p.w < 0) { x.globalCompositeOperation = 'destination-out'; x.lineWidth = -p.w; x.strokeText(ch, 0, p.size * .02); }
+  const im = x.getImageData(0, 0, U, U), D = im.data, N = U * U;
+  let a = new Float32Array(N); for (let i = 0; i < N; i++) a[i] = D[i * 4 + 3] / 255;
+  // an unsteady hand: the outline sways a little
+  if (p.wob > .3) {
+    const n1 = uchiNoise(rnd, U, U, 34), n2 = uchiNoise(rnd, U, U, 34), b = new Float32Array(N);
+    for (let y = 0; y < U; y++) for (let X = 0; X < U; X++) { const sx = Math.max(0, Math.min(U - 1, Math.round(X + (n1(X, y) - .5) * 2 * p.wob))), sy = Math.max(0, Math.min(U - 1, Math.round(y + (n2(X, y) - .5) * 2 * p.wob))); b[y * U + X] = a[sy * U + sx]; }
+    a = uchiBlur(b, U, U, 1);
+  }
+  // the direction of the strokes, at half size
+  const H = U >> 1, s = new Float32Array(H * H); for (let y = 0; y < H; y++) for (let X = 0; X < H; X++) s[y * H + X] = a[y * 2 * U + X * 2];
+  const sb = uchiBlur(s, H, H, 2), xx = new Float32Array(H * H), yy = new Float32Array(H * H), xy = new Float32Array(H * H);
+  for (let y = 1; y < H - 1; y++) for (let X = 1; X < H - 1; X++) { const i = y * H + X, gx = sb[i + 1] - sb[i - 1], gy = sb[i + H] - sb[i - H]; xx[i] = gx * gx; yy[i] = gy * gy; xy[i] = gx * gy; }
+  const bx = uchiBlur(xx, H, H, 5), by = uchiBlur(yy, H, H, 5), bz = uchiBlur(xy, H, H, 5), dx = new Float32Array(H * H), dy = new Float32Array(H * H);
+  for (let i = 0; i < H * H; i++) { const t = .5 * Math.atan2(2 * bz[i], bx[i] - by[i]) + Math.PI / 2; dx[i] = Math.cos(t); dy[i] = Math.sin(t); }
+  // the hairs: white noise smeared along the strokes
+  const G = Math.ceil(U / 1.7) + 1, g = new Float32Array(G * G); for (let i = 0; i < G * G; i++) g[i] = rnd() - .5;
+  const patch = uchiNoise(rnd, U, U, 62), mot = uchiNoise(rnd, U, U, 90), out = new Float32Array(N), L = 13, dry = p.dry || 0;
+  for (let y = 0; y < U; y++) for (let X = 0; X < U; X++) {
+    const i = y * U + X; if (a[i] < .02) continue;
+    let ink = 1;
+    if (dry > .01) {
+      let v = 0, n = 0;
+      for (const sg of [1, -1]) {
+        let px = X, py = y, lx = 0, ly = 0;
+        for (let k = 0; k < L; k++) {
+          const j = (Math.min(H - 1, py >> 1)) * H + Math.min(H - 1, px >> 1); let ux = dx[j], uy = dy[j];
+          if (k ? ux * lx + uy * ly < 0 : ux * sg + uy * sg * .3 < 0) { ux = -ux; uy = -uy; }
+          lx = ux; ly = uy; px += ux * 2.4; py += uy * 2.4;
+          if (px < 0 || py < 0 || px >= U || py >= U) break;
+          v += g[((py / 1.7) | 0) * G + ((px / 1.7) | 0)]; n++;
+        }
+      }
+      const z = v / Math.sqrt(n || 1) / .289, u = 1 / (1 + Math.exp(-1.7 * z));          // about even, 0..1
+      const along = .35 + .85 * uchiStep(.18, .86, (X * .42 + y * .58) / U);              // the brush runs dry towards the end
+      const th = Math.min(.93, dry * along * (.55 + .9 * patch(X, y)));
+      ink = uchiStep(th - .09, th + .09, u + .05);
+    }
+    out[i] = a[i] * ink * (1 - (1 - p.tone) * (.45 + .9 * mot(X, y)));
+  }
+  // ink soaking into the paper where the brush rested
+  if (p.wet > .02) {
+    const r = 3 + p.wet * 15, b1 = uchiBlur(a, U, U, r), b2 = uchiBlur(a, U, U, r * .4), n1 = uchiNoise(rnd, U, U, 9), n2 = uchiNoise(rnd, U, U, 24);
+    for (let i = 0; i < N; i++) {
+      if (b1[i] < .01) continue;
+      const X = i % U, y = (i / U) | 0, q = (n1(X, y) - .5) * .20 + (n2(X, y) - .5) * .26;
+      const far = uchiStep(.13, .24, b1[i] + q * uchiStep(0, .2, b1[i])), near = uchiStep(.10, .5, b2[i] + q * .5);
+      const rim = far * (1 - uchiStep(.24, .4, b1[i] + q));
+      out[i] = Math.max(out[i], Math.min(1, far * (.20 + .26 * p.wet) + rim * .12 + near * (.45 + .5 * p.wet)));
+    }
+  }
+  for (let i = 0; i < N; i++) { D[i * 4] = 27; D[i * 4 + 1] = 24; D[i * 4 + 2] = 20; D[i * 4 + 3] = Math.min(255, out[i] * 255); }
+  x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.putImageData(im, 0, 0);
+  return c;
+}
+
+/* ---------- 画面 ---------- */
+// ?uchizome=tameshi: to look at it before New Year. Nothing is kept, and it can be written any number of times
+const UCHI_TRY = /[?&]uchizome=tameshi\b/.test(location.search);
+const UCHI_OPEN = () => new Date(UCHI_Y, 0, 1).getTime(), UCHI_CLOSE = () => new Date(UCHI_Y, 0, UCHI_LAST + 1).getTime();
+const uchiPhase = () => UCHI_TRY ? 'on' : Date.now() < UCHI_OPEN() ? 'before' : Date.now() < UCHI_CLOSE() ? 'on' : 'after';
+const uchiDay = () => UCHI_TRY ? UCHI_Y + '-01-01' : todayKey();
+const uchiSheets = () => { const v = store.get('uchi' + UCHI_Y, {}); return isRec(v) ? Object.fromEntries(Object.entries(v).filter(([k, r]) => /^\d{4}-\d\d-\d\d$/.test(k) && r && r.v === 1 && Array.isArray(r.s))) : {}; };
+const uchiLeft = () => { const s = Math.max(0, Math.ceil((UCHI_OPEN() - Date.now()) / 1000)), d = Math.floor(s / 86400), p = n => String(n).padStart(2, '0'); return (d ? `${d}日 ` : '') + `${p(Math.floor(s / 3600) % 24)}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`; };
+const uchiDone = uchiSheets, uchiWord = i => clean(splitItem(UCHI_WORDS[i])[0]);
+let UCHI_PICK = -1, UCHI_ART = null, UCHI_RUN = 0, UCHI_SEE = '';
+function renderUchiCard(){
+  const b = $('#uchiCard'); if (!b) return;
+  const ph = uchiPhase(), n = Object.keys(uchiSheets()).length;
+  b.hidden = ph === 'after' && !(n && Date.now() < UCHI_CLOSE() + 8 * 86400000);
+  if (b.hidden) return;
+  const today = !UCHI_TRY && uchiSheets()[uchiDay()];
+  $('#uchiTag').textContent = ph === 'before' ? '元日' : '正月';
+  $('#uchiB').textContent = ph === 'before' ? '打ち初め、元日0時に公開' : '打ち初め';
+  $('#uchiS').textContent = ph === 'before' ? '打ち方が、そのまま筆跡になります' : ph === 'after' ? `今年は${n}枚書きました` : today ? `きょうの1枚は書きました。${n >= UCHI_NEED ? '朱印「未」もそろいました' : `あと${UCHI_NEED - n}枚で朱印「未」`}` : '今年のことばを、一発勝負で書く。打ち方が筆跡になります';
+  $('#uchiN').hidden = ph !== 'before'; $('#uchiN').textContent = ph === 'before' ? 'あと ' + uchiLeft() : '';
+}
+let UCHI_WAS = uchiPhase();
+setInterval(() => {
+  const ph = uchiPhase();
+  if (ph === 'before') { if (VIEW === 'home') $('#uchiN').textContent = 'あと ' + uchiLeft(); else if (VIEW === 'uchi' && $('#uchiCd')) $('#uchiCd').textContent = uchiLeft(); }
+  if (ph === UCHI_WAS) return;
+  UCHI_WAS = ph;                       // midnight: the page that is open turns by itself
+  if (ph === 'on') toast('あけましておめでとうございます');
+  if (VIEW === 'home') renderUchiCard(); else if (VIEW === 'uchi') openUchi();
+}, 500);
+function openUchi(day){
+  UCHI_RUN++; UCHI_SEE = day || '';
+  show('uchi');
+  const ph = uchiPhase(), sh = uchiSheets(), box = $('#uchiBody');
+  if (UCHI_SEE && sh[UCHI_SEE]) { uchiShow(sh[UCHI_SEE], false); return; }
+  if (ph === 'on' && (UCHI_TRY || !sh[uchiDay()])) { uchiPick(sh); return; }
+  const n = Object.keys(sh).length;
+  box.innerHTML = ph === 'before'
+    ? `<p class="uc-cd"><small>はじまるまで</small><b id="uchiCd">${uchiLeft()}</b></p>
+       <p class="note">${UCHI_Y}年1月1日の0時に始まります。今年のことばを選んで、一発勝負で打つと、<b>打ち方がそのまま筆跡になります</b>。同じことばでも、同じ字にはなりません。</p>
+       <div class="uc-two" id="uchiTwo"></div>` + uchiHow()
+    : `<p class="note">${ph === 'after' ? `${UCHI_Y}年の打ち初めは終わりました。` : `きょうの1枚は書きました。${n >= UCHI_NEED ? '朱印「未」は、朱印帳に入っています。' : `つぎの1枚は、あした書けます。あと${UCHI_NEED - n}枚で、朱印「未」がもらえます（1月${UCHI_LAST}日まで）。`}`}</p>` + uchiSlots(sh);
+  if (ph === 'before') uchiSamples(); else uchiThumbs(sh);
+}
+const uchiHow = () => `<div class="group"><h3 class="label">打ち方で、字が変わる</h3><ul class="uc-how"><li><b>速く打つ</b>線がかすれて、右上がりになる</li><li><b>手が止まる</b>墨がにじむ。長く止まると、たれる</li><li><b>まちがえる</b>押したキーの方へ、墨が飛ぶ</li><li><b>キーを押す長さ</b>長いと太く、短いと細い</li><li><b>指の当たる所</b>字の傾きと位置に出る</li><li><b>まちがい方のくせ</b>ありがたくない二つ名がつく</li></ul></div>`;
+const uchiSlots = sh => { const k = Object.keys(sh).sort(), n = Math.max(UCHI_NEED, k.length); return `<div class="uc-slots">` + Array.from({ length:n }, (_, i) => k[i] ? `<button type="button" class="uc-slot on" data-uday="${k[i]}" aria-label="${md(k[i])}の「${esc(sh[k[i]].w)}」を見る"><canvas width="216" height="288"></canvas><small>${md(k[i])}</small></button>` : `<span class="uc-slot"><i>${i + 1}枚目</i><small>まだ</small></span>`).join('') + '</div>'; };
+async function uchiThumbs(sh){
+  const run = UCHI_RUN;
+  for (const b of document.querySelectorAll('#uchiBody [data-uday]')) {
+    const A = await uchiArt(sh[b.dataset.uday]); if (run !== UCHI_RUN) return;
+    const c = document.createElement('canvas'); c.width = UCHI_W; c.height = UCHI_H; uchiPaint(c.getContext('2d'), A, 1e9);
+    b.querySelector('canvas').getContext('2d').drawImage(c, 0, 0, 216, 288);
+  }
+}
+$('#uchiBody').addEventListener('click', e => {
+  const d = e.target.closest('[data-uday]'); if (d) { openUchi(d.dataset.uday); return; }
+  const w = e.target.closest('[data-uw]');
+  if (w) { UCHI_PICK = +w.dataset.uw; document.querySelectorAll('[data-uw]').forEach(b => b.setAttribute('aria-pressed', String(b === w))); const g = $('#uchiGo'); g.disabled = false; g.textContent = `「${uchiWord(UCHI_PICK)}」を書く`; return; }
+  const b = e.target.closest('[data-ub]'); if (!b) return;
+  unlockAudio();
+  ({ go:() => startUchi(UCHI_PICK), kb:() => openSetup(false, 'uchi'), again:() => uchiPlayArt(), img:uchiImage, x:uchiX, share:uchiShare, list:() => openUchi(), shuin:() => openShuin(), more:() => openUchi() })[b.dataset.ub]();
+});
+$('#uchiCard').addEventListener('click', () => { unlockAudio(); openUchi(); });
+$('#uchiBack').addEventListener('click', () => { UCHI_RUN++; if (UCHI_SEE) openUchi(); else menuView(); });
+function uchiPick(sh){
+  UCHI_PICK = -1;
+  $('#uchiBody').innerHTML = (UCHI_TRY ? '<p class="note"><b>ためしの画面です。</b>何回でも書けて、記録は残りません。元日の0時までは、このアドレスを広めないでください。</p>' : '')
+    + `<p class="note">今年のことばを1つ選びます。はじめに2行打って<b>墨をすり</b>（ふだんの調子を見ます）、そのあと、選んだことばを<b>一発勝負</b>で。書けるのは1日1枚、二度書きはできません。</p>
+      <div class="uc-words" role="group" aria-label="今年のことば">${UCHI_WORDS.map((w, i) => `<button type="button" data-uw="${i}" aria-pressed="false">${uchiWord(i)}</button>`).join('')}</div>
+      <button class="primary" id="uchiGo" type="button" data-ub="go" disabled>ことばを選ぶ</button>
+      <p class="uc-kb">打ち方：${KB_NAME[S.kb]}<button class="linkbtn" type="button" data-ub="kb">変える</button></p>`
+    + (Object.keys(sh).length && !UCHI_TRY ? uchiSlots(sh) : '') + uchiHow();
+  if (!UCHI_TRY) uchiThumbs(sh);
+}
+function startUchi(i){
+  if (!UCHI_WORDS[i] || uchiPhase() !== 'on' || (!UCHI_TRY && uchiSheets()[uchiDay()])) { openUchi(); return; }
+  UCHI_RUN++;
+  const dt = uchiDay();                // the day it was begun, even when midnight passes on the way
+  startGame({ course:'uchi', mode:'count', conv:false, punct:true, items:[...UCHI_WARM, UCHI_WORDS[i]], ck:'uchi' });
+  if (G && G.ink) G.ink.dt = dt;
+}
+// each new line: when it was shown; before the word, a breath
+function uchiLine(){
+  const q = G.qi - 1; G.ink.at[q] = performance.now() / 1000;
+  if (q === 0) $('#ready').textContent = '墨をすります。いつもの調子で2行\n' + $('#ready').textContent;
+  if (q !== 2) return;
+  openLay('墨がすれました', `つぎは「${G.item.disp}」。一発勝負です。`, [{ icon:'go', name:'筆をとる', desc:'最初の一打から、字になります' }], () => resumeRun(), { hideHp:true });
+}
+function uchiResume(){ const q = G.qi - 1; G.ink.cut = true; if (!G.ink.ev.some(e => e.q === q)) G.ink.at[q] = performance.now() / 1000; }
+function uchiFinish(){
+  G.ended = true; cancelAnimationFrame(G.raf);
+  renderHint();
+  const st = $('#stage'); st.dataset.end = '書けました'; st.classList.add('ended');
+  const g = G;
+  setTimeout(() => {                     // the last key has been let go by now, so its length is known too
+    if (G !== g) return;
+    const src = g.hw > 0 ? 'pc' : g.kb, R = uchiRead(g.ink, g.item, src, RANK_MIN[scaleOf(src)][7]);
+    R.dt = g.ink.dt; R.at = Date.now(); R.ic = myIcon(); R.nk = getNick() || '';
+    if (!UCHI_TRY) {
+      const sh = uchiSheets(); sh[R.dt] = R; store.set('uchi' + UCHI_Y, sh);
+      const days = store.get('days', []); if (!days.includes(R.dt)) { days.push(R.dt); if (days.length > 400) days.shift(); store.set('days', days); }
+      const tot = Object.assign({ plays:0, chars:0, convOne:0, kbs:{} }, store.get('tot', {})); tot.plays++; tot.chars += g.chars; tot.kbs[g.kb] = true; store.set('tot', tot);
+      mergeWeak(g.kb, g.missMap);
+      const got = store.get('ach', {});
+      if (Object.keys(sh).length >= UCHI_NEED && !got.uchi27) { got.uchi27 = R.dt; store.set('ach', got); store.set('achLast', 'uchi27'); R.won = true; }
+    }
+    G = null; UCHI_SEE = '';
+    show('uchi'); uchiShow(R, true);
+  }, 700);
+}
+async function uchiShow(R, live){
+  const run = ++UCHI_RUN, n = Object.keys(uchiSheets()).length, box = $('#uchiBody'), file = (() => { try { return !!(navigator.canShare && navigator.canShare({ files:[new File([new Blob(['a'], { type:'image/png' })], 'a.png', { type:'image/png' })] })); } catch(e) { return false; } })();
+  UCHI_ART = null;
+  const hold = Math.log2(R.hd / R.hr);
+  box.innerHTML = `<div class="uc-sheet"><canvas id="uchiCv" width="${UCHI_W}" height="${UCHI_H}" role="img" aria-label="打ち初めの作品。「${esc(R.w)}」。打相は${UCHI_SO[R.so][0]}、二つ名は${esc(R.nt)}。${esc(R.nc)}"></canvas><p class="note" id="uchiWait">墨をふくませています…</p></div>
+    <div class="share uc-share">${file ? '<button class="primary small" type="button" data-ub="share">画像つきで送る</button>' : ''}<button class="secondary small" type="button" data-ub="img">画像で保存</button><button class="secondary small" type="button" data-ub="x">X に投稿</button><button class="secondary small" type="button" data-ub="again">再生する</button></div>
+    <p class="note">${file ? '「画像つきで送る」で X を選ぶと、画像がついたまま投稿できます。' : 'X には、先に画像を保存して、いっしょに付けてください。'}</p>
+    ${R.won ? '<div class="group rextra"><p class="vsbig">朱印「未」をもらいました</p><p class="note">3枚そろいました。朱印帳に入っています。</p><button class="secondary small" type="button" data-ub="shuin">朱印帳を見る</button></div>' : ''}
+    <div class="group"><h3 class="label">この字になったわけ</h3><ul class="uc-tell">${uchiTell(R).map(([c, t]) => `<li><b>${esc(c)}</b><span>${esc(t)}</span></li>`).join('')}</ul></div>
+    <dl class="stats uc-st">${[['速さ', R.cpm + '字/分'], ['最長の迷い', R.mx.t.toFixed(2) + '秒'], ['調子の乱れ', R.un < .34 ? 'ほぼなし' : R.un < .5 ? 'ふつう' : R.un < .68 ? '大きめ' : 'すごい'], ['押す長さ', hold > .35 ? '長い' : hold < -.35 ? '短い' : 'ふつう'], ['墨すりのミス', R.nm - R.nw + '回'], ['本番のミス', R.nw + '回']].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+    ${UCHI_TRY ? '<div class="actions"><button class="primary" type="button" data-ub="more">もう1枚ためす</button></div>' : `<p class="note">${n >= UCHI_NEED ? '3枚そろって、朱印「未」がもらえました。' : uchiPhase() === 'on' ? `つぎの1枚は、あした書けます。あと${UCHI_NEED - n}枚で、朱印「未」がもらえます（1月${UCHI_LAST}日まで）。` : ''}</p><div class="actions"><button class="secondary" type="button" data-ub="list">書いた作品を見る</button></div>`}`;
+  const A = await uchiArt(R); if (run !== UCHI_RUN || !$('#uchiCv')) return;
+  UCHI_ART = A; $('#uchiWait').remove();
+  if (live) uchiPlayArt(); else uchiPaint($('#uchiCv').getContext('2d'), A, 1e9);
+}
+// the sheet is written again in the rhythm it was typed in
+function uchiPlayArt(){
+  const A = UCHI_ART, cv = $('#uchiCv'); if (!A || !cv) return;
+  const run = ++UCHI_RUN, x = cv.getContext('2d');
+  $('#v-uchi').scrollTop = 0;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { uchiPaint(x, A, 1e9); return; }
+  const t0 = performance.now(); let seal = false, hit = 0;
+  const cues = A.items.flatMap(o => o.ms.map((m, j) => o.t0 + (o.t1 - o.t0) * (j + .6) / (o.ms.length + .6))).sort((a, b) => a - b);
+  const step = () => {
+    if (run !== UCHI_RUN || VIEW !== 'uchi') return;
+    const t = (performance.now() - t0) / 1000; uchiPaint(x, A, t);
+    if (hit < cues.length && t >= cues[hit]) { while (hit < cues.length && t >= cues[hit]) hit++; vib(18); }
+    if (!seal && t >= A.sealAt) { seal = true; sfx('milestone'); vib(40); }
+    if (seal === true && t >= A.nameAt) { seal = 2; vib(24); }
+    if (t < A.total + 1) requestAnimationFrame(step); else uchiPaint(x, A, 1e9);
+  };
+  step();
+}
+function uchiFull(){ if (!UCHI_ART) return null; const c = document.createElement('canvas'); c.width = UCHI_W; c.height = UCHI_H; uchiPaint(c.getContext('2d'), UCHI_ART, 1e9); return c; }
+const uchiText = () => { const R = UCHI_ART ? UCHI_ART.R : null; return R ? `ゆびタイプで打ち初め。今年のことばは「${R.w}」\n打相は「${UCHI_SO[R.so][0]}」、二つ名は「${R.nt}」でした。\n#打ち初め${UCHI_Y} #ゆびタイプ` : ''; };
+const UCHI_URL = SHARE_URL + '#uchizome';
+function uchiImage(){
+  const c = uchiFull(); if (!c) return;
+  CARD = c; const img = new Image(); img.alt = '打ち初めの作品の画像'; img.id = 'cardImg'; img.src = c.toDataURL('image/png');
+  $('#cardImgBox').replaceChildren(img); $('#cardMsg').hidden = true; $('#cardModal').hidden = false; $('#cardSave').focus();
+}
+function uchiX(){ if (UCHI_ART) window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(uchiText() + '\n' + UCHI_URL), '_blank', 'noopener'); }
+async function uchiShare(){
+  const c = uchiFull(); if (!c) return;
+  const f = new File([await new Promise(r => c.toBlob(r, 'image/png'))], `uchizome-${UCHI_ART.R.dt}.png`, { type:'image/png' });
+  try { await navigator.share({ files:[f], text:uchiText() + '\n' + UCHI_URL }); } catch(e) { if (!e || e.name !== 'AbortError') uchiImage(); }
+}
+// before New Year: the same word, written by two people (made-up records, drawn by the same brush)
+const UCHI_SAMPLE = [
+  ['すらすら打つ人', { v:1, w:'心機一転', src:'flick', V:1.9, cpm:171, med:.24, un:.33, ac:0, hd:.082, hr:.105, km:.7, nm:1, nw:1, um:[], mx:{ c:'一', i:2, t:.31 }, dt:'2027-01-01', at:1, ic:'速|ai|sq|br', nk:'', so:'shippu', nt:'となりにあいさつする指', nc:'「い」のはずが、となりの「き」。年始のあいさつまわりなら正解でした。',
+    s:[{ c:'心', g:.22, m:.27, t:.52, h:.08, x:.2, y:-.1, d:30, f:null, ms:[], lk:0 }, { c:'機', g:.17, m:.19, t:.19, h:.07, x:.35, y:0, d:34, f:.17, ms:[], lk:.3 }, { c:'一', g:.21, m:.31, t:.6, h:.09, x:-.2, y:.1, d:30, f:.31, ms:[{ ty:'tonari', x:1, y:0 }], lk:0 }, { c:'転', g:.15, m:.17, t:.32, h:.07, x:.3, y:-.2, d:36, f:.14, ms:[], lk:.42 }] }],
+  ['迷いながら打つ人', { v:1, w:'心機一転', src:'flick', V:.5, cpm:45, med:.78, un:.55, ac:0, hd:.16, hr:.105, km:2.6, nm:3, nw:2, um:[[1, 0]], mx:{ c:'一', i:2, t:3.4 }, dt:'2027-01-01', at:2, ic:'考|shu|sq|br', nk:'', so:'chinshi', nt:'左右がわからない人', nc:'左右の逆が3回。車の運転は、だれかに代わってもらってください。',
+    s:[{ c:'心', g:.8, m:.9, t:1.6, h:.17, x:-.2, y:.1, d:26, f:null, ms:[], lk:0 }, { c:'機', g:.7, m:1.3, t:1.3, h:.15, x:0, y:.2, d:24, f:1.3, ms:[{ ty:'sayu', x:1.6, y:0 }], lk:0 }, { c:'一', g:.9, m:3.4, t:4.1, h:.22, x:.1, y:0, d:25, f:3.4, ms:[], lk:0 }, { c:'転', g:.8, m:.9, t:1.7, h:.16, x:-.3, y:.2, d:24, f:.9, ms:[{ ty:'sayu', x:-1.6, y:0 }], lk:0 }] }]
+];
+async function uchiSamples(){
+  const run = UCHI_RUN;
+  $('#uchiTwo').innerHTML = UCHI_SAMPLE.map(([t]) => `<figure><canvas width="540" height="720" role="img" aria-label="見本。${t}の「心機一転」"></canvas><figcaption>${t}</figcaption></figure>`).join('');
+  for (const [i, f] of [...document.querySelectorAll('#uchiTwo canvas')].entries()) {
+    const A = await uchiArt(UCHI_SAMPLE[i][1]); if (run !== UCHI_RUN) return;
+    const c = document.createElement('canvas'); c.width = UCHI_W; c.height = UCHI_H; uchiPaint(c.getContext('2d'), A, 1e9); f.getContext('2d').drawImage(c, 0, 0, 540, 720);
+  }
+}
+renderUchiCard();
+// a link that opens this page (#uchizome), and the address to try it before New Year
+if ((/^#uchizome\b/.test(location.hash) && uchiPhase() !== 'after') || UCHI_TRY) setTimeout(() => openUchi(), 350);
+
 /* physical keyboard (QWERTY mode, for PC or a Bluetooth keyboard) */
+const INK_HW = new Map();      // 打ち初め: how long a real key is held
+document.addEventListener('keyup', e => { const r = INK_HW.get(e.code); if (r) { INK_HW.delete(e.code); if (r.ev) r.ev.h = (performance.now() - r.t) / 1000; } });
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
   if (VIEW === 'play' && G && !G.ended) {
@@ -7551,7 +8236,8 @@ document.addEventListener('keydown', e => {
     if (e.key.length === 1) {
       const k = e.key.toLowerCase();
       if (/^[a-z\-,.!?']$/.test(k)) {
-        e.preventDefault(); unlockAudio(); G.hw++; press(k);
+        e.preventDefault(); if (e.repeat && G.ink) return;      // a key kept down is a long press there, not many keys
+        unlockAudio(); G.hw++; INK_BY = { t:performance.now() }; if (G.ink) INK_HW.set(e.code, INK_BY); press(k); INK_BY = null;
         const el = kbEl.querySelector(`[data-k="${CSS.escape(k)}"]`);
         if (el) { el.classList.add('down'); setTimeout(() => el.classList.remove('down'), 90); }
       }

@@ -903,6 +903,13 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .pickhead h2{margin:0;font:400 24px/1.2 var(--font-brush)}
 .pick #editCustom{align-self:flex-start;font-size:13px}
 .modal-in img{border-radius:4px}
+#cardModal .modal-in{max-height:calc(100dvh - 32px);overflow-y:auto}
+@media (orientation:landscape) and (max-height:480px){
+  #cardModal .modal-in{display:grid;grid-template-columns:auto minmax(168px,220px);grid-template-rows:1fr auto auto;width:auto;max-width:100%;gap:10px 16px}
+  #cardModal .cardimg{grid-row:1 / 4;align-self:center}
+  #cardModal .cardimg img{display:block;width:auto;max-width:56vw;max-height:calc(100dvh - 66px)}
+  #cardModal .note{align-self:end}#cardModal .msg,#cardModal .actions{grid-column:2}#cardModal .actions{grid-template-columns:1fr}
+}
 .toast{border-radius:3px}
 .chart{border-radius:4px}
 .ach{border-radius:4px}
@@ -1517,6 +1524,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
     <button class="primary" id="customSave">Save</button>
   </div>
 </section>
+
 
 
 <section id="v-play" class="view play" hidden>
@@ -3072,7 +3080,7 @@ const earlyOpen = () => LAUNCHED || TESTER;
 const EARLY_SND = ['taiko', 'mokkin'];
 function show(v){
   if (MAJO && v === 'home') { location.href = './'; return; }   // the room's own page has no menu: back to the main page
-  for (const id of ['home','setup','settings','custom','play','result','records','rank','meta','zukan','dan','shuin','yuki','books','dojo','vs']) { const e = $('#v-' + id); if (e) e.hidden = id !== v; }
+  for (const id of ['home','setup','settings','custom','play','result','records','rank','meta','zukan','dan','shuin','yuki','books','dojo','vs','uchi']) { const e = $('#v-' + id); if (e) e.hidden = id !== v; }
   VIEW = v; document.documentElement.dataset.view = v;
   if (v === 'home') backDisarm(); else backArm();
   if (v === 'home') YROOM = false;
@@ -3326,7 +3334,9 @@ $('#openSetup').addEventListener('click', () => openSetup(false));
 $('#openSettings').addEventListener('click', () => openSetup(true));
 $('#toSettings').addEventListener('click', () => openSetup(true, 'setup'));
 $('#toSetup').addEventListener('click', () => { if (settingsLeaveOk()) openSetup(false, 'settings'); });
-$('#setupBack').addEventListener('click', () => { if (SET_FROM === 'settings') openSetup(true); else menuView(); });
+$('#setupBack').addEventListener('click', () => {
+  if (SET_FROM === 'settings') openSetup(true); else menuView();
+});
 // leaving 設定 with a name or icon letters typed but not decided: they are saved now (as the switches are),
 // and if they can't be (a name that is not allowed), the page stays and says why
 function settingsLeaveOk(){
@@ -3435,6 +3445,7 @@ function updateFnKeys(){
 const active = new Map();
 const keyPop = $('#keyPop'), flickPop = $('#flickPop');
 let popOwner = null;
+let INK_BY = null;      // 打ち初め: the touch (or the real key) that the key press now being read came from
 function showKeyPop(rec){
   const r = rec.el.getBoundingClientRect();
   const w = Math.max(44, r.width * 1.3), h = r.height * 1.1;
@@ -3473,11 +3484,12 @@ kbEl.addEventListener('pointerdown', e => {
   unlockAudio();
   const id = el.dataset.k;
   const flick = G && G.kb === 'flick' && id[0] !== '@';
-  const rec = { el, id, x:e.clientX, y:e.clientY, dir:'c', flick };
+  const rec = { el, id, x:e.clientX, y:e.clientY, dir:'c', flick, t:performance.now() };
+  if (G && G.ink) { const b = el.getBoundingClientRect(); rec.ox = (e.clientX - b.left) / b.width * 2 - 1; rec.oy = (e.clientY - b.top) / b.height * 2 - 1; }   // 打ち初め: where the finger landed on the key
   active.set(e.pointerId, rec);
   el.classList.add('down');
   if (flick) showFlickPop(rec);
-  else { if (id[0] !== '@') showKeyPop(rec); press(id); }
+  else { if (id[0] !== '@') showKeyPop(rec); INK_BY = rec; press(id); INK_BY = null; }
 });
 kbEl.addEventListener('pointermove', e => {
   const rec = active.get(e.pointerId);
@@ -3485,6 +3497,7 @@ kbEl.addEventListener('pointermove', e => {
   const dx = e.clientX - rec.x, dy = e.clientY - rec.y, th = 16;
   let dir = 'c';
   if (dx * dx + dy * dy > th * th) dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 'l' : 'r') : (dy < 0 ? 'u' : 'd');
+  rec.ds = Math.hypot(dx, dy);
   if (dir !== rec.dir) { rec.dir = dir; updateFlickPop(rec); }
 });
 function endPointer(e, cancel){
@@ -3492,7 +3505,8 @@ function endPointer(e, cancel){
   active.delete(e.pointerId);
   rec.el.classList.remove('down');
   if (popOwner === rec) { keyPop.hidden = true; flickPop.hidden = true; popOwner = null; }
-  if (rec.flick && !cancel) press(rec.id, rec.dir);
+  if (rec.ev) rec.ev.h = (performance.now() - rec.t) / 1000;
+  if (rec.flick && !cancel) { INK_BY = rec; press(rec.id, rec.dir); INK_BY = null; }
 }
 kbEl.addEventListener('pointerup', e => endPointer(e, false));
 kbEl.addEventListener('pointercancel', e => endPointer(e, true));
@@ -3747,7 +3761,7 @@ function startGame(over){
     m.hidden = false; if (VIEW !== 'home') { show('home'); renderHome(); m.hidden = false; } return;
   }
   G = freshG({ kb:over.kb || S.kb, course, courseKey:courseKey(course), mode, conv:over.conv != null ? over.conv : S.conv, punct:over.punct != null ? over.punct : S.punct,
-        pool:items.slice(), queue:['daily', 'dan', 'book', 'dojo', 'vs'].includes(course) ? items.slice() : shuffle(items.slice()),
+        pool:items.slice(), queue:['daily', 'dan', 'book', 'dojo', 'vs', 'uchi'].includes(course) ? items.slice() : shuffle(items.slice()),
         // 今日のダンジョン is the same for everyone: no upgrades bought with かけら
         ml:course === 'daily' ? {} : metaGet().lv });
   G.seedBase = course === 'daily' ? 'yubi-' + G.courseKey : null;
@@ -3756,6 +3770,7 @@ function startGame(over){
   if (course === 'shibari') G.shibId = weekRule().id;
   if (course === 'book') { G.countN = items.length; G.bookId = over.book; G.bookStart = over.bookStart || 0; G.courseKey = over.ck; }
   if (course === 'dojo' || course === 'vs') { G.countN = items.length; G.courseKey = over.ck; G.dojoId = over.dojo || null; G.vs = over.vs || null; G.live = over.live || null; }
+  if (course === 'uchi') { G.countN = items.length; G.courseKey = over.ck; G.ink = { ev:[], at:[], last:null }; }
   G.trace = [];
   const gh = mode !== 'monster' && S.ghost && course !== 'book' && course !== 'vs' ? store.get('ghost:' + bestKey(G.kb, G.courseKey, mode, G.conv, G.punct), null) : null;
   G.ghost = course === 'vs' ? (over.ghost || null) : gh && Array.isArray(gh.t) && gh.t.length > 2 ? gh : null;
@@ -3828,10 +3843,10 @@ function playView(){
 const SNAP = ['kb','course','courseKey','mode','conv','punct','pool','queue','qi','elapsed','keys','misses','chars','done','skipped','missMap',
   'combo','convOne','convMissed','maxConvWords','defeated','bosses','damage','you','maxHp','mon','bossPool','fever','sp','specials',
   'hw','floor','path','pw','shards','revives','freeMiss','ml','pending','hes','shibId','depth','adRevived'];
-const slotOf = g => g.course === 'daily' ? 'daily' : g.course === 'shibari' ? 'shibari' : g.course === 'book' ? 'book' : g.course === 'manosaba' ? 'yuki-' + g.mode : g.mode;
+const slotOf = g => ['uchi', 'dojo', 'vs', 'dan'].includes(g.course) ? g.course : g.course === 'daily' ? 'daily' : g.course === 'shibari' ? 'shibari' : g.course === 'book' ? 'book' : g.course === 'manosaba' ? 'yuki-' + g.mode : g.mode;
 function dropSuspend(slot){ try { localStorage.removeItem('yubi:suspend:' + slot); } catch(e) {} }
 function saveSuspend(){
-  if (!G || G.ended || ['dan', 'book', 'dojo', 'vs'].includes(G.course)) return;   // 書き写し keeps its place line by line
+  if (!G || G.ended || ['dan', 'book', 'dojo', 'vs', 'uchi'].includes(G.course)) return;   // 書き写し keeps its place line by line
   if (G.started && !G.paused) G.elapsed = (performance.now() - G.t0) / 1000;
   const g = {};
   for (const k of SNAP) g[k] = G[k];
@@ -4001,6 +4016,7 @@ function nextItem(){
   autoCommit();
   const d = $('#disp'); d.classList.remove('pop'); void d.offsetWidth; d.classList.add('pop');
   renderAll();
+  if (G.ink) uchiLine();
 }
 /* the typing engines work on the reading from `pos` on; a predictive pick can jump ahead */
 function tpos(){ return G.off + (G.re ? G.re.kanaDone() : G.fe.st.i); }
@@ -4199,9 +4215,10 @@ function onRoma(k){
   if (blocked()) { needConvert(); return; }
   if (!G.paused && G.re.st.buf === '') { const u = G.re.units[G.re.st.ui]; hesMark(u && u.kana); }
   const exp = G.re.parts().rest[0] || k;
-  const before = tpos();
+  const before = tpos(), ink = G.ink ? uchiKeyIn(k) : null;
   const ok = G.re.feed(k);
   begin(); G.keys++;
+  if (ink) uchiKeyOut(ink, ok ? 'ok' : 'miss');
   if (!ok) { registerMiss(KEY_LABEL[exp] || exp); return; }
   addChars(tpos() - before);
   if (G.ended) return;
@@ -4212,10 +4229,11 @@ function onFlick(keyId, dir){
   if (blocked()) { if (FK[keyId] && FK[keyId][dir]) needConvert(); return; }
   if (FK[keyId] && !G.fe.st.pending) hesMark(G.fe.target());
   const t = G.fe.target();
-  const before = tpos();
+  const before = tpos(), ink = G.ink ? uchiKeyIn(keyId, dir) : null;
   const r = G.fe.input(keyId, dir);
   if (r === 'none') return;
   begin(); G.keys++;
+  if (ink) uchiKeyOut(ink, r);
   if (r === 'miss') { registerMiss(t || '？'); return; }
   addChars(tpos() - before);
   if (G.ended) return;
@@ -4262,6 +4280,7 @@ function skip(){
 }
 function finish(){
   if (G.ended) return;
+  if (G.ink) { uchiFinish(); return; }
   G.ended = true;
   cancelAnimationFrame(G.raf);
   dropSuspend(slotOf(G));
@@ -4713,6 +4732,8 @@ const ACH = [
   { id:'daily',   name:'Daily Adventurer',       desc:'Go down into the Daily Dungeon',                 test:c => c.course === 'daily' },
   { id:'night',   name:'Night Owl Typist', desc:'Play between midnight and 4 a.m.',             test:c => c.hour < 4 }
 ];
+// a title of one New Year is listed until its last day, and after that only for those who have it
+const achList = got => ACH.filter(a => !a.until || got[a.id] || todayKey() <= a.until);
 function checkAch(ctx){
   const got = store.get('ach', {}), fresh = [];
   for (const a of ACH) if (!got[a.id]) { let ok = false; try { ok = a.test(ctx); } catch(e) {} if (ok) { got[a.id] = todayKey(); fresh.push(a); } }
@@ -4837,6 +4858,7 @@ function pauseRun(){
 function resumeRun(){
   if (!G || !G.paused || G.ended) return;
   G.lastKeyAt = null;
+  if (G.ink) uchiResume();
   G.paused = false;
   if (G.started) { G.t0 += performance.now() - G.pauseAt; tick(); }
 }
@@ -5579,8 +5601,8 @@ function renderRecords(){
     return `<div class="weakrow"><span class="wk-kb">${nm}</span><div class="weak">${top.length ? top.map(([k, w]) => `<span class="chip"><b lang="ja">${esc(enName(k))}</b>${Math.max(1, Math.round(w))}</span>`).join('') : '<span class="note">None yet</span>'}</div></div>`;
   }).join('');
   const got = store.get('ach', {}), cur = curTitle();
-  $('#achCount').textContent = `${Object.keys(got).filter(id => ACH.some(a => a.id === id)).length} / ${ACH.length}`;
-  $('#achList').innerHTML = ACH.map(a => {
+  $('#achCount').textContent = `${Object.keys(got).filter(id => ACH.some(a => a.id === id)).length} / ${achList(got).length}`;
+  $('#achList').innerHTML = achList(got).map(a => {
     const on = !!got[a.id], isCur = cur && cur.id === a.id;
     return `<button type="button" class="ach${on ? ' on' : ''}${isCur ? ' cur' : ''}" data-ach="${a.id}" ${on ? '' : 'disabled'}><b>${esc(a.name)}</b><span>${esc(achLine(a.desc))}</span>${on ? `<small>${isCur ? 'Current title' : got[a.id].replace(/-/g, '/')}</small>` : ''}</button>`;
   }).join('');
@@ -7277,7 +7299,7 @@ $('#danBack').addEventListener('click', menuView);
 const sealTilt = id => ((hashStr(id) % 9) - 4) * 0.9;
 function renderShuin(){
   const got = store.get('ach', {}), cur = curTitle();
-  let list = ACH.filter(a => a.id !== 'tester' || got.tester || !LAUNCHED);   // after the launch, the testers' seal shows only to those who have it
+  let list = achList(got).filter(a => a.id !== 'tester' || got.tester || !LAUNCHED);   // after the launch, the testers' seal shows only to those who have it
   // not got (most who play on the web can't get it): last, not the first thing seen
   if (!got.tester) list = list.filter(a => a.id !== 'tester').concat(list.filter(a => a.id === 'tester'));
   const n = Object.keys(got).filter(id => list.some(a => a.id === id)).length;
@@ -7546,7 +7568,10 @@ function backStep(){
   return true;
 }
 
+
 /* physical keyboard (QWERTY mode, for PC or a Bluetooth keyboard) */
+const INK_HW = new Map();      // 打ち初め: how long a real key is held
+document.addEventListener('keyup', e => { const r = INK_HW.get(e.code); if (r) { INK_HW.delete(e.code); if (r.ev) r.ev.h = (performance.now() - r.t) / 1000; } });
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
   if (VIEW === 'play' && G && !G.ended) {
@@ -7564,7 +7589,8 @@ document.addEventListener('keydown', e => {
     if (e.key.length === 1) {
       const k = e.key.toLowerCase();
       if (/^[a-z\-,.!?']$/.test(k)) {
-        e.preventDefault(); unlockAudio(); G.hw++; press(k);
+        e.preventDefault(); if (e.repeat && G.ink) return;      // a key kept down is a long press there, not many keys
+        unlockAudio(); G.hw++; INK_BY = { t:performance.now() }; if (G.ink) INK_HW.set(e.code, INK_BY); press(k); INK_BY = null;
         const el = kbEl.querySelector(`[data-k="${CSS.escape(k)}"]`);
         if (el) { el.classList.add('down'); setTimeout(() => el.classList.remove('down'), 90); }
       }
