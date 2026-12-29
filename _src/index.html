@@ -3689,11 +3689,13 @@ const MAJO = false;      // true on the hidden room's own page (majo/index.html,
 /*@majo*/
 const MAJO = true;
 /*/@majo*/
-/* the Android app from Google Play opens this page with ?src=twa (and an android-app:// referrer).
+/* the Android app from Google Play opens this page with ?src=twa, or from a link with its own android-app:// referrer.
+   Another app (LINE, X, Google …) that opens a link in the browser leaves an android-app:// referrer too: that is not our app.
    In the app: the hidden fan-made course stays closed (a store app is held to stricter rules) */
+const FROM_APP = /^android-app:\/\/io\.github\.gi_to_yt\.yubitype(\/|$)/.test(document.referrer);
 const APP = (() => {
   try {
-    if (new URLSearchParams(location.search).get('src') === 'twa' || /^android-app:\/\//.test(document.referrer)) sessionStorage.setItem('yubi:app', '1');
+    if (new URLSearchParams(location.search).get('src') === 'twa' || FROM_APP) sessionStorage.setItem('yubi:app', '1');
     return sessionStorage.getItem('yubi:app') === '1';
   } catch(e) { return false; }
 })();
@@ -3703,7 +3705,7 @@ const APP = (() => {
 const LAUNCHED = false;
 const TESTER = (() => {
   try {
-    if (!LAUNCHED && /^android-app:\/\/io\.github\.gi_to_yt\.yubitype/.test(document.referrer) && !store.get('tester', null)) store.set('tester', { at:new Date().toISOString().slice(0, 10) });
+    if (!LAUNCHED && FROM_APP && !store.get('tester', null)) store.set('tester', { at:new Date().toISOString().slice(0, 10) });
     return !!store.get('tester', null);
   } catch(e) { return false; }
 })();
