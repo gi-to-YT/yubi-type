@@ -3101,7 +3101,7 @@ let AC = null, OUT = null, NOISE = null;
 /* every sound goes through one output with a limiter. Sounds asked for while the audio is still starting are
    dropped, not queued: queued ones all played at once when it started, which made the first sounds too loud */
 function unlockAudio(){
-  if (!S.sound) return;
+  if (!S.sound || AD_ON) return;      // an ad is up: the game stays silent until it ends
   try {
     if (!AC) {
       const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
@@ -4084,11 +4084,13 @@ function restoreGame0(slot){
   show('play');
   nextItem();
   updateBar();
+  // the page was closed at やられた…: the same question again
+  if (G.mode === 'monster' && G.you <= 0) { if (G.mon) G.mon.next = G.elapsed + 99; begin(); if (rewardDue()) offerRevive(); else finish(); return; }
   if (G.mode === 'monster' && G.pending) openPending();
 }
 /* やめる: a pause panel instead of leaving at once */
 function openPause(){
-  if (!G || G.ended || (G.lay && G.lay.o.pause)) return;
+  if (!G || G.ended || AD_ON || (G.lay && G.lay.o.pause)) return;
   if (G.course === 'vs' && (G.started || G.live)) {
     openLay(G.live ? '対戦をやめる？' : '挑戦をやめる？', G.live ? '対戦中は時計が止まりません。やめると負けになります。' + (G.live.rated ? `\nだれかと対戦では、レートが${VS_PEN}下がります。続けて${VS_QUIT_MAX}回やめると、しばらく「だれかと対戦」ができなくなります。` : '') : '挑戦中も時計は止まりません。', [{ icon:'go', name:'つづける' }, { icon:'quit', name:'やめる' }], i => {
       if (i === 0) resumeRun(); else { vsLeave(); goHome(); }
@@ -5660,8 +5662,7 @@ function monAttack(why){
   renderArena();
   if (G.you <= 0) { if (rewardDue()) offerRevive(); else finish(); }
 }
-/* やられたとき: watch an ad to the end, and go on once with half the 体力. Only when an ad company is set up
-   (AD_REWARD.provider), from 地下3階, never in 今日のダンジョン or 段位認定; such a run is not sent to the boards */
+/* やられたとき: watch an ad to the end, and go on once with half the 体力. From 地下3階, never in 今日のダンジョン or 段位認定; such a run is not sent to the boards */
 function endNow(){ if (G && G.paused) { G.t0 += performance.now() - G.pauseAt; G.paused = false; } finish(); }
 function offerRevive(){
   const pv = rewardDue();
@@ -5671,19 +5672,14 @@ function offerRevive(){
   ], i => {
     if (i === 1) { endNow(); return; }
     const g = G;
-    let over = false, got = false;
-    const end = () => {
-      if (over) return; over = true; clearTimeout(t);
-      try { if (AC && AC.state === 'suspended') AC.resume(); } catch(e) {}
+    rewardAd('revive', { say:n => `あと${n}秒で、体力が半分もどります`, go:'続きから遊ぶ' }, got => {
       if (G !== g || G.ended) return;
       if (!got) { toast('広告が出なかったか、最後まで見なかったので、ここで終わります'); endNow(); return; }
       G.adRevived = true; G.you = Math.ceil(G.maxHp / 2);
       if (G.mon) G.mon.next = G.elapsed + G.mon.every + 1.5;     // a moment to put the thumbs back
       renderArena(); resumeRun();
       setTimeout(() => { if (G === g && !G.ended) { banner('復活！　もう一度', 'ok'); sfx('fanfare'); } }, 200);
-    };
-    const t = setTimeout(end, 90000);
-    try { pv({ before:() => { try { if (AC) AC.suspend(); } catch(e) {} }, reward:() => { got = true; }, done:end }); } catch(e) { end(); }
+    });
   }, { pause:true });
 }
 /* a conversion is a special move: one hit per word, bigger when several words go at once */
@@ -7555,12 +7551,52 @@ const adsOn = () => !MAJO && !inClaude() && location.hostname === 'gi-to-yt.gith
    出す所：at が 'result' なら結果を出す前、'next' なら「もう一度」を押したとき。
    出さない所：打っている最中、アプリを開いた直後、裏コースの部屋、段位認定。every 回遊ぶごとに1回まで、前の広告から gapSec 秒は空ける */
 const AD_BREAK = { provider:null, at:'result', every:3, gapSec:120 };
-/* 見て選ぶ広告（リワード広告）: モンスター戦でやられたときに、見ると1回だけ復活。打ち初めの半紙がなくなったときに、見ると5枚もらえる（h.name が 'hanshi'）。provider が null のあいだは、どちらも出さない。
-   provider(h) は広告を出し、最後まで見たら h.reward()、終わったら（見なくても、出なくても）h.done() を呼ぶ。
+/* 見て選ぶ広告（リワード広告）: モンスター戦でやられたときに、見ると1回だけ復活。打ち初めの半紙がなくなったときに、見ると5枚もらえる（h.name が 'hanshi'）。
+   広告の会社（AD_REWARD.provider）に出せる広告がないとき、会社を決めていないとき、公開のサイトでないときは、自前の広告（houseAd）を出す。
+   provider(h, none) は広告を出し、最後まで見たら h.reward()、終わったら h.done() を呼ぶ。出せる広告がなければ none()。
+   出る直前に h.before()（音を止める）。広告を出しているあいだの時間切れは h.wait(ミリ秒) で延ばす。
    例（AdSense の H5 ゲーム広告）:
-     AD_REWARD.provider = h => adBreak({ type:'reward', name:h.name || 'revive', beforeAd:h.before, beforeReward:show => show(), adViewed:h.reward, adDismissed:() => {}, adBreakDone:h.done }); */
-const AD_REWARD = { provider:null, minFloor:3 };
-const rewardPv = () => { const pv = AD_REWARD.provider || window.__yubiAdReward; return typeof pv === 'function' && !YROOM && !(AD_REWARD.provider && !adsOn()) ? pv : null; };
+     provider = (h, none) => adBreak({ type:'reward', name:h.name || 'revive', beforeAd:h.before, beforeReward:show => show(), adViewed:h.reward, adDismissed:() => {}, adBreakDone:i => i.breakStatus === 'viewed' || i.breakStatus === 'dismissed' ? h.done() : none() }); */
+/* Playgama Ad。登録して Client ID をもらったら、ここに入れるだけで出る（空のあいだは、何も読み込まない）。
+   同じときに、gi-to-yt.github.io の ads.txt に行を足し、privacy.html と en/privacy.html の「広告」に会社の名前を足す */
+const PLAYGAMA_ID = '';
+let PG_SDK = null;
+const pgLoad = () => PG_SDK || (PG_SDK = new Promise((ok, ng) => {
+  window.pgAdsCallbacks = window.pgAdsCallbacks || [];
+  window.pgAdsCallbacks.push(async () => { try { await window.pgAds.init(); ok(); } catch(e) { ng(e); } });
+  const s = document.createElement('script'); s.src = 'https://playgama.com/ads/v0.3.js?clid=' + encodeURIComponent(AD_REWARD.playgama); s.onerror = ng; document.head.appendChild(s);
+}).catch(e => { PG_SDK = null; throw e; }));
+function playgamaAd(h, none){
+  let st = 'load';      // load → show → over
+  const no = () => { if (st !== 'load') return; st = 'over'; clearTimeout(lim); none(); }, lim = setTimeout(no, 8000);
+  toast('広告を用意しています…');
+  pgLoad().then(() => window.pgAds.requestOutOfPageAd('rewarded')).then(ad => {
+    const go = () => { if (st !== 'load') return; st = 'show'; clearTimeout(lim); h.before(); h.wait(300000); ad.show(); };
+    ad.addEventListener('rewarded', () => { if (st === 'show') h.reward(); });
+    ad.addEventListener('closed', () => { if (st === 'show') { st = 'over'; h.done(); } else no(); });
+    ad.addEventListener('empty', no); ad.addEventListener('ready', go);
+    if (ad.state === 'ready') go(); else if (ad.state === 'empty' || ad.state === 'closed') no();
+  }).catch(no);
+}
+const AD_REWARD = { provider:PLAYGAMA_ID ? playgamaAd : null, playgama:PLAYGAMA_ID, minFloor:3 };
+// what shows the ad, or null: never in the hidden room. window.__yubiAdReward is for the tests (a function, or null for no ad)
+function rewardPv(){
+  if (YROOM || MAJO) return null;
+  if ('__yubiAdReward' in window) return typeof window.__yubiAdReward === 'function' ? window.__yubiAdReward : null;
+  const co = adsOn() && AD_REWARD.provider;
+  return co ? h => co(h, () => houseAd(h)) : inClaude() ? null : houseAd;
+}
+/* one ad for a reward, from the first moment to the last. after(got) comes once, however it ends.
+   say(n): the line while the house ad has n seconds left; go: its button at the end */
+let AD_ON = false;
+function rewardAd(name, words, after){
+  const pv = rewardPv(); if (!pv) { after(false); return; }
+  let over = false, got = false, t = 0;
+  const end = () => { if (over) return; over = true; clearTimeout(t); AD_ON = false; try { if (AC && AC.state === 'suspended') AC.resume(); } catch(e) {} after(got); };
+  const wait = ms => { clearTimeout(t); if (ms && !over) t = setTimeout(end, ms); };
+  AD_ON = true; wait(90000);
+  try { pv({ name, say:words.say, go:words.go, wait, before:() => { try { if (AC) AC.suspend(); } catch(e) {} }, reward:() => { got = true; }, done:end }); } catch(e) { end(); }
+}
 function rewardDue(){
   const pv = rewardPv();
   if (!pv || !G || G.mode !== 'monster' || !G.started || G.adRevived || YROOM || G.course === 'daily' || G.course === 'dan' || G.floor < AD_REWARD.minFloor) return null;

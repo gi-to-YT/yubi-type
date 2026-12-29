@@ -1461,6 +1461,87 @@ button.uz{cursor:pointer}
   #v-result .scorebox > .meta,#v-result .scorebox > .pathmap{grid-column:1/-1}
   #v-result .scorebox > .rank{grid-area:2/1/span 6/2;margin:2px 0;zoom:.8}
 }
+/*@main*/
+/* 自前の広告: an old handbill (引札) over the whole screen. The art of each is a flat colour with things of the game on it */
+.had{position:fixed;inset:0;z-index:80;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;background:var(--tray);color:var(--ink);outline:none;
+  padding:calc(8px + env(safe-area-inset-top,0px)) var(--gut-r) calc(12px + env(safe-area-inset-bottom,0px)) var(--gut-l)}
+.had[hidden]{display:none}
+.had-top,.had-foot{width:100%;max-width:560px;margin:0 auto}
+.had-top{display:flex;align-items:center;gap:9px;min-height:36px;font-size:13px;color:var(--mute)}
+.had-top b{flex:none;border:1.5px solid var(--ink);border-radius:2px;padding:1px 8px;font-size:12px;line-height:1.5;color:var(--ink)}
+.had-top .barbtn{margin-left:auto;min-height:36px}
+.had-sheet{container-type:size;width:100%;max-width:560px;max-height:780px;margin:auto;height:100%;background:var(--card) var(--washi);border:2.5px solid var(--ink);border-radius:2px;box-shadow:var(--shadow)}
+.had-in{height:100%;padding:9px;display:grid;grid-template:minmax(0,1fr) auto / minmax(0,1fr) auto}
+.had-art{position:relative;overflow:hidden;container-type:size;background:var(--hc);color:#F6EFDF;min-height:0}
+.had-art svg{position:absolute;inset:6%;width:88%;height:88%;overflow:visible}
+.had-h{margin:0;padding:4px 6px 4px 12px;writing-mode:vertical-rl;font:400 min(12.4cqw,7.3cqh,56px)/1.22 var(--font-brush);letter-spacing:0}
+.had-h span{display:block;white-space:nowrap}
+.had-h span + span{text-align:end}
+.had-tx{grid-column:1/-1;padding:12px 6px 4px;display:flex;flex-direction:column;gap:7px}
+.had-tx p{margin:0;font-size:14px;line-height:1.65;text-wrap:pretty}
+.had-tx .at{font-weight:700;font-size:13px;color:var(--accent)}
+.had-foot{display:grid;grid-template-rows:14px 54px;gap:6px}
+/* the time left is a stick of incense: it burns down from the right */
+.senko{position:relative;align-self:center;height:3px;border-radius:2px;background:color-mix(in srgb,var(--mute) 28%,transparent)}
+.senko i{position:absolute;left:0;top:0;height:100%;width:calc(100% - 100% * var(--p,0));border-radius:2px;background:#5E7347}
+.senko i::after{content:"";position:absolute;right:-4px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#F0683A;box-shadow:0 0 9px 3px rgba(240,104,58,.6)}
+.had.end .senko{visibility:hidden}
+.had-do{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center}
+.had-do p{margin:0;font-size:15px;font-variant-numeric:tabular-nums}
+.had-do .primary,.had-do .secondary{padding:12px 14px;font-size:17px;white-space:nowrap}
+.had-do.ask{display:grid;grid-template:auto auto / 1fr 1fr;gap:4px 10px}
+.had-do.ask p{grid-column:1/-1;font-size:13px;line-height:1.3}
+.had-do.ask button{padding:6px 10px;font-size:15px}
+.had-art *{animation-fill-mode:both;transform-box:fill-box;transform-origin:center}
+.had.ask .had-art *{animation-play-state:paused}
+@keyframes haPop{0%{transform:scale(1.9) rotate(-12deg);opacity:0}60%{transform:scale(.94);opacity:1}100%{transform:none;opacity:1}}
+@keyframes haIn{from{opacity:0}to{opacity:1}}
+@keyframes haOut{from{opacity:1}to{opacity:0}}
+@keyframes haDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.ha-pop{animation:haPop .42s cubic-bezier(.2,1.2,.4,1) var(--d,0s)}
+.ha-in{animation:haIn .12s linear var(--d,0s)}
+.ha-word{animation:haIn .1s linear var(--d,0s),haOut .1s linear var(--e,99s) forwards}
+.ha-draw{stroke-dasharray:1;animation:haDraw 7.5s linear .6s}
+/* フリック道場: the finger goes to the five places of a key, and each writes its kana */
+@keyframes haKey{0%,2%{fill:#F6EFDF}4%,17%{fill:#E0563A}20%,100%{fill:#F6EFDF}}
+@keyframes haKana{0%,4%{opacity:0}7%,93%{opacity:1}97%,100%{opacity:0}}
+@keyframes haFinger{0%,20%{transform:none}25%,37%{transform:translate(-58px,0)}41%{transform:none}45%,57%{transform:translate(0,-58px)}61%{transform:none}65%,77%{transform:translate(58px,0)}81%{transform:none}85%,97%{transform:translate(0,58px)}100%{transform:none}}
+.ha-key{animation:haKey 5s linear var(--d) infinite}
+.ha-kana{animation:haKana 5s linear infinite}
+.ha-finger{animation:haFinger 5s cubic-bezier(.4,0,.2,1) infinite}
+.ha-uchi{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqh}
+.ha-uchi canvas{width:min(74cqw,33cqh);height:auto;box-shadow:0 5px 14px rgba(0,0,0,.35);transform:rotate(-2deg)}
+.ha-uchi canvas + canvas{transform:translateX(5%) rotate(2.5deg)}
+@container (min-aspect-ratio:1/1){ .ha-uchi{flex-direction:row;gap:4cqw} .ha-uchi canvas{width:min(44cqw,68cqh)} .ha-uchi canvas + canvas{transform:translateY(5%) rotate(2.5deg)} }
+.ha-icons{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,auto);place-content:center;place-items:center;gap:3cqh 7cqw}
+@container (min-aspect-ratio:1/1){ .ha-icons .ic{--s:min(15cqw,35cqh)!important} .ha-icons{grid-template-columns:repeat(5,auto);gap:7cqh 3cqw} }
+.ha-icons .ic{--s:min(35cqw,15.5cqh);box-shadow:0 0 0 2px #F6EFDF}
+@container (max-width:340px){ .had-tx p{font-size:13px;line-height:1.55} }
+@container (max-height:330px){
+  .had-in{grid-template:minmax(0,1fr) / minmax(0,1.15fr) minmax(0,1fr) auto}
+  .had-h{order:3;font-size:min(9.5cqw,12.6cqh)}
+  .had-tx{order:2;grid-column:auto;padding:4px 4px 4px 14px;justify-content:center}
+}
+@media (max-height:480px) and (orientation:landscape){
+  .had{gap:6px;padding-top:4px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+  .had-top,.had-foot,.had-sheet{max-width:760px}
+  .had-top .barbtn,.had-top{min-height:32px}
+  .had-foot{grid-template:44px / minmax(0,1fr) minmax(0,1.3fr);gap:16px;align-items:center}
+  .had.end .had-foot,.had.ask .had-foot{grid-template-columns:minmax(0,1fr)}.had.end .senko,.had.ask .senko{display:none}
+  .had-do.ask{grid-template:auto / 1fr auto auto}.had-do.ask p{grid-column:auto}
+}
+/*@en*/
+.had-in{grid-template:auto minmax(0,1fr) auto / minmax(0,1fr)}
+.had-h{order:-1;writing-mode:horizontal-tb;padding:2px 4px 8px;font-size:min(9.6cqw,7cqh,50px)}
+.had-h span + span{text-align:right}
+@container (max-height:330px){
+  .had-in{grid-template:auto minmax(0,1fr) / minmax(0,1fr) minmax(0,1.1fr)}
+  .had-h{order:0;grid-area:1/2;padding-left:14px;font-size:min(5.6cqw,13cqh)}
+  .had-art{grid-area:1/1/3/2}.had-tx{grid-area:2/2}
+}
+/*/@en*/
+@media (prefers-reduced-motion: reduce){ .had-art *{animation:none} .ha-word[style*="--e"]{opacity:0} }
+/*/@main*/
 @media (max-width:360px){
   .disp.s1{font-size:40px}.disp.s2{font-size:30px}
   .setrow .seg.three{width:170px}
@@ -2191,6 +2272,13 @@ button.uz{cursor:pointer}
     </div>
   </div>
 </div>
+<!--@main-->
+<div class="had" id="had" role="dialog" aria-modal="true" aria-labelledby="hadH" tabindex="-1" hidden>
+  <div class="had-top"><b>広告</b><span>ゆびタイプからのお知らせ</span><button class="barbtn" id="hadX" type="button">やめる</button></div>
+  <div class="had-sheet"><div class="had-in" id="hadIn"></div></div>
+  <div class="had-foot"><div class="senko" id="hadS" aria-hidden="true"><i></i></div><div class="had-do" id="hadDo"></div></div>
+</div>
+<!--/@main-->
 <div class="toast" id="toast" role="status" hidden></div>
 <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
 <div id="keyPop" lang="ja" translate="no" hidden></div>
@@ -3448,7 +3536,7 @@ let AC = null, OUT = null, NOISE = null;
 /* every sound goes through one output with a limiter. Sounds asked for while the audio is still starting are
    dropped, not queued: queued ones all played at once when it started, which made the first sounds too loud */
 function unlockAudio(){
-  if (!S.sound) return;
+  if (!S.sound || AD_ON) return;      // an ad is up: the game stays silent until it ends
   try {
     if (!AC) {
       const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
@@ -4465,11 +4553,13 @@ function restoreGame0(slot){
   show('play');
   nextItem();
   updateBar();
+  // the page was closed at やられた…: the same question again
+  if (G.mode === 'monster' && G.you <= 0) { if (G.mon) G.mon.next = G.elapsed + 99; begin(); if (rewardDue()) offerRevive(); else finish(); return; }
   if (G.mode === 'monster' && G.pending) openPending();
 }
 /* やめる: a pause panel instead of leaving at once */
 function openPause(){
-  if (!G || G.ended || (G.lay && G.lay.o.pause)) return;
+  if (!G || G.ended || AD_ON || (G.lay && G.lay.o.pause)) return;
   if (G.course === 'vs' && (G.started || G.live)) {
     openLay(G.live ? '対戦をやめる？' : '挑戦をやめる？', G.live ? '対戦中は時計が止まりません。やめると負けになります。' + (G.live.rated ? `\nだれかと対戦では、レートが${VS_PEN}下がります。続けて${VS_QUIT_MAX}回やめると、しばらく「だれかと対戦」ができなくなります。` : '') : '挑戦中も時計は止まりません。', [{ icon:'go', name:'つづける' }, { icon:'quit', name:'やめる' }], i => {
       if (i === 0) resumeRun(); else { vsLeave(); goHome(); }
@@ -6076,8 +6166,7 @@ function monAttack(why){
   renderArena();
   if (G.you <= 0) { if (rewardDue()) offerRevive(); else finish(); }
 }
-/* やられたとき: watch an ad to the end, and go on once with half the 体力. Only when an ad company is set up
-   (AD_REWARD.provider), from 地下3階, never in 今日のダンジョン or 段位認定; such a run is not sent to the boards */
+/* やられたとき: watch an ad to the end, and go on once with half the 体力. From 地下3階, never in 今日のダンジョン or 段位認定; such a run is not sent to the boards */
 function endNow(){ if (G && G.paused) { G.t0 += performance.now() - G.pauseAt; G.paused = false; } finish(); }
 function offerRevive(){
   const pv = rewardDue();
@@ -6087,19 +6176,14 @@ function offerRevive(){
   ], i => {
     if (i === 1) { endNow(); return; }
     const g = G;
-    let over = false, got = false;
-    const end = () => {
-      if (over) return; over = true; clearTimeout(t);
-      try { if (AC && AC.state === 'suspended') AC.resume(); } catch(e) {}
+    rewardAd('revive', { say:n => `あと${n}秒で、体力が半分もどります`, go:'続きから遊ぶ' }, got => {
       if (G !== g || G.ended) return;
       if (!got) { toast('広告が出なかったか、最後まで見なかったので、ここで終わります'); endNow(); return; }
       G.adRevived = true; G.you = Math.ceil(G.maxHp / 2);
       if (G.mon) G.mon.next = G.elapsed + G.mon.every + 1.5;     // a moment to put the thumbs back
       renderArena(); resumeRun();
       setTimeout(() => { if (G === g && !G.ended) { banner('復活！　もう一度', 'ok'); sfx('fanfare'); } }, 200);
-    };
-    const t = setTimeout(end, 90000);
-    try { pv({ before:() => { try { if (AC) AC.suspend(); } catch(e) {} }, reward:() => { got = true; }, done:end }); } catch(e) { end(); }
+    });
   }, { pause:true });
 }
 /* a conversion is a special move: one hit per word, bigger when several words go at once */
@@ -8215,17 +8299,180 @@ const adsOn = () => !MAJO && !inClaude() && location.hostname === 'gi-to-yt.gith
    出す所：at が 'result' なら結果を出す前、'next' なら「もう一度」を押したとき。
    出さない所：打っている最中、アプリを開いた直後、裏コースの部屋、段位認定。every 回遊ぶごとに1回まで、前の広告から gapSec 秒は空ける */
 const AD_BREAK = { provider:null, at:'result', every:3, gapSec:120 };
-/* 見て選ぶ広告（リワード広告）: モンスター戦でやられたときに、見ると1回だけ復活。打ち初めの半紙がなくなったときに、見ると5枚もらえる（h.name が 'hanshi'）。provider が null のあいだは、どちらも出さない。
-   provider(h) は広告を出し、最後まで見たら h.reward()、終わったら（見なくても、出なくても）h.done() を呼ぶ。
+/* 見て選ぶ広告（リワード広告）: モンスター戦でやられたときに、見ると1回だけ復活。打ち初めの半紙がなくなったときに、見ると5枚もらえる（h.name が 'hanshi'）。
+   広告の会社（AD_REWARD.provider）に出せる広告がないとき、会社を決めていないとき、公開のサイトでないときは、自前の広告（houseAd）を出す。
+   provider(h, none) は広告を出し、最後まで見たら h.reward()、終わったら h.done() を呼ぶ。出せる広告がなければ none()。
+   出る直前に h.before()（音を止める）。広告を出しているあいだの時間切れは h.wait(ミリ秒) で延ばす。
    例（AdSense の H5 ゲーム広告）:
-     AD_REWARD.provider = h => adBreak({ type:'reward', name:h.name || 'revive', beforeAd:h.before, beforeReward:show => show(), adViewed:h.reward, adDismissed:() => {}, adBreakDone:h.done }); */
-const AD_REWARD = { provider:null, minFloor:3 };
-const rewardPv = () => { const pv = AD_REWARD.provider || window.__yubiAdReward; return typeof pv === 'function' && !YROOM && !(AD_REWARD.provider && !adsOn()) ? pv : null; };
+     provider = (h, none) => adBreak({ type:'reward', name:h.name || 'revive', beforeAd:h.before, beforeReward:show => show(), adViewed:h.reward, adDismissed:() => {}, adBreakDone:i => i.breakStatus === 'viewed' || i.breakStatus === 'dismissed' ? h.done() : none() }); */
+/* Playgama Ad。登録して Client ID をもらったら、ここに入れるだけで出る（空のあいだは、何も読み込まない）。
+   同じときに、gi-to-yt.github.io の ads.txt に行を足し、privacy.html と en/privacy.html の「広告」に会社の名前を足す */
+const PLAYGAMA_ID = '';
+let PG_SDK = null;
+const pgLoad = () => PG_SDK || (PG_SDK = new Promise((ok, ng) => {
+  window.pgAdsCallbacks = window.pgAdsCallbacks || [];
+  window.pgAdsCallbacks.push(async () => { try { await window.pgAds.init(); ok(); } catch(e) { ng(e); } });
+  const s = document.createElement('script'); s.src = 'https://playgama.com/ads/v0.3.js?clid=' + encodeURIComponent(AD_REWARD.playgama); s.onerror = ng; document.head.appendChild(s);
+}).catch(e => { PG_SDK = null; throw e; }));
+function playgamaAd(h, none){
+  let st = 'load';      // load → show → over
+  const no = () => { if (st !== 'load') return; st = 'over'; clearTimeout(lim); none(); }, lim = setTimeout(no, 8000);
+  toast('広告を用意しています…');
+  pgLoad().then(() => window.pgAds.requestOutOfPageAd('rewarded')).then(ad => {
+    const go = () => { if (st !== 'load') return; st = 'show'; clearTimeout(lim); h.before(); h.wait(300000); ad.show(); };
+    ad.addEventListener('rewarded', () => { if (st === 'show') h.reward(); });
+    ad.addEventListener('closed', () => { if (st === 'show') { st = 'over'; h.done(); } else no(); });
+    ad.addEventListener('empty', no); ad.addEventListener('ready', go);
+    if (ad.state === 'ready') go(); else if (ad.state === 'empty' || ad.state === 'closed') no();
+  }).catch(no);
+}
+const AD_REWARD = { provider:PLAYGAMA_ID ? playgamaAd : null, playgama:PLAYGAMA_ID, minFloor:3 };
+// what shows the ad, or null: never in the hidden room. window.__yubiAdReward is for the tests (a function, or null for no ad)
+function rewardPv(){
+  if (YROOM || MAJO) return null;
+  if ('__yubiAdReward' in window) return typeof window.__yubiAdReward === 'function' ? window.__yubiAdReward : null;
+  const co = adsOn() && AD_REWARD.provider;
+  return co ? h => co(h, () => houseAd(h)) : inClaude() ? null : houseAd;
+}
+/* one ad for a reward, from the first moment to the last. after(got) comes once, however it ends.
+   say(n): the line while the house ad has n seconds left; go: its button at the end */
+let AD_ON = false;
+function rewardAd(name, words, after){
+  const pv = rewardPv(); if (!pv) { after(false); return; }
+  let over = false, got = false, t = 0;
+  const end = () => { if (over) return; over = true; clearTimeout(t); AD_ON = false; try { if (AC && AC.state === 'suspended') AC.resume(); } catch(e) {} after(got); };
+  const wait = ms => { clearTimeout(t); if (ms && !over) t = setTimeout(end, ms); };
+  AD_ON = true; wait(90000);
+  try { pv({ name, say:words.say, go:words.go, wait, before:() => { try { if (AC) AC.suspend(); } catch(e) {} }, reward:() => { got = true; }, done:end }); } catch(e) { end(); }
+}
 function rewardDue(){
   const pv = rewardPv();
   if (!pv || !G || G.mode !== 'monster' || !G.started || G.adRevived || YROOM || G.course === 'daily' || G.course === 'dan' || G.floor < AD_REWARD.minFloor) return null;
   return pv;
 }
+/*@main*/
+/* ---------- 自前の広告: a handbill (引札) for something in the game, when no company has an ad to show ----------
+   It stays HOUSE_SEC seconds. The reward is for that time only, never for a press, and the page has nothing to press but
+   やめる. Nothing is loaded from outside and nothing is sent or kept. A page out of sight does not count down.
+   To add one: a line in HOUSE. h: the two lines of the headline, p: what it is, at: where it is, art: the picture,
+   ok: when it may be shown (left out: always), top: shown before the others */
+const HOUSE_SEC = 10;
+/*@keep*/
+const haT = (x, y, s, t, o) => `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central" ${o || ''}>${t}</text>`;
+const haSvg = (w, h, s, ff) => `<svg viewBox="0 0 ${w} ${h}" fill="currentColor" font-family="${ff || 'var(--font-brush)'}" lang="ja">${s}</svg>`;
+const haD = (d, e) => `style="--d:${d.toFixed(2)}s${e ? `;--e:${e.toFixed(2)}s` : ''}"`;
+const HOUSE_ART = {
+  // one key and its four petals; the finger visits them in turn
+  dojo(){
+    const P = [[88, 88, 'か'], [30, 88, 'き'], [88, 30, 'く'], [146, 88, 'け'], [88, 146, 'こ']];
+    return haSvg(176, 236, P.map(([x, y, c], i) => `<rect class="ha-key" ${haD(i)} x="${x - 26}" y="${y - 26}" width="52" height="52" rx="9"/>` + haT(x, y, 30, c, 'fill="#1D1A16"')).join('')
+      + '<circle class="ha-finger" cx="101" cy="103" r="15" fill="rgba(29,26,22,.16)" stroke="#1D1A16" stroke-width="2.5"/>'
+      + P.map(([, , c], i) => `<g class="ha-kana" style="animation-delay:${i}s">${haT(20 + i * 34, 216, 34, c)}</g>`).join(''));
+  },
+  // first to five: a lantern for each point
+  vs(){
+    const me = [.9, 2.5, 4.4, 5.7, 7.3], you = [1.7, 3.5, 5, 6.5], col = (x, n, at) => haT(x, 26, 46, n)
+      + [0, 1, 2, 3, 4].map(i => { const l = `<rect x="${x - 27}" y="${222 - i * 41}" width="54" height="34" rx="16"`; return l + ' fill="none" stroke="currentColor" stroke-width="2" opacity=".55"/>' + (at[i] ? `<g class="ha-pop" ${haD(at[i])}>${l}/></g>` : ''); }).join('');
+    return haSvg(172, 258, col(32, '我', me) + col(140, '友', you) + '<path d="M86 6V256" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 5" opacity=".6"/>'
+      + `<g class="ha-pop" ${haD(7.8)}><circle cx="86" cy="157" r="42" fill="#1D1A16"/>${haT(86, 158, 54, '勝')}</g>`);
+  },
+  // a maze made from the date, so it is another one every day, and the way through it
+  daily(){
+    const n = 8, m = 13, r = seeded(+todayKey().replace(/-/g, '')), way = Array.from({ length:n * m }, () => []), from = {}, st = [0], seen = new Set(st);
+    while (st.length) {
+      const c = st[st.length - 1], x = c % n, y = c / n | 0, to = [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]].filter(([a, b]) => a >= 0 && b >= 0 && a < n && b < m).map(([a, b]) => b * n + a).filter(k => !seen.has(k));
+      if (!to.length) { st.pop(); continue; }
+      const k = to[Math.floor(r() * to.length)]; way[c].push(k); way[k].push(c); from[k] = c; seen.add(k); st.push(k);
+    }
+    const path = []; for (let c = n * m - 1; c != null; c = from[c]) path.unshift(`${10 + (c % n) * 20} ${10 + (c / n | 0) * 20}`);
+    let w = `M0 0H${n * 20}V${m * 20}H0V0`;
+    for (let c = 0; c < n * m; c++) { const x = c % n, y = c / n | 0; if (x < n - 1 && !way[c].includes(c + 1)) w += `M${x * 20 + 20} ${y * 20}v20`; if (y < m - 1 && !way[c].includes(c + n)) w += `M${x * 20} ${y * 20 + 20}h20`; }
+    return haSvg(n * 20, m * 20, `<path d="${w}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" filter="url(#rough)"/>`
+      + `<path class="ha-draw" pathLength="1" d="M${path.join('L')}" fill="none" stroke="#E8613E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`
+      + `<circle cx="10" cy="10" r="6.5" fill="#E8613E"/><g class="ha-pop" ${haD(8.1)}><rect x="${n * 20 - 26}" y="${m * 20 - 26}" width="32" height="32" rx="2" fill="#E8613E"/>${haT(n * 20 - 10, m * 20 - 9.5, 24, '着')}</g>`);
+  },
+  // the grade goes up on the certificate, and the seal comes down
+  dan(){
+    const L = ['五級', '三級', '一級', '初段'];
+    return haSvg(164, 252, '<rect width="164" height="252" fill="#FBF7EC"/><rect x="7" y="7" width="150" height="238" fill="none" stroke="#B08B34" stroke-width="2"/><rect x="11" y="11" width="142" height="230" fill="none" stroke="#B08B34" stroke-width=".8"/>'
+      + '<g fill="#1D1A16">' + haT(82, 36, 20, '段位認定証')
+      + L.map((s, i) => `<g class="ha-word" ${haD(.4 + i * 1.7, i < 3 ? 2.1 + i * 1.7 : 0)}>${haT(82, 95, 68, s[0])}${haT(82, 168, 68, s[1])}</g>`).join('') + '</g>'
+      + `<g class="ha-pop" ${haD(6.7)}><rect x="102" y="190" width="44" height="44" rx="3" fill="#C0412A"/>${haT(124, 212.5, 33, '合')}</g>`);
+  },
+  // 走れメロス on manuscript paper, thirty-six squares, one character after another
+  book(){
+    const T = 'メロスは激怒した。必ず、かの邪智暴虐の王を除かなければならぬと決意した。'; let s = '';
+    [...T].forEach((c, i) => { const x = 137 - (i / 12 | 0) * 56, y = 12 + (i % 12) * 23, k = /[、。]/.test(c);
+      s += `<rect x="${x - 11.5}" y="${y - 11.5}" width="23" height="23" fill="none" stroke="currentColor" stroke-width=".9" opacity=".6"/><g class="ha-in" ${haD(.5 + i * .22)}>${haT(k ? x + 12 : x, k ? y - 12 : y, 19, c)}</g>`; });
+    return haSvg(150, 277, s, 'var(--font-mincho)');
+  },
+  icon:() => `<div class="ha-icons">${['猫|sumi|ci|br', '雷|kin|sq|br', '指|shu|sq|br', '海|ai|ov|mi', '花|sakura|ci|mi', '竹|take|sq|br', '星|ai|sq|br', '一番|shu|ov|br', '鬼|sumi|sq|mi', '旅|take|ci|br'].map((c, i) => `<div class="ha-pop" ${haD(.5 + i * .7)}>${iconHTML(c)}</div>`).join('')}</div>`,
+/*@ja*/
+  uchi:() => '<div class="ha-uchi"><canvas width="540" height="720"></canvas><canvas width="540" height="720"></canvas></div>',
+  // fourteen days, one seal a day
+  tester:() => haSvg(172, 258, `<g class="ha-pop" ${haD(6.6)}><rect x="38" y="4" width="96" height="96" rx="4" fill="#C0412A"/>${haT(86, 53, 72, '試')}</g>`
+    + Array.from({ length:14 }, (_, i) => { const x = (i < 10 ? 18 : 35) + (i % 5) * 34, y = 140 + (i / 5 | 0) * 40; return `<circle cx="${x}" cy="${y}" r="14.5" fill="none" stroke="currentColor" stroke-width="1.8" opacity=".6"/><g class="ha-pop" ${haD(.6 + i * .4)}><circle cx="${x}" cy="${y}" r="14.5"/>${haT(x, y + .5, 17, '試', 'fill="#2F4E8C"')}</g>`; }).join(''))
+/*/@ja*/
+};
+/*/@keep*/
+const HOUSE = [
+/*@ja*/
+  { id:'uchi', top:true, col:'#A33524', h:['打ち方が、', '筆になる。'], get p(){ return `速さ、迷い、まちがえ方で、字の姿が変わる書き初め。${uchiPhase() === 'before' ? '1月1日の0時から、' : ''}1月${UCHI_LAST}日まで。`; }, at:'打ち初め', ok:n => n !== 'hanshi' && uchiPhase() !== 'after',
+    go(box){ box.querySelectorAll('canvas').forEach(async (c, i) => { try { c.getContext('2d').drawImage(uchiWhole(await uchiArt(UCHI_SAMPLE[i][1])), 0, 0, 540, 720); } catch(e) {} }); } },
+  { id:'tester', top:true, col:'#2F4E8C', h:['初代テスター、', '求む。'], p:'Android 版を、公開の前に14日間ためす人を募集しています。参加すると、称号「初代テスター」と朱印「試」がもらえます。', at:'', ok:() => { renderRecruit(); return !$('#recruit').hidden; } },
+/*/@ja*/
+  { id:'dojo', col:'#2F4E8C', h:['見ないで、', '打てる。'], p:'指を払う向きを、1行ずつ覚える練習場です。1つの段は10問。正確率90%以上で打ち切ると、次の段が開きます。', at:'フリック道場' },
+  { id:'vs', col:'#B23A26', h:['友だちと、', '五点先取。'], p:'同じことばを同時に打って、先に5点取ったほうが勝ち。4けたの合言葉を送れば、友だちとすぐに打ち合えます。', at:'対戦' },
+  { id:'daily', col:'#24211C', h:['今日の迷宮は、', '今日かぎり。'], p:'道も、敵も、ことばも、全員おなじ。日付が変わると、新しい迷宮になります。', at:'今日のダンジョン' },
+  { id:'dan', col:'#A9781C', h:['あなたの指は、', '何段か。'], p:'決まった10問を打って、五級から十段までを決めます。合格すると、朱印の認定証を画像で残せます。', at:'段位認定' },
+  { id:'book', col:'#4C6B45', h:['名作を、', '指で読む。'], p:'「走れメロス」や「吾輩は猫である」の冒頭を、5文ずつ打ち進めます。最後まで打つと、朱の印が押されます。', at:'書き写し' },
+  { id:'icon', col:'#C9A56B', h:['名前の横に、', '自分の印を。'], p:'好きな1〜2字と、色・形・字体を選んで作れます。ランキングや対戦で、名前の横に出ます。', at:'設定' }
+];
+let HOUSE_SEEN = [];               // shown in this visit: every one comes once before any comes again
+let HOUSE_KEY = null;              // while one is up: what Escape, or the way back, does
+function housePick(name){
+  const all = HOUSE.filter(c => !c.ok || c.ok(name)), left = () => all.filter(c => !HOUSE_SEEN.includes(c.id));
+  if (!left().length) HOUSE_SEEN = HOUSE_SEEN.slice(-1);
+  const top = left().filter(c => c.top), L = top.length ? top : left(), c = L[Math.floor(Math.random() * L.length)];
+  HOUSE_SEEN.push(c.id); return c;
+}
+function houseAd(h){
+  const c = housePick(h.name), el = $('#had'), box = $('#hadIn'), act = $('#hadDo'), rest = [...el.parentNode.children].filter(e => e !== el && !e.inert);
+  let left = HOUSE_SEC, was = performance.now(), n = 0, st = 'run';      // run → ask → run …, end
+  h.before(); h.wait(0);                 // it always ends by itself: no time limit from outside
+  box.innerHTML = `<div class="had-art" style="--hc:${c.col}" aria-hidden="true">${HOUSE_ART[c.id]()}</div><h2 class="had-h" id="hadH">${c.h.map(s => `<span>${esc(s)}</span>`).join('')}</h2><div class="had-tx"><p>${esc(c.p)}</p><p class="at">${esc(c.at ? `ホームの「${c.at}」から` : 'ホームの下の案内から')}</p></div>`;
+  el.classList.remove('ask', 'end'); act.className = 'had-do'; act.innerHTML = '<p role="timer"></p>'; $('#hadX').hidden = false; $('#hadS').style.setProperty('--p', 0);
+  rest.forEach(e => { e.inert = true; }); el.hidden = false; el.focus({ preventScroll:true });
+  if (c.go) c.go(box);
+  const close = () => { if (st === 'over') return; st = 'over'; cancelAnimationFrame(n); HOUSE_KEY = null; el.hidden = true; box.textContent = act.textContent = ''; rest.forEach(e => { e.inert = false; }); h.done(); };
+  const say = () => { act.firstChild.textContent = h.say(Math.max(1, Math.ceil(left))); };
+  const run = () => { st = 'run'; was = performance.now(); el.classList.remove('ask'); act.className = 'had-do'; act.innerHTML = '<p role="timer"></p>'; say(); el.focus({ preventScroll:true }); n = requestAnimationFrame(step); };
+  const ask = () => {
+    st = 'ask'; cancelAnimationFrame(n); el.classList.add('ask'); act.className = 'had-do ask';
+    act.innerHTML = '<p>いまやめると、ごほうびはもらえません</p><button class="secondary" type="button">やめる</button><button class="primary" type="button">つづきを見る</button>';
+    const [a, b] = act.querySelectorAll('button'); a.onclick = close; b.onclick = run; b.focus();
+  };
+  const step = now => {
+    if (st !== 'run') return;
+    if (!document.hidden) left -= Math.min(.25, Math.max(0, now - was) / 1000); was = now; $('#hadS').style.setProperty('--p', Math.min(1, 1 - left / HOUSE_SEC).toFixed(4));
+    if (left > 0) { say(); n = requestAnimationFrame(step); return; }
+    st = 'end'; h.reward(); el.classList.add('end'); $('#hadX').hidden = true;
+    act.innerHTML = `<button class="primary" type="button">${esc(h.go)}</button>`; act.firstChild.onclick = close; act.firstChild.focus();
+  };
+  $('#hadX').onclick = () => { if (st === 'run') ask(); };
+  HOUSE_KEY = () => { if (st === 'end') close(); else if (st === 'ask') run(); else ask(); };
+  say(); n = requestAnimationFrame(step);
+}
+// while it is up no key reaches the game, and Tab stays inside
+document.addEventListener('keydown', e => {
+  if (!HOUSE_KEY) return;
+  e.stopImmediatePropagation();
+  if (e.key === 'Escape') { e.preventDefault(); HOUSE_KEY(); return; }
+  if (e.key !== 'Tab') return;
+  const b = [...$('#had').querySelectorAll('button')].filter(x => !x.hidden), i = b.indexOf(document.activeElement); if (!b.length) return;
+  e.preventDefault(); b[(i + (e.shiftKey ? b.length - (i < 0 ? 0 : 1) : 1)) % b.length].focus();
+}, true);
+/*/@main*/
 function adBreakCount(g){
   if (!g || !g.started || !(g.chars > 0) || YROOM || g.course === 'dan') return;
   const a = store.get('adBreak', { n:0, at:0 }); a.n = (a.n || 0) + 1; store.set('adBreak', a);
@@ -8486,6 +8733,9 @@ window.addEventListener('popstate', () => {
 document.addEventListener('pointerdown', () => { if (!BACK.armed && (VIEW !== 'home' || !$('#coursePick').hidden)) setTimeout(() => backArm(true), 0); }, true);
 // one step back inside the app; false on the home screen
 function backStep(){
+/*@main*/
+  if (HOUSE_KEY) { HOUSE_KEY(); return true; }
+/*/@main*/
   if (!$('#cardModal').hidden) { $('#cardModal').hidden = true; return true; }
   if (!$('#coursePick').hidden) { closeCoursePick(); return true; }
   if (VIEW === 'home') return false;
@@ -9157,8 +9407,9 @@ function uchiPick(sh){
   $('#uchiFree').addEventListener('submit', e => { e.preventDefault(); unlockAudio(); uchiGo(); });
 }
 const uchiToday = sh => UCHI_TRY ? sh.length > 0 : sh.some(r => r.dt === uchiDay());
-const uchiEmpty = () => rewardPv() ? `<div class="group rextra"><p class="vsbig">半紙がなくなりました</p><p class="note">広告を最後まで見ると、${UCHI_ADN}枚もらえます。見なくても、あした${UCHI_DAYN}枚届きます。</p><button class="primary" type="button" data-ub="ad">広告を見て${UCHI_ADN}枚もらう</button></div>`
-  : `<div class="group rextra"><p class="vsbig">きょうの半紙は、使いきりました</p><p class="note">${Date.now() + 86400000 < UCHI_CLOSE() ? `あした、また${UCHI_DAYN}枚届きます。` : '今年の打ち初めは、これでおしまいです。'}</p></div>`;
+const uchiMore = () => Date.now() + 86400000 < UCHI_CLOSE();      // is there a tomorrow
+const uchiEmpty = () => rewardPv() ? `<div class="group rextra"><p class="vsbig">半紙がなくなりました</p><p class="note">広告を最後まで見ると、${UCHI_ADN}枚もらえます。${uchiMore() ? `見なくても、あした${UCHI_DAYN}枚届きます。` : '今年の打ち初めは、きょうまでです。'}</p><button class="primary" type="button" data-ub="ad">広告を見て${UCHI_ADN}枚もらう</button></div>`
+  : `<div class="group rextra"><p class="vsbig">きょうの半紙は、使いきりました</p><p class="note">${uchiMore() ? `あした、また${UCHI_DAYN}枚届きます。` : '今年の打ち初めは、これでおしまいです。'}</p></div>`;
 const uchiBox = () => { UCHI_BOX = { w:$('#uchiW').value, y:$('#uchiY').value, h:$('#uchiY').dataset.hand || '' }; };
 // the reading writes itself: a Japanese keyboard passes through the kana before it turns them into kanji
 const UCHI_YM = new Map(); let UCHI_KN = '', UCHI_KL = null;      // KL: the piece just turned into kanji, while its kana may still hold the next piece's
@@ -9206,16 +9457,11 @@ function uchiGo(){
 }
 // a 広告 watched to the end: five more sheets
 function uchiAd(){
-  const pv = rewardPv(), b = $('[data-ub="ad"]'); if (!pv) { openUchi(); return; }
-  let over = false, got = false; if (b) b.disabled = true;
-  const end = () => {
-    if (over) return; over = true; clearTimeout(t);
-    try { if (AC && AC.state === 'suspended') AC.resume(); } catch(e) {}
+  const b = $('[data-ub="ad"]'); if (b) b.disabled = true;
+  rewardAd('hanshi', { say:n => `あと${n}秒で、半紙を${UCHI_ADN}枚`, go:`半紙を${UCHI_ADN}枚もらう` }, got => {
     if (got) { uchiHanSet(uchiHan() + UCHI_ADN); toast(`半紙を${UCHI_ADN}枚もらいました`); } else toast('広告が出なかったか、最後まで見なかったので、半紙は増えませんでした');
     if (VIEW === 'uchi') openUchi();
-  };
-  const t = setTimeout(end, 90000);
-  try { pv({ name:'hanshi', before:() => { try { if (AC) AC.suspend(); } catch(e) {} }, reward:() => { got = true; }, done:end }); } catch(e) { end(); }
+  });
 }
 // w: a word of the list (its number), or 'ことば|よみ'
 function startUchi(w){

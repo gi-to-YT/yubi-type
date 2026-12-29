@@ -843,6 +843,33 @@ data:宇宙タイプ大王 ⇒ Cosmic Typing King
 結果を見る ⇒ See the result
 広告が出なかったか、最後まで見なかったので、ここで終わります ⇒ The ad didn’t show, or wasn’t watched to the end, so the run ends here
 復活！　もう一度 ⇒ You’re back! Once more
+# the house ads (自前の広告)
+ゆびタイプからのお知らせ ⇒ From Yubi Type
+あと${n}秒で、体力が半分もどります ⇒ Half your HP back in ${n}s
+続きから遊ぶ ⇒ Carry on
+広告を用意しています… ⇒ Getting an ad ready...
+いまやめると、ごほうびはもらえません ⇒ If you stop now, you get no reward
+つづきを見る ⇒ Keep watching
+ホームの「${c.at}」から ⇒ On the home screen: ${c.at}
+ホームの下の案内から ⇒ At the bottom of the home screen
+見ないで、 ⇒ Type without
+打てる。 ⇒ looking.
+指を払う向きを、1行ずつ覚える練習場です。1つの段は10問。正確率90%以上で打ち切ると、次の段が開きます。 ⇒ Learn which way to flick, one row of kana at a time. Each lesson is 10 phrases. Finish with 90% accuracy to open the next one.
+友だちと、 ⇒ You and a friend,
+五点先取。 ⇒ first to five.
+同じことばを同時に打って、先に5点取ったほうが勝ち。4けたの合言葉を送れば、友だちとすぐに打ち合えます。 ⇒ Type the same words at the same time. The first to 5 points wins. Send a friend the 4-digit code and start right away.
+今日の迷宮は、 ⇒ Today’s dungeon,
+今日かぎり。 ⇒ today only.
+道も、敵も、ことばも、全員おなじ。日付が変わると、新しい迷宮になります。 ⇒ The same paths, foes and words for everyone. A new dungeon opens when the date changes.
+あなたの指は、 ⇒ What dan are
+何段か。 ⇒ your thumbs?
+決まった10問を打って、五級から十段までを決めます。合格すると、朱印の認定証を画像で残せます。 ⇒ Ten set phrases give you a grade, from 5th Kyu to 10th Dan. Pass, and you can save your certificate as a picture.
+名作を、 ⇒ Read a classic
+指で読む。 ⇒ with your thumbs.
+「走れメロス」や「吾輩は猫である」の冒頭を、5文ずつ打ち進めます。最後まで打つと、朱の印が押されます。 ⇒ Type the opening of Run, Melos! or I Am a Cat, five lines at a time. Reach the end to get a red seal.
+名前の横に、 ⇒ Your own seal,
+自分の印を。 ⇒ next to your name.
+好きな1〜2字と、色・形・字体を選んで作れます。ランキングや対戦で、名前の横に出ます。 ⇒ Pick one or two characters, a color, a shape and a font. It shows next to your name in the rankings and in battles.
 一気に変換!! ×${words} ⇒ All at once!! ×${words}
 ・好物  ⇒  · loves 
 コンボ　×${comboMult()} ⇒ combo ×${comboMult()}
