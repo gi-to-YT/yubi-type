@@ -6587,7 +6587,7 @@ let BOOTED = false;
 function firstMaybe(){
   const el = $('#first');
   if (!BOOTED || !el.hidden || VIEW !== 'home' || inClaude() || store.get('first', false)) return;
-  if (getNick() || plays()) { store.set('first', true); return; }
+  if (getNick() || (plays() && !store.get('firstDue', false))) { store.set('first', true); return; }
   document.querySelectorAll('[name="fsAge"]').forEach(r => { r.checked = r.value === getAge(); });
   const rest = [...el.parentNode.children].filter(e => e !== el && !e.inert);
   rest.forEach(e => { e.inert = true; });
@@ -8105,6 +8105,7 @@ if (offerInstall()) {
 $('#installBtn').addEventListener('click', async () => { if (!installEvt) return; installEvt.prompt(); try { await installEvt.userChoice; } catch(e) {} installEvt = null; $('#installBtn').hidden = true; });
 // a link to a challenge or to 打ち初め opens that first; the name is asked for on the way home
 BOOTED = true;
+if (!getNick() && !plays()) store.set('firstDue', true);      // new here: still asked after a first game that came before the home screen
 if (!/^#uchizome\b|[#&]vs=/.test(HASH0)
 ) firstMaybe();
 renderHome();

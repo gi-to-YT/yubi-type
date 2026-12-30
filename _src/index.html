@@ -7457,7 +7457,7 @@ let BOOTED = false;
 function firstMaybe(){
   const el = $('#first');
   if (!BOOTED || !el.hidden || VIEW !== 'home' || inClaude() || store.get('first', false)) return;
-  if (getNick() || plays()) { store.set('first', true); return; }
+  if (getNick() || (plays() && !store.get('firstDue', false))) { store.set('first', true); return; }
   document.querySelectorAll('[name="fsAge"]').forEach(r => { r.checked = r.value === getAge(); });
   const rest = [...el.parentNode.children].filter(e => e !== el && !e.inert);
   rest.forEach(e => { e.inert = true; });
@@ -9418,7 +9418,7 @@ async function uchiArt(R){
     x.save(); x.translate(112, 176); x.rotate(-.06); x.strokeStyle = x.fillStyle = '#E2553A'; x.lineWidth = 6; roughPath(x, -42, -96, 84, 192, rnd, 2.6); x.stroke();
     x.font = `400 56px ${UCHI_BR}`; [...'わざと'].forEach((c, i) => x.fillText(c, 0, (i - 1) * 58 + 2)); x.restore();
   }
-  x.textBaseline = 'alphabetic'; x.fillStyle = '#5E5546'; x.font = `400 32px ${UCHI_BR}`; x.textAlign = 'left'; x.fillText('ゆびタイプ　打ち初め', 48, 1410); x.textAlign = 'right'; x.font = `700 27px ${UCHI_F}`; x.fillText(`#打ち初め${UCHI_Y}`, UCHI_W - 48, 1408);
+  x.textBaseline = 'alphabetic'; x.fillStyle = '#5E5546'; x.font = `400 32px ${UCHI_BR}`; x.textAlign = 'left'; x.fillText('ゆびタイプ　打ち初め', 48, 1410); x.textAlign = 'right'; x.font = `700 27px ${UCHI_F}`; x.fillText('#打ち初め', UCHI_W - 48, 1408);
   // the plate under the sheet: the kind of brush, the nickname and why. It comes last, after the seal
   const plate = mk(UCHI_W, UCHI_H - 1066), z = plate.getContext('2d'); z.translate(0, -1066);
   const fit = (t, w, fs, f, min) => { do { z.font = f.replace('%', fs); if (z.measureText(t).width <= w || fs <= min) break; fs -= 2; } while (true); return fs; };
@@ -9837,7 +9837,7 @@ function uchiPlayArt(){
   step();
 }
 const uchiFull = () => UCHI_ART ? uchiWhole(UCHI_ART) : null;
-const uchiText = () => { const R = UCHI_ART ? UCHI_ART.R : null; return R ? `ゆびタイプで打ち初め。今年のことばは「${R.w}」\n${R.ura ? `隠し作品「${R.nt}」が出ました。` : `打相は「${UCHI_SO[R.so][0]}」、二つ名は「${R.nt}」でした。`}\n#打ち初め${UCHI_Y} #ゆびタイプ` : ''; };
+const uchiText = () => { const R = UCHI_ART ? UCHI_ART.R : null; return R ? `ゆびタイプで打ち初め。今年のことばは「${R.w}」\n${R.ura ? `隠し作品「${R.nt}」が出ました。` : `打相は「${UCHI_SO[R.so][0]}」、二つ名は「${R.nt}」でした。`}\n#打ち初め #ゆびタイプ` : ''; };
 const UCHI_URL = SHARE_URL + '#uchizome';
 function uchiImage(){
   const c = uchiFull(); if (!c) return;
@@ -9972,6 +9972,7 @@ $('#installBtn').addEventListener('click', async () => { if (!installEvt) return
 /*@main*/
 // a link to a challenge or to 打ち初め opens that first; the name is asked for on the way home
 BOOTED = true;
+if (!getNick() && !plays()) store.set('firstDue', true);      // new here: still asked after a first game that came before the home screen
 if (!/^#uchizome\b|[#&]vs=/.test(HASH0)
 /*@ja*/
   && !UCHI_TRY
