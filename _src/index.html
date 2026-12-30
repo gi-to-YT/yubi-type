@@ -8322,24 +8322,27 @@ const pgLoad = () => PG_SDK || (PG_SDK = new Promise((ok, ng) => {
   window.pgAdsCallbacks.push(async () => { try { await window.pgAds.init(); ok(); } catch(e) { ng(e); } });
   const s = document.createElement('script'); s.src = 'https://playgama.com/ads/v0.3.js?clid=' + encodeURIComponent(PLAYGAMA_ID); s.onerror = ng; document.head.appendChild(s);
 }).catch(e => { PG_SDK = null; throw e; }));
+let PG_WHY = null;      // how the last try went, for ?adlog: { r: a short code, ms }
 function playgamaAd(h, none){
-  if (!pgOk()) { none(); return; }
+  const t0 = performance.now(), why = r => { PG_WHY = { r, ms:Math.round(performance.now() - t0) }; };
+  if (!pgOk()) { why('skip'); none(); return; }
   let st = 'load', got = false, ad = null;      // load → show → over
   // no ad, or it broke before the end: the house ad instead. After ready the SDK may fail without a word, so show() has a limit too
-  const no = () => { if (st === 'over') return; st = 'over'; clearTimeout(lim); try { if (ad) ad.destroy(); } catch(e) {} if (got) h.done(); else none(); };
-  let lim = setTimeout(no, 8000);
+  const no = r => { if (st === 'over') return; why(got ? 'shown' : r); st = 'over'; clearTimeout(lim); try { if (ad) ad.destroy(); } catch(e) {} if (got) h.done(); else none(); };
+  const slow = () => no('slow ' + (st === 'show' ? 'show' : ad ? 'ask' : window.pgAds ? 'init' : 'load')), of = e => (e && e.detail && e.detail.reason) || '?';
+  let lim = setTimeout(slow, 8000);
   const seen = () => clearTimeout(lim);
   toast('広告を用意しています…');
   pgLoad().then(() => st === 'load' ? window.pgAds.requestOutOfPageAd('rewarded') : null).then(a => {
     if (!a) return;
     ad = a; if (st !== 'load') { try { ad.destroy(); } catch(e) {} return; }
-    const go = () => { if (st !== 'load') return; st = 'show'; clearTimeout(lim); lim = setTimeout(no, 8000); h.before(); h.wait(300000); try { ad.show(); } catch(e) { no(); } };
+    const go = () => { if (st !== 'load') return; st = 'show'; clearTimeout(lim); lim = setTimeout(slow, 8000); h.before(); h.wait(300000); try { ad.show(); } catch(e) { no('show'); } };
     ['rendered', 'viewable', 'timer'].forEach(k => ad.addEventListener(k, seen));
     ad.addEventListener('rewarded', () => { if (st === 'show') { got = true; h.reward(); } });
-    ad.addEventListener('closed', e => { if (st !== 'show' || (!got && e && e.detail && e.detail.reason)) { no(); return; } st = 'over'; clearTimeout(lim); h.done(); });
-    ad.addEventListener('empty', no); ad.addEventListener('ready', go);
-    if (ad.state === 'ready') go(); else if (ad.state === 'empty' || ad.state === 'closed') no();
-  }).catch(no);
+    ad.addEventListener('closed', e => { if (st !== 'show' || (!got && e && e.detail && e.detail.reason)) { no('closed ' + of(e)); return; } why(got ? 'shown' : 'quit'); st = 'over'; clearTimeout(lim); h.done(); });
+    ad.addEventListener('empty', e => no('empty ' + of(e))); ad.addEventListener('ready', go);
+    if (ad.state === 'ready') go(); else if (ad.state === 'empty' || ad.state === 'closed') no('empty ?');
+  }).catch(() => no('load'));
 }
 if (PLAYGAMA_ID) AD_REWARD.provider = playgamaAd;
 /*/@main*/
@@ -9663,6 +9666,35 @@ if (offerInstall()) {
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; $('#installBox').hidden = false; $('#installBtn').hidden = false; });
   window.addEventListener('appinstalled', () => { $('#installBox').hidden = true; toast('ホーム画面に追加しました'); });
 }
+/*@main*/
+/*@ja*/
+/* 広告の確認（運営者用）: ?adlog を付けて開くと、下に箱が出る。押すと、ゲームをしなくても見て選ぶ広告を1回出し、
+   Playgama が出たか、出なかった理由を書く。ごほうびはない。どこへも送らず、残しもしない */
+if (/[?&]adlog\b/.test(location.search)) {
+  const box = document.createElement('div'), net = /(^|\.)(playgama\.com|id5-sync\.com|imasdk\.googleapis\.com|cloudflare\.com|jsdelivr\.net)$/;
+  box.id = 'adlog'; box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:60;max-height:62vh;overflow:auto;padding:12px;background:#FBF7EC;color:#1D1A16;border:2px solid #1D1A16;border-radius:4px;font:13px/1.7 sans-serif';
+  box.innerHTML = '<b>広告の確認（運営者用）</b><br>押すのは1〜2回だけ。広告そのものは押さないでください。<br><button class="primary" type="button" style="margin:8px 0;min-height:44px;width:100%">広告を1回出す</button><pre style="margin:0;white-space:pre-wrap;word-break:break-all;font:12px/1.7 monospace;user-select:text;-webkit-user-select:text"></pre>';
+  document.body.appendChild(box);
+  const btn = box.querySelector('button'), out = box.querySelector('pre');
+  const SAY = [[/^shown/, 'Playgama の広告が出た'], [/^quit/, 'Playgama の広告が出たが、とちゅうで閉じた'], [/^skip/, 'Playgama を呼ばない端末（アプリの中か、ヨーロッパの時間帯）'], [/^load/, 'Playgama のプログラムを読み込めない（広告ブロックか通信）'],
+    [/^slow (load|init)/, '読み込みが8秒に間に合わない'], [/^slow ask/, '広告の返事が8秒に間に合わない'], [/^slow show|^show|^closed/, '広告は来たが、表示に失敗した'], [/^empty unfilled no/, '広告の問い合わせに返事がなかった（広告ブロックか通信）'], [/^empty unfilled late/, '広告の返事が遅くて、間に合わなかった'], [/^empty unfilled/, 'Playgama に出せる広告がなかった（返事は来ている）'], [/^empty/, '広告なしの返事'], [/^none/, 'Playgama を呼んでいない']];
+  btn.onclick = () => {
+    if (AD_ON) return;
+    btn.disabled = true; PG_WHY = null; out.textContent = '';
+    rewardAd('revive', { say:n => `あと${n}秒`, go:'結果を見る' }, got => {
+      btn.disabled = false;
+      const w = PG_WHY || { r:'none', ms:0 }, c = navigator.connection || {}, all = performance.getEntriesByType('resource').map(e => [new URL(e.name), e]).filter(x => net.test(x[0].hostname));
+      // the SDK says "unfilled" for a late answer too (it waits 1.5 s): the request itself tells them apart
+      const ask = all.filter(x => x[0].hostname === 'ssp.playgama.com' && /auction/.test(x[0].pathname)).pop();
+      if (w.r === 'empty unfilled') w.r += ask && ask[1].duration > 1400 ? ' late' : !ask || !ask[1].responseStatus ? ' no' : '';
+      out.textContent = [`結果：${SAY.find(x => x[0].test(w.r))[1]}`, `記号：${w.r}（${(w.ms / 1000).toFixed(1)}秒）`, `最後まで見た：${got ? 'はい' : 'いいえ'}`,
+        `時間帯：${Intl.DateTimeFormat().resolvedOptions().timeZone}／アプリ扱い：${APP ? 'はい' : 'いいえ'}／回線：${c.effectiveType || '不明'}`, `時刻：${new Date().toLocaleString('ja-JP')}`, '通信：',
+        ...all.sort((a, b) => (b === ask) - (a === ask)).slice(0, 24).map(([u, e]) => `・${u.hostname}${u.pathname.slice(0, 34)} ${e.responseStatus || '−'} ${Math.round(e.duration)}ms`)].join('\n');
+    });
+  };
+}
+/*/@ja*/
+/*/@main*/
 $('#installBtn').addEventListener('click', async () => { if (!installEvt) return; installEvt.prompt(); try { await installEvt.userChoice; } catch(e) {} installEvt = null; $('#installBtn').hidden = true; });
 renderHome();
 })();

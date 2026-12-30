@@ -7466,24 +7466,27 @@ const pgLoad = () => PG_SDK || (PG_SDK = new Promise((ok, ng) => {
   window.pgAdsCallbacks.push(async () => { try { await window.pgAds.init(); ok(); } catch(e) { ng(e); } });
   const s = document.createElement('script'); s.src = 'https://playgama.com/ads/v0.3.js?clid=' + encodeURIComponent(PLAYGAMA_ID); s.onerror = ng; document.head.appendChild(s);
 }).catch(e => { PG_SDK = null; throw e; }));
+let PG_WHY = null;      // how the last try went, for ?adlog: { r: a short code, ms }
 function playgamaAd(h, none){
-  if (!pgOk()) { none(); return; }
+  const t0 = performance.now(), why = r => { PG_WHY = { r, ms:Math.round(performance.now() - t0) }; };
+  if (!pgOk()) { why('skip'); none(); return; }
   let st = 'load', got = false, ad = null;      // load → show → over
   // no ad, or it broke before the end: the house ad instead. After ready the SDK may fail without a word, so show() has a limit too
-  const no = () => { if (st === 'over') return; st = 'over'; clearTimeout(lim); try { if (ad) ad.destroy(); } catch(e) {} if (got) h.done(); else none(); };
-  let lim = setTimeout(no, 8000);
+  const no = r => { if (st === 'over') return; why(got ? 'shown' : r); st = 'over'; clearTimeout(lim); try { if (ad) ad.destroy(); } catch(e) {} if (got) h.done(); else none(); };
+  const slow = () => no('slow ' + (st === 'show' ? 'show' : ad ? 'ask' : window.pgAds ? 'init' : 'load')), of = e => (e && e.detail && e.detail.reason) || '?';
+  let lim = setTimeout(slow, 8000);
   const seen = () => clearTimeout(lim);
   toast('Getting an ad ready...');
   pgLoad().then(() => st === 'load' ? window.pgAds.requestOutOfPageAd('rewarded') : null).then(a => {
     if (!a) return;
     ad = a; if (st !== 'load') { try { ad.destroy(); } catch(e) {} return; }
-    const go = () => { if (st !== 'load') return; st = 'show'; clearTimeout(lim); lim = setTimeout(no, 8000); h.before(); h.wait(300000); try { ad.show(); } catch(e) { no(); } };
+    const go = () => { if (st !== 'load') return; st = 'show'; clearTimeout(lim); lim = setTimeout(slow, 8000); h.before(); h.wait(300000); try { ad.show(); } catch(e) { no('show'); } };
     ['rendered', 'viewable', 'timer'].forEach(k => ad.addEventListener(k, seen));
     ad.addEventListener('rewarded', () => { if (st === 'show') { got = true; h.reward(); } });
-    ad.addEventListener('closed', e => { if (st !== 'show' || (!got && e && e.detail && e.detail.reason)) { no(); return; } st = 'over'; clearTimeout(lim); h.done(); });
-    ad.addEventListener('empty', no); ad.addEventListener('ready', go);
-    if (ad.state === 'ready') go(); else if (ad.state === 'empty' || ad.state === 'closed') no();
-  }).catch(no);
+    ad.addEventListener('closed', e => { if (st !== 'show' || (!got && e && e.detail && e.detail.reason)) { no('closed ' + of(e)); return; } why(got ? 'shown' : 'quit'); st = 'over'; clearTimeout(lim); h.done(); });
+    ad.addEventListener('empty', e => no('empty ' + of(e))); ad.addEventListener('ready', go);
+    if (ad.state === 'ready') go(); else if (ad.state === 'empty' || ad.state === 'closed') no('empty ?');
+  }).catch(() => no('load'));
 }
 if (PLAYGAMA_ID) AD_REWARD.provider = playgamaAd;
 // what shows the ad, or null: never in the hidden room. window.__yubiAdReward is for the tests (a function, or null for no ad)
