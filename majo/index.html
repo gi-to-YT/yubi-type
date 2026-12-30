@@ -149,6 +149,8 @@ h1{font-size:27px;line-height:1.2;margin:0;font-weight:700;letter-spacing:.03em}
 .foot{margin:0;font-size:12px;color:var(--mute);text-align:center}
 .optbox{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:0 14px}
 
+.rankmain{display:flex;flex-direction:column;gap:inherit}
+
 /* ---- custom editor ---- */
 .custom h2{margin:0;font-size:20px}
 .custom textarea{width:100%;min-height:240px;resize:vertical;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:15px/1.7 var(--font-ui);padding:12px}
@@ -538,6 +540,8 @@ a.secondary{display:flex;align-items:center;justify-content:center;text-decorati
 .play.monster .fanplay{top:auto;bottom:36px}
 .adslot{display:flex;flex-direction:column;align-items:center;gap:4px}
 .adlabel{margin:0;font-size:11px;color:var(--mute);letter-spacing:.1em}
+.adhead{position:relative;display:flex;align-items:center;justify-content:center;width:100%;max-width:336px;min-height:44px;margin-bottom:6px}
+.adclose{position:absolute;right:0;top:0;min-height:44px;padding:0 4px 0 16px;font-size:12px;font-weight:400}
 .adslot iframe{display:block;border:0;width:100%;max-width:336px;background:transparent}
 .adslot [id^="im-"]{min-height:50px;max-width:336px;width:100%;display:flex;justify-content:center}
 #ad-menu iframe{height:50px}
@@ -1864,6 +1868,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
       <button class="opt" data-rkb="flick"><b>テンキー</b></button>
       <button class="opt" data-rkb="pc"><b>PC</b></button>
     </div>
+    <div class="rankmain" id="rankMain">
     <div class="seg" id="rankPer" role="group" aria-label="期間">
       <button class="opt" data-rper="week" type="button"><b>今週</b><span id="weekTxt"></span></button>
       <button class="opt" data-rper="all" type="button"><b>これまで</b><span>はじめからの記録</span></button>
@@ -1884,6 +1889,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
     <div class="group">
       <h2 class="label">この端末の自己ベスト</h2>
       <ol class="ranklist" id="rankLocal"></ol>
+    </div>
     </div>
   </div>
 </section>
@@ -4498,8 +4504,9 @@ function finish(){
       if (G.live.lostGone) vsQuitToast(vsQuitMark(), true); else vsQuitReset();
     } else store.set('vsLive', null);
   }
-  setTimeout(() => { if (G && G.ended) adBreakThen(G.course === 'vs' ? 'none' : 'result', () => { if (G && G.ended && LAST === R) { renderResult(R); renderExtra(R); show('result'); rankAfterGame(R); } }); }, 650);
+  setTimeout(() => { if (G && G.ended) adBreakThen(G.course === 'vs' ? 'none' : 'result', () => { if (G && G.ended && LAST === R) { renderResult(R); renderExtra(R); show('result'); rankAfterGame(R); ageShow(R); } }); }, 650);
 }
+function ageShow(){}
 function results(){
   const el = Math.max(G.elapsed, 0.001), min = el / 60;
   const cpm = G.chars ? Math.round(G.chars / min) : 0;
@@ -5896,7 +5903,7 @@ let clearArm = 0;
 $('#recClear').addEventListener('click', () => {
   const b = $('#recClear');
   if (Date.now() - clearArm > 5000) { clearArm = Date.now(); b.textContent = 'もう一度押すと、記録と称号をすべて消します'; return; }
-  try { for (const k of Object.keys(localStorage)) if (k.startsWith('yubi:') && !['yubi:settings', 'yubi:customText', 'yubi:meta', 'yubi:nick'].includes(k)) localStorage.removeItem(k); } catch(e) {}
+  try { for (const k of Object.keys(localStorage)) if (k.startsWith('yubi:') && !['yubi:settings', 'yubi:customText', 'yubi:meta', 'yubi:nick', 'yubi:age', 'yubi:ageSent', 'yubi:first'].includes(k)) localStorage.removeItem(k); } catch(e) {}
   delete S.title; saveS();
   clearArm = 0; b.textContent = '記録を消す';
   renderRecords(); toast('記録を消しました');
@@ -6142,6 +6149,13 @@ const nfkc = s => { try { return s.normalize('NFKC'); } catch(e) { return s; } }
 const badNick = s => { const t = nfkc(String(s || '')).replace(INVISIBLE, '').toLowerCase().replace(/[\s　・._\-ー〜~*＊]/g, '').replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)); return NG_WORDS.some(w => t.includes(w)); };
 const cleanNick = s => nfkc(String(s || '')).replace(INVISIBLE, '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12);
 const getNick = () => cleanNick(store.get('nick', ''));
+/* ================= 年齢: a band, chosen by the player and kept on this device ('' : not answered yet) =================
+   For the ads (loadAd, rewardPv) and for 年代との速さくらべ. The name never goes with it */
+const AGES = [['u13', '12歳以下'], ['a13', '13〜15歳'], ['a16', '16〜17歳'], ['a18', '18〜19歳'], ['a20', '20代'], ['a30', '30代'], ['a40', '40代'], ['a50', '50代'], ['a60', '60歳以上'], ['no', '答えない']];
+const getAge = () => { const a = store.get('age', ''); return AGES.some(x => x[0] === a) ? a : ''; };
+const ageName = id => (AGES.find(x => x[0] === id) || ['', ''])[1];
+const isKid = () => getAge() === 'u13';
+const isAdult = () => /^a(18|[2-6]0)$/.test(getAge());
 const rankRow = (id, d) => ({ id, name:badNick(d.name) ? '（表示しない名前）' : cleanNick(d.name) || 'だれか', s:+d.s, s2:+d.s2 || 0, t:String(d.t || ''), tb:d.tb === true, ic:typeof d.ic === 'string' ? d.ic.slice(0, 24) : '' });
 
 /* on claude.ai: one document per viewer in the artifact's store, names from claude.ai accounts */
@@ -7564,7 +7578,7 @@ const AD_REWARD = { provider:null, minFloor:3 };
 function rewardPv(){
   if (YROOM || MAJO) return null;
   if ('__yubiAdReward' in window) return typeof window.__yubiAdReward === 'function' ? window.__yubiAdReward : null;
-  const co = adsOn() && AD_REWARD.provider;
+  const co = adsOn() && !isKid() && AD_REWARD.provider;      // 12歳以下: our own only
   return co ? h => co(h, () => houseAd(h)) : inClaude() ? null : houseAd;
 }
 /* one ad for a reward, from the first moment to the last. after(got) comes once, however it ends.
@@ -7593,7 +7607,7 @@ function adBreakDue(place){
   const pv = AD_BREAK.provider || window.__yubiAdBreak;
   if (place !== AD_BREAK.at || typeof pv !== 'function') return null;
   if (LAST && LAST.course === 'vs') return null;
-  if (AD_BREAK.provider && !adsOn()) return null;
+  if (AD_BREAK.provider && (!adsOn() || isKid())) return null;
   if (YROOM || (LAST && LAST.course === 'dan')) return null;
   const a = store.get('adBreak', { n:0, at:0 });
   if ((a.n || 0) < AD_BREAK.every || Date.now() - (a.at || 0) < AD_BREAK.gapSec * 1000) return null;
@@ -7616,18 +7630,24 @@ function adBreakThen(place, cont){
   } catch(e) { done(); }
 }
 const adLast = {};
+let menuAdOff = false;       // the menu ad was put away: it stays so until the page is loaded again
 // each tag runs in its own small frame: a tag that writes into the page as it loads cannot run after load
 function loadAd(slot, minGap){
   if (!adsOn() || !ADS[slot]) return;
   const box = $('#ad-' + slot);
   const now = Date.now();
   if (!box) return;
+  // by age: 12歳以下 gets no company's ad at all. Under 18, or no answer yet, gets only AdSense, which carries no adult ads
+  // (忍者AdMax and i-mobile may), and not one picked from what the person looks at
+  if ((slot === 'menu' && menuAdOff) || isKid() || (!isAdult() && !GADS[slot])) { box.hidden = true; return; }
   if (slot === 'menu' && imMenu(box)) return;
   if (adLast[slot] && now - adLast[slot] < minGap) { if (box.querySelector('iframe, ins')) box.hidden = false; return; }
   adLast[slot] = now;
   box.hidden = false;
   box.querySelectorAll('iframe, ins').forEach(e => e.remove());
-  if (GADS[slot]) loadGAd(slot, box, () => loadAdMax(slot, box)); else loadAdMax(slot, box);
+  // the label waits for the ad where nothing comes in its place
+  box.classList.toggle('wait', !!GADS[slot] && !isAdult());
+  if (GADS[slot]) loadGAd(slot, box, () => { if (isAdult()) loadAdMax(slot, box); else box.hidden = true; }); else loadAdMax(slot, box);
 }
 /* i-mobile (2026-12-23): the menu banner, for a phone's browser only. Its tag is registered for the smartphone site,
    so not on a PC or a tablet, and not in the Play app (whether that counts as an in-app WebView is not settled yet).

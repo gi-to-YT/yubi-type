@@ -34,6 +34,7 @@
 <link rel="alternate" hreflang="en" href="https://gi-to-yt.github.io/yubi-type/en/">
 <link rel="alternate" hreflang="x-default" href="https://gi-to-yt.github.io/yubi-type/en/">
 <meta name="google-adsense-account" content="ca-pub-6484102107977265">
+<script>(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1;try{if(localStorage.getItem('yubi:age')==='"u13"')adsbygoogle.pauseAdRequests=1}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6484102107977265" crossorigin="anonymous"></script>
 <!--/@main-->
 <!--@majo-->
@@ -247,6 +248,44 @@ h1{font-size:27px;line-height:1.2;margin:0;font-weight:700;letter-spacing:.03em}
 .setrow .seg.two-only{grid-template-columns:repeat(2,1fr);width:150px}
 .foot{margin:0;font-size:12px;color:var(--mute);text-align:center}
 .optbox{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:0 14px}
+
+/*@main*/
+/* ---- はじめの画面, 年代との速さくらべ ---- */
+.fs{max-height:calc(100dvh - 32px);overflow-y:auto;gap:16px;width:min(100%,440px)}
+.fs h2{margin:0;font:800 22px/1.3 var(--font-mincho)}
+.fs-f{display:flex;flex-direction:column;gap:6px;border:0;margin:0;padding:0;min-width:0}
+.fs-l{font-size:14px;font-weight:700;padding:0}
+legend.fs-l{margin-bottom:6px}
+.fs .msg{text-align:left}
+#fsName{font:16px var(--font-ui);width:100%;min-height:46px;padding:8px 12px;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);color:var(--ink)}
+.ages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ages label{position:relative;display:block}
+.ages label:last-child{grid-column:1 / -1}
+.ages input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ages span{display:grid;place-items:center;min-height:44px;padding:4px;border:1.5px solid var(--line);border-radius:4px;background:var(--paper);font-size:14px;line-height:1.2;font-weight:700;text-align:center}
+.ages input:checked + span{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.ages input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.fs-later{align-self:center;min-height:44px}
+@media (max-height:640px){.fs{gap:10px;padding:12px 14px}.fs h2{font-size:18px}.fs .note{font-size:12px;line-height:1.5}.fs .primary{padding:11px}}
+.agesel{font:16px var(--font-ui);min-height:44px;padding:6px 10px;border:1.5px solid var(--ink);border-radius:4px;background:var(--card);color:var(--ink);max-width:100%}
+.setrow .agesel{flex:none;width:132px}
+.agebig{margin:0;font:800 20px/1.4 var(--font-mincho)}
+.agebig:empty,.agebars:empty,.agebox .note:empty{display:none}
+.agebars{display:flex;flex-direction:column;gap:8px}
+.ab{display:grid;grid-template-columns:7.2em minmax(0,1fr) 2.7em;align-items:center;gap:10px;font-size:14px;line-height:1.35}
+.ab-t{height:12px;display:block}
+.ab-t i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--usuzumi)}
+.ab-v{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.ab-v b{font:800 17px/1.2 var(--font-mincho);font-variant-numeric:tabular-nums;min-width:1.9em}
+.ab-v small{font-size:12px;color:var(--mute)}
+#agesBars .ab{grid-template-columns:6.2em minmax(0,1fr) 6em}
+html[lang="en"] #agesBars .ab{grid-template-columns:6.2em minmax(0,1fr) 7.6em}
+.ab-l::first-letter{text-transform:uppercase}
+.ab.me .ab-t i{background:var(--accent)}
+.ab.me .ab-l,.ab.mine .ab-l{font-weight:700}
+#rAgeMore{min-height:44px}
+/*/@main*/
+.rankmain{display:flex;flex-direction:column;gap:inherit}
 
 /* ---- custom editor ---- */
 .custom h2{margin:0;font-size:20px}
@@ -640,6 +679,8 @@ a.secondary{display:flex;align-items:center;justify-content:center;text-decorati
 .play.monster .fanplay{top:auto;bottom:36px}
 .adslot{display:flex;flex-direction:column;align-items:center;gap:4px}
 .adlabel{margin:0;font-size:11px;color:var(--mute);letter-spacing:.1em}
+.adhead{position:relative;display:flex;align-items:center;justify-content:center;width:100%;max-width:336px;min-height:44px;margin-bottom:6px}
+.adclose{position:absolute;right:0;top:0;min-height:44px;padding:0 4px 0 16px;font-size:12px;font-weight:400}
 .adslot iframe{display:block;border:0;width:100%;max-width:336px;background:transparent}
 .adslot [id^="im-"]{min-height:50px;max-width:336px;width:100%;display:flex;justify-content:center}
 /*@main*/
@@ -1662,7 +1703,18 @@ button.uz{cursor:pointer}
       <button class="linkbtn rc-close" id="rcClose" type="button">この案内を閉じる</button>
     </section>
 <!--/@ja-->
+<!--@main-->
+<!--@ja-->
+    <!-- whoever dislikes the ad can put it away until the page is loaded again; the button keeps clear of the ad, so that nobody hits the ad by mistake -->
+    <div class="adslot" id="ad-menu" hidden><div class="adhead"><p class="adlabel">広告</p><button class="linkbtn adclose" id="adMenuClose" type="button">広告を閉じる</button></div></div>
+<!--/@ja-->
+<!--@en-->
     <div class="adslot" id="ad-menu" hidden><p class="adlabel">広告</p></div>
+<!--/@en-->
+<!--/@main-->
+<!--@majo-->
+    <div class="adslot" id="ad-menu" hidden><p class="adlabel">広告</p></div>
+<!--/@majo-->
 <!--@main-->
 <!--@ja-->
 <!-- i-mobile「メニュー画面_320x50」（スマートフォンのサイト用）。タグは管理画面のまま、1字も変えない。
@@ -1768,6 +1820,11 @@ button.uz{cursor:pointer}
         <div class="nickrow"><input id="nickInput3" maxlength="12" autocomplete="nickname" enterkeyhint="done"><button class="primary small" type="submit">決める</button></div>
         <p class="msg" id="nickMsg3" hidden></p>
       </form>
+<!--@main-->
+      <div class="optbox setrows">
+        <div class="setrow"><label for="setAge">年齢<small>同じ年代との速さくらべと、出す広告を分けるために使います。ほかの人には見えません</small></label><select class="agesel" id="setAge"></select></div>
+      </div>
+<!--/@main-->
       <div class="iconed" id="iconEd">
         <h3 class="sublabel">アイコン（名前の横に出る印）</h3>
         <p class="note">好きな1〜2字で、自分の印を作れます。ランキング・レートの表・対戦で、名前の横に出ます。</p>
@@ -2001,6 +2058,16 @@ button.uz{cursor:pointer}
       <div class="share" id="rExtraBtns"></div>
     </div>
     <dl class="stats" id="rStats"></dl>
+<!--@main-->
+    <div class="group agebox" id="rAge" hidden>
+      <h2 class="label">同じ年代とくらべる</h2>
+      <p class="agebig" id="rAgeH"></p>
+      <div class="agebars" id="rAgeBars"></div>
+      <p class="note" id="rAgeP"></p>
+      <select class="agesel" id="rAgeSel" aria-label="年齢" hidden></select>
+      <button class="linkbtn" id="rAgeMore" type="button">年代別の平均を見る</button>
+    </div>
+<!--/@main-->
     <div class="group" id="rAchBox" hidden>
       <h2 class="label">新しい称号</h2>
       <div class="weak" id="rAch" role="button" tabindex="0" aria-label="称号の一覧を開く"></div>
@@ -2210,6 +2277,9 @@ button.uz{cursor:pointer}
       <button class="opt" data-rtab="daily"><b>今日のダンジョン</b><span>毎日かわる迷宮。全員同じ条件</span></button>
       <button class="opt" data-rtab="shibari"><b>今週の縛り</b><span id="shibTab">週ごとにかわる決まり</span></button>
       <button class="opt" data-rtab="combo"><b>いまの組み合わせ</b><span>ルールとコースを選んで見る</span></button>
+<!--@main-->
+      <button class="opt" data-rtab="age"><b>年代別の平均</b><span>年代ごとの速さ。60秒と10問</span></button>
+<!--/@main-->
     </div>
     <div class="rankpick" id="rankPick" hidden>
       <div class="seg three" role="group" aria-label="ルール">
@@ -2229,6 +2299,14 @@ button.uz{cursor:pointer}
       <button class="opt" data-rkb="flick"><b>テンキー</b></button>
       <button class="opt" data-rkb="pc"><b>PC</b></button>
     </div>
+<!--@main-->
+    <div class="group" id="rankAges" hidden>
+      <p class="note" id="agesNow"></p>
+      <div class="agebars" id="agesBars"></div>
+      <p class="note">60秒と10問（単語・ことわざ・文章・ランダム、変換なし）で、ひとりのいちばん速い記録を集めています。10人集まった年代から、平均が出ます。集めるのは人数と速さだけで、名前とは結びつけません。</p>
+    </div>
+<!--/@main-->
+    <div class="rankmain" id="rankMain">
     <div class="seg" id="rankPer" role="group" aria-label="期間">
       <button class="opt" data-rper="week" type="button"><b>今週</b><span id="weekTxt"></span></button>
       <button class="opt" data-rper="all" type="button"><b>これまで</b><span>はじめからの記録</span></button>
@@ -2249,6 +2327,7 @@ button.uz{cursor:pointer}
     <div class="group">
       <h2 class="label">この端末の自己ベスト</h2>
       <ol class="ranklist" id="rankLocal"></ol>
+    </div>
     </div>
   </div>
 </section>
@@ -2273,6 +2352,25 @@ button.uz{cursor:pointer}
   </div>
 </div>
 <!--@main-->
+<div class="modal" id="first" role="dialog" aria-modal="true" aria-labelledby="fsH" tabindex="-1" hidden>
+  <form class="modal-in fs" id="fsForm" novalidate>
+    <h2 id="fsH">はじめに</h2>
+    <div class="fs-f">
+      <label class="fs-l" for="fsName">名前（12文字まで）</label>
+      <input id="fsName" maxlength="12" autocomplete="nickname" enterkeyhint="done">
+      <p class="note">ランキングと対戦で出る名前です。本名は使わないでください。</p>
+      <p class="msg" id="fsMsg" role="alert" hidden></p>
+    </div>
+    <fieldset class="fs-f">
+      <legend class="fs-l">年齢</legend>
+      <div class="ages" id="fsAges"></div>
+      <p class="note">同じ年代との速さくらべと、出す広告を分けるために使います。ほかの人には見えません。</p>
+      <p class="msg" id="fsAgeMsg" role="alert" hidden>年齢を選んでください。「答えない」でも遊べます。</p>
+    </fieldset>
+    <button class="primary" type="submit">はじめる</button>
+    <button class="linkbtn fs-later" id="fsLater" type="button">あとで決める</button>
+  </form>
+</div>
 <div class="had" id="had" role="dialog" aria-modal="true" aria-labelledby="hadH" tabindex="-1" hidden>
   <div class="had-top"><b>広告</b><span>ゆびタイプからのお知らせ</span><button class="barbtn" id="hadX" type="button">やめる</button></div>
   <div class="had-sheet"><div class="had-in" id="hadIn"></div></div>
@@ -3736,6 +3834,9 @@ function show(v){
   if (v !== 'result') $('#cardModal').hidden = true;
   const sc = $('#v-' + v); if (sc) sc.scrollTop = 0;
   if (v === 'home') loadAd('menu', 60000);
+/*@main*/
+  if (v === 'home') firstMaybe();
+/*/@main*/
   // no ads anywhere in the hidden room (the room, its games and their results)
   if (v === 'result') { if (YROOM) $('#ad-result').hidden = true; else loadAd('result', 30000); }
 }
@@ -3830,6 +3931,9 @@ function renderHome(){
   $('#curTitleEn').hidden = !t; if (t) $('#curTitleEn').textContent = 'Title: ' + t.name;
 /*/@en*/
   if (document.activeElement !== $('#nickInput3')) $('#nickInput3').value = getNick();
+/*@main*/
+  $('#setAge').value = getAge();
+/*/@main*/
   $('#setSound').checked = S.sound; $('#setBgm').checked = S.bgm; $('#setGhost').checked = S.ghost; $('#setVibe').checked = S.vibe;
   $('#setGuide').checked = S.guide; $('#setToggle').checked = S.toggle;
   $('#setConv').checked = S.conv; $('#setPunct').checked = S.punct;
@@ -4985,8 +5089,11 @@ function finish(){
       if (G.live.lostGone) vsQuitToast(vsQuitMark(), true); else vsQuitReset();
     } else store.set('vsLive', null);
   }
-  setTimeout(() => { if (G && G.ended) adBreakThen(G.course === 'vs' ? 'none' : 'result', () => { if (G && G.ended && LAST === R) { renderResult(R); renderExtra(R); show('result'); rankAfterGame(R); } }); }, 650);
+  setTimeout(() => { if (G && G.ended) adBreakThen(G.course === 'vs' ? 'none' : 'result', () => { if (G && G.ended && LAST === R) { renderResult(R); renderExtra(R); show('result'); rankAfterGame(R); ageShow(R); } }); }, 650);
 }
+/*@majo*/
+function ageShow(){}
+/*/@majo*/
 function results(){
   const el = Math.max(G.elapsed, 0.001), min = el / 60;
   const cpm = G.chars ? Math.round(G.chars / min) : 0;
@@ -6402,7 +6509,7 @@ let clearArm = 0;
 $('#recClear').addEventListener('click', () => {
   const b = $('#recClear');
   if (Date.now() - clearArm > 5000) { clearArm = Date.now(); b.textContent = 'もう一度押すと、記録と称号をすべて消します'; return; }
-  try { for (const k of Object.keys(localStorage)) if (k.startsWith('yubi:') && !['yubi:settings', 'yubi:customText', 'yubi:meta', 'yubi:nick'].includes(k)) localStorage.removeItem(k); } catch(e) {}
+  try { for (const k of Object.keys(localStorage)) if (k.startsWith('yubi:') && !['yubi:settings', 'yubi:customText', 'yubi:meta', 'yubi:nick', 'yubi:age', 'yubi:ageSent', 'yubi:first'].includes(k)) localStorage.removeItem(k); } catch(e) {}
   delete S.title; saveS();
   clearArm = 0; b.textContent = '記録を消す';
   renderRecords(); toast('記録を消しました');
@@ -6871,6 +6978,13 @@ const nfkc = s => { try { return s.normalize('NFKC'); } catch(e) { return s; } }
 const badNick = s => { const t = nfkc(String(s || '')).replace(INVISIBLE, '').toLowerCase().replace(/[\s　・._\-ー〜~*＊]/g, '').replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)); return NG_WORDS.some(w => t.includes(w)); };
 const cleanNick = s => nfkc(String(s || '')).replace(INVISIBLE, '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12);
 const getNick = () => cleanNick(store.get('nick', ''));
+/* ================= 年齢: a band, chosen by the player and kept on this device ('' : not answered yet) =================
+   For the ads (loadAd, rewardPv) and for 年代との速さくらべ. The name never goes with it */
+const AGES = [['u13', '12歳以下'], ['a13', '13〜15歳'], ['a16', '16〜17歳'], ['a18', '18〜19歳'], ['a20', '20代'], ['a30', '30代'], ['a40', '40代'], ['a50', '50代'], ['a60', '60歳以上'], ['no', '答えない']];
+const getAge = () => { const a = store.get('age', ''); return AGES.some(x => x[0] === a) ? a : ''; };
+const ageName = id => (AGES.find(x => x[0] === id) || ['', ''])[1];
+const isKid = () => getAge() === 'u13';
+const isAdult = () => /^a(18|[2-6]0)$/.test(getAge());
 const rankRow = (id, d) => ({ id, name:badNick(d.name) ? '（表示しない名前）' : cleanNick(d.name) || 'だれか', s:+d.s, s2:+d.s2 || 0, t:String(d.t || ''), tb:d.tb === true, ic:typeof d.ic === 'string' ? d.ic.slice(0, 24) : '' });
 
 /* on claude.ai: one document per viewer in the artifact's store, names from claude.ai accounts */
@@ -6956,6 +7070,20 @@ async function firebaseBackend(){
         return 'saved';
       } catch(e) { return 'error'; }
     },
+/*@main*/
+    // 年代との速さくらべ (see AGE): the numbers of every band for one way of typing
+    async ageGet(way){
+      const ds = await Promise.all(AGES.map(([id]) => F.getDoc(F.doc(db, 'ages', way + '_' + id)))), out = {};
+      ds.forEach((x, i) => { const h = x.exists() ? x.data().h : null, o = out[AGES[i][0]] = {}; if (isRec(h)) for (const [k, n] of Object.entries(h)) if (/^b\d{1,2}$/.test(k) && n > 0 && isFinite(n)) o[k] = n; });
+      return out;
+    },
+    // one person more at the speed `to`; from: where this device was counted before ('' the first time)
+    async ageAdd(way, band, to, from){
+      // the server adds: many may come at the same moment, and a number read before would be old
+      const put = m => F.setDoc(F.doc(db, 'ages', way + '_' + band), { h:Object.assign({ [to]:F.increment(1) }, m ? { [m]:F.increment(-1) } : {}), l:to, m, at:F.serverTimestamp() }, { merge:true });
+      try { await put(from || ''); } catch(e) { if (!from) throw e; await put(''); }      // nobody stands at `from` there: a new one
+    },
+/*/@main*/
     // 対戦: rooms/<code> (a 4-digit word for friends, r + 10 letters for anyone) and rooms/<code>/pl/<uid> (how far each one is)
     battle:(() => {
       const room = c => F.doc(db, 'rooms', c), pl = c => F.collection(db, 'rooms', c, 'pl');
@@ -7233,6 +7361,122 @@ setTimeout(outboxFlush, 4000);
 setTimeout(() => moveSweep(false), 6000);
 window.addEventListener('online', () => setTimeout(() => moveSweep(false), 3000));
 
+/*@main*/
+/* ================= 年代との速さくらべ =================
+   ages/<way>_<band> in Firestore holds only how many people there are at each speed: h: { b12:3 } is three people at
+   120–129 文字/分 (b60: 600 and more). One device is counted once per way of typing and band, at its fastest, and moves
+   up when it gets faster (yubi:ageSent remembers where it stands). No name and no ID is kept with it */
+const AGE_MIN = 10;          // people before an average is shown
+const AGE_KEEP = 600000;     // ms the numbers are used again before asking for them anew
+const AGE = { at:{}, d:{}, off:false };
+const ageBin = cpm => 'b' + Math.max(0, Math.min(60, Math.floor(cpm / 10)));
+const ageBinN = k => +String(k).slice(1);
+const ageFits = g => (g.mode === 'time' || g.mode === 'count') && RANKED_COURSES.includes(g.course) && !g.conv && g.chars >= 10 && g.cpm > 0;
+const ageCount = h => Object.values(h).reduce((a, n) => a + n, 0);
+const ageMean = h => Math.round(Object.entries(h).reduce((a, [k, n]) => a + n * (ageBinN(k) * 10 + 4.5), 0) / Math.max(1, ageCount(h)));
+const ageAll = d => { const o = {}; for (const h of Object.values(d)) for (const [k, n] of Object.entries(h)) o[k] = (o[k] || 0) + n; return o; };
+async function ageData(way){
+  if (AGE.off || !navigator.onLine) return null;
+  if (AGE.d[way] && Date.now() - AGE.at[way] < AGE_KEEP) return AGE.d[way];
+  if (!(await rankInit())) { RANK.ready = null; return null; }
+  if (typeof RANK.be.ageGet !== 'function') return null;
+  try { AGE.d[way] = await withTimeout(RANK.be.ageGet(way), 10000); AGE.at[way] = Date.now(); return AGE.d[way]; }
+  catch(e) { if (/permission/i.test(String(e && e.code || e))) AGE.off = true; return null; }      // the database rules are older: nothing to show yet
+}
+// this device's fastest game for a way of typing (this one, or one before it)
+const ageBest = (way, R) => store.get('history', []).filter(h => scaleOf(h.src || h.kb) === way && ageFits(h)).reduce((a, h) => Math.max(a, h.cpm), R ? R.cpm : 0);
+// count this device in, or move it up. The numbers on the screen change at once; the bin it stands in comes back
+function agePut(way, band, d, R){
+  const key = way + '_' + band, sent = store.get('ageSent', {}), was = /^b\d{1,2}$/.test(sent[key]) ? sent[key] : '', to = ageBin(ageBest(way, R));
+  if (was && ageBinN(was) >= ageBinN(to)) return was;
+  const h = d[band] = Object.assign({}, d[band]), move = was && h[was] > 0 ? was : '';
+  const step = n => { h[to] = (h[to] || 0) + n; if (move) h[move] -= n; };
+  step(1);
+  const now = store.get('ageSent', {}); now[key] = to; store.set('ageSent', now);
+  RANK.be.ageAdd(way, band, to, was).catch(() => { step(-1); const s = store.get('ageSent', {}); if (was) s[key] = was; else delete s[key]; store.set('ageSent', s); });   // not sent: the next game tries again
+  return to;
+}
+// 上位何%: this game among the fastest games of the others (this device's own record is left out)
+function ageTop(h, cpm, own){
+  const b = ageBinN(ageBin(cpm)); let up = 0, n = ageCount(h);
+  for (const [k, c] of Object.entries(h)) if (ageBinN(k) > b) up += c;
+  if (own) { n--; if (ageBinN(own) > b) up--; }
+  return Math.min(100, Math.max(1, Math.ceil((up + 1) / (n + 1) * 100)));
+}
+const ageBar = (label, v, max, cls, sub) => `<div class="ab${cls ? ' ' + cls : ''}"><span class="ab-l">${esc(label)}</span><span class="ab-t">${v == null ? '' : `<i style="width:${Math.max(1, Math.round(v / max * 100))}%"></i>`}</span><span class="ab-v">${v == null ? '' : `<b>${v}</b>`}<small>${esc(sub || '')}</small></span></div>`;
+async function ageShow(R){
+  const box = $('#rAge'), sel = $('#rAgeSel'), H = $('#rAgeH'), P = $('#rAgeP'), B = $('#rAgeBars');
+  box.hidden = true; sel.hidden = true; B.textContent = ''; H.textContent = ''; P.textContent = '';
+  if (AGE.off || !navigator.onLine || !ageFits({ mode:R.mode, course:R.courseKey, conv:R.conv, chars:R.chars, cpm:R.cpm })) return;
+  const way = scaleOf(R.src);
+  P.textContent = 'くらべています…'; box.hidden = false; $('#rAgeMore').hidden = true;
+  const d = await ageData(way);
+  if (LAST !== R) return;
+  if (!d) { box.hidden = true; return; }
+  $('#rAgeMore').hidden = false;
+  const age = getAge();
+  if (!age) {
+    H.textContent = 'あなたの年代の中で、どのくらい速い？';
+    P.textContent = '年齢を選ぶと、同じ年代の平均とくらべられます。名前とは結びつけません。';
+    sel.value = ''; sel.hidden = false; return;
+  }
+  const own = agePut(way, age, d, R), all = ageAll(d), nAll = ageCount(all), mine = d[age] || {}, n = ageCount(mine);
+  const band = age !== 'no' && n >= AGE_MIN, h = band ? mine : all, who = band ? ageName(age) : '全体';
+  const few = age === 'no' || band ? '' : `${ageName(age)}の記録は、いま${n}人分です。${AGE_MIN}人集まると、${ageName(age)}の平均とくらべられます。`;
+  if (!band && nAll < AGE_MIN) { H.textContent = 'みんなの速さを集めています'; P.textContent = few || `いま${nAll}人分です。${AGE_MIN}人集まると、平均とくらべられます。`; return; }
+  const avg = ageMean(h), top = ageTop(h, R.cpm, own);
+  H.textContent = top <= 50 ? `${who}の中で 上位${top}%` : R.cpm >= avg ? `${who}の平均をこえました` : `${who}の平均まで、あと ${avg - R.cpm} 文字/分`;
+  const rows = [['あなた', R.cpm, 'me'], [`${who}の平均`, avg, '']];
+  if (band && nAll > n) rows.push(['全体の平均', ageMean(all), '']);
+  const max = Math.max(...rows.map(r => r[1]));
+  B.innerHTML = rows.map(r => ageBar(r[0], r[1], max, r[2])).join('');
+  P.innerHTML = esc(`${KB_NAME[way]}で打つ人の、いちばん速い記録とくらべています（${who}${ageCount(h)}人）。`) + (few ? '<br>' + esc(few) : '');
+}
+async function renderAges(){
+  const way = scaleOf(RKB), B = $('#agesBars'), N = $('#agesNow');
+  B.textContent = ''; N.textContent = '読み込んでいます…';
+  const d = await ageData(way);
+  if (VIEW !== 'rank' || RTAB !== 'age' || scaleOf(RKB) !== way) return;
+  if (!d) { N.textContent = AGE.off ? '年代別の平均は、準備中です。' : navigator.onLine ? rankOffText() : 'いまはネットにつながっていません。'; return; }
+  const all = ageAll(d), age = getAge(), best = ageBest(way);
+  const rows = [['全体', all, '']].concat(AGES.filter(x => x[0] !== 'no').map(([id, name]) => [name, d[id] || {}, id === age ? 'mine' : ''])).map(([l, h, c]) => { const n = ageCount(h); return [l, n >= AGE_MIN ? ageMean(h) : null, c, `${n}人`]; });
+  if (best) rows.unshift(['あなたの最速', best, 'me', '']);
+  const max = Math.max(1, ...rows.map(r => r[1] || 0));
+  N.textContent = `${KB_NAME[way]}の、1分あたりの文字数` + (age ? '' : '。年齢は「設定」で選べます');
+  B.innerHTML = rows.map(r => ageBar(r[0], r[1], max, r[2], r[3])).join('');
+}
+/* the age is chosen on the first screen, in 設定, or under a result */
+for (const id of ['setAge', 'rAgeSel']) $('#' + id).innerHTML = '<option value="">選んでください</option>' + AGES.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+$('#fsAges').innerHTML = AGES.map(([v, t]) => `<label><input type="radio" name="fsAge" value="${v}"><span>${t}</span></label>`).join('');
+function setAge(v){ if (v === getAge()) return; store.set('age', v); adsForAge(); }
+$('#setAge').addEventListener('change', e => { setAge(e.target.value); toast(e.target.value ? '年齢を決めました' : '年齢を消しました'); });
+$('#rAgeSel').addEventListener('change', e => { if (!e.target.value) return; setAge(e.target.value); if (LAST) ageShow(LAST); });
+$('#rAgeMore').addEventListener('click', () => openRank('age', LAST ? scaleOf(LAST.src) : S.kb));
+/* はじめの画面: the name and the age, before the first game. Once only; whoever played before, or has a name, does not see it */
+let BOOTED = false;
+function firstMaybe(){
+  const el = $('#first');
+  if (!BOOTED || !el.hidden || VIEW !== 'home' || inClaude() || store.get('first', false)) return;
+  if (getNick() || plays()) { store.set('first', true); return; }
+  document.querySelectorAll('[name="fsAge"]').forEach(r => { r.checked = r.value === getAge(); });
+  const rest = [...el.parentNode.children].filter(e => e !== el && !e.inert);
+  rest.forEach(e => { e.inert = true; });
+  firstMaybe.close = () => { store.set('first', true); el.hidden = true; rest.forEach(e => { e.inert = false; }); renderHome(); };
+  el.hidden = false; el.focus({ preventScroll:true });
+}
+const fsAge = () => (document.querySelector('[name="fsAge"]:checked') || {}).value || '';
+$('#fsAges').addEventListener('change', () => { $('#fsAgeMsg').hidden = true; });
+$('#fsForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const a = fsAge(); $('#fsAgeMsg').hidden = !!a;
+  if (!cleanNick($('#fsName').value)) { $('#fsMsg').textContent = '名前を入れてください。「あとで決める」でも遊べます。'; $('#fsMsg').hidden = false; $('#fsName').focus(); return; }
+  $('#fsMsg').hidden = true;
+  if (!a) { $('#fsAges').scrollIntoView({ block:'center' }); document.querySelector('[name="fsAge"]').focus(); return; }
+  if (!saveNick($('#fsName'), $('#fsMsg'))) { $('#fsName').focus(); return; }
+  setAge(a); firstMaybe.close();
+});
+$('#fsLater').addEventListener('click', () => { const a = fsAge(); if (a) setAge(a); firstMaybe.close(); });
+/*/@main*/
 // every board this device may have written to: the ones it remembers, and the ones its history points to
 function myBoardKeys(){
   const set = new Set(store.get('myBoards', []));
@@ -7332,6 +7576,10 @@ async function renderRankView(){
   document.querySelectorAll('[data-rtab]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.rtab === RTAB)));
   document.querySelectorAll('[data-rkb]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.rkb === RKB)));
   document.querySelectorAll('[data-rper]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.rper === RPER)));
+/*@main*/
+  $('#rankAges').hidden = RTAB !== 'age'; $('#rankMain').hidden = RTAB === 'age';
+  if (RTAB === 'age') { $('#rankPick').hidden = true; renderAges(); return; }
+/*/@main*/
   $('#weekTxt').textContent = weekLabel() + '。毎週リセット';
   const bd = rankBoardNow();
   $('#rankPer').hidden = bd.course === 'daily' || bd.course === 'shibari';
@@ -8350,7 +8598,7 @@ if (PLAYGAMA_ID) AD_REWARD.provider = playgamaAd;
 function rewardPv(){
   if (YROOM || MAJO) return null;
   if ('__yubiAdReward' in window) return typeof window.__yubiAdReward === 'function' ? window.__yubiAdReward : null;
-  const co = adsOn() && AD_REWARD.provider;
+  const co = adsOn() && !isKid() && AD_REWARD.provider;      // 12歳以下: our own only
   return co ? h => co(h, () => houseAd(h)) : inClaude() ? null : houseAd;
 }
 /* one ad for a reward, from the first moment to the last. after(got) comes once, however it ends.
@@ -8502,7 +8750,7 @@ function adBreakDue(place){
   const pv = AD_BREAK.provider || window.__yubiAdBreak;
   if (place !== AD_BREAK.at || typeof pv !== 'function') return null;
   if (LAST && LAST.course === 'vs') return null;
-  if (AD_BREAK.provider && !adsOn()) return null;
+  if (AD_BREAK.provider && (!adsOn() || isKid())) return null;
   if (YROOM || (LAST && LAST.course === 'dan')) return null;
   const a = store.get('adBreak', { n:0, at:0 });
   if ((a.n || 0) < AD_BREAK.every || Date.now() - (a.at || 0) < AD_BREAK.gapSec * 1000) return null;
@@ -8525,19 +8773,45 @@ function adBreakThen(place, cont){
   } catch(e) { done(); }
 }
 const adLast = {};
+let menuAdOff = false;       // the menu ad was put away: it stays so until the page is loaded again
 // each tag runs in its own small frame: a tag that writes into the page as it loads cannot run after load
 function loadAd(slot, minGap){
   if (!adsOn() || !ADS[slot]) return;
   const box = $('#ad-' + slot);
   const now = Date.now();
   if (!box) return;
+  // by age: 12歳以下 gets no company's ad at all. Under 18, or no answer yet, gets only AdSense, which carries no adult ads
+  // (忍者AdMax and i-mobile may), and not one picked from what the person looks at
+  if ((slot === 'menu' && menuAdOff) || isKid() || (!isAdult() && !GADS[slot])) { box.hidden = true; return; }
   if (slot === 'menu' && imMenu(box)) return;
   if (adLast[slot] && now - adLast[slot] < minGap) { if (box.querySelector('iframe, ins')) box.hidden = false; return; }
   adLast[slot] = now;
   box.hidden = false;
   box.querySelectorAll('iframe, ins').forEach(e => e.remove());
-  if (GADS[slot]) loadGAd(slot, box, () => loadAdMax(slot, box)); else loadAdMax(slot, box);
+  // the label waits for the ad where nothing comes in its place
+/*@ja*/
+  box.classList.toggle('wait', !!GADS[slot] && !isAdult());
+/*/@ja*/
+/*@en*/
+  box.classList.add('wait');
+/*/@en*/
+  if (GADS[slot]) loadGAd(slot, box, () => { if (isAdult()) loadAdMax(slot, box); else box.hidden = true; }); else loadAdMax(slot, box);
 }
+/*@main*/
+/*@ja*/
+$('#adMenuClose').addEventListener('click', () => { menuAdOff = true; $('#ad-menu').hidden = true; toast('広告を閉じました。次に開いたときは、また出ます'); });
+/*/@ja*/
+// the age was chosen or changed: what is on the page may not be for this age. On the result screen it waits for the next one
+function adsForAge(){
+  if (VIEW === 'result' && !isKid()) return;
+  for (const slot of ['menu', 'result']) {
+    const box = $('#ad-' + slot); if (!box) continue;
+    adLast[slot] = 0; box.hidden = true;
+    box.querySelectorAll(':scope > iframe, :scope > ins').forEach(e => e.remove());      // the i-mobile tag stays where it is: it runs once per page
+  }
+  if (VIEW === 'home') loadAd('menu', 0);
+}
+/*/@main*/
 /* i-mobile (2026-12-23): the menu banner, for a phone's browser only. Its tag is registered for the smartphone site,
    so not on a PC or a tablet, and not in the Play app (whether that counts as an in-app WebView is not settled yet).
    The tag is copied unchanged from the <template>, once per page: it stays in place, and is not reloaded like the others */
@@ -8573,16 +8847,15 @@ function loadGAd(slot, box, fallback){
     if (s === 'unfilled') fall(); else if (s === 'filled') { over = true; box.classList.remove('wait'); }
     return !!s;
   };
-  try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch(e) { fall(); return; }
+  try { const q = window.adsbygoogle = window.adsbygoogle || []; q.requestNonPersonalizedAds = isAdult() ? 0 : 1; q.pauseAdRequests = 0; q.push({}); } catch(e) { fall(); return; }
   const mo = new MutationObserver(() => { if (seen()) mo.disconnect(); });
   mo.observe(ins, { attributes:true, attributeFilter:['data-ad-status'] });
   setTimeout(() => { mo.disconnect(); if (!seen()) fall(); }, 5000);   // the script was blocked or never answered
 }
 /*/@main*/
 /*@en*/
-// no ad came (or the site is not approved yet): the place closes. The label shows only once an ad is there
+// no ad came (or the site is not approved yet): the place closes
 function loadAdMax(slot, box){ box.hidden = true; }
-$('#ad-result').classList.add('wait');
 /*/@en*/
 /*@ja*/
 function loadAdMax(slot, box){
@@ -9696,6 +9969,15 @@ if (/[?&]adlog\b/.test(location.search)) {
 /*/@ja*/
 /*/@main*/
 $('#installBtn').addEventListener('click', async () => { if (!installEvt) return; installEvt.prompt(); try { await installEvt.userChoice; } catch(e) {} installEvt = null; $('#installBtn').hidden = true; });
+/*@main*/
+// a link to a challenge or to 打ち初め opens that first; the name is asked for on the way home
+BOOTED = true;
+if (!/^#uchizome\b|[#&]vs=/.test(HASH0)
+/*@ja*/
+  && !UCHI_TRY
+/*/@ja*/
+) firstMaybe();
+/*/@main*/
 renderHome();
 })();
 </script>

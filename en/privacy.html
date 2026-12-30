@@ -32,7 +32,14 @@ a{color:var(--accent)}
   <p class="mute">How Yubi Type (“this site”) handles information. This is a translation of the Japanese policy. If the two ever differ, the Japanese one applies.</p>
   <div class="card">
     <h2>What is kept on your device</h2>
-    <p>Your records, titles, settings, the phrases you add in My Phrases and your name for the rankings are kept only in your browser’s storage (localStorage). They are not sent to anyone, including the people who run this site. The Japanese and English pages of this site share them. If you clear your browser’s data for this site, they are gone too.</p>
+    <p>Your records, titles, settings, the phrases you add in My Phrases, your name for the rankings and the age you chose are kept only in your browser’s storage (localStorage). They are not sent to anyone, including the people who run this site. The Japanese and English pages of this site share them. If you clear your browser’s data for this site, they are gone too.</p>
+
+    <h2>Age</h2>
+    <p>On the first screen, in Settings and on the result screen you can choose your age as a range such as “20s” (or “Prefer not to say”). It is kept on your device and used for the two things below. Other players never see it, and it is not sent to ad companies.</p>
+    <ul>
+      <li>Speed by age: when you finish 60 Seconds or 10 Phrases, one person is added to the head count of players near your speed (in steps of 10 kana per minute), for your age and way of typing. If you get faster later, that one person is moved up. The counts are stored in Firebase (Cloud Firestore), a Google service, and anyone can see the counts and averages. <strong>Neither your name nor your anonymous ID is stored with them.</strong> Because nobody can tell which one is yours, a single person’s count cannot be removed later. If you choose “Prefer not to say”, you are counted without an age. Nothing is sent until you choose.</li>
+      <li>Ads: which ads may show depends on your age, as described under “Ads” below.</li>
+    </ul>
 
     <h2>Rankings</h2>
     <p>If you join the rankings, the following is stored in Firebase (Cloud Firestore), a Google service, and shown in rankings that anyone can see.</p>
@@ -57,6 +64,12 @@ a{color:var(--accent)}
 
     <h2>Ads</h2>
     <p>The Japanese page of this site uses two ad services run by third parties, Ninja AdMax and i-mobile. The English page does not use them. Companies that serve ads may use cookies and similar means to show them. For details, please see their own privacy policies. No ads are shown on the screen where you type.</p>
+    <p>Which ads may show depends on the age you chose:</p>
+    <ul>
+      <li>18 or over: ads from Google AdSense and, on the Japanese page, Ninja AdMax and i-mobile.</li>
+      <li>13–17, “Prefer not to say”, or not chosen yet: Ninja AdMax and i-mobile are not loaded, and Google AdSense is asked only for ads that are not personalized.</li>
+      <li>12 or under: no ads from ad companies. The ads you can choose to watch are only our own.</li>
+    </ul>
     <p>When you fall in Monster Battle, the game offers an ad that you can choose to watch (watch it to the end, and you can carry on once). You never have to watch it to play. The ad is either one from Playgama Ad or one of our own, which introduce other parts of Yubi Type. Our own ads load nothing from other sites, send nothing anywhere, and keep no record of what you watched.</p>
     <p>Playgama Ad is an ad service run by LeadToChanges L.L.C-FZ (United Arab Emirates). It is loaded only when you press the button to watch an ad. When it is loaded:</p>
     <ul>
@@ -82,7 +95,7 @@ a{color:var(--accent)}
 
     <h2>Changes to this policy</h2>
     <p>This policy may change when needed. Changes are announced on this page.</p>
-    <p class="mute">Run by gi-to-YT. Policy made on November 12, 2026. Last revised on December 30, 2026 (our own ads and Playgama Ad added to the ads you can choose to watch; on December 27, English version added: the English page uses neither Ninja AdMax nor i-mobile). The Japanese page lists the earlier changes.</p>
+    <p class="mute">Run by gi-to-YT. Policy made on November 12, 2026. Last revised on December 30, 2026 (choosing an age added, with speed by age and which ads show at which age; our own ads and Playgama Ad added to the ads you can choose to watch; on December 27, English version added: the English page uses neither Ninja AdMax nor i-mobile). The Japanese page lists the earlier changes.</p>
   </div>
 </main>
 </body>

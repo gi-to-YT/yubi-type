@@ -44,6 +44,13 @@ service cloud.firestore {
         && request.resource.data.at == request.time;
       allow delete: if request.auth != null;
     }
+    // 年代との速さくらべ。ages/<打ち方>_<年代> に、速さごとの人数だけを置く（h：{ b12:3 } なら、120〜129文字/分の人が3人。b60 は600以上）。
+    // 名前も ID も入れない。だれでも読める。1回の書き込みで増えるのは1人だけ（l）で、速くなった人は、前の所（m）から上へ移る
+    match /ages/{k} {
+      allow get: if k.matches('^(qwerty|flick|pc)_(u13|a13|a16|a18|a20|a30|a40|a50|a60|no)$');
+      allow create, update: if request.auth != null
+        && k.matches('^(qwerty|flick|pc)_(u13|a13|a16|a18|a20|a30|a40|a50|a60|no)$') && ageOk();
+    }
     // ランキングの名前の報告（名前を押して「知らせる」）。書けるだけで、ページからは読めない。管理者がコンソールで見る
     // reports/<報告した人のID>_<報告された人のID>。同じ人を2回は報告できない（作るだけで上書きできない）
     match /reports/{rid} {
@@ -111,6 +118,18 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time
           && getAfter(/databases/$(database)/documents/rate/$(k)/users/$(uid)).data.last == room;
       }
+    }
+    function ageOk() {
+      let d = request.resource.data;
+      let before = resource == null ? {} : resource.data.h;
+      return d.keys().hasOnly(['h', 'l', 'm', 'at']) && d.keys().hasAll(['h', 'l', 'm', 'at']) && d.at == request.time
+        && d.h is map && d.l is string && d.m is string
+        && d.l.matches('^b([0-9]|[1-5][0-9]|60)$')
+        && d.h.diff(before).affectedKeys().hasOnly([d.l, d.m])
+        && d.h[d.l] == before.get(d.l, 0) + 1
+        && (d.m == '' || (d.m.matches('^b([0-9]|[1-5][0-9]|60)$')
+            && int(d.m.replace('b', '')) < int(d.l.replace('b', ''))
+            && before.get(d.m, 0) >= 1 && d.h[d.m] == before.get(d.m, 0) - 1));
     }
     function plOk(code, uid) {
       let room = get(/databases/$(database)/documents/rooms/$(code)).data;

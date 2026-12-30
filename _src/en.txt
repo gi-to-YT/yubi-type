@@ -148,6 +148,55 @@ Android のみ。iPhone は振動しません ⇒ Android only. iPhones don’t 
 例にもどす ⇒ Reset to the examples
 保存する ⇒ Save
 
+# the first screen (name and age), and speed by age
+年齢 ⇒ Age
+同じ年代との速さくらべと、出す広告を分けるために使います。ほかの人には見えません ⇒ Used to compare your speed with people your age and to choose which ads may show. Nobody else sees it
+同じ年代とくらべる ⇒ Compared with Your Age
+年代別の平均を見る ⇒ See the averages by age
+年代別の平均 ⇒ Average by Age
+年代ごとの速さ。60秒と10問 ⇒ Speed by age, from 60 Seconds and 10 Phrases
+60秒と10問（単語・ことわざ・文章・ランダム、変換なし）で、ひとりのいちばん速い記録を集めています。10人集まった年代から、平均が出ます。集めるのは人数と速さだけで、名前とは結びつけません。 ⇒ Each player’s fastest game of 60 Seconds or 10 Phrases (Words, Proverbs, Sentences, Random; kanji conversion off). An average shows once an age has 10 people. Only head counts and speeds are collected, never names.
+はじめに ⇒ Before You Start
+名前（12文字まで） ⇒ Name (up to 12 characters)
+ランキングと対戦で出る名前です。本名は使わないでください。 ⇒ Shown on rankings and in battles. Please don’t use your real name.
+同じ年代との速さくらべと、出す広告を分けるために使います。ほかの人には見えません。 ⇒ Used to compare your speed with people your age and to choose which ads may show. Nobody else sees it.
+年齢を選んでください。「答えない」でも遊べます。 ⇒ Please choose your age. “Prefer not to say” is fine too.
+はじめる ⇒ Start
+あとで決める ⇒ Decide later
+12歳以下 ⇒ 12 or under
+13〜15歳 ⇒ 13–15
+16〜17歳 ⇒ 16–17
+18〜19歳 ⇒ 18–19
+20代 ⇒ 20s
+30代 ⇒ 30s
+40代 ⇒ 40s
+50代 ⇒ 50s
+60歳以上 ⇒ 60 or over
+答えない ⇒ Prefer not to say
+くらべています… ⇒ Comparing...
+あなたの年代の中で、どのくらい速い？ ⇒ How fast are you for your age?
+年齢を選ぶと、同じ年代の平均とくらべられます。名前とは結びつけません。 ⇒ Choose your age to see how you compare with the average. It is never linked to your name.
+全体 ⇒ everyone
+${ageName(age)}の記録は、いま${n}人分です。${AGE_MIN}人集まると、${ageName(age)}の平均とくらべられます。 ⇒ ${n === 1 ? '1 person' : n + ' people'} so far for ${ageName(age)}. That average shows once there are ${AGE_MIN}.
+みんなの速さを集めています ⇒ Collecting everyone’s speed
+いま${nAll}人分です。${AGE_MIN}人集まると、平均とくらべられます。 ⇒ ${nAll === 1 ? '1 person' : nAll + ' people'} so far. The average shows once there are ${AGE_MIN}.
+${who}の中で 上位${top}% ⇒ Top ${top}% (${who})
+${who}の平均をこえました ⇒ Above average (${who})
+${who}の平均まで、あと ${avg - R.cpm} 文字/分 ⇒ ${avg - R.cpm} kana/min to the average (${who})
+${who}の平均 ⇒ Average (${who})
+全体の平均 ⇒ Average (everyone)
+${KB_NAME[way]}で打つ人の、いちばん速い記録とくらべています（${who}${ageCount(h)}人）。 ⇒ Compared with the fastest game of each ${KB_NAME[way]} player (${who}, ${ageCount(h)} people).
+あなたの最速 ⇒ Your fastest
+年代別の平均は、準備中です。 ⇒ Averages by age are not ready yet.
+いまはネットにつながっていません。 ⇒ You are offline right now.
+${n}人 ⇒ ${n === 1 ? '1 person' : n + ' people'}
+${KB_NAME[way]}の、1分あたりの文字数 ⇒ Kana per minute with ${KB_NAME[way]}
+。年齢は「設定」で選べます ⇒ . Choose your age in Settings
+選んでください ⇒ Choose
+年齢を決めました ⇒ Age saved
+年齢を消しました ⇒ Age removed
+名前を入れてください。「あとで決める」でも遊べます。 ⇒ Please enter a name, or press “Decide later”.
+
 # play, result, records, upgrades, bestiary, seal book, dojo, versus, copybook, dan exam, rankings
 影 ⇒ Ghost
 あなた ⇒ You
