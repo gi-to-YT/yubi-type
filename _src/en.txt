@@ -156,9 +156,10 @@ Android のみ。iPhone は振動しません ⇒ Android only. iPhones don’t 
 年代別の平均 ⇒ Average by Age
 年代ごとの速さ。60秒と10問 ⇒ Speed by age, from 60 Seconds and 10 Phrases
 60秒と10問（単語・ことわざ・文章・ランダム、変換なし）で、ひとりのいちばん速い記録を集めています。10人集まった年代から、平均が出ます。集めるのは人数と速さだけで、名前とは結びつけません。 ⇒ Each player’s fastest game of 60 Seconds or 10 Phrases (Words, Proverbs, Sentences, Random; kanji conversion off). An average shows once an age has 10 people. Only head counts and speeds are collected, never names.
-はじめに ⇒ Before You Start
-名前（12文字まで） ⇒ Name (up to 12 characters)
-ランキングと対戦で出る名前です。本名は使わないでください。 ⇒ Shown on rankings and in battles. Please don’t use your real name.
+日本語のタイピングゲーム。無料・登録なし。 ⇒ A Japanese typing game. Free, no sign-up.
+名前 ⇒ Name
+（12文字まで・空のままでも始められます） ⇒  (up to 12 characters, optional)
+ランキングと対戦に出ます。本名はさけてください。 ⇒ Shown in rankings and battles. No real names, please.
 同じ年代との速さくらべと、出す広告を分けるために使います。ほかの人には見えません。 ⇒ Used to compare your speed with people your age and to choose which ads may show. Nobody else sees it.
 年齢を選んでください。「答えない」でも遊べます。 ⇒ Please choose your age. “Prefer not to say” is fine too.
 はじめる ⇒ Start
@@ -195,7 +196,6 @@ ${KB_NAME[way]}の、1分あたりの文字数 ⇒ Kana per minute with ${KB_NAM
 選んでください ⇒ Choose
 年齢を決めました ⇒ Age saved
 年齢を消しました ⇒ Age removed
-名前を入れてください。「あとで決める」でも遊べます。 ⇒ Please enter a name, or press “Decide later”.
 
 # play, result, records, upgrades, bestiary, seal book, dojo, versus, copybook, dan exam, rankings
 影 ⇒ Ghost
