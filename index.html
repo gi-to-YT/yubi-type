@@ -6656,6 +6656,8 @@ $('#rAgeSel').addEventListener('change', e => { if (!e.target.value) return; set
 $('#rAgeMore').addEventListener('click', () => openRank('age', LAST ? scaleOf(LAST.src) : S.kb));
 /* はじめの画面: the name and the age, before the first game. Once only; whoever played before, or has a name, does not see it */
 let BOOTED = false;
+// the first screen is still to come: no company's ad before the age is asked (it may be a child)
+const firstWanted = () => !store.get('first', false) && !getNick() && !(plays() && !store.get('firstDue', false));
 function firstMaybe(){
   const el = $('#first');
   if (!BOOTED || !el.hidden || VIEW !== 'home' || inClaude() || store.get('first', false)) return;
@@ -6663,7 +6665,7 @@ function firstMaybe(){
   document.querySelectorAll('[name="fsAge"]').forEach(r => { r.checked = r.value === getAge(); });
   const rest = [...el.parentNode.children].filter(e => e !== el && !e.inert);
   rest.forEach(e => { e.inert = true; });
-  firstMaybe.close = () => { store.set('first', true); el.hidden = true; rest.forEach(e => { e.inert = false; }); renderHome(); };
+  firstMaybe.close = () => { store.set('first', true); el.hidden = true; rest.forEach(e => { e.inert = false; }); renderHome(); loadAd('menu', 60000); };
   el.hidden = false; el.focus({ preventScroll:true });
 }
 const fsAge = () => (document.querySelector('[name="fsAge"]:checked') || {}).value || '';
@@ -7722,6 +7724,9 @@ $('#rAch').addEventListener('click', () => openShuin());
 
 /* ================= ads: 忍者AdMax, on the public site only, never on the typing screen ================= */
 const ADS = { menu:'203bac9dfb197fec35db4cc7f006ad28', result:'ed74bb3c9a5988a9c0ce6b4cb8e46a44' };
+// for those who are not known to be 18 or over: slots of their own, with adult and dating ads turned off at 忍者AdMax (2026-12-31).
+// They are of the smartphone kind, which shows nothing on a PC
+const ADS_MILD = { menu:'b38f41348c46732a4829b675a4ba88c3', result:'ff8707dd541c270db8bd5b2a6eb37fcd' };
 const adsOn = () => !MAJO && !inClaude() && location.hostname === 'gi-to-yt.github.io';   // the Play app shows them too (2026-11-30)
 /* 区切りの広告（動画・全画面）。広告の会社が決まるまでは何もしない（provider が null）。
    決まったら AD_BREAK.provider に「広告を出し、終わったら h.done() を呼ぶ関数」を入れる。広告が出る直前に h.before()、出たあとに h.after()。
@@ -7951,17 +7956,19 @@ function loadAd(slot, minGap){
   const box = $('#ad-' + slot);
   const now = Date.now();
   if (!box) return;
-  // by age: 12歳以下 gets no company's ad at all. Under 18, or no answer yet, gets only AdSense, which carries no adult ads
-  // (忍者AdMax and i-mobile may), and not one picked from what the person looks at
-  if ((slot === 'menu' && menuAdOff) || isKid() || (!isAdult() && !GADS[slot])) { box.hidden = true; return; }
-  if (slot === 'menu' && imMenu(box)) return;
+  // by age: 12歳以下 gets no company's ad at all. Under 18, or no answer yet, gets AdSense (not one picked from what the
+  // person looks at) and, in a phone's browser, the 忍者AdMax slots without adult ads. i-mobile can not be split this way: 18+ only
+  const max = isAdult() || (IM_PHONE && !APP && !!ADS_MILD[slot]);
+  if ((slot === 'menu' && menuAdOff) || isKid() || (!max && !GADS[slot])) { box.hidden = true; return; }
+  if (slot === 'menu' && !isAdult() && firstWanted()) { box.hidden = true; return; }
+  if (slot === 'menu' && isAdult() && imMenu(box)) return;
   if (adLast[slot] && now - adLast[slot] < minGap) { if (box.querySelector('iframe, ins')) box.hidden = false; return; }
   adLast[slot] = now;
   box.hidden = false;
   box.querySelectorAll('iframe, ins').forEach(e => e.remove());
   // the label waits for the ad where nothing comes in its place
-  box.classList.toggle('wait', !!GADS[slot] && !isAdult());
-  if (GADS[slot]) loadGAd(slot, box, () => { if (isAdult()) loadAdMax(slot, box); else box.hidden = true; }); else loadAdMax(slot, box);
+  box.classList.toggle('wait', !!GADS[slot] && !max);
+  if (GADS[slot]) loadGAd(slot, box, () => { if (max) loadAdMax(slot, box); else box.hidden = true; }); else loadAdMax(slot, box);
 }
 $('#adMenuClose').addEventListener('click', () => { menuAdOff = true; $('#ad-menu').hidden = true; toast('広告を閉じました。次に開いたときは、また出ます'); });
 // the age was chosen or changed: what is on the page may not be for this age. On the result screen it waits for the next one
@@ -7970,7 +7977,8 @@ function adsForAge(){
   for (const slot of ['menu', 'result']) {
     const box = $('#ad-' + slot); if (!box) continue;
     adLast[slot] = 0; box.hidden = true;
-    box.querySelectorAll(':scope > iframe, :scope > ins').forEach(e => e.remove());      // the i-mobile tag stays where it is: it runs once per page
+    box.querySelectorAll(':scope > iframe, :scope > ins').forEach(e => e.remove());
+    box.querySelectorAll(':scope > [id^="im-"]').forEach(e => { e.hidden = true; });       // the i-mobile tag runs once per page: put out of sight, for 18+ only
   }
   if (VIEW === 'home') loadAd('menu', 0);
 }
@@ -7982,6 +7990,7 @@ function imMenu(box){
   const tpl = document.getElementById('im-menu');
   if (!tpl || !IM_PHONE || APP) return false;
   if (!box.querySelector('[id^="im-"]')) { box.querySelectorAll('iframe, ins').forEach(e => e.remove()); box.appendChild(document.importNode(tpl.content, true)); }
+  box.querySelectorAll(':scope > [id^="im-"]').forEach(e => { e.hidden = false; });
   box.hidden = false;
   return true;
 }
@@ -8014,7 +8023,7 @@ function loadAdMax(slot, box){
   f.title = '広告'; f.scrolling = 'no'; f.setAttribute('frameborder', '0');
   f.srcdoc = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
     + '<style>html,body{margin:0;padding:0;background:transparent;overflow:hidden}body{display:flex;justify-content:center}</style></head>'
-    + '<body><script src="https://adm.shinobi.jp/s/' + ADS[slot] + '"><\/script></body></html>';
+    + '<body><script src="https://adm.shinobi.jp/s/' + (isAdult() ? ADS : ADS_MILD)[slot] + '"><\/script></body></html>';
   let n = 0;
   const fit = () => {
     try { const d = f.contentDocument; if (d && d.body && d.body.scrollHeight > 0) f.style.height = d.body.scrollHeight + 'px'; } catch(e) {}

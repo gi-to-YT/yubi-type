@@ -6611,6 +6611,8 @@ $('#rAgeSel').addEventListener('change', e => { if (!e.target.value) return; set
 $('#rAgeMore').addEventListener('click', () => openRank('age', LAST ? scaleOf(LAST.src) : S.kb));
 /* はじめの画面: the name and the age, before the first game. Once only; whoever played before, or has a name, does not see it */
 let BOOTED = false;
+// the first screen is still to come: no company's ad before the age is asked (it may be a child)
+const firstWanted = () => !store.get('first', false) && !getNick() && !(plays() && !store.get('firstDue', false));
 function firstMaybe(){
   const el = $('#first');
   if (!BOOTED || !el.hidden || VIEW !== 'home' || inClaude() || store.get('first', false)) return;
@@ -6618,7 +6620,7 @@ function firstMaybe(){
   document.querySelectorAll('[name="fsAge"]').forEach(r => { r.checked = r.value === getAge(); });
   const rest = [...el.parentNode.children].filter(e => e !== el && !e.inert);
   rest.forEach(e => { e.inert = true; });
-  firstMaybe.close = () => { store.set('first', true); el.hidden = true; rest.forEach(e => { e.inert = false; }); renderHome(); };
+  firstMaybe.close = () => { store.set('first', true); el.hidden = true; rest.forEach(e => { e.inert = false; }); renderHome(); loadAd('menu', 60000); };
   el.hidden = false; el.focus({ preventScroll:true });
 }
 const fsAge = () => (document.querySelector('[name="fsAge"]:checked') || {}).value || '';
@@ -7679,6 +7681,7 @@ $('#rAch').addEventListener('click', () => openShuin());
 
 /* ================= ads: 忍者AdMax, on the public site only, never on the typing screen ================= */
 const ADS = { result:'AdSense' };      // the English page has AdSense only: the other tags are registered for a site in Japanese
+const ADS_MILD = {};
 const adsOn = () => !MAJO && !inClaude() && location.hostname === 'gi-to-yt.github.io';   // the Play app shows them too (2026-11-30)
 /* 区切りの広告（動画・全画面）。広告の会社が決まるまでは何もしない（provider が null）。
    決まったら AD_BREAK.provider に「広告を出し、終わったら h.done() を呼ぶ関数」を入れる。広告が出る直前に h.before()、出たあとに h.after()。
@@ -7901,17 +7904,19 @@ function loadAd(slot, minGap){
   const box = $('#ad-' + slot);
   const now = Date.now();
   if (!box) return;
-  // by age: 12歳以下 gets no company's ad at all. Under 18, or no answer yet, gets only AdSense, which carries no adult ads
-  // (忍者AdMax and i-mobile may), and not one picked from what the person looks at
-  if ((slot === 'menu' && menuAdOff) || isKid() || (!isAdult() && !GADS[slot])) { box.hidden = true; return; }
-  if (slot === 'menu' && imMenu(box)) return;
+  // by age: 12歳以下 gets no company's ad at all. Under 18, or no answer yet, gets AdSense (not one picked from what the
+  // person looks at) and, in a phone's browser, the 忍者AdMax slots without adult ads. i-mobile can not be split this way: 18+ only
+  const max = isAdult() || (IM_PHONE && !APP && !!ADS_MILD[slot]);
+  if ((slot === 'menu' && menuAdOff) || isKid() || (!max && !GADS[slot])) { box.hidden = true; return; }
+  if (slot === 'menu' && !isAdult() && firstWanted()) { box.hidden = true; return; }
+  if (slot === 'menu' && isAdult() && imMenu(box)) return;
   if (adLast[slot] && now - adLast[slot] < minGap) { if (box.querySelector('iframe, ins')) box.hidden = false; return; }
   adLast[slot] = now;
   box.hidden = false;
   box.querySelectorAll('iframe, ins').forEach(e => e.remove());
   // the label waits for the ad where nothing comes in its place
   box.classList.add('wait');
-  if (GADS[slot]) loadGAd(slot, box, () => { if (isAdult()) loadAdMax(slot, box); else box.hidden = true; }); else loadAdMax(slot, box);
+  if (GADS[slot]) loadGAd(slot, box, () => { if (max) loadAdMax(slot, box); else box.hidden = true; }); else loadAdMax(slot, box);
 }
 // the age was chosen or changed: what is on the page may not be for this age. On the result screen it waits for the next one
 function adsForAge(){
@@ -7919,7 +7924,8 @@ function adsForAge(){
   for (const slot of ['menu', 'result']) {
     const box = $('#ad-' + slot); if (!box) continue;
     adLast[slot] = 0; box.hidden = true;
-    box.querySelectorAll(':scope > iframe, :scope > ins').forEach(e => e.remove());      // the i-mobile tag stays where it is: it runs once per page
+    box.querySelectorAll(':scope > iframe, :scope > ins').forEach(e => e.remove());
+    box.querySelectorAll(':scope > [id^="im-"]').forEach(e => { e.hidden = true; });       // the i-mobile tag runs once per page: put out of sight, for 18+ only
   }
   if (VIEW === 'home') loadAd('menu', 0);
 }
@@ -7931,6 +7937,7 @@ function imMenu(box){
   const tpl = document.getElementById('im-menu');
   if (!tpl || !IM_PHONE || APP) return false;
   if (!box.querySelector('[id^="im-"]')) { box.querySelectorAll('iframe, ins').forEach(e => e.remove()); box.appendChild(document.importNode(tpl.content, true)); }
+  box.querySelectorAll(':scope > [id^="im-"]').forEach(e => { e.hidden = false; });
   box.hidden = false;
   return true;
 }
