@@ -427,6 +427,7 @@ html[data-kb-style="flat"] .cands{background:var(--key)}
 #v-result.xhead .rextra{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px}
 #v-result.xhead .rextra .vsbig{font-size:22px}
 #v-result.live #rNext,#v-result.live #rBest{display:none}
+#v-result.live #again{white-space:nowrap;letter-spacing:.04em;padding-inline:4px;font-size:clamp(16px,5vw,21px)}
 
 /* ---- menu additions ---- */
 .seg.rules{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -836,8 +837,8 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .vshp b{min-width:28px;text-align:right;color:var(--ink);font:700 13px var(--font-mono)}
 .vspt{padding:3px var(--gut-r) 0 var(--gut-l);font:800 11px var(--font-mincho);color:var(--mute)}
 .vspt .row{display:grid;grid-template-columns:auto auto 1fr auto auto;align-items:center;gap:6px}
-.vspt .who{display:inline-flex;align-items:center;max-width:7em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ink)}
-.vspt .who .ic{--s:16px;margin-right:4px}
+.vspt .who{display:block;max-width:10em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ink)}
+.vspt .who .ic{--s:16px;margin-right:4px;vertical-align:-3px}
 .vspt .dots{display:inline-flex;gap:3px}
 .vspt .dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--usuzumi);box-sizing:border-box}
 .vspt .dots.me i.on{background:var(--shu);border-color:var(--shu)}
@@ -847,7 +848,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .vspt .sc{justify-self:center;font:700 16px var(--font-mono);color:var(--ink);letter-spacing:.04em}
 .vspt .cur{--p:0%;display:flex;align-items:center;gap:8px;margin-top:4px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);
   background:linear-gradient(to right,color-mix(in srgb,var(--usuzumi) 22%,transparent) var(--p),transparent var(--p));transition:background .2s}
-.vspt .cur .lb{flex:none;max-width:6em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ink)}
+.vspt .cur .lb{flex:none;max-width:9em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ink)}
 .vspt .cur .lb::after{content:"は"}
 .vspt .cur .kn{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:700 18px/1.3 var(--font-mincho);color:color-mix(in srgb,var(--ink) 35%,transparent)}
 .vspt .cur .kn b{color:var(--ink);font-weight:800}
@@ -865,6 +866,13 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .ranklist .rt{font:700 15px var(--font-mono)}
 .vscode{font:800 44px var(--font-mono);letter-spacing:.25em;color:var(--accent);margin:8px 0 18px}
 .vswait #vsCodeShare{display:block;margin:-8px auto 16px}
+.vswait>#vsBotSoon{margin-top:22px}
+.vsbot{max-width:360px;margin:26px auto 0;padding:14px 14px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card)}
+.vsbot .vsbig{font-size:clamp(12px,3.9vw,15px);margin:0 0 10px;text-align:center}
+.vsbot .primary{width:100%}
+.vsbot .note{margin:10px 0 0;text-align:left}
+.vsbot .note b{color:var(--ink)}
+.vsbot .note .ic{--s:22px;margin:0 6px 3px 0;vertical-align:middle}
 .rextra .note,#runSub{white-space:pre-line}
 .rextra .share{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
 .rextra .share button{flex:1 1 auto;min-width:150px;white-space:nowrap}
@@ -2262,6 +2270,12 @@ button.uz{cursor:pointer}
       <p class="vscode" id="vsCodeShow" hidden></p>
       <button class="secondary small" id="vsCodeShare" type="button" hidden>合言葉を友だちに送る</button>
       <button class="secondary" id="vsCancel" type="button">やめる</button>
+      <p class="note" id="vsBotSoon" hidden>1分待っても見つからないときは、ボットと対戦できます。</p>
+      <div class="vsbot" id="vsBot" hidden>
+        <p class="vsbig">いまは、待っている人がいないようです</p>
+        <button class="primary" id="vsBotGo" type="button">ボットと対戦</button>
+        <p class="note" id="vsBotTxt" role="status"></p>
+      </div>
     </div>
   </div>
 </section>
@@ -4709,7 +4723,7 @@ function restoreGame0(slot){
 function openPause(){
   if (!G || G.ended || AD_ON || (G.lay && G.lay.o.pause)) return;
   if (G.course === 'vs' && (G.started || G.live)) {
-    openLay(G.live ? '対戦をやめる？' : '挑戦をやめる？', G.live ? '対戦中は時計が止まりません。やめると負けになります。' + (G.live.rated ? `\nだれかと対戦では、レートが${VS_PEN}下がります。続けて${VS_QUIT_MAX}回やめると、しばらく「だれかと対戦」ができなくなります。` : '') : '挑戦中も時計は止まりません。', [{ icon:'go', name:'つづける' }, { icon:'quit', name:'やめる' }], i => {
+    openLay(G.live ? '対戦をやめる？' : '挑戦をやめる？', G.live ? (G.live.bot ? '対戦中は時計が止まりません。ボットとの対戦は、やめてもレートは変わりません。' : '対戦中は時計が止まりません。やめると負けになります。') + (G.live.rated ? `\nだれかと対戦では、レートが${VS_PEN}下がります。続けて${VS_QUIT_MAX}回やめると、しばらく「だれかと対戦」ができなくなります。` : '') : '挑戦中も時計は止まりません。', [{ icon:'go', name:'つづける' }, { icon:'quit', name:'やめる' }], i => {
       if (i === 0) resumeRun(); else { vsLeave(); goHome(); }
     }, { pause:true, hideHp:true, run:true });
     return;
@@ -5117,7 +5131,7 @@ function finish(){
   }
   $('#v-play').classList.remove('fever', 'lowhp');
   st.classList.add('ended');
-  if (G.live) G.live.myF = vsMyF();      // the result below takes this time along
+  if (G.live) { G.live.myF = vsMyF(); if (G.live.bot) vsBotEnd(G.live, el); }      // the result below takes this time along
   const R = results();
   // 今日のダンジョン: the first run of each day is marked, for sharing (everyone has the same map that day)
   if (G.course === 'daily' && G.started && G.chars > 0 && store.get('dailyFirst', '') !== G.courseKey) { store.set('dailyFirst', G.courseKey); R.dailyFirst = true; }
@@ -5168,7 +5182,7 @@ function results(){
            path:(G.path || []).slice(), died:G.you <= 0, adRevived:!!G.adRevived,
            danIdx:G.course === 'dan' ? danOf(cpm, acc, G.hw > 0 ? 'pc' : G.kb) : null,
            items:G.mode === 'count' ? G.queue.slice(0, CNT(G)) : null, trace:G.mode === 'count' && G.trace ? G.trace.concat([G.chars]) : null,
-           dojoId:G.dojoId || null, vs:G.vs || null, live:G.live ? { code:G.live.code, sid:G.live.sid, oppName:G.live.oppName, oppIcon:G.live.oppIcon, oppTitle:G.live.oppTitle, rated:!!G.live.rated, k:G.live.k, m:G.live.m, myR:G.live.myR, oppR:G.live.oppR, myF:G.live.myF, hp:G.live.hp, oppHp:G.live.oppHp, pt:G.live.pt ? G.live.pt.slice() : null, rounds:G.live.rt ? G.live.rt.length : 0, gone:!!G.live.gone, draw:!!G.live.draw, lostGone:!!G.live.lostGone } : null,
+           dojoId:G.dojoId || null, vs:G.vs || null, live:G.live ? { code:G.live.code, sid:G.live.sid, oppName:G.live.oppName, oppIcon:G.live.oppIcon, oppTitle:G.live.oppTitle, rated:!!G.live.rated, k:G.live.k, m:G.live.m, myR:G.live.myR, oppR:G.live.oppR, myF:G.live.myF, hp:G.live.hp, oppHp:G.live.oppHp, pt:G.live.pt ? G.live.pt.slice() : null, rounds:G.live.rt ? G.live.rt.length : 0, gone:!!G.live.gone, draw:!!G.live.draw, lostGone:!!G.live.lostGone, bot:G.live.bot ? { cpm:G.live.bot.cpm, res:G.live.bot.res } : null } : null,
            // typed on a real keyboard: those records go to the PC ranking
            src:G.hw > 0 ? 'pc' : G.kb };
 }
@@ -6737,8 +6751,9 @@ function shareText(R){
     const l = DOJO.find(x => x.id === R.dojoId);
     head = `【${R.dojoPass ? '合格' : '修行中'}】フリック道場「${l ? l.name : ''}」・${sp}（正確率${R.acc}%）`;
   } else if (R.course === 'vs' && R.vsOutcome) {
-    head = R.live && R.live.m === 'hp' ? `【${R.vsOutcome === 'win' ? '勝ち' : R.vsOutcome === 'lose' ? '負け' : '引き分け'}】体力戦・${sp}`
-      : R.live ? `【${R.vsOutcome === 'win' ? '勝ち' : R.vsOutcome === 'lose' ? '負け' : '引き分け'}】5点先取・${(R.live.pt || [0, 0]).join('−')}・${sp}`
+    const vb = R.live && R.live.bot ? `${R.live.oppName}と` : '';
+    head = R.live && R.live.m === 'hp' ? `【${R.vsOutcome === 'win' ? '勝ち' : R.vsOutcome === 'lose' ? '負け' : '引き分け'}】${vb}体力戦・${sp}`
+      : R.live ? `【${R.vsOutcome === 'win' ? '勝ち' : R.vsOutcome === 'lose' ? '負け' : '引き分け'}】${vb}5点先取・${(R.live.pt || [0, 0]).join('−')}・${sp}`
       : `【${R.vsOutcome === 'win' ? '勝ち' : R.vsOutcome === 'lose' ? '負け' : '引き分け'}】挑戦状・10問を${R.el.toFixed(1)}秒・${sp}`;
   } else if (R.course === 'shibari') {
     head = `【${R.rank}】今週の縛り「${(SHIBARI.find(r => r.id === R.shibId) || weekRule()).name}」・${sp}`;
@@ -6770,7 +6785,7 @@ function shareText(R){
     head = `【${R.dojoPass ? '合格 Passed' : '修行中 In Training'}】Flick Dojo: ${l ? l.name : ''} · ${sp} · ${R.acc}% accuracy`;
   } else if (R.course === 'vs' && R.vsOutcome) {
     head = `【${R.vsOutcome === 'win' ? 'Win' : R.vsOutcome === 'lose' ? 'Loss' : 'Draw'}】`
-      + (R.live && R.live.m === 'hp' ? 'HP Battle' : R.live ? `First to 5 · ${(R.live.pt || [0, 0]).join('–')}` : `Challenge · 10 phrases in ${R.el.toFixed(1)} s`) + ` · ${sp}`;
+      + (R.live && R.live.m === 'hp' ? 'HP Battle' : R.live ? `First to 5 · ${(R.live.pt || [0, 0]).join('–')}` : `Challenge · 10 phrases in ${R.el.toFixed(1)} s`) + (R.live && R.live.bot ? ` · vs ${R.live.oppName}` : '') + ` · ${sp}`;
   } else if (R.course === 'shibari') {
     head = `${seal(R.rank)}Weekly Rule: ${(SHIBARI.find(r => r.id === R.shibId) || weekRule()).name} · ${sp}`;
   }
@@ -7934,7 +7949,7 @@ function renderExtra(R){
 }
 
 /* ================= 対戦: right now, with a friend (a 4-digit word) or with anyone ================= */
-const VS = { code:null, sid:'', role:'', room:null, offRoom:null, offPl:null, opp:null, keep:0, sentAt:0, timer:0, me:'', rates:{}, board:'flick', waitFrom:0, mode:store.get('vsMode', 'race') === 'hp' ? 'hp' : 'race' };
+const VS = { code:null, sid:'', role:'', room:null, offRoom:null, offPl:null, opp:null, keep:0, sentAt:0, timer:0, me:'', rates:{}, board:'flick', waitFrom:0, askAt:0, botT:0, bot:null, botNext:null, turn:0, mode:store.get('vsMode', 'race') === 'hp' ? 'hp' : 'race' };
 // the rating board of a keyboard and a rule: flick, qwerty, flick-hp, qwerty-hp
 const rateKey = (kb, mode) => kb + (mode === 'hp' ? '-hp' : '');
 const myRate = () => VS.rates[rateKey(vsKbClass(), VS.mode)] || { r:1500, n:0 };
@@ -8006,7 +8021,7 @@ async function vsRenderBoard(){
 }
 document.querySelectorAll('[data-vrk]').forEach(b => b.addEventListener('click', () => { VS.board = b.dataset.vrk; vsRenderBoard(); }));
 const vsKbClass = () => S.kb === 'flick' ? 'flick' : 'qwerty';
-function vsMsg(t, code){ if (!VS.started && $('#vsCards')) $('#vsCards').hidden = true; $('#vsMenu').hidden = true; $('#vsChallenge').hidden = true; $('#vsWait').hidden = false; $('#vsMsg').textContent = t; $('#vsCodeShow').hidden = !code; $('#vsCodeShow').textContent = code || ''; $('#vsCodeShare').hidden = !code; }
+function vsMsg(t, code){ if (!VS.started && $('#vsCards')) $('#vsCards').hidden = true; $('#vsMenu').hidden = true; $('#vsChallenge').hidden = true; $('#vsWait').hidden = false; $('#vsMsg').textContent = t; $('#vsCodeShow').hidden = !code; $('#vsCodeShow').textContent = code || ''; $('#vsCodeShare').hidden = !code; vsBotBox(); }
 // the 4-digit word goes to a friend through the phone's share sheet, or is copied
 $('#vsCodeShare').addEventListener('click', async () => {
   const code = $('#vsCodeShow').textContent; if (!code) return;
@@ -8060,9 +8075,11 @@ const vsMe = () => { const t = curTitle(); return { title:t ? jaName(t.name) : '
 function vsItems(mode){ return shuffle(itemsOf('words').filter(x => prepare(x).R.length && prepare(x).R.length <= 8)).slice(0, mode === 'hp' ? 30 : 15); }
 async function vsHost(pub){
   const bt = await vsBackend(); if (!bt) return;
+  const turn = VS.turn;
   vsMsg(pub ? 'だれかを待っています…' : '部屋を作っています…');
   try {
     const r = await bt.create(Object.assign({ pub, name:getNick(), kb:vsKbClass(), mode:VS.mode, items:vsItems(VS.mode), conv:false, punct:true, rate:myRate().r }, vsMe()));
+    if (VS.turn !== turn) { bt.close(r.code).catch(() => {}); return; }      // やめる (or the bot) was pressed while the room was being made
     Object.assign(VS, { code:r.code, sid:r.sid, role:'host', me:bt.uid });
     if (!pub) vsMsg('この合言葉を友だちに伝えてください', r.code);
     vsWatch(bt);
@@ -8088,7 +8105,7 @@ async function vsHost(pub){
         vsWatch(bt);
       }, 5000);
     }
-  } catch(e) { vsReset(); openVs(); vsErr('部屋を作れませんでした。少し待ってから、もう一度ためしてください。'); }
+  } catch(e) { if (VS.turn !== turn) return; vsReset(); openVs(); vsErr('部屋を作れませんでした。少し待ってから、もう一度ためしてください。'); }
 }
 async function vsJoin(code){
   const bt = await vsBackend(); if (!bt) return;
@@ -8102,8 +8119,13 @@ async function vsJoin(code){
 async function vsRandom(){
   if (vsLockLeft() > 0) { vsQuitNote(); vsErr(`いまは「だれかと対戦」をお休み中です（あと${vsMinSec(vsLockLeft())}）。`); return; }
   const bt = await vsBackend(); if (!bt) return;
+  VS.askAt = Date.now(); clearTimeout(VS.botT); VS.botT = setTimeout(vsBotBox, BOT_WAIT);
   vsMsg('相手をさがしています…');
-  const found = await bt.findRandom(vsKbClass(), getNick(), myRate().r, 150, VS.mode, vsMe()).catch(() => null);
+  const turn = VS.turn, found = await bt.findRandom(vsKbClass(), getNick(), myRate().r, 150, VS.mode, vsMe()).catch(() => null);
+  if (VS.turn !== turn) {              // やめる was pressed while looking: a room just joined is told so
+    if (found && found.ok) bt.progress(found.code, found.sid, 0, 0, 600, { o:0, x:0, h:0 }).catch(() => {});
+    return;
+  }
   if (found && found.ok) { Object.assign(VS, { code:found.code, sid:found.sid, role:'guest', me:bt.uid }); vsMsg('相手が見つかりました'); vsWatch(bt); return; }
   vsHost(true);
 }
@@ -8137,6 +8159,7 @@ function vsWatch(bt){
   });
 }
 function vsPlayer(room, host){
+  if (VS.bot && !host) return { name:VS.bot.name, title:'', icon:VS.bot.icon, rate:0, bot:VS.bot.cpm };
   const p = host ? { n:room.hn, t:room.ht, i:room.hi, r:room.hr } : { n:room.gn, t:room.gt, i:room.gi, r:room.gr };
   const t = cleanNick(String(p.t || '')).slice(0, 24);
   return { name:shownName(p.n), title:badNick(t) ? '' : t, icon:String(p.i || ''), rate:+p.r || 0 };
@@ -8144,8 +8167,8 @@ function vsPlayer(room, host){
 function vsCardsHTML(room){
   const me = vsPlayer(room, VS.role === 'host'), op = vsPlayer(room, VS.role !== 'host'), rated = /^r/.test(VS.code);
   const kb = room.k === 'flick' ? 'テンキー' : 'QWERTY', rule = room.m === 'hp' ? '体力戦' : '5点先取';
-  const card = (p, you) => `<div class="vscard">${iconHTML(p.icon, 46, p.name)}<b>${esc(p.name)}${you ? '（あなた）' : ''}</b><small class="tt">${p.title ? '「' + esc(enName(p.title)) + '」' : '称号なし'}</small><small>${kb}${rated ? `・レート ${p.rate || 1500}` : ''}</small></div>`;
-  return card(me, true) + '<span class="vsx">対</span>' + card(op, false) + `<p class="note" style="flex-basis:100%;text-align:center;margin:0">${rule}${rated ? '・レート戦' : '・友だちと'}</p>`;
+  const card = (p, you) => `<div class="vscard">${iconHTML(p.icon, 46, p.name)}<b>${esc(p.name)}${you ? '（あなた）' : ''}</b><small class="tt">${p.bot ? `約${p.bot}文字/分` : p.title ? '「' + esc(enName(p.title)) + '」' : '称号なし'}</small><small>${kb}${rated ? `・レート ${p.rate || 1500}` : ''}</small></div>`;
+  return card(me, true) + '<span class="vsx">対</span>' + card(op, false) + `<p class="note" style="flex-basis:100%;text-align:center;margin:0">${rule}${VS.bot ? '・ボットと（レートなし）' : rated ? '・レート戦' : '・友だちと'}</p>`;
 }
 function vsCountdown(room){
   VS.started = true;
@@ -8155,11 +8178,11 @@ function vsCountdown(room){
     const host = VS.role === 'host', m = room.m === 'hp' ? 'hp' : 'race';
     store.set('vsLive', { code:VS.code, sid:VS.sid, k:rateKey(room.k === 'flick' ? 'flick' : 'qwerty', m), myR:+(host ? room.hr : room.gr) || 1500, oppR:+(host ? room.gr : room.hr) || 1500, at:Date.now(), end:0 });
   }
-  const oppName = shownName(VS.role === 'host' ? room.gn : room.hn);
+  const oppName = VS.bot ? VS.bot.name : shownName(VS.role === 'host' ? room.gn : room.hn), code = VS.code;
   $('#vsCards').innerHTML = vsCardsHTML(room); $('#vsCards').hidden = false; $('#vsCards').style.flexWrap = 'wrap';
   let n = 3;
   const tick = () => {
-    if (VIEW !== 'vs' || !VS.code) return;
+    if (VIEW !== 'vs' || VS.code !== code) return;
     if (n > 0) { vsMsg(`${oppName}さんと対戦　${n}`); n--; setTimeout(tick, 800); return; }
     // the problems come from the other player's device: only short strings that can be typed
     const m = room.m === 'hp' ? 'hp' : 'race';
@@ -8175,7 +8198,8 @@ function vsCountdown(room){
              // 体力戦: the no-miss streak, shields, damage dealt, taken, own 体力
              streak:0, shield:0, sent:0, x:0, seenX:0, hp:100, oppHp:100, myF:0,
              // 5点先取: my time for each word (0 = the other one finished it first), the start of this word, points
-             rt:[], rStart:0, pt:[0, 0], ptWait:0, oppAt:0, oppSeen:performance.now(), gone:false, nItems:items.length } });
+             rt:[], rStart:0, pt:[0, 0], ptWait:0, oppAt:0, oppSeen:performance.now(), gone:false, nItems:items.length,
+             bot:VS.bot ? vsBotMind(VS.bot, items) : null } });
     begin();
   };
   tick();
@@ -8238,6 +8262,7 @@ function vsIncoming(o){
   vsScore();
 }
 function vsTick(){
+  if (G.live.bot) { vsBotTick(); if (G.ended) return; }
   if (G.live.m !== 'hp') vsRoundTick();      // 5点先取 (体力戦 has nothing that runs on the clock)
 }
 function vsHpCheck(){
@@ -8279,6 +8304,7 @@ function vsRoundTick(){
 }
 function vsScore(){
   const L = G && G.live; if (!L || L.m === 'hp' || G.ended) return;
+  if (L.bot) vsBotWord(L);
   const o = L.opp || {}, ort = Array.isArray(o.rt) ? o.rt : [];
   let me = 0, op = 0;
   for (let i = 0; i < L.rt.length && i < ort.length; i++) {
@@ -8313,6 +8339,7 @@ function vsPtBar(){
   if ($('#vsPtMe').innerHTML !== dm) $('#vsPtMe').innerHTML = dm;
   if ($('#vsPtOpp').innerHTML !== dp) $('#vsPtOpp').innerHTML = dp;
   $('#vsPtN').textContent = `${me} − ${op}`;
+  if (me >= VS_WIN || op >= VS_WIN) return;       // decided: the loser's 600 does not mean 「やめました」
   // how far the other one is into the word I am on
   const i = L.rt.length, od = Array.isArray(o.rt) ? o.rt.length : 0, R = G.R || '';
   let kn, pc = '';
@@ -8326,7 +8353,7 @@ function vsPtBar(){
   $('#vsPt .cur').style.setProperty('--p', p.toFixed(0) + '%');
 }
 function vsSendProgress(final){
-  if (!G || !G.live || !RANK.be || !RANK.be.battle) return;
+  if (!G || !G.live || G.live.bot || !RANK.be || !RANK.be.battle) return;
   if (G.ended && !final) return;          // after the end, only the final time (it must not be written over)
   const now = Date.now(), L = G.live, pt = L.m !== 'hp';
   const cp = pt && G.item && !G.ended ? vsCurPos() : 0, key = pt ? `${L.rt.length}|${cp}` : '';
@@ -8360,9 +8387,16 @@ function renderLiveResult(R){
     else vsApplyRate(R, R.live.lostGone ? -VS_PEN : eloDelta(R.live.myR, R.live.oppR, R.vsOutcome === 'win' ? 1 : R.vsOutcome === 'draw' ? 0.5 : 0));
   }
   if (R.rateLine) $('#rExtraP').textContent += `\n${R.rateLine}`;
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'primary small'; b.textContent = 'もう一度対戦する'; b.addEventListener('click', () => { vsLeave(); openVs(); });
-  $('#rExtraBtns').appendChild(b);
+  vsAgainBtns(R);
   if (R.vsOutcome) $('#shareX').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText(R));
+}
+// under the result: the same again (after a bot: another bot at once, or back to looking for a person)
+function vsAgainBtns(R){
+  const add = (cls, t, f) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = t; b.addEventListener('click', f); $('#rExtraBtns').appendChild(b); };
+  if (!R.live.bot) { add('primary small', 'もう一度対戦する', () => { vsLeave(); openVs(); }); return; }
+  $('#rExtraP').textContent += '\nボットとの対戦は、レートに入りません。' + (R.vsOutcome === 'win' ? 'つぎのボットは、少し速くします。' : R.vsOutcome === 'lose' ? 'つぎのボットは、少しゆっくりにします。' : '');
+  add('primary small', 'もう一度ボットと対戦', vsBotAgain);
+  add('secondary small', 'だれかをさがす', () => { vsLeave(); openVs(); vsOnce(vsRandom); });
 }
 // the rating of that game is written (or will not be): nothing left to do on the next start
 function vsLiveDone(code){ const v = store.get('vsLive', null); if (v && v.code === code) store.set('vsLive', null); }
@@ -8386,6 +8420,7 @@ function vsResultWho(R){
   const h = $('#rExtraH');
   if (!h || h.querySelector('.ic')) return;
   h.insertAdjacentHTML('afterbegin', iconHTML(R.live.oppIcon, 30, R.live.oppName) + ' ');
+  if (R.live.bot && !$('#rExtra .vstitle')) $('#rExtraP').insertAdjacentHTML('beforebegin', `<p class="note vstitle">相手：${esc(R.live.oppName)}（約${R.live.bot.cpm}文字/分）</p>`);
   if (R.live.oppTitle && !$('#rExtra .vstitle')) $('#rExtraP').insertAdjacentHTML('beforebegin', `<p class="note vstitle">相手：${esc(R.live.oppName)}「${esc(enName(R.live.oppTitle))}」</p>`);
 }
 function renderHpResult(R, o, nm){
@@ -8417,16 +8452,19 @@ function renderHpResult(R, o, nm){
   }
   if (R.rateLine) $('#rExtraP').textContent += `
 ${R.rateLine}`;
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'primary small'; b.textContent = 'もう一度対戦する'; b.addEventListener('click', () => { vsLeave(); openVs(); });
-  $('#rExtraBtns').appendChild(b);
+  vsAgainBtns(R);
   if (R.vsOutcome) $('#shareX').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText(R));
 }
 function vsReset(){
   if (VS.offRoom) VS.offRoom(); if (VS.offPl) VS.offPl();
-  clearInterval(VS.keep); clearInterval(VS.look); clearTimeout(VS.timer); clearTimeout(VS.startWait);
-  Object.assign(VS, { code:null, sid:'', role:'', room:null, offRoom:null, offPl:null, opp:null, keep:0, look:0, started:false });
+  clearInterval(VS.keep); clearInterval(VS.look); clearTimeout(VS.timer); clearTimeout(VS.startWait); clearTimeout(VS.botT);
+  Object.assign(VS, { code:null, sid:'', role:'', room:null, offRoom:null, offPl:null, opp:null, keep:0, look:0, started:false, askAt:0, bot:null, botNext:null, turn:VS.turn + 1 });
 }
 function vsLeave(){
+  if (VS.bot) {                    // nobody to tell
+    if (G && G.live && !G.ended && G.live.code === VS.code) { G.ended = true; cancelAnimationFrame(G.raf); }
+    vsReset(); return;
+  }
   const bt = RANK.be && RANK.be.battle, code = VS.code, host = VS.role === 'host', started = VS.started;
   // giving up in the middle: f = 600 tells the other one at once (and in a rated game, counts as a loss)
   if (bt && G && G.live && !G.ended && G.live.code === code) {
@@ -8444,6 +8482,93 @@ function vsLeave(){
   }
   vsReset();
   if (bt && code && host && !started) bt.close(code).catch(() => {});
+}
+/* ---------- ボットと対戦 ----------
+   だれかと対戦で1分待っても相手が来ないとき、待っている画面の下に出る。サーバーは使わず、この端末の中だけで打つ。
+   The bot types at this player's own speed (the last games with the same keyboard), a little faster after each win over
+   it and a little slower after a loss, and its name says how fast it is. Never rated, never on a board. */
+const BOT_WAIT = 60000;
+// slow to fast: the name, the colour of its icon, and the grade (段位, by keyboard) its speed must reach
+const BOTS = [['かたつむりボット', 'take', -1], ['かめボット', 'take', 0], ['ひよこボット', 'kin', 1], ['ねこボット', 'sakura', 2], ['うさぎボット', 'sakura', 4], ['うまボット', 'ai', 6],
+  ['チーターボット', 'kin', 8], ['つばめボット', 'ai', 10], ['はやぶさボット', 'sumi', 12], ['いなずまボット', 'kin', 13], ['ひかりボット', 'shu', 14]];
+const BOT_IC = [...'蝸亀雛猫兎馬豹燕隼雷光'];
+function botOf(cpm, src){ let i = 0; BOTS.forEach((x, j) => { if (j && cpm >= DAN_MIN[src][x[2]]) i = j; }); return { name:BOTS[i][0], icon:`${BOT_IC[i]}|${BOTS[i][1]}|ci|br` }; }
+function botSrc(){
+  if (vsKbClass() === 'flick') return 'flick';
+  const l = store.get('lastSrc', '');
+  return l === 'pc' || l === 'qwerty' ? l : matchMedia('(pointer:fine)').matches ? 'pc' : 'qwerty';
+}
+const botMid = a => a.sort((x, y) => x - y)[a.length >> 1];
+const botTune = src => { const x = +(store.get('vsBot', null) || {})[src]; return x >= 0.5 && x <= 1.6 ? x : 0.97; };
+// the next bot: the middle speed of the last 9 games (the ones without 変換 if there are enough), or a beginner's
+function vsBotPick(){
+  const src = botSrc(), all = store.get('history', []).filter(h => (h.src || h.kb) === src && h.cpm > 0 && h.chars >= 15);
+  const plain = all.filter(h => !h.conv), last = (plain.length >= 3 ? plain : all).slice(-9);
+  const pace = last.length ? botMid(last.map(h => h.cpm)) : { flick:40, qwerty:30, pc:70 }[src], acc = last.length ? botMid(last.map(h => +h.acc || 95)) : 95;
+  const cpm = Math.max(6, Math.round(pace * botTune(src) * (0.97 + Math.random() * 0.06)));
+  return { ...botOf(cpm, src), cpm, src, miss:Math.max(0.01, Math.min(0.08, 1 - acc / 100)) };
+}
+// the box on the waiting screen: a line from the start, the button after a minute, gone when somebody comes
+function vsBotBox(){
+  const on = !!VS.askAt && !VS.started && VS.role !== 'guest', late = on && Date.now() - VS.askAt >= BOT_WAIT - 500;
+  $('#vsBotSoon').hidden = !on || late; $('#vsBot').hidden = !late;
+  if (!late || VS.botNext) return;
+  const b = VS.botNext = vsBotPick();
+  $('#vsBotTxt').innerHTML = `${iconHTML(b.icon, 22, b.name)}<b>${esc(b.name)}</b>（約${b.cpm}文字/分）<br>あなたの速さに合わせた相手です。レートは変わりません。このまま、だれかを待つこともできます。`;
+}
+$('#vsBotGo').addEventListener('click', () => {
+  if (VS.started || (VS.room && VS.room.g)) return;        // somebody has come at this very moment
+  const b = VS.botNext; vsLeave(); vsBotStart(b);
+});
+function vsBotAgain(){ vsLeave(); show('vs'); vsErr(''); vsBotStart(); }
+function vsBotStart(b){
+  const me = vsMe();
+  Object.assign(VS, { code:'bot' + Date.now().toString(36), sid:'bot', role:'host', me:'me', bot:b || vsBotPick(), opp:{ uid:'bot', sid:'bot', at:0, f:0, rt:[], cp:0, x:0, h:100 } });
+  VS.room = { s:'go', sid:'bot', k:vsKbClass(), m:VS.mode, items:vsItems(VS.mode), c:false, p:true, hn:getNick(), ht:me.title, hi:me.icon, hr:0, gr:0 };
+  vsCountdown(VS.room);
+}
+// seconds for a word of n kana: getting hold of it, then kana by kana, never twice the same
+const botTime = (n, cpm) => Math.max(0.4, 60 / cpm * (0.85 * n + 0.6) * (0.8 + Math.random() * 0.42));
+const vsBotMind = (b, items) => Object.assign({}, b, { len:items.map(x => prepare(x).R.length), w:0, n:0, k:0, t:0, step:0, need:0, clean:true, streak:0, shield:0, hp:100, seen:0, sent:0, res:'' });
+// 5点先取: a word this player has finished first is over for the bot too
+function vsBotWord(L){
+  const b = L.bot, rt = L.opp.rt;
+  while (rt.length < L.rt.length) { const mine = L.rt[rt.length]; rt.push(b.need && (!mine || b.need < mine) ? b.need : 0); b.need = 0; L.opp.cp = 0; }
+}
+function vsBotTick(){
+  const L = G.live, b = L.bot, o = L.opp, el = G.elapsed; if (!G.started) return;
+  L.oppSeen = performance.now();
+  if (L.m !== 'hp') {
+    vsBotWord(L);
+    const n = G.R ? G.R.length : 0, t = el - L.rStart; if (!n || o.rt.length > L.rt.length) return;
+    if (!b.need) b.need = Math.round(botTime(n, b.cpm) * 1000) / 1000;
+    if (t >= b.need) { o.rt.push(b.need); b.need = 0; o.cp = 0; } else o.cp = Math.min(n - 1, Math.floor(t / b.need * n));
+    return;
+  }
+  const word = () => { b.n = b.len[b.w++ % b.len.length]; b.k = 0; b.clean = true; b.step = botTime(b.n, b.cpm) / b.n; b.t += b.step; };
+  if (!b.n) word();
+  while (el >= b.t) {
+    if (Math.random() < b.miss) { b.hp -= 2; b.streak = 0; b.clean = false; b.t += b.step; continue; }
+    b.k++; o.x++;
+    if (b.k < b.n) { b.t += b.step; continue; }
+    if (b.clean) { const s = ++b.streak; if (s === 3) b.shield++; o.x += s % 5 === 0 ? 15 : 4 + (s === 2 ? 2 : 0); }
+    word();
+  }
+  // like a phone, it sends what happened in bunches, and takes the hits that came in the meantime
+  if (el - b.sent < 0.7) return;
+  b.sent = el;
+  let hit = L.x - b.seen; b.seen = L.x;
+  if (hit > 0 && b.shield) { hit -= Math.min(hit, 10); b.shield--; }
+  b.hp -= hit; o.h = b.hp;
+  vsIncoming(o);
+}
+// the end: what the bot would have sent, and how fast the next one is
+function vsBotEnd(L, el){
+  const b = L.bot, src = b.src;
+  if (L.m === 'hp') L.opp.f = L.oppHp <= 0 || (L.myF < 600 && L.hp > L.oppHp) ? 600 : L.myF >= 600 ? el : LIMIT;
+  b.res = L.m !== 'hp' ? (L.draw ? 'draw' : L.myF < 600 ? 'win' : 'lose') : L.myF >= 600 ? (L.opp.f >= 600 ? 'draw' : 'lose') : L.opp.f >= 600 ? 'win' : 'draw';
+  const k = b.res === 'win' ? 1.05 : b.res === 'lose' ? 0.93 : 1;
+  store.set('vsBot', Object.assign({}, store.get('vsBot', null), { [src]:Math.round(Math.max(0.6, Math.min(1.5, botTune(src) * k)) * 1000) / 1000 }));
 }
 // one press at a time: a second press while the first is on its way would make a second room
 async function vsOnce(f){
@@ -9159,7 +9284,7 @@ const againOpts = () => LAST ? { kb:LAST.kb, course:LAST.course, mode:LAST.mode,
 function playAgain(){
   if (LAST && LAST.course === 'book') { startBook(LAST.bookId, LAST.bookEnd); return; }
   if (LAST && LAST.course === 'dojo') { startDojo(LAST.dojoId); return; }
-  if (LAST && LAST.course === 'vs') { if (LAST.vs && !LAST.live) startChallenge(LAST.vs); else { vsLeave(); openVs(); } return; }
+  if (LAST && LAST.course === 'vs') { if (LAST.vs && !LAST.live) startChallenge(LAST.vs); else if (LAST.live && LAST.live.bot) vsBotAgain(); else { vsLeave(); openVs(); } return; }
   if (LAST && LAST.course === 'dan') { startDan(LAST.kb); return; }
   if (LAST && LAST.course === 'shibari') { const rule = weekRule(); startGame({ course:'shibari', mode:'time', conv:!!rule.conv, punct:true }); return; }
   startGame(againOpts());

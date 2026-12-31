@@ -1124,6 +1124,32 @@ ${c.name}さんは${KB_NAME[c.kb]}で打ちました。あなたはいまの設�
 対 ⇒ vs
 ・レート戦 ⇒  · rated
 ・友だちと ⇒  · with a friend
+1分待っても見つからないときは、ボットと対戦できます。 ⇒ If nobody comes within a minute, you can battle a bot.
+いまは、待っている人がいないようです ⇒ Nobody else seems to be waiting right now
+ボットと対戦 ⇒ Battle a bot
+対戦中は時計が止まりません。ボットとの対戦は、やめてもレートは変わりません。 ⇒ The clock keeps running in a battle. Quitting a battle with a bot doesn’t change your rating.
+約${p.bot}文字/分 ⇒ about ${p.bot} kana/min
+・ボットと（レートなし） ⇒  · with a bot (not rated)
+\nボットとの対戦は、レートに入りません。 ⇒ \nBattles with bots don’t count toward your rating.
+つぎのボットは、少し速くします。 ⇒  The next bot will be a little faster.
+つぎのボットは、少しゆっくりにします。 ⇒  The next bot will be a little slower.
+もう一度ボットと対戦 ⇒ Another bot
+だれかをさがす ⇒ Look for a person
+相手：${esc(R.live.oppName)}（約${R.live.bot.cpm}文字/分） ⇒ Opponent: ${esc(R.live.oppName)} (about ${R.live.bot.cpm} kana/min)
+かたつむりボット ⇒ Snail Bot
+かめボット ⇒ Turtle Bot
+ひよこボット ⇒ Chick Bot
+ねこボット ⇒ Cat Bot
+うさぎボット ⇒ Rabbit Bot
+うまボット ⇒ Horse Bot
+チーターボット ⇒ Cheetah Bot
+つばめボット ⇒ Swallow Bot
+はやぶさボット ⇒ Falcon Bot
+いなずまボット ⇒ Lightning Bot
+ひかりボット ⇒ Light Bot
+蝸亀雛猫兎馬豹燕隼雷光 ⇒ =
+（約${b.cpm}文字/分） ⇒  (about ${b.cpm} kana/min)
+あなたの速さに合わせた相手です。レートは変わりません。このまま、だれかを待つこともできます。 ⇒ Matched to your speed. Your rating won’t change. You can also keep waiting for a person.
 ${oppName}さんと対戦　${n} ⇒ Battle with ${oppName} in ${n}
 この部屋の問題が読めませんでした。 ⇒ Couldn’t read this room’s phrases.
 守りの札！ ⇒ Guard up!
