@@ -476,7 +476,7 @@ a.secondary{display:flex;align-items:center;justify-content:center;text-decorati
 .ranklist .rk{font:700 15px var(--font-mono);width:2.2em;color:var(--accent);flex:none}
 .ranklist .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ranklist .sc{font:700 14px var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:999px;font-size:13px;z-index:60;white-space:nowrap}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:999px;font-size:13px;z-index:60;white-space:nowrap}
 .modal{position:fixed;inset:0;z-index:70;background:rgba(10,14,20,.55);display:grid;place-items:center;padding:16px max(16px, env(safe-area-inset-right,0px)) 16px max(16px, env(safe-area-inset-left,0px))}
 .modal-in{background:var(--card);border-radius:16px;padding:16px;width:min(100%,560px);display:flex;flex-direction:column;gap:12px}
 .modal-in img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
@@ -894,6 +894,7 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .pick #editCustom{align-self:flex-start;font-size:13px}
 .modal-in img{border-radius:4px}
 #cardModal .modal-in{max-height:calc(100dvh - 32px);overflow-y:auto}
+#cardModal .cardimg img{display:block;margin:0 auto;width:auto;max-width:100%;max-height:calc(100dvh - 200px)}
 @media (orientation:landscape) and (max-height:480px){
   #cardModal .modal-in{display:grid;grid-template-columns:auto minmax(168px,220px);grid-template-rows:1fr auto auto;width:auto;max-width:100%;gap:10px 16px}
   #cardModal .cardimg{grid-row:1 / 4;align-self:center}
@@ -3119,7 +3120,7 @@ function unlockAudio(){
       // a silent sound starts the output now, so the first real sound is not the one that wakes it
       const b = AC.createBuffer(1, 1, AC.sampleRate), src = AC.createBufferSource(); src.buffer = b; src.connect(OUT); src.start(0);
     }
-    if (AC.state === 'suspended') AC.resume();
+    if (AC.state === 'suspended' || AC.state === 'interrupted') { const r = AC.resume(); if (r && r.catch) r.catch(() => {}); }      // 'interrupted' : iPhone, back from another app
   } catch(e) {}
 }
 ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, () => unlockAudio(), { capture:true, passive:true }));
@@ -5969,7 +5970,10 @@ let clearArm = 0;
 $('#recClear').addEventListener('click', () => {
   const b = $('#recClear');
   if (Date.now() - clearArm > 5000) { clearArm = Date.now(); b.textContent = 'もう一度押すと、記録と称号をすべて消します'; return; }
-  try { for (const k of Object.keys(localStorage)) if (k.startsWith('yubi:') && !['yubi:settings', 'yubi:customText', 'yubi:meta', 'yubi:nick', 'yubi:age', 'yubi:ageSent', 'yubi:first'].includes(k)) localStorage.removeItem(k); } catch(e) {}
+  // not the icon, nor the sheets of 打ち初め (they cannot be made again); and the list of one's own ranking rows stays, or they could no longer be taken out
+  const mb = myBoardKeys();
+  try { for (const k of Object.keys(localStorage)) if (k.startsWith('yubi:') && !['yubi:settings', 'yubi:customText', 'yubi:meta', 'yubi:nick', 'yubi:age', 'yubi:ageSent', 'yubi:first', 'yubi:icon'].includes(k) && !k.startsWith('yubi:uchi')) localStorage.removeItem(k); } catch(e) {}
+  if (mb.length) store.set('myBoards', mb);
   delete S.title; saveS();
   clearArm = 0; b.textContent = '記録を消す';
   renderRecords(); toast('記録を消しました');
@@ -6207,12 +6211,18 @@ const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeo
 const scoreOf = R => R.mode === 'monster' ? [R.floor, R.cpm] : [R.cpm, R.acc];
 const beats = (a, b) => !b || a[0] > b[0] || (a[0] === b[0] && a[1] > b[1]);
 /* a few words a name may not contain (the ranking is public) */
-const NG_WORDS = ['しね', 'ころす', 'ころしてやる', 'ちんこ', 'ちんちん', 'まんこ', 'せっくす', 'れいぷ', 'おっぱい', 'うんこ', '死ね', '殺す', '氏ね', 'sex', 'fuck', 'shit', 'bitch', 'porn', 'nigg'];
+const NG_WORDS = ['ころしてやる', 'まんこ', 'せっくす', 'おっぱい', '死ね', '殺す', '氏ね', 'fuck'];
+// ordinary names that happen to hold the same letters are let through: シネマ, ほしねこ, コロスケ, パチンコ, グレイプ, ちんちん電車, 運行 / Yamashita, Yoshitaka, Satoshi T, Essex
+// (no lookbehind here: iPhones before 16.4 cannot read a page that has one)
+const NG_JA = /しね(?![こまむん])|ころす(?!け)|(^|[^ぱ])ちんこ|ちんちん(?!でんしゃ|電車)|(^|[^ぐど])れいぷ|うんこ(?!う)/;
+const NG_LATIN = /(^|[^a-z])(sex|bitch|porn|nigg|shit(?![aeou]|su))|bullshit/, NG_WHOLE = /^(sex|shit|bitch|porn)$/;
+// 打ち初め: a word of one's own, whose reading is nothing but one of these
+const NG_READ = /^(しね|ころす|ころしてやる|ちんこ|ちんちん|まんこ|せっくす|れいぷ|おっぱい|うんこ)$/;
 // characters that show nothing (zero-width spaces, joiners, soft hyphens, fillers, variation selectors): taken out of names
 const INVISIBLE = /[\p{Cc}\p{Cf}\p{Co}\p{Cn}\u034f\u115f\u1160\u17b4\u17b5\u2800\u3164\uffa0\ufe00-\ufe0f\u{e0100}-\u{e01ef}]/gu;
 // half-width kana, full-width letters and the like become their plain form (NFKC), so ｼﾈ is the same as シネ
 const nfkc = s => { try { return s.normalize('NFKC'); } catch(e) { return s; } };
-const badNick = s => { const t = nfkc(String(s || '')).replace(INVISIBLE, '').toLowerCase().replace(/[\s　・._\-ー〜~*＊]/g, '').replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)); return NG_WORDS.some(w => t.includes(w)); };
+const badNick = s => { const a = nfkc(String(s || '')).replace(INVISIBLE, '').toLowerCase(), t = a.replace(/[\s　・._\-ー〜~*＊]/g, '').replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)); return NG_WORDS.some(w => t.includes(w)) || NG_JA.test(t) || NG_LATIN.test(a) || NG_WHOLE.test(t); };
 const cleanNick = s => nfkc(String(s || '')).replace(INVISIBLE, '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 12);
 const getNick = () => cleanNick(store.get('nick', ''));
 /* ================= 年齢: a band, chosen by the player and kept on this device ('' : not answered yet) =================
@@ -7674,7 +7684,7 @@ const AD_REWARD = { provider:null, minFloor:3 };
 function rewardPv(){
   if (YROOM || MAJO) return null;
   if ('__yubiAdReward' in window) return typeof window.__yubiAdReward === 'function' ? window.__yubiAdReward : null;
-  const co = adsOn() && !isKid() && AD_REWARD.provider;      // 12歳以下: our own only
+  const co = adsOn() && !isKid() && !firstWanted() && AD_REWARD.provider;      // 12歳以下, and before the age is asked: our own only
   return co ? h => co(h, () => houseAd(h)) : inClaude() ? null : houseAd;
 }
 /* one ad for a reward, from the first moment to the last. after(got) comes once, however it ends.
@@ -7899,7 +7909,11 @@ function backArm(force){
   try { history.pushState({ yubi:1 }, ''); BACK.armed = true; } catch(e) {}
 }
 function backDisarm(){ BACK.next = ''; if (!BACK.armed) return; BACK.armed = false; BACK.skip = true; BACK.at = Date.now(); try { history.back(); } catch(e) { BACK.skip = false; } }
+// a link to this same page (only the part after # is new: pasted into the address bar, or an open tab used again) comes here as well.
+// It is not the back key: a link that opens something is read from the start
+let HASH_NOW = location.hash;
 window.addEventListener('popstate', () => {
+  if (location.hash !== HASH_NOW) { HASH_NOW = location.hash; if (/^#uchizome\b|[#&]vs=/.test(HASH_NOW)) { location.reload(); return; } }
   if (BACK.skip) {      // our own step taken away on the way home
     const f = BACK.next; BACK.skip = false; BACK.next = '';
     if (f) backArm(f === 'force' && !$('#coursePick').hidden);
@@ -7985,6 +7999,9 @@ if (offerInstall()) {
   window.addEventListener('appinstalled', () => { $('#installBox').hidden = true; toast('ホーム画面に追加しました'); });
 }
 $('#installBtn').addEventListener('click', async () => { if (!installEvt) return; installEvt.prompt(); try { await installEvt.userChoice; } catch(e) {} installEvt = null; $('#installBtn').hidden = true; });
+// the home screen left open past midnight: 今日のダンジョン, the days in a row and this week's rule belong to the new day
+let DAY_NOW = todayKey();
+setInterval(() => { const d = todayKey(); if (d !== DAY_NOW) { DAY_NOW = d; if (VIEW === 'home') renderHome(); } }, 1000);
 renderHome();
 })();
 </script>

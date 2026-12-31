@@ -5,6 +5,9 @@
   en/index.html    the main page with its screens in English (the problems stay in Japanese): the words are in
                    _src/en.txt and _tools/en.py puts them in. A string that has no English yet stops the build, so
                    after changing a Japanese string, add its English to _src/en.txt
+  uchizome/index.html
+                   the address of 打ち初め (the New Year event): a link card of its own (ogp-uchizome.png), then straight on
+                   to ../#uchizome. The posts from the event link here (UCHI_URL in _src/index.html).
   qwerty/index.html, pc/index.html
                    the pages a shared result links to when it was typed with QWERTY on the screen or on a real
                    keyboard: a link card of their own (ogp-qwerty.png, ogp-pc.png), then straight on to the game.
@@ -41,6 +44,9 @@ SHARE_PAGES = {
     'qwerty': ('ローマ字入力', 'ローマ字入力の速さに、段位と朱印がつく日本語タイピングゲーム。フリック入力と PC のキーボードでも遊べます。登録なし・無料。'),
     'pc': ('PCキーボード', 'PCキーボードで打つ速さに、段位と朱印がつく日本語タイピングゲーム。スマホのフリック入力とローマ字入力でも遊べます。登録なし・無料。'),
 }
+UCHI_T = '打ち初め｜スマホの打ち方が、筆跡になる'
+UCHI_D = '今年のことばを1つ決めて、一発勝負で打つ。速さ・迷い・まちがいが、そのまま筆跡になります。1月7日まで。登録なし・無料。'
+UCHI_A = '打ち初め：打ち方で、字が変わる。スマホで打つ、新年の書き初め。同じ「謹賀新年」を、すらすら打つ人と迷いながら打つ人の2枚'
 SHARE_PAGE = '''<!doctype html>
 <html lang="ja">
 <head>
@@ -150,6 +156,15 @@ def main():
         (ROOT / d).mkdir(exist_ok=True)
         page = SHARE_PAGE.replace('@@WAY@@', way).replace('@@DESC@@', desc).replace('@@DIR@@', d).replace('@@SITE@@', SITE)
         (ROOT / d / 'index.html').write_text(page, encoding='utf-8', newline='\n')
+    if "UCHI_URL = SHARE_URL + 'uchizome/'" not in main_page or not (ROOT / 'ogp-uchizome.png').exists():
+        sys.exit('uchizome/: UCHI_URL or ogp-uchizome.png is missing')
+    page = SHARE_PAGE.replace('ゆびタイプ｜@@WAY@@、1分で何文字？', UCHI_T).replace('ゆびタイプ：@@WAY@@、1分で何文字？ 速さに段位と朱印がつく、日本語タイピングゲーム', UCHI_A)
+    page = page.replace("location.replace('../')", "location.replace('../#uchizome')").replace('<a href="../">ゆびタイプを開く</a>', '<a href="../#uchizome">打ち初めを開く</a>')
+    page = page.replace('@@DESC@@', UCHI_D).replace('@@DIR@@', 'uchizome').replace('@@SITE@@', SITE)
+    if '@@' in page:
+        sys.exit('uchizome/: something is left to fill in')
+    (ROOT / 'uchizome').mkdir(exist_ok=True)
+    (ROOT / 'uchizome' / 'index.html').write_text(page, encoding='utf-8', newline='\n')
     print(f'index.html {len(main_page):,} chars / en/index.html {len(en_page):,} chars / majo/index.html {len(majo_page):,} chars / ' + ', '.join(d + '/' for d in SHARE_PAGES))
 
 
