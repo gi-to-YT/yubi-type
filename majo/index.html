@@ -6218,6 +6218,20 @@ async function firebaseBackend(){
   if (!auth.currentUser) await A.signInAnonymously(auth);
   const uid = auth.currentUser.uid, db = F.getFirestore(app);
   const col = key => F.collection(db, 'boards', key, 'entries');
+  // The free plan of the database lets 50,000 records a day be read, and a table is up to 50 of them. So what was read is
+  // used again for 3 minutes (a new record of one's own throws it away), and a result screen asks only for what it shows
+  const KEEP = 180000, kept = new Map(), best = new Map();      // best: this device's own row on a board, as last read or written
+  let gen = 0;
+  const drop = id => { gen++; if (id) for (const k of [...kept.keys()]) { if (k.endsWith(' ' + id)) kept.delete(k); } else { kept.clear(); best.clear(); } };
+  const fresh = id => { const c = kept.get(id); return c && Date.now() - c.t < KEEP ? c.v : null; };
+  const keep = async (id, get) => { const c = fresh(id); if (c) return c; const g = gen, v = await get(); if (g === gen) kept.set(id, { t:Date.now(), v }); return v; };
+  const mineOn = async key => { if (!best.has(key)) { const x = await F.getDoc(F.doc(col(key), uid)); best.set(key, x.exists() ? rankRow(uid, x.data()) : null); } return best.get(key); };
+  // counting costs one read for up to 1,000 records. The same score: ordered by the second number, then as the table is
+  const placeOf = async (key, m) => {
+    const [up, eq] = await Promise.all([F.getCountFromServer(F.query(col(key), F.where('s', '>', m.s))), F.getDocs(F.query(col(key), F.where('s', '==', m.s), F.limit(30)))]);
+    return up.data().count + 1 + eq.docs.filter(d => d.id !== uid && ((+d.data().s2 || 0) > m.s2 || ((+d.data().s2 || 0) === m.s2 && d.id > uid))).length;
+  };
+  const countOf = async key => (await F.getCountFromServer(col(key))).data().count;
   return {
     named:false, canWrite:true,
     async submit(R, key){
@@ -6226,8 +6240,10 @@ async function firebaseBackend(){
       const sc = scoreOf(R);
       if (!(sc[0] <= MAX_SCORE && sc[1] <= MAX_SCORE)) return 'kept';
       try {
-        const ref = F.doc(col(key), uid), cur = await F.getDoc(ref);
-        if (cur.exists() && !beats(sc, [cur.data().s, cur.data().s2])) return 'kept';
+        const had = best.get(key);
+        if (had && !beats(sc, [had.s, had.s2])) return 'kept';       // not a new best: nothing to ask
+        const ref = F.doc(col(key), uid), cur = await F.getDoc(ref);  // before writing, always asked anew
+        if (cur.exists() && !beats(sc, [cur.data().s, cur.data().s2])) { best.set(key, rankRow(uid, cur.data())); return 'kept'; }
         const doc = { name, s:sc[0], s2:sc[1], a:R.acc, t:todayKey(), at:F.serverTimestamp() };
         if (myIcon()) doc.ic = myIcon();
         // the 試 mark and the icon next to the name; if the database rules are older and refuse them, the score goes without
@@ -6237,6 +6253,7 @@ async function firebaseBackend(){
           try { await F.setDoc(ref, { ...plain, ...extra }); }
           catch(e) { if (!/permission/i.test(String(e && e.code || e))) throw e; await F.setDoc(ref, plain); }
         } else await F.setDoc(ref, plain);
+        drop(key); best.set(key, rankRow(uid, { ...plain, ...extra }));
         const mine = store.get('myBoards', []); if (!mine.includes(key)) { mine.push(key); store.set('myBoards', mine.slice(-800)); }
         return 'saved';
       } catch(e) { return 'error'; }
@@ -6304,10 +6321,11 @@ async function firebaseBackend(){
             tx.set(ref, Object.assign({ name:String(name).slice(0, 12), r, n:n0 + 1, last:code, at:F.serverTimestamp() }, myIcon() ? { ic:myIcon() } : {}));
             if (mark) tx.set(F.doc(db, 'rate', k, 'users', uid, 'used', code), { at:F.serverTimestamp() });
             return { r, n:n0 + 1, before:r0 };
-          });
+          }).then(x => { drop('rate/' + k); return x; });
         },
-        async rateBoard(k){
-          const snap = await F.getDocs(F.query(F.collection(db, 'rate', k, 'users'), F.orderBy('r', 'desc'), F.limit(50)));
+        rateBoard(k){ return keep('all rate/' + k, () => this.rateTable(k)); },
+        async rateTable(k){
+          const snap = await F.getDocs(F.query(F.collection(db, 'rate', k, 'users'), F.orderBy('r', 'desc'), F.limit(20)));      // as many as the page shows
           const rows = snap.docs.map((x, i) => ({ id:x.id, name:x.data().name, ic:typeof x.data().ic === 'string' ? x.data().ic : '', r:+x.data().r || 0, n:+x.data().n || 0, place:i + 1, me:x.id === uid }));
           let mine = rows.find(x => x.me) || null;
           if (!mine) {
@@ -6337,12 +6355,13 @@ async function firebaseBackend(){
     },
     // take this device's records off every board it may have written to
     async remove(keys){
-      let n = 0;
+      let n = 0; drop();
       for (let i = 0; i < keys.length; i += 20) {
         const r = await Promise.allSettled(keys.slice(i, i + 20).map(k => F.deleteDoc(F.doc(col(k), uid))));
         if (r.some(x => x.status === 'rejected' && /permission/i.test(String(x.reason && x.reason.code || x.reason)))) return -1;
         n += r.filter(x => x.status === 'fulfilled').length;
       }
+      drop();
       return n;
     },
     // 機種変更: transfer/<code> holds this device's saved data for 7 days, read once with the code
@@ -6355,22 +6374,30 @@ async function firebaseBackend(){
       await F.deleteDoc(ref).catch(() => {});
       return typeof d === 'string' ? d : null;
     },
-    async fetch(key){
-      const snap = await F.getDocs(F.query(col(key), F.orderBy('s', 'desc'), F.limit(50)));
-      const rows = snap.docs.map(d => rankRow(d.id, d.data())).filter(r => isFinite(r.s));
-      rows.sort((p, q) => q.s - p.s || q.s2 - p.s2);
-      const out = rows.map((r, i) => ({ ...r, place:i + 1, me:r.id === uid }));
-      let meRow = out.find(r => r.me) || null;
-      if (!meRow) {
-        const mine = await F.getDoc(F.doc(col(key), uid));
-        if (mine.exists()) {
-          const m = rankRow(uid, mine.data());
-          const above = await F.getCountFromServer(F.query(col(key), F.where('s', '>', m.s)));
-          meRow = { ...m, me:true, place:above.data().count + 1 };
+    // part: 'top' (the first few, one's own place and how many there are) or 'place' (no rows); without it, the table of 50
+    async fetch(key, part){
+      const all = fresh('all ' + key); if (all) return all;
+      return keep((part || 'all') + ' ' + key, async () => {
+        if (part === 'place') {
+          const [m, total] = await Promise.all([mineOn(key), countOf(key)]);
+          return { rows:[], meRow:m ? { ...m, me:true, place:await placeOf(key, m) } : null, total };
         }
-      }
-      const total = out.length < 50 ? out.length : (await F.getCountFromServer(col(key))).data().count;
-      return { rows:out, meRow, total };
+        const read = async n => {
+          const snap = await F.getDocs(F.query(col(key), F.orderBy('s', 'desc'), F.limit(n)));
+          const rows = snap.docs.map(d => rankRow(d.id, d.data())).filter(r => isFinite(r.s));
+          rows.sort((p, q) => q.s - p.s || q.s2 - p.s2);
+          return rows.map((r, i) => ({ ...r, place:i + 1, me:r.id === uid }));
+        };
+        let n = part === 'top' ? 5 : 50, out = await read(n);
+        // the same score from the third to the last one read: who is third can not be told from these, so a few more
+        for (const more of [20, 50]) if (n < more && out.length === n && out[2].s === out[n - 1].s) out = await read(n = more);
+        if (out.length < n) return { rows:out, meRow:out.find(r => r.me) || null, total:out.length };
+        let meRow = out.find(r => r.me) || null;
+        const at = n < 50 && meRow && meRow.s === out[n - 1].s;      // may be behind someone who was not read
+        const [m, total] = await Promise.all([meRow && !at ? null : mineOn(key), countOf(key)]);
+        if (m) meRow = { ...m, me:true, place:await placeOf(key, m) };
+        return { rows:out, meRow, total };
+      });
     }
   };
 }
@@ -6565,7 +6592,7 @@ async function rankAfterGame(R){
   if (sent === 'error') outboxPut(R);   // the connection dropped: try again later
   else setTimeout(outboxFlush, 1500);    // connected: send what an earlier game kept for later
   let res = null, wres = null;
-  try { [res, wres] = await withTimeout(Promise.all([be.fetch(key), wkey ? be.fetch(wkey) : null]), 10000); } catch(e) {}
+  try { [res, wres] = await withTimeout(Promise.all([be.fetch(key, 'top'), wkey ? be.fetch(wkey, 'place') : null]), 10000); } catch(e) {}
   if (LAST !== R) return;
   if (sent === 'needname') { $('#nickInput').value = ''; $('#nickForm').hidden = false; }
   if (!res) { box.textContent = 'ランキングを読み込めませんでした。'; return; }
