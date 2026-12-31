@@ -2486,7 +2486,7 @@ const MANOSABA = `桜羽エマ|さくらばえま
 魔法議論で嘘つきの魔女を暴く|まほうぎろんでうそつきのまじょをあばく
 ストリーマーのココと名探偵のシェリー|すとりーまーのこことめいたんていのしぇりー`;
 const YUKI = '月代ユキ';
-const FAN_NOTE = 'このコースは『魔法少女ノ魔女裁判』の非公式ファンメイドです。公式（Acacia／合同会社Re,AER）とは関係ありません。';
+const FAN_NOTE = 'このコースは『魔法少女ノ魔女裁判』の非公式ファンメイド作品です（AI利用）。公式（Acacia／合同会社Re,AER）とは関係ありません。';
 /* 書き写し: the openings of famous works from 青空文庫 (public domain), copied five lines at a time.
    The shown lines put together are exactly the 青空文庫 text without its ruby (checked when they were made) */
 const BOOKS = [
@@ -2622,7 +2622,7 @@ const DAN_MIN = { flick:[20, 30, 40, 50, 60, 70, 80, 90, 100, 115, 130, 145, 160
 const danTab = src => DAN_MIN[src === 'pc' ? 'pc' : src === 'flick' ? 'flick' : 'qwerty'].map((v, i) => [v, DAN_NAMES[i]]);
 const DAN_ACC = 90;
 const danOf = (cpm, acc, src) => { if (acc < DAN_ACC) return -1; let i = -1; danTab(src).forEach(([v], j) => { if (cpm >= v) i = j; }); return i; };
-const yukiOn = () => !APP && getNick() === YUKI;
+const yukiOn = () => !APP && String(getNick() || '').replace(/\s/g, '') === YUKI;      // a space between the two names is all right
 /* 季節のことば: the course follows the season (冬 Dec–Feb, 春 Mar–May, 夏 Jun–Aug, 秋 Sep–Nov); not on the boards */
 const SEASON_WORDS = {
   winter:{ name:'冬のことば', text:`雪だるま|ゆきだるま
@@ -3367,7 +3367,11 @@ function renderHome(){
   }
   // 今日のダンジョン: today's best, or the run left halfway
   const dsv = store.get('suspend:daily', null);
-  if (dsv && dsv.g && dsv.g.courseKey !== courseKey('daily')) dropSuspend('daily');
+  if (dsv && dsv.g && dsv.g.courseKey !== courseKey('daily')) {   // yesterday's run cannot go on: say so, and keep its かけら
+    dropSuspend('daily'); const kk = Math.max(0, +dsv.g.shards || 0);
+    if (kk) { const M0 = metaGet(); M0.k += kk; store.set('meta', M0); }
+    setTimeout(() => toast(kk ? `日付が変わったので、前の日の「今日のダンジョン」は終わりました。かけら +${kk}` : '日付が変わったので、前の日の「今日のダンジョン」は終わりました'), 300);
+  }
   const dOk = svOk(dsv) && dsv.g.courseKey === courseKey('daily');
   const dBest = store.get(bestKey(S.kb, courseKey('daily'), 'monster', S.conv, S.punct), null);
   $('#startDaily').dataset.resume = dOk ? '1' : '';
@@ -3678,7 +3682,7 @@ kbEl.addEventListener('pointerdown', e => {
   unlockAudio();
   const id = el.dataset.k;
   const flick = G && G.kb === 'flick' && id[0] !== '@';
-  const rec = { el, id, x:e.clientX, y:e.clientY, dir:'c', flick, t:performance.now() };
+  const rec = { el, id, x:e.clientX, y:e.clientY, dir:'c', flick, t:performance.now(), g:G };
   if (G && G.ink) { const b = el.getBoundingClientRect(); rec.ox = (e.clientX - b.left) / b.width * 2 - 1; rec.oy = (e.clientY - b.top) / b.height * 2 - 1; }   // 打ち初め: where the finger landed on the key
   active.set(e.pointerId, rec);
   el.classList.add('down');
@@ -3696,6 +3700,9 @@ kbEl.addEventListener('pointermove', e => {
 });
 function endPointer(e, cancel){
   const rec = active.get(e.pointerId); if (!rec) return;
+  // two thumbs: the key touched first is typed first, also when its finger leaves later (phone keyboards do the same).
+  // A record left over from another game, or a finger that has rested for 2 seconds, is only forgotten
+  if (rec.flick && !cancel) for (const [id, r] of [...active]) { if (r === rec) break; if (r.flick && r.g === G && performance.now() - r.t < 2000) { r.nx = rec.t; endPointer({ pointerId:id }, false); } else if (r.g !== G) active.delete(id); }
   active.delete(e.pointerId);
   rec.el.classList.remove('down');
   if (popOwner === rec) { keyPop.hidden = true; flickPop.hidden = true; popOwner = null; }
@@ -4052,7 +4059,7 @@ function saveSuspend(){
     if (G.mon && G.item0.mon === G.mon && G.item0.monHp > G.mon.hp) { g.damage = Math.max(0, G.damage - (G.item0.monHp - G.mon.hp)); g.mon = Object.assign({}, G.mon, { hp:G.item0.monHp }); }
     // the gauge, the combo and the specials too (a special used on this problem comes back with its hits taken back);
     // not after a monster was beaten on this problem, or its gauge would be spent twice
-    if ((!G.mon || G.item0.mon === G.mon) && G.item0.sp != null) { g.sp = G.item0.sp; g.combo = G.item0.combo; g.specials = G.item0.specials; }
+    if ((G.mode !== 'monster' || (G.mon && G.item0.mon === G.mon)) && G.item0.sp != null) { g.sp = G.item0.sp; g.combo = G.item0.combo; g.specials = G.item0.specials; }
   }
   store.set('suspend:' + slotOf(G), JSON.parse(JSON.stringify({ v:1, at:Date.now(), g })));
 }
@@ -4081,7 +4088,7 @@ function restoreGame0(slot){
   G = freshG(sv.g);
   G.resumed = true;
   setupTiers();
-  $('#ghost').hidden = true;
+  $('#ghost').hidden = $('#vsPt').hidden = $('#vsHp').hidden = $('#vsJam').hidden = true;
   G.seedBase = G.course === 'daily' ? 'yubi-' + G.courseKey : null;
   playView();
   if (G.mode === 'monster') {
@@ -4110,7 +4117,7 @@ function openPause(){
   if (!G.started && !G.resumed) { goHome(); return; }
   saveSuspend();                 // a checkpoint, in case the page is closed from here
   const mon = G.mode === 'monster';
-  const sub = mon ? `いま地下${G.floor}階。中断すると、メニューから同じところの続きができます。`
+  const sub = mon ? (G.course === 'daily' ? `いま地下${G.floor}階。中断すると、今日のうちは、メニューから同じところの続きができます。` : `いま地下${G.floor}階。中断すると、メニューから同じところの続きができます。`)
     : G.mode === 'time' ? `のこり ${Math.max(0, LIMIT - G.elapsed).toFixed(1)}秒。中断すると、メニューから続きができます。`
     : `打ち終えた問題は ${G.done}/${CNT(G)}。中断すると、メニューから続きができます。`;
   const dan = G.course === 'dan', book = G.course === 'book';
@@ -4464,12 +4471,13 @@ function itemDone(){
 }
 function skip(){
   if (G.live && G.live.m !== 'hp') return;       // 5点先取: no skipping a word
+  if (G.course === 'dan') { toast('段位認定では、パスはできません'); return; }
   if (G.course === 'vs' && !G.live) { toast('挑戦状では、パスはできません'); return; }   // the same 10 words as the challenger
   if (G.started) {
     G.skipped++; G.done++;
     bookSave();
     if (G.mode === 'count' && G.done >= CNT(G)) { finish(); return; }
-  }
+  } else if (G.mode === 'count') { G.qi--; G.queue.push(G.queue.splice(G.qi, 1)[0]); }   // passed before the start: to the end of the list
   nextItem();
 }
 function finish(){
@@ -5756,7 +5764,7 @@ function offerRevive(){
       renderArena(); resumeRun();
       setTimeout(() => { if (G === g && !G.ended) { banner('復活！　もう一度', 'ok'); sfx('fanfare'); } }, 200);
     });
-  }, { pause:true });
+  }, { pause:true, must:true });      // must: the back key and Esc choose nothing here (the first choice starts an ad)
 }
 /* a conversion is a special move: one hit per word, bigger when several words go at once */
 function convAttack(total, words){
@@ -5957,7 +5965,7 @@ function renderHeat(){
   $('#heat').innerHTML = Object.keys(w).length ? html : '<p class="note">まだミスの記録がありません。</p>';
 }
 document.querySelectorAll('[data-hkb]').forEach(b => b.addEventListener('click', () => { HKB = b.dataset.hkb; renderHeat(); }));
-$('#heatTrain').addEventListener('click', () => { const kb = HKB || S.kb; S.kb = kb; saveS(); unlockAudio(); startGame({ course:'weak', mode:'time' }); });
+$('#heatTrain').addEventListener('click', () => { const kb = HKB || S.kb; if (!dropAsk('time')) return; unlockAudio(); startGame({ kb, course:'weak', mode:'time', items:weakItems(kb) }); });
 $('#achList').addEventListener('click', e => {
   const b = e.target.closest('.ach.on'); if (!b) return;
   S.title = b.dataset.ach; saveS(); renderRecords();
@@ -5988,7 +5996,7 @@ function shareText(R){
   const out = [`ゆびタイプ｜${metaText(R)}`,
     R.mode === 'monster' ? `地下${R.floor}階まで到達・${R.defeated}体撃破・${R.cpm}文字/分・1秒あたり${R.kps.toFixed(1)}打` : `${R.cpm}文字/分（${R.rank}）1秒あたり${R.kps.toFixed(1)}打・正確率${R.acc}%`];
   const t = curTitle(); if (t) out.push(`称号：${t.name}`);
-  if (R.course === 'manosaba') out.push('※非公式ファンメイドのコースです（公式とは関係ありません）');
+  if (R.course === 'manosaba') out.push('※非公式ファンメイド・AI利用のコースです（公式とは関係ありません）');
   out.push('#ゆびタイプ');
   if (SHARE_URL) out.push(SHARE_URL);
   return out.join('\n');
@@ -6304,7 +6312,7 @@ async function firebaseBackend(){
   const mineOn = async key => { if (!best.has(key)) { const x = await F.getDoc(F.doc(col(key), uid)); best.set(key, x.exists() ? rankRow(uid, x.data()) : null); } return best.get(key); };
   // counting costs one read for up to 1,000 records. The same score: ordered by the second number, then as the table is
   const placeOf = async (key, m) => {
-    const [up, eq] = await Promise.all([F.getCountFromServer(F.query(col(key), F.where('s', '>', m.s))), F.getDocs(F.query(col(key), F.where('s', '==', m.s), F.limit(30)))]);
+    const [up, eq] = await Promise.all([F.getCountFromServer(F.query(col(key), F.where('s', '>', m.s))), F.getDocsFromServer(F.query(col(key), F.where('s', '==', m.s), F.limit(30)))]);
     return up.data().count + 1 + eq.docs.filter(d => d.id !== uid && ((+d.data().s2 || 0) > m.s2 || ((+d.data().s2 || 0) === m.s2 && d.id > uid))).length;
   };
   const countOf = async key => (await F.getCountFromServer(col(key))).data().count;
@@ -6369,9 +6377,9 @@ async function firebaseBackend(){
         },
         // rooms of anyone, waiting now (sorted, so two waiting people agree on which room to use)
         async findOpen(kb, mode){
-          const snap = await F.getDocs(F.query(F.collection(db, 'rooms'), F.where('w', '==', true), F.limit(25)));
+          const snap = await F.getDocsFromServer(F.query(F.collection(db, 'rooms'), F.where('at', '>', F.Timestamp.fromMillis(Date.now() - 90000)), F.orderBy('at', 'desc'), F.limit(25)));
           const now = Date.now();
-          return snap.docs.filter(x => { const d = x.data(); return d.k === kb && (d.m || 'race') === (mode || 'race') && d.h !== uid && !d.g && d.s === 'wait' && now - ms(d.at) < 90000; })
+          return snap.docs.filter(x => { const d = x.data(); return d.w === true && d.k === kb && (d.m || 'race') === (mode || 'race') && d.h !== uid && !d.g && d.s === 'wait' && now - ms(d.at) < 90000; })
             .map(x => ({ code:x.id, hr:+x.data().hr || 1500 })).sort((a, b) => a.code < b.code ? -1 : 1);
         },
         // the closest rating first, within win points
@@ -6401,7 +6409,7 @@ async function firebaseBackend(){
         },
         rateBoard(k){ return keep('all rate/' + k, () => this.rateTable(k)); },
         async rateTable(k){
-          const snap = await F.getDocs(F.query(F.collection(db, 'rate', k, 'users'), F.orderBy('r', 'desc'), F.limit(20)));      // as many as the page shows
+          const snap = await F.getDocsFromServer(F.query(F.collection(db, 'rate', k, 'users'), F.orderBy('r', 'desc'), F.limit(20)));      // as many as the page shows
           const rows = snap.docs.map((x, i) => ({ id:x.id, name:x.data().name, ic:typeof x.data().ic === 'string' ? x.data().ic : '', r:+x.data().r || 0, n:+x.data().n || 0, place:i + 1, me:x.id === uid }));
           let mine = rows.find(x => x.me) || null;
           if (!mine) {
@@ -6459,7 +6467,7 @@ async function firebaseBackend(){
           return { rows:[], meRow:m ? { ...m, me:true, place:await placeOf(key, m) } : null, total };
         }
         const read = async n => {
-          const snap = await F.getDocs(F.query(col(key), F.orderBy('s', 'desc'), F.limit(n)));
+          const snap = await F.getDocsFromServer(F.query(col(key), F.orderBy('s', 'desc'), F.limit(n)));
           const rows = snap.docs.map(d => rankRow(d.id, d.data())).filter(r => isFinite(r.s));
           rows.sort((p, q) => q.s - p.s || q.s2 - p.s2);
           return rows.map((r, i) => ({ ...r, place:i + 1, me:r.id === uid }));
@@ -6492,6 +6500,8 @@ async function moveSweep(all){
   for (const x of due) { try { await RANK.be.dropMove(x.c); gone.add(x.c); } catch(e) {} }
   store.set('moveMine', moveMine().filter(x => !gone.has(x.c)));
 }
+// nothing this page saves holds an HTML tag (but one's own words): data from a stranger's code might
+const moveTag = v => { try { return /<[a-z!\/]/i.test(JSON.stringify(JSON.parse(v))); } catch(e) { return true; } };
 const MOVE_ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';     // no I, O, 0, 1
 function moveCode(){ const a = new Uint32Array(12); crypto.getRandomValues(a); return Array.from(a, n => MOVE_ABC[n % 32]).join(''); }
 const moveShow = c => c.replace(/(.{4})(?=.)/g, '$1-');
@@ -6533,7 +6543,7 @@ $('#moveIn').addEventListener('submit', async e => {
   const keep = {}; for (const k of MOVE_SKIP) { const v = localStorage.getItem(k); if (v != null) keep[k] = v; }
   try {
     for (const k of Object.keys(localStorage)) if (k.startsWith('yubi:')) localStorage.removeItem(k);
-    for (const [k, v] of Object.entries(pack.o)) if (k.startsWith('yubi:') && typeof v === 'string' && !MOVE_SKIP.includes(k)) localStorage.setItem(k, v);
+    for (const [k, v] of Object.entries(pack.o)) if (k.startsWith('yubi:') && typeof v === 'string' && !MOVE_SKIP.includes(k) && (k === 'yubi:customText' || !moveTag(v))) localStorage.setItem(k, v);
     for (const [k, v] of Object.entries(keep)) if (k !== 'yubi:dailyFirst') localStorage.setItem(k, v);
   } catch(err) { moveMsg('この端末に保存できませんでした（保存できる量をこえました）。'); return; }
   toast('引き継ぎました'); setTimeout(() => location.reload(), 600);
@@ -6908,7 +6918,7 @@ function renderExtra(R){
     return;
   }
   if (R.course === 'vs' && R.live) { $('#again').textContent = 'もう一度対戦'; renderLiveResult(R); vsResultWho(R); return; }
-  if (R.mode === 'count' && R.items && R.trace && R.trace.length > 2 && R.done >= R.items.length && !['dan', 'book'].includes(R.course) && !MAJO && R.items.every(x => String(x).length <= 80)) {
+  if (R.mode === 'count' && R.items && R.trace && R.trace.length > 2 && R.done >= R.items.length && !R.skipped && !['dan', 'book'].includes(R.course) && !MAJO && R.items.every(x => String(x).length <= 80)) {
     // an offer, not the result: below the score's details, and not in the color of the main button
     $('#rHes').closest('.group').after(box);
     $('#rExtraH').textContent = '友だちに挑戦状を送る';
@@ -7096,14 +7106,20 @@ async function vsRandom(){
 function vsGuestWait(){
   clearTimeout(VS.startWait);
   const code = VS.code;
-  VS.startWait = setTimeout(() => { if (VS.code === code && !VS.started && VIEW === 'vs') { vsLeave(); openVs(); vsErr('相手の準備ができませんでした。もう一度ためしてください。'); } }, 15000);
+  VS.startWait = setTimeout(() => { if (VS.code === code && !VS.started && VIEW === 'vs') { vsLeave(); openVs(); vsErr('相手の準備ができませんでした。もう一度ためしてください。'); } }, /^r/.test(code) ? 15000 : 180000);
 }
 function vsWatch(bt){
   if (VS.role === 'guest') vsGuestWait();
   VS.offRoom = bt.watchRoom(VS.code, room => {
     if (!room || room.sid !== VS.sid) { if (VIEW === 'vs' && VS.code) { vsReset(); openVs(); vsErr('相手が部屋を閉じました。'); } return; }
     VS.room = room;
-    if (VS.role === 'host' && room.s === 'wait' && room.g) bt.start(VS.code).catch(() => {});
+    if (VS.role === 'host' && room.s === 'wait' && room.g) {
+      const go = () => bt.start(VS.code).catch(() => {});
+      if (document.hidden) {        // the maker is in another app (sending the 4 digits): start when the page is in front again
+        const on = () => { if (document.hidden) return; document.removeEventListener('visibilitychange', on); if (VS.code && VS.room && VS.room.s === 'wait') go(); };
+        document.addEventListener('visibilitychange', on);
+      } else go();
+    }
     if (room.s === 'go' && !VS.started) vsCountdown(room);
   });
   VS.offPl = bt.watchPlayers(VS.code, list => {
@@ -7665,7 +7681,7 @@ const ADS = { menu:'203bac9dfb197fec35db4cc7f006ad28', result:'ed74bb3c9a5988a9c
 // for those who are not known to be 18 or over: slots of their own, with adult and dating ads turned off at 忍者AdMax (2026-12-31).
 // They are of the smartphone kind, which shows nothing on a PC
 const ADS_MILD = { menu:'b38f41348c46732a4829b675a4ba88c3', result:'ff8707dd541c270db8bd5b2a6eb37fcd' };
-const adsOn = () => !MAJO && !inClaude() && location.hostname === 'gi-to-yt.github.io';   // the Play app shows them too (2026-11-30)
+const adsOn = () => !MAJO && !yukiOn() && !inClaude() && location.hostname === 'gi-to-yt.github.io';   // the Play app shows them too (2026-11-30)
 /* 区切りの広告（動画・全画面）。広告の会社が決まるまでは何もしない（provider が null）。
    決まったら AD_BREAK.provider に「広告を出し、終わったら h.done() を呼ぶ関数」を入れる。広告が出る直前に h.before()、出たあとに h.after()。
    例（AdSense の H5 ゲーム広告。広告のタグと adConfig は別に置く）:
@@ -7885,7 +7901,7 @@ $('#spBtn').addEventListener('click', () => { unlockAudio(); special(); });
 $('#toMenu').addEventListener('click', goHome);
 // もう一度: the same course, rule, conversion and punctuation as the game just played
 // (今週の縛り and 段位認定 have rules of their own, set when they start: never the settings of the moment)
-const againOpts = () => LAST ? { course:LAST.course, mode:LAST.mode, conv:LAST.conv, punct:LAST.punct } : {};
+const againOpts = () => LAST ? { kb:LAST.kb, course:LAST.course, mode:LAST.mode, conv:LAST.conv, punct:LAST.punct, ...(LAST.course === 'weak' ? { items:weakItems(LAST.kb) } : {}) } : {};
 function playAgain(){
   if (LAST && LAST.course === 'book') { startBook(LAST.bookId, LAST.bookEnd); return; }
   if (LAST && LAST.course === 'dojo') { startDojo(LAST.dojoId); return; }
@@ -7929,7 +7945,7 @@ function backStep(){
   if (!$('#coursePick').hidden) { closeCoursePick(); return true; }
   if (VIEW === 'home') return false;
   if (VIEW === 'play') {
-    if (G && !G.ended) { if (G.lay && G.lay.o.pause) layPick(0); else openPause(); }
+    if (G && !G.ended) { if (G.lay && G.lay.o.must) { /* one of the two has to be chosen */ } else if (G.lay && G.lay.o.pause) layPick(0); else openPause(); }
     else goHome();
     return true;
   }
@@ -7948,7 +7964,7 @@ document.addEventListener('keyup', e => { const r = INK_HW.get(e.code); if (r) {
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing) return;
   if (VIEW === 'play' && G && !G.ended) {
-    if (e.key === 'Escape') { if (G.lay && G.lay.o.pause) layPick(0); else openPause(); return; }
+    if (e.key === 'Escape') { if (G.lay && G.lay.o.must) return; if (G.lay && G.lay.o.pause) layPick(0); else openPause(); return; }
     if (G.lay) {
       if (/^[1-9]$/.test(e.key)) { e.preventDefault(); layPick(+e.key - 1); }
       else if ((e.key === 'Enter' || e.key === ' ') && G.lay.opts.length === 1) { e.preventDefault(); layPick(0); }

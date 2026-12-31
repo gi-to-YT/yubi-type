@@ -464,6 +464,7 @@ js:　 ⇒ \u2002
 挑戦中も時計は止まりません。 ⇒ The clock keeps running in a challenge too.
 つづける ⇒ Keep going
 いま地下${G.floor}階。中断すると、メニューから同じところの続きができます。 ⇒ You are on floor ${G.floor}. Save and exit, and you can carry on from the menu right where you left off.
+いま地下${G.floor}階。中断すると、今日のうちは、メニューから同じところの続きができます。 ⇒ You are on floor ${G.floor}. Save and exit, and you can carry on from the menu right where you left off, until midnight.
 のこり ${Math.max(0, LIMIT - G.elapsed).toFixed(1)}秒。中断すると、メニューから続きができます。 ⇒ ${Math.max(0, LIMIT - G.elapsed).toFixed(1)} s left. Save and exit, and you can carry on from the menu.
 打ち終えた問題は ${G.done}/${CNT(G)}。中断すると、メニューから続きができます。 ⇒ ${G.done}/${CNT(G)} phrases done. Save and exit, and you can carry on from the menu.
 中断する ⇒ Save and exit
@@ -479,6 +480,9 @@ ${G.done}/${CNT(G)}文を打ちました。 ⇒ You typed ${G.done}/${CNT(G)} li
 # while playing
 ${rule.missMax}回まちがえたので、ここまで ⇒ ${rule.missMax} misses, so that’s it
 挑戦状では、パスはできません ⇒ You can’t skip in a challenge
+段位認定では、パスはできません ⇒ You can’t skip in the Dan Exam
+日付が変わったので、前の日の「今日のダンジョン」は終わりました ⇒ It’s a new day, so yesterday’s Daily Dungeon has ended
+日付が変わったので、前の日の「今日のダンジョン」は終わりました。かけら +${kk} ⇒ It’s a new day, so yesterday’s Daily Dungeon has ended. Shards +${kk}
 やられた… ⇒ You fell...
 これが最後の問題 ⇒ This is the last one
 つぎ　 ⇒ Next:\u2002
