@@ -3337,7 +3337,7 @@ const earlyOpen = () => LAUNCHED || TESTER;
    The database lets a device write a record, a rating or a room only under the ID it is logged in with (firestore.rules),
    so whatever stands under one of these IDs is the maker's. The page that shows it draws the seal from the ID, and nothing
    about the seal is sent: changing what this browser keeps (yubi:uid) changes only one's own screen */
-const MAKERS = [];
+const MAKERS = ['LcTl8Ge5wWX3pv18ythX84ailHG2'];
 const MAKER_IC = { t:'主', c:'kin', sh:'sq', f:'br' };      // until the maker picks another letter
 const isMaker = id => MAKERS.includes(id), iAmMaker = () => isMaker(store.get('uid', ''));
 const mkTag = () => '<span class="mkseal">作者</span>';
