@@ -131,6 +131,12 @@ Android のみ。iPhone は振動しません ⇒ Android only. iPhones don’t 
 アプリのように開けて、電波がなくても遊べます ⇒ Opens like an app, and works offline too
 追加する ⇒ Add
 ランキングから自分の記録を消す ⇒ Delete my scores from the rankings
+プレイヤーID ⇒ Player ID
+この端末の記録に付くIDです。問い合わせのときに伝えてください ⇒ The ID on this device’s scores. Include it if you contact us
+コピーする ⇒ Copy
+プレイヤーIDをコピーしました ⇒ Player ID copied
+IDを長押しして、コピーしてください ⇒ Press and hold the ID to copy it
+つなげませんでした。ネットにつながっているときに、もう一度押してください ⇒ Couldn’t connect. Press it again when you’re online
 機種変更 ⇒ Moving to a new device
 記録・称号・アイコン・図鑑・かけら・設定を、新しい端末に移せます。合言葉は7日間、1回だけ使えます。使わなかった合言葉は、7日を過ぎてからこの端末で開いたときに消します。 ⇒ Take your records, titles, icon, bestiary, shards and settings to a new device. A transfer code works only once, and only for 7 days. A code nobody used is deleted when you next open the game on this device after those 7 days.
 合言葉を作る ⇒ Make a transfer code
@@ -601,6 +607,13 @@ Android アプリのテストに参加する（製品版の公開まで） ⇒ J
 フリック道場をすべて合格する ⇒ Pass every lesson in the Flick Dojo
 段位認定で初段をとる ⇒ Earn 1st Dan in the Dan Exam
 name:初代テスター ⇒ First Tester
+name:ゆびタイプの創り主 ⇒ Creator of Yubi Type
+ゆびタイプを作った人 ⇒ The one who made Yubi Type
+作者 ⇒ Creator
+作者だけの印と、二つ名「ゆびタイプの創り主」が付きました ⇒ You received the creator’s own seal and the title “Creator of Yubi Type”
+作者だけの印（紺と金）。字・形・字体は選べます。 ⇒ The creator’s own seal (dark blue and gold). You can choose its character, shape and style.
+「主」にもどす ⇒ Back to 主
+「主」にもどしました ⇒ Back to 主
 name:はじめの一歩 ⇒ First Step
 name:ノーミス職人 ⇒ No-Miss Artisan
 name:一発変換 ⇒ Right First Time

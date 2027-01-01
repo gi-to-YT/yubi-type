@@ -143,6 +143,7 @@ h1{font-size:27px;line-height:1.2;margin:0;font-weight:700;letter-spacing:.03em}
 .setrow:last-child{border-bottom:0}
 .setrow label,.setrow .lt{display:flex;flex-direction:column;gap:1px;font-size:14px;min-width:0}
 .setrow small{font-size:12px;color:var(--mute)}
+.setrow .secondary.small{width:auto;flex:none;padding-inline:16px}
 .sw{appearance:none;-webkit-appearance:none;flex:none;width:46px;height:28px;border-radius:3px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background .15s}
 .sw::before{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:2px;background:var(--card);box-shadow:inset 0 0 0 1px var(--key-edge);transition:transform .15s}
 .sw:checked{background:var(--accent)}
@@ -636,10 +637,12 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 /* ---- home: three entrances to the maze ---- */
 .wrap.home{gap:18px}
 .home .brand{align-items:flex-start;justify-content:space-between;gap:12px}
-.logo{font:400 46px/1.05 var(--font-brush);letter-spacing:.02em;margin:4px 0 0}
+/* on one line, also on a narrow phone with an icon and a title beside it (--side: their width, from renderHome) */
+.logo{font:400 46px/1.05 var(--font-brush);font-size:min(46px, calc((100vw - 32px - var(--side, 0px)) / 5.2));letter-spacing:.02em;margin:4px 0 0;white-space:nowrap}
 .home .tag{margin:9px 0 0;font:800 13px var(--font-mincho);letter-spacing:.36em;color:var(--mute)}
 .seal{appearance:none;border:0;cursor:pointer;flex:none;display:grid;place-items:center;background:var(--shu);color:var(--shu-ink);font:400 17px/1.1 var(--font-brush);writing-mode:vertical-rl;padding:8px 6px;border-radius:3px;transform:rotate(4deg);filter:url(#rough);max-height:132px;margin-top:4px}
-.seal b{font-weight:400}
+/* the word turns by itself: an older Safari keeps a button's own text flat, and a long title then squeezes the game's name */
+.seal b{font-weight:400;writing-mode:vertical-rl;max-height:116px}
 .howline{appearance:none;border:0;border-bottom:1.5px solid var(--line);background:none;padding:4px 0 11px;display:flex;align-items:baseline;gap:10px;font-size:13px;color:var(--mute);cursor:pointer;text-align:left;width:100%}
 .howline b{color:var(--ink);font-size:14px;min-width:0}
 /* the days you played, the last seven (no warning when a run of days ends) */
@@ -694,6 +697,19 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .ic.sh-ov{border-radius:50%;width:calc(var(--s) * .78)}
 .ic.none{background:var(--line);color:var(--mute);box-shadow:none;font-family:var(--font-ui);font-weight:700}
 .homeic{appearance:none;border:0;background:none;padding:0;margin:4px 8px 0 auto;cursor:pointer;transform:rotate(-3deg)}
+/* the maker's own seal (MAKERS): gold on dark blue in a cut-corner frame, which no one else can choose */
+.ic.mk{position:relative;isolation:isolate;color:#F6D98B;background:linear-gradient(135deg,#F8E3A4,#B4842A 42%,#EFD083 68%,#9C701E);box-shadow:none;border-radius:0;clip-path:polygon(17% 0,83% 0,100% 17%,100% 83%,83% 100%,17% 100%,0 83%,0 17%)}
+.ic.mk.sh-ci{clip-path:circle(50%)}
+.ic.mk.sh-ov{clip-path:ellipse(50% 50%)}
+.ic.mk::before{content:"";position:absolute;z-index:-1;inset:max(1.5px, calc(var(--s) * .075));background:radial-gradient(circle at 50% 38%,#26376A,#131C38 78%);clip-path:inherit}
+.ic.mk::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 42%,rgba(255,247,220,.8) 50%,transparent 58%);transform:translateX(-110%);animation:mkshine 5s ease-in-out infinite}
+@keyframes mkshine{0%,62%{transform:translateX(-110%)}88%,100%{transform:translateX(110%)}}
+.play .ic.mk::after{display:none}
+.mkseal{display:inline-block;flex:none;font:700 11px/1.4 var(--font-mincho);color:#F6D98B;background:#17213F;box-shadow:inset 0 0 0 1px #B4842A;border-radius:3px;padding:0 5px;vertical-align:1px;white-space:nowrap;letter-spacing:.04em}
+.seal.mk{background:#17213F;color:#F6D98B;box-shadow:inset 0 0 0 2px #17213F,inset 0 0 0 3.5px #C99B3F}
+.iconed.mk [data-icg="c"]{display:none}
+.setrow small.pid{font-size:11px}
+.pid{user-select:all;-webkit-user-select:all;font-family:var(--font-mono);overflow-wrap:anywhere}
 .iconed{margin-top:18px}
 .icstate{font-size:13px;font-weight:700;margin:2px 0 6px;color:var(--ink)}
 .icstate.draft{color:var(--accent)}
@@ -715,6 +731,12 @@ h1,.viewhead h2,.custom h2{font-family:var(--font-brush);font-weight:400}
 .vscard b{font:800 15px var(--font-mincho);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .vscard small{font:700 11px/1.4 var(--font-ui);color:var(--mute)}
 .vscard .tt{color:var(--accent)}
+.vscard.mk{border-color:#B4842A;box-shadow:0 0 0 2px #17213F}
+/* in the lists: a larger seal, and the mark under the name so that it does not cut it short */
+.ranklist li.mkrow{align-items:center}
+.ranklist .nmw.mk{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 6px}
+.ranklist .nmw.mk .ic{--s:28px;grid-row:1/3;margin:0 2px 0 -4px}
+.ranklist .nmw.mk .mkseal{justify-self:start}
 .vscards .vsx{align-self:center;font:400 26px var(--font-brush);color:var(--shu)}
 .ghost .gl .ic,.vshp .who .ic{--s:16px;margin-right:4px}
 .vsrules{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 6px}
@@ -1080,6 +1102,7 @@ button.uz{cursor:pointer}
 .si .stamp{width:84px;height:84px;display:grid;place-items:center;writing-mode:vertical-rl;font:400 var(--fs) / 1.08 var(--font-brush);letter-spacing:.02em;border-radius:5px;transform:rotate(var(--tilt));
   border:2px dashed var(--line);color:var(--faint);padding:6px}
 .si.on .stamp{border:0;background:var(--shu);color:var(--shu-ink);filter:url(#rough2);box-shadow:inset 0 0 0 4px var(--shu),inset 0 0 0 6px rgba(255,246,234,.8)}
+.si.on[data-ach="maker"] .stamp{background:#17213F;color:#F6D98B;box-shadow:inset 0 0 0 4px #17213F,inset 0 0 0 6px #C99B3F}
 .si.cur .stamp{outline:2px solid var(--kin);outline-offset:4px}
 .si small{font:700 11px/1.45 var(--font-ui);color:var(--mute);text-align:center;max-width:100%;white-space:pre-line}
 .si.on small{font:800 11px var(--font-mincho)}
@@ -1403,7 +1426,7 @@ button.uz{cursor:pointer}
   .had.end .had-foot,.had.ask .had-foot{grid-template-columns:minmax(0,1fr)}.had.end .senko,.had.ask .senko{display:none}
   .had-do.ask{grid-template:auto / 1fr auto auto}.had-do.ask p{grid-column:auto}
 }
-@media (prefers-reduced-motion: reduce){ .had-art *{animation:none} .ha-word[style*="--e"]{opacity:0} }
+@media (prefers-reduced-motion: reduce){ .ic.mk::after{display:none} .had-art *{animation:none} .ha-word[style*="--e"]{opacity:0} }
 @media (max-width:360px){
   .disp.s1{font-size:40px}.disp.s2{font-size:30px}
   .setrow .seg.three{width:170px}
@@ -1651,6 +1674,9 @@ button.uz{cursor:pointer}
       </div>
       <div class="optbox setrows" id="installBox" hidden>
         <div class="setrow"><span class="lt">ホーム画面に追加<small id="installNote">アプリのように開けて、電波がなくても遊べます</small></span><button class="secondary small" id="installBtn" type="button" hidden>追加する</button></div>
+      </div>
+      <div class="optbox setrows" id="pidBox">
+        <div class="setrow"><span class="lt">プレイヤーID<small id="pidTxt">この端末の記録に付くIDです。問い合わせのときに伝えてください</small></span><button class="secondary small" id="pidCopy" type="button">コピーする</button></div>
       </div>
       <!-- away from the name's 決める: a link that deletes is not one to hit by mistake -->
       <button class="linkbtn rank-del" id="rankDelete" type="button">ランキングから自分の記録を消す</button>
@@ -3307,6 +3333,14 @@ const TESTER = (() => {
   } catch(e) { return false; }
 })();
 const earlyOpen = () => LAUNCHED || TESTER;
+/* 作者の印: only for the devices whose ID (設定 → プレイヤーID) is written here.
+   The database lets a device write a record, a rating or a room only under the ID it is logged in with (firestore.rules),
+   so whatever stands under one of these IDs is the maker's. The page that shows it draws the seal from the ID, and nothing
+   about the seal is sent: changing what this browser keeps (yubi:uid) changes only one's own screen */
+const MAKERS = [];
+const MAKER_IC = { t:'主', c:'kin', sh:'sq', f:'br' };      // until the maker picks another letter
+const isMaker = id => MAKERS.includes(id), iAmMaker = () => isMaker(store.get('uid', ''));
+const mkTag = () => '<span class="mkseal">作者</span>';
 const EARLY_SND = ['taiko', 'mokkin'];
 function show(v){
   if (MAJO && v === 'home') { location.href = './'; return; }   // the room's own page has no menu: back to the main page
@@ -3373,7 +3407,7 @@ function renderHome(){
   renderStreak();
   renderRecruit();
   renderUchiCard();
-  { const ic = myIcon(), h = $('#homeIc'); if (h) { h.hidden = !ic; h.innerHTML = ic ? iconHTML(ic, 40) : ''; } }
+  { const ic = myIcon(), mk = iAmMaker(), h = $('#homeIc'); if (h) { h.hidden = !ic && !mk; h.innerHTML = ic || mk ? iconHTML(ic, 40, '', mk) : ''; } }
   if (S.course === 'daily') { S.course = 'words'; saveS(); }     // 今日のお題 has its own entrance now
   if (S.course === 'manosaba') { S.course = 'words'; saveS(); }   // it has a room of its own now
   document.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', String(S[b.dataset.set] === b.dataset.val)));
@@ -3421,7 +3455,8 @@ function renderHome(){
   const k = metaGet().k;
   $('#openMeta b').textContent = k ? `かけら ${k}` : 'かけら';
   const t = curTitle(), tl = $('#curTitle');
-  tl.hidden = !t; if (t) tl.querySelector('b').textContent = jaName(t.name);
+  tl.hidden = !t; tl.classList.toggle('mk', !!t && t.id === 'maker'); if (t) tl.querySelector('b').textContent = jaName(t.name);
+  tl.parentNode.style.setProperty('--side', ($('#homeIc').hidden ? 0 : 60) + (t ? 12 + ([...jaName(t.name)].length > 6 ? 49 : 30) : 0) + 'px');
   if (document.activeElement !== $('#nickInput3')) $('#nickInput3').value = getNick();
   $('#setAge').value = getAge();
   $('#setSound').checked = S.sound; $('#setBgm').checked = S.bgm; $('#setGhost').checked = S.ghost; $('#setVibe').checked = S.vibe;
@@ -4021,9 +4056,9 @@ function startGame(over){
   $('#vsPt').hidden = !(G.live && G.live.m !== 'hp');
   $('#vsHp').hidden = !(G.live && G.live.m === 'hp'); $('#vsJam').hidden = true;
   if (G.live) {
-    $('#vsHpOppNm').innerHTML = iconHTML(G.live.oppIcon, 16, G.live.oppName) + esc(G.live.oppName);
-    $('#ghost .gl').innerHTML = iconHTML(G.live.oppIcon, 16, G.live.oppName) + esc(G.live.oppName);
-    $('#vsPtOppNm').innerHTML = iconHTML(G.live.oppIcon, 16, G.live.oppName) + esc(G.live.oppName);
+    $('#vsHpOppNm').innerHTML = iconHTML(G.live.oppIcon, 16, G.live.oppName, G.live.oppMk) + esc(G.live.oppName);
+    $('#ghost .gl').innerHTML = iconHTML(G.live.oppIcon, 16, G.live.oppName, G.live.oppMk) + esc(G.live.oppName);
+    $('#vsPtOppNm').innerHTML = iconHTML(G.live.oppIcon, 16, G.live.oppName, G.live.oppMk) + esc(G.live.oppName);
     $('#vsPtLb').textContent = G.live.oppName;
     if (G.live.m !== 'hp') vsPtBar();
   }
@@ -4591,7 +4626,7 @@ function results(){
            path:(G.path || []).slice(), died:G.you <= 0, adRevived:!!G.adRevived,
            danIdx:G.course === 'dan' ? danOf(cpm, acc, G.hw > 0 ? 'pc' : G.kb) : null,
            items:G.mode === 'count' ? G.queue.slice(0, CNT(G)) : null, trace:G.mode === 'count' && G.trace ? G.trace.concat([G.chars]) : null,
-           dojoId:G.dojoId || null, vs:G.vs || null, live:G.live ? { code:G.live.code, sid:G.live.sid, oppName:G.live.oppName, oppIcon:G.live.oppIcon, oppTitle:G.live.oppTitle, rated:!!G.live.rated, k:G.live.k, m:G.live.m, myR:G.live.myR, oppR:G.live.oppR, myF:G.live.myF, hp:G.live.hp, oppHp:G.live.oppHp, pt:G.live.pt ? G.live.pt.slice() : null, rounds:G.live.rt ? G.live.rt.length : 0, gone:!!G.live.gone, draw:!!G.live.draw, lostGone:!!G.live.lostGone, bot:G.live.bot ? { cpm:G.live.bot.cpm, res:G.live.bot.res } : null } : null,
+           dojoId:G.dojoId || null, vs:G.vs || null, live:G.live ? { code:G.live.code, sid:G.live.sid, oppName:G.live.oppName, oppIcon:G.live.oppIcon, oppTitle:G.live.oppTitle, oppMk:!!G.live.oppMk, rated:!!G.live.rated, k:G.live.k, m:G.live.m, myR:G.live.myR, oppR:G.live.oppR, myF:G.live.myF, hp:G.live.hp, oppHp:G.live.oppHp, pt:G.live.pt ? G.live.pt.slice() : null, rounds:G.live.rt ? G.live.rt.length : 0, gone:!!G.live.gone, draw:!!G.live.draw, lostGone:!!G.live.lostGone, bot:G.live.bot ? { cpm:G.live.bot.cpm, res:G.live.bot.res } : null } : null,
            // typed on a real keyboard: those records go to the PC ranking
            src:G.hw > 0 ? 'pc' : G.kb };
 }
@@ -4943,6 +4978,7 @@ const speedAch = (id, name, ri) => ({ id, name, desc:`1分あたり\nテンキ�
   test:c => c.course !== 'custom' && c.cpm >= RANK_MIN[scaleOf(c.src)][ri] });   // not with one's own words (「あ」だけ, etc.)
 const ACH = [
   { id:'tester',  name:'初代テスター',     seal:'試', desc:'Android アプリのテストに参加する（製品版の公開まで）', test:c => TESTER },
+  { id:'maker',   name:'ゆびタイプの創り主', seal:'主', desc:'ゆびタイプを作った人', only:true, test:c => iAmMaker() },   // nobody else sees it in a list
   { id:'uchi27',  name:'打ち初め',         seal:'未', desc:'2027年の正月に、打ち初めを3日書く（1月7日まで）', until:'2027-01-07', test:c => false },
   { id:'first',   name:'はじめの一歩',     desc:'1回遊ぶ',                                test:c => true },
   { id:'nomiss',  name:'ノーミス職人',     desc:'10問をミスなしで打ち切る',               test:c => c.mode === 'count' && c.done - c.skipped >= 10 && c.misses === 0 },
@@ -4979,7 +5015,7 @@ const ACH = [
   { id:'night',   name:'夜ふかしタイピスト', desc:'0時から4時のあいだに遊ぶ',             test:c => c.hour < 4 }
 ];
 // a title of one New Year is listed until its last day, and after that only for those who have it
-const achList = got => ACH.filter(a => !a.until || got[a.id] || todayKey() <= a.until);
+const achList = got => ACH.filter(a => (!a.only || iAmMaker()) && (!a.until || got[a.id] || todayKey() <= a.until));
 function checkAch(ctx){
   const got = store.get('ach', {}), fresh = [];
   for (const a of ACH) if (!got[a.id]) { let ok = false; try { ok = a.test(ctx); } catch(e) {} if (ok) { got[a.id] = todayKey(); fresh.push(a); } }
@@ -4995,10 +5031,18 @@ setTimeout(() => {
   toast('テスター限定の称号「初代テスター」と朱印「試」を受け取りました');
   if (VIEW === 'home' && typeof renderHome === 'function') renderHome();
 }, 1200);
-function curTitle(){
+// the maker's title and seal: on opening, or as soon as the ID of this device is known
+function makerCheck(){
+  if (!iAmMaker()) return;
   const got = store.get('ach', {});
-  const id = S.title && got[S.title] ? S.title : store.get('achLast', '');
-  return id && got[id] ? ACH.find(a => a.id === id) : null;
+  if (!got.maker) { got.maker = todayKey(); store.set('ach', got); S.title = 'maker'; saveS(); toast('作者だけの印と、二つ名「ゆびタイプの創り主」が付きました'); }
+  if (VIEW === 'home') renderHome(); else if (VIEW === 'settings' && !IC_DIRTY) renderIconEd();
+}
+setTimeout(makerCheck, 1200);
+function curTitle(){
+  const got = store.get('ach', {}), has = id => !!(id && got[id] && (id !== 'maker' || iAmMaker()));
+  const id = has(S.title) ? S.title : store.get('achLast', '');
+  return has(id) ? ACH.find(a => a.id === id) || null : null;
 }
 function recordDan(R){
   if (R.course !== 'dan') return;
@@ -5832,7 +5876,7 @@ function renderRecords(){
     return `<div class="weakrow"><span class="wk-kb">${nm}</span><div class="weak">${top.length ? top.map(([k, w]) => `<span class="chip"><b lang="ja">${esc(enName(k))}</b>${Math.max(1, Math.round(w))}</span>`).join('') : '<span class="note">まだありません</span>'}</div></div>`;
   }).join('');
   const got = store.get('ach', {}), cur = curTitle();
-  $('#achCount').textContent = `${Object.keys(got).filter(id => ACH.some(a => a.id === id)).length} / ${achList(got).length}`;
+  $('#achCount').textContent = `${achList(got).filter(a => got[a.id]).length} / ${achList(got).length}`;
   $('#achList').innerHTML = achList(got).map(a => {
     const on = !!got[a.id], isCur = cur && cur.id === a.id;
     return `<button type="button" class="ach${on ? ' on' : ''}${isCur ? ' cur' : ''}" data-ach="${a.id}" ${on ? '' : 'disabled'}><b>${esc(a.name)}</b><span>${esc(achLine(a.desc))}</span>${on ? `<small>${isCur ? 'いまの称号' : got[a.id].replace(/-/g, '/')}</small>` : ''}</button>`;
@@ -6464,7 +6508,7 @@ async function firebaseBackend(){
   };
 }
 /* ================= 機種変更: the yubi: data of this browser, through a one-time code ================= */
-const MOVE_SKIP = ['yubi:vsLive', 'yubi:adBreak', 'yubi:outbox', 'yubi:dailyFirst', 'yubi:moveMine', 'yubi:uchiIm'];
+const MOVE_SKIP = ['yubi:uid', 'yubi:vsLive', 'yubi:adBreak', 'yubi:outbox', 'yubi:dailyFirst', 'yubi:moveMine', 'yubi:uchiIm'];
 // the codes this device made: { c:code, t:ms }. A code nobody used is deleted by this device once its 7 days are over
 // (the next time the app opens with a connection), and the last one when a new code is made
 const MOVE_DAYS = 7 * 86400000;
@@ -6534,6 +6578,8 @@ function rankInit(){
       else if (inClaude()) RANK.be = await claudeBackend();
       else if (FIREBASE_CONFIG) RANK.be = await withTimeout(firebaseBackend(), 15000);
     } catch(e) { RANK.be = null; }
+    const id = RANK.be && RANK.be.battle && RANK.be.battle.uid;
+    if (id && store.get('uid', '') !== id) { store.set('uid', id); makerCheck(); }
     return !!RANK.be;
   })();
   return RANK.ready;
@@ -6556,10 +6602,11 @@ function fillRankList(ol, rows, mode, max, extra, board){
     }
     const sc = document.createElement('span'); sc.className = 'sc'; sc.textContent = mode === 'monster' ? `地下${r.s}階・${r.s2}文字/分` : `${r.s} 文字/分`;
     // the name and, for a tester, a small 試 right after it
-    const nw = document.createElement('span'); nw.className = 'nmw';
-    if (board) nw.insertAdjacentHTML('beforeend', iconHTML(r.me ? (r.ic || myIcon()) : r.ic, 20, r.name));   // not this device's own list (named by dates)
+    const mk = !!board && isMaker(r.id), nw = document.createElement('span'); nw.className = mk ? 'nmw mk' : 'nmw'; if (mk) li.classList.add('mkrow');
+    if (board) nw.insertAdjacentHTML('beforeend', iconHTML(r.me ? (r.ic || myIcon()) : r.ic, mk ? 0 : 20, r.name, mk));   // not this device's own list (named by dates)
     nw.append(nm);
-    if (r.tb) { const t = document.createElement('span'); t.className = 'tseal'; t.textContent = '試'; t.title = '初代テスター'; t.setAttribute('aria-label', '初代テスター'); nw.append(t); }
+    if (mk) nw.insertAdjacentHTML('beforeend', mkTag());
+    else if (r.tb) { const t = document.createElement('span'); t.className = 'tseal'; t.textContent = '試'; t.title = '初代テスター'; t.setAttribute('aria-label', '初代テスター'); nw.append(t); }
     li.append(n, nw, sc); ol.appendChild(li);
   }
 }
@@ -6734,6 +6781,18 @@ function myBoardKeys(){
   }
   return [...set].filter(k => /^(qwerty|flick|pc)_[a-z0-9-]{1,40}_(time|count|monster|dungeon)_[01][01]$/.test(k));
 }
+// プレイヤーID: the ID this device's records stand under, to tell the maker which ones are meant
+$('#pidBox').hidden = inClaude();
+$('#pidCopy').addEventListener('click', async () => {
+  const b = $('#pidCopy'); if (b.disabled) return;
+  b.disabled = true;
+  try {
+    const id = (await rankInit()) && store.get('uid', '');
+    if (!id) { RANK.ready = null; toast('つなげませんでした。ネットにつながっているときに、もう一度押してください'); return; }
+    $('#pidTxt').textContent = id; $('#pidTxt').classList.add('pid');
+    try { await navigator.clipboard.writeText(id); toast('プレイヤーIDをコピーしました'); } catch(e) { toast('IDを長押しして、コピーしてください'); }
+  } finally { b.disabled = false; }
+});
 $('#rankDelete').hidden = inClaude();
 $('#rankDelete').addEventListener('click', async () => {
   if (!confirm('この端末で送ったランキングの記録を、すべて消します。この端末の記録・称号は残ります。よろしいですか？')) return;
@@ -7089,7 +7148,9 @@ async function vsRenderBoard(){
   for (const r of list) {
     const li = document.createElement('li'); if (r.me) li.className = 'me';
     const nm = shownName(r.name);
-    li.innerHTML = `<span class="rk">${r.place}</span><span class="nm">${iconHTML(r.me ? (r.ic || myIcon()) : r.ic, 20, r.name)}${esc(r.me ? nm + '（あなた）' : nm)}</span><span class="sc"><span class="rt">${r.r}</span>　${r.n}戦</span>`;
+    const mk = isMaker(r.id), who = iconHTML(r.me ? (r.ic || myIcon()) : r.ic, mk ? 0 : 20, r.name, mk), nmt = esc(r.me ? nm + '（あなた）' : nm);
+    if (mk) li.classList.add('mkrow');
+    li.innerHTML = `<span class="rk">${r.place}</span>${mk ? `<span class="nmw mk">${who}<span class="nm">${nmt}</span>${mkTag()}</span>` : `<span class="nm">${who}${nmt}</span>`}<span class="sc"><span class="rt">${r.r}</span>　${r.n}戦</span>`;
     ol.appendChild(li);
   }
 }
@@ -7232,16 +7293,18 @@ function vsWatch(bt){
     if (VIEW === 'result' && LAST && LAST.live && LAST.live.code === VS.code) renderLiveResult(LAST);
   });
 }
+const ACH_JA = ['打ち初め'];      // a title the English page does not have, but can meet here
 function vsPlayer(room, host){
   if (VS.bot && !host) return { name:VS.bot.name, title:'', icon:VS.bot.icon, rate:0, bot:VS.bot.cpm };
-  const p = host ? { n:room.hn, t:room.ht, i:room.hi, r:room.hr } : { n:room.gn, t:room.gt, i:room.gi, r:room.gr };
-  const t = cleanNick(String(p.t || '')).slice(0, 24);
-  return { name:shownName(p.n), title:badNick(t) ? '' : t, icon:String(p.i || ''), rate:+p.r || 0 };
+  const p = host ? { n:room.hn, t:room.ht, i:room.hi, r:room.hr, u:room.h } : { n:room.gn, t:room.gt, i:room.gi, r:room.gr, u:room.g };
+  // the title is a word the other device sent: only the titles there are, and the maker's own only with the maker's ID
+  const t = cleanNick(String(p.t || '')), a = ACH.find(x => cleanNick(jaName(x.name)) === t), mk = isMaker(p.u);
+  return { name:shownName(p.n), title:a ? (!a.only || mk ? jaName(a.name) : '') : ACH_JA.includes(t) ? t : '', icon:String(p.i || ''), rate:+p.r || 0, mk };
 }
 function vsCardsHTML(room){
   const me = vsPlayer(room, VS.role === 'host'), op = vsPlayer(room, VS.role !== 'host'), rated = /^r/.test(VS.code);
   const kb = room.k === 'flick' ? 'テンキー' : 'QWERTY', rule = room.m === 'hp' ? '体力戦' : '5点先取';
-  const card = (p, you) => `<div class="vscard">${iconHTML(p.icon, 46, p.name)}<b>${esc(p.name)}${you ? '（あなた）' : ''}</b><small class="tt">${p.bot ? `約${p.bot}文字/分` : p.title ? '「' + esc(enName(p.title)) + '」' : '称号なし'}</small><small>${kb}${rated ? `・レート ${p.rate || 1500}` : ''}</small></div>`;
+  const card = (p, you) => `<div class="vscard${p.mk ? ' mk' : ''}">${iconHTML(p.icon, 46, p.name, p.mk)}<b>${esc(p.name)}${you ? '（あなた）' : ''}</b>${p.mk ? mkTag() : ''}<small class="tt">${p.bot ? `約${p.bot}文字/分` : p.title ? '「' + esc(enName(p.title)) + '」' : '称号なし'}</small><small>${kb}${rated ? `・レート ${p.rate || 1500}` : ''}</small></div>`;
   return card(me, true) + '<span class="vsx">対</span>' + card(op, false) + `<p class="note" style="flex-basis:100%;text-align:center;margin:0">${rule}${VS.bot ? '・ボットと（レートなし）' : rated ? '・レート戦' : '・友だちと'}</p>`;
 }
 function vsCountdown(room){
@@ -7267,7 +7330,7 @@ function vsCountdown(room){
     // a game with anyone (a room r…) is rated; both sides use the ratings written in the room
     const host = VS.role === 'host', rated = /^r/.test(VS.code);
     startGame({ course:'vs', mode:m === 'hp' ? 'time' : 'count', conv:!!room.c, punct:room.p !== false, items, ck:'vs', ghostWho:oppName,
-      live:{ code:VS.code, sid:VS.sid, oppName, oppIcon:vsPlayer(room, VS.role !== 'host').icon, oppTitle:vsPlayer(room, VS.role !== 'host').title, total, opp:VS.opp, rated, m, k:rateKey(room.k === 'flick' ? 'flick' : 'qwerty', m),
+      live:{ code:VS.code, sid:VS.sid, oppName, oppIcon:vsPlayer(room, VS.role !== 'host').icon, oppTitle:vsPlayer(room, VS.role !== 'host').title, oppMk:!!vsPlayer(room, VS.role !== 'host').mk, total, opp:VS.opp, rated, m, k:rateKey(room.k === 'flick' ? 'flick' : 'qwerty', m),
              myR:+(host ? room.hr : room.gr) || 1500, oppR:+(host ? room.gr : room.hr) || 1500,
              // 体力戦: the no-miss streak, shields, damage dealt, taken, own 体力
              streak:0, shield:0, sent:0, x:0, seenX:0, hp:100, oppHp:100, myF:0,
@@ -7493,9 +7556,12 @@ async function vsApplyRate(R, delta){
 function vsResultWho(R){
   const h = $('#rExtraH');
   if (!h || h.querySelector('.ic')) return;
-  h.insertAdjacentHTML('afterbegin', iconHTML(R.live.oppIcon, 30, R.live.oppName) + ' ');
+  h.insertAdjacentHTML('afterbegin', iconHTML(R.live.oppIcon, 30, R.live.oppName, R.live.oppMk) + ' ');
   if (R.live.bot && !$('#rExtra .vstitle')) $('#rExtraP').insertAdjacentHTML('beforebegin', `<p class="note vstitle">相手：${esc(R.live.oppName)}（約${R.live.bot.cpm}文字/分）</p>`);
-  if (R.live.oppTitle && !$('#rExtra .vstitle')) $('#rExtraP').insertAdjacentHTML('beforebegin', `<p class="note vstitle">相手：${esc(R.live.oppName)}「${esc(enName(R.live.oppTitle))}」</p>`);
+  if (R.live.oppTitle && !$('#rExtra .vstitle')) {
+    $('#rExtraP').insertAdjacentHTML('beforebegin', `<p class="note vstitle">相手：${esc(R.live.oppName)}「${esc(enName(R.live.oppTitle))}」</p>`);
+    if (R.live.oppMk) $('#rExtra .vstitle').insertAdjacentHTML('beforeend', ' ' + mkTag());
+  }
 }
 function renderHpResult(R, o, nm){
   const mine = R.live.myF, theirs = o && o.f ? o.f : 0;
@@ -7706,18 +7772,19 @@ function icParse(code){
 const icCode = o => `${o.t}|${o.c}|${o.sh}|${o.f}`;
 const myIcon = () => { const o = icParse(store.get('icon', '')); return o ? icCode(o) : ''; };
 const icLocked = ch => IC_LOCK[ch] && !(store.get('ach', {})[IC_LOCK[ch]]);
-// the seal as HTML; without an icon, the first letter of the name on grey
-function iconHTML(code, size, name){
-  const o = icParse(code), s = size ? `--s:${size}px;` : '';
+// the seal as HTML; without an icon, the first letter of the name on grey. mk: the maker's (isMaker), in gold whatever its colour
+function iconHTML(code, size, name, mk){
+  const o = icParse(code) || (mk ? MAKER_IC : null), s = size ? `--s:${size}px;` : '';
   if (!o) { const f = Array.from(cleanNick(name || '') || '？')[0]; return `<span class="ic none" style="${s}" aria-hidden="true">${esc(f)}</span>`; }
-  return `<span class="ic sh-${o.sh} f-${o.f}${Array.from(o.t).length > 1 ? ' two' : ''}" style="${s}--icc:${IC_COLORS[o.c][1]}" aria-hidden="true">${esc(o.t)}</span>`;
+  return `<span class="ic sh-${o.sh} f-${o.f}${Array.from(o.t).length > 1 ? ' two' : ''}${mk ? ' mk' : ''}" style="${s}--icc:${IC_COLORS[o.c][1]}" aria-hidden="true">${esc(o.t)}</span>`;
 }
 const IC_EDIT = { t:'', c:'shu', sh:'sq', f:'br' };
 let IC_DIRTY = false;      // the person changed the draft (with no icon saved yet)
-const icSaved = () => icParse(store.get('icon', ''));
+const icSaved = () => icParse(store.get('icon', '')) || (iAmMaker() ? MAKER_IC : null);
 function renderIconEd(){
   IC_DIRTY = false;
-  const cur = icParse(store.get('icon', '')) || { t:Array.from(getNick() || 'ゆ')[0], c:'shu', sh:'sq', f:'br' };
+  const mk = iAmMaker(), cur = icSaved() || { t:Array.from(getNick() || 'ゆ')[0], c:'shu', sh:'sq', f:'br' };
+  $('#iconEd').classList.toggle('mk', mk);
   Object.assign(IC_EDIT, cur);
   $('#icText').value = IC_EDIT.t;
   const opts = (g, map, label) => { $(`[data-icg="${g}"]`).innerHTML = Object.entries(map).map(([k, v]) => `<button type="button" data-icv="${k}" aria-pressed="${IC_EDIT[g] === k}">${g === 'c' ? `<span class="dot" style="--icc:${v[1]}"></span>${v[0]}` : esc(v)}</button>`).join(''); };
@@ -7725,23 +7792,24 @@ function renderIconEd(){
   const got = store.get('ach', {});
   $('#icLocks').innerHTML = Object.entries(IC_LOCK).map(([ch, id]) => {
     const a = ACH.find(x => x.id === id), on = !!got[id];
-    return `<button type="button" class="${on ? 'on' : ''}" data-icch="${ch}" ${on ? '' : 'aria-disabled="true"'}>${on ? iconHTML(`${ch}|${IC_EDIT.c}|${IC_EDIT.sh}|${IC_EDIT.f}`, 26) : '<span class="ic none" style="--s:26px">？</span>'}<span>${on ? esc(`「${ch}」${a ? a.name : ''}`) : esc(`「${ch}」${a ? a.name + 'で開く' : ''}`)}</span></button>`;
+    return `<button type="button" class="${on ? 'on' : ''}" data-icch="${ch}" ${on ? '' : 'aria-disabled="true"'}>${on ? iconHTML(`${ch}|${IC_EDIT.c}|${IC_EDIT.sh}|${IC_EDIT.f}`, 26, '', mk) : '<span class="ic none" style="--s:26px">？</span>'}<span>${on ? esc(`「${ch}」${a ? a.name : ''}`) : esc(`「${ch}」${a ? a.name + 'で開く' : ''}`)}</span></button>`;
   }).join('');
   icPreview();
 }
 function icPreview(){
-  const t = $('#icText').value.trim();
+  const t = $('#icText').value.trim(), mk = iAmMaker();
   IC_EDIT.t = t;
   // the preview shows the first two; saving says when there are more
   const t2 = Array.from(t).slice(0, 2).join('');
-  $('#icPrev').innerHTML = iconHTML(t2 ? icCode(Object.assign({}, IC_EDIT, { t:t2 })) : '', 52, getNick());
+  $('#icPrev').innerHTML = iconHTML(t2 ? icCode(Object.assign({}, IC_EDIT, { t:t2 })) : '', 52, getNick(), mk);
   document.querySelectorAll('[data-icg] [data-icv]').forEach(b => b.setAttribute('aria-pressed', String(IC_EDIT[b.parentNode.dataset.icg] === b.dataset.icv)));
   // say plainly whether this is the icon in use, or only a draft
   const sv = icSaved(), draft = !sv || sv.t !== t;
-  $('#icClear').hidden = !sv;
+  $('#icClear').hidden = !icParse(store.get('icon', '')); $('#icClear').textContent = mk ? '「主」にもどす' : 'アイコンをやめる';
   $('#icPrev').classList.toggle('draft', draft);
   const st = $('#icState'); st.classList.toggle('draft', draft);
-  st.textContent = !sv ? 'まだ決めていません（いまは名前の横に印は出ません）。字を入れて「決める」を押すと、この印になります。'
+  st.textContent = mk && !draft ? '作者だけの印（紺と金）。字・形・字体は選べます。'
+    : !sv ? 'まだ決めていません（いまは名前の横に印は出ません）。字を入れて「決める」を押すと、この印になります。'
     : sv.t !== t ? '字を変えました。「決める」を押すと、この字になります。'
     : '決まっています。色・形・字体は、押すとすぐ変わります。';
 }
@@ -7777,7 +7845,7 @@ $('#iconEd').addEventListener('click', e => {
 });
 function renderIconEdLocks(){ const keep = { ...IC_EDIT }, dirty = IC_DIRTY; const v = $('#icText').value; renderIconEd(); IC_DIRTY = dirty; Object.assign(IC_EDIT, keep); $('#icText').value = v; icPreview(); document.querySelectorAll('[data-icg] [data-icv]').forEach(b => b.setAttribute('aria-pressed', String(IC_EDIT[b.parentNode.dataset.icg] === b.dataset.icv))); }
 $('#icSave').addEventListener('click', icSave);
-$('#icClear').addEventListener('click', () => { store.set('icon', ''); renderIconEd(); renderHome(); toast('アイコンをやめました'); });
+$('#icClear').addEventListener('click', () => { store.set('icon', ''); renderIconEd(); renderHome(); toast(iAmMaker() ? '「主」にもどしました' : 'アイコンをやめました'); });
 $('#homeIc').addEventListener('click', () => { openSetup(true); setTimeout(() => $('#iconEd').scrollIntoView({ block:'start' }), 50); });
 
 /* 書き写し: where each work is kept, and five more lines of it */
@@ -8648,12 +8716,15 @@ function uchiSplash(x, cx, cy, sz, m, rnd, col){
   const n = 9 + Math.round(d * 5);
   for (let i = 0; i < n; i++) { const t = rnd(), a = a0 + (rnd() + rnd() - 1) * sp; at(sz * (.36 + t * (.24 + far * .34)), a, 1.1 + Math.pow(rnd(), 3) * (8 + far * 4), 1 + t * (1 + far * 1.6)); }
 }
-function uchiSealOn(x, cx, cy, size, code, nick, rnd){
-  const o = icParse(code) || { t:Array.from(nick || '')[0] || '指', c:'shu', sh:'sq', f:'br' }, ch = Array.from(o.t), col = IC_COLORS[o.c][1];
+function uchiSealOn(x, cx, cy, size, code, nick, rnd, mk){
+  const o = icParse(code) || (mk ? MAKER_IC : { t:Array.from(nick || '')[0] || '指', c:'shu', sh:'sq', f:'br' }), ch = Array.from(o.t), col = IC_COLORS[o.c][1];
   x.save(); x.translate(cx, cy); x.rotate(-.035); x.fillStyle = col; x.strokeStyle = 'rgba(255,250,240,.9)'; x.lineWidth = 3;
   const w = o.sh === 'ov' ? size * .82 : size, path = k => { if (o.sh === 'sq') roughPath(x, -size / 2 + k, -size / 2 + k, size - 2 * k, size - 2 * k, rnd, 2.4); else { x.beginPath(); x.ellipse(0, 0, w / 2 - k, size / 2 - k, 0, 0, 7); } };
-  path(0); x.fill(); path(8); x.stroke();
-  const fs = ch.length > 1 ? size * .40 : size * .62; x.fillStyle = '#FFF8EC'; x.font = `${o.f === 'mi' ? 800 : 400} ${fs}px ${o.f === 'mi' ? UCHI_MC : UCHI_BR}`; x.textAlign = 'center'; x.textBaseline = 'middle';
+  if (mk) {        // the maker's: gold, and dark blue inside it
+    const g = x.createLinearGradient(-size / 2, -size / 2, size / 2, size / 2); [[0, '#F8E3A4'], [.42, '#B4842A'], [.68, '#EFD083'], [1, '#9C701E']].forEach(a => g.addColorStop(...a));
+    path(0); x.fillStyle = g; x.fill(); path(size * .075); x.fillStyle = '#17213F'; x.fill();
+  } else { path(0); x.fill(); path(8); x.stroke(); }
+  const fs = ch.length > 1 ? size * .40 : size * .62; x.fillStyle = mk ? '#F6D98B' : '#FFF8EC'; x.font = `${o.f === 'mi' ? 800 : 400} ${fs}px ${o.f === 'mi' ? UCHI_MC : UCHI_BR}`; x.textAlign = 'center'; x.textBaseline = 'middle';
   ch.forEach((c, i) => x.fillText(c, 0, (i - (ch.length - 1) / 2) * fs * 1.02 + size * .02)); x.restore();
 }
 const uchiKan = n => (n >= 20 ? '二三'[Math.floor(n / 10) - 2] : '') + (n >= 10 ? '十' : '') + ' 一二三四五六七八九'[n % 10].trim();
@@ -8665,7 +8736,7 @@ const UCHI_CL = [{ paper:'#FCFAF3', hair:'#7A6A4C', ink:'#1B1814', spot:'rgba(27
 // the parts of a sheet: everything is drawn once here, and uchiPaint puts them together at any moment of the writing
 async function uchiArt(R){
   const L = uchiLook(R), cells = uchiCells(R.s.length), so = R.ura ? ['わざとの筆', 'ふつうに打つと、まず出ない型'] : UCHI_SO[R.so], cl = UCHI_CL[R.ura ? 1 : 0], U0 = cells[0].sz, U = Math.round(U0 * 1.52), k = U0 / 300;
-  const all = R.w + R.nt + so[0] + '打相ゆびタイプ初めわざと〇年元日月' + UCHI_DAY(R.dt) + (R.nk || '') + (icParse(R.ic) || { t:'指' }).t;
+  const all = R.w + R.nt + so[0] + '打相ゆびタイプ初めわざと〇年元日月' + UCHI_DAY(R.dt) + (R.nk || '') + (icParse(R.ic) || { t:'指' }).t + (iAmMaker() ? MAKER_IC.t : '');
   // 6 seconds at most: when the font server does not answer, the sheet comes out in the fonts of the device
   try { await Promise.race([Promise.all([document.fonts.load(`400 40px "Yuji Syuku"`, all), document.fonts.load(`700 40px "Zen Kaku Gothic New"`, R.nc + so[1] + '#0123456789'), document.fonts.load(`800 40px "Shippori Mincho B1"`, all)]), new Promise(r => setTimeout(r, 6000))]); } catch(e) {}
   const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
@@ -8742,7 +8813,7 @@ function uchiPaint(x, A, t){
     o.ms.forEach((m, j) => { if (t >= o.t0 + (o.t1 - o.t0) * (j + .6) / (o.ms.length + .6)) uchiSplash(x, o.x, o.y, o.sz, m, seeded(o.sd + 17 * (j + 1)), A.cl.ink); });
   });
   x.restore();
-  if (t >= A.sealAt) { const s = 1 + Math.max(0, .5 - (t - A.sealAt) * 4); uchiSealOn(x, 108, 976, 92 * s, A.R.ic, A.R.nk, seeded(A.sd + 5)); }
+  if (t >= A.sealAt) { const s = 1 + Math.max(0, .5 - (t - A.sealAt) * 4); uchiSealOn(x, 108, 976, 92 * s, A.R.ic, A.R.nk, seeded(A.sd + 5), iAmMaker()); }
   if (t >= A.nameAt) { x.globalAlpha = Math.min(1, (t - A.nameAt) / .35); x.drawImage(A.plate, 0, 1066); x.globalAlpha = 1; }
 }
 
