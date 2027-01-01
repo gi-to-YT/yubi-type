@@ -189,7 +189,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-#app{height:100%;display:flex;flex-direction:column}
+/* held by its four edges, not by height:100%. The AdSense tag on the result screen writes "height:auto !important" into the
+   boxes around its ad; the next game was then only as high as its contents, with the keys in the middle of the screen */
+#app{position:absolute;top:env(safe-area-inset-top,0px);right:0;bottom:env(safe-area-inset-bottom,0px);left:0;display:flex;flex-direction:column}
 .view{flex:1;min-height:0;display:flex;flex-direction:column}
 .scroll{overflow-y:auto;-webkit-overflow-scrolling:touch}
 .wrap{width:100%;max-width:520px;margin:0 auto;padding-left:var(--gut-l);padding-right:var(--gut-r);padding-block:22px 32px;display:flex;flex-direction:column;gap:22px}
@@ -312,7 +314,8 @@ html[lang="en"] #agesBars .ab{grid-template-columns:6.2em minmax(0,1fr) 7.6em}
 .meter i{display:block;height:100%;width:0;background:var(--accent)}
 .stage{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;padding:14px var(--gut-r) 14px var(--gut-l);overflow:hidden;position:relative}
 .ready{position:absolute;top:10px;left:50%;transform:translateX(-50%);margin:0;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 12px;border-radius:999px;white-space:nowrap}
-.ready.long{white-space:pre-line;width:max-content;max-width:calc(100% - 24px);text-align:center;border-radius:10px;line-height:1.5;padding:5px 12px;z-index:3}
+.ready.long{white-space:pre-line;width:max-content;max-width:calc(100% - 24px);text-align:center;text-wrap:balance;word-break:auto-phrase;border-radius:10px;line-height:1.5;padding:5px 12px;z-index:3}
+.ready.long span{display:inline-block}
 .disp{margin:0;font-weight:700;line-height:1.3;text-wrap:balance;max-width:100%;overflow-wrap:anywhere}
 .disp.s1{font-size:46px}.disp.s2{font-size:35px}.disp.s3{font-size:27px}.disp.s4{font-size:22px}
 .kana{margin:0;font-size:20px;letter-spacing:.06em;line-height:1.75;color:var(--mute);max-width:100%;overflow-wrap:anywhere}
@@ -1391,6 +1394,9 @@ button.uz{cursor:pointer}
    above the keyboard. The start line stands under the phrase, or on the picture when there is no room (placeReady) */
 .play.monster .arena{flex:0 1 auto;min-height:112px}
 .play.monster .ready.over{bottom:auto;z-index:3;padding-inline:10px;background:var(--paper)}
+.ready.foot{top:auto;bottom:4px;background:var(--paper)}
+.stage:has(> .ready.foot:not([hidden])) .peek{visibility:hidden}
+.stage.up{justify-content:flex-start;padding-top:8px;gap:6px}
 @media (max-height:700px){
   .play.monster.conv .out{display:none}      /* the reading line shows how far you are too */
   .foe-top{top:4px;gap:2px}
@@ -4682,6 +4688,8 @@ function playView(){
   const first = !G.resumed && !MAJO && G.course !== 'shibari' && G.course !== 'vs' && !plays();
   if (first) $('#ready').textContent = (G.kb === 'flick' ? 'キーにふれて、赤い札の向きへはらうと、その字が出ます' : '読みをローマ字で打ちます。光るキーが次のキーです') + '\n' + $('#ready').textContent;
   $('#ready').classList.toggle('long', G.course === 'shibari' || first);
+  // the rule's name and what it asks stay whole: a line breaks between them first
+  if (G.course === 'shibari') $('#ready').innerHTML = esc($('#ready').textContent).split('　').map(x => `<span>${x.replace('\n', '</span>\n<span>')}</span>`).join('　');
   $('#ready').hidden = false;
   $('#fanPlay').hidden = G.course !== 'manosaba';
   $('#stage').classList.remove('ended', 'miss');
@@ -4876,6 +4884,7 @@ function nextItem(){
   startEngine(0);
   autoCommit();
   const d = $('#disp'); d.classList.remove('pop'); void d.offsetWidth; d.classList.add('pop');
+  $('#stage').classList.remove('up');
   renderAll();
   if (G.ink) uchiLine();
 }
@@ -5240,12 +5249,20 @@ function fitDisp(el, text){
   G.dispFit = { key, fs };
   if (fs) el.style.fontSize = fs;
 }
-/* the start line of a monster battle: under the phrase when there is room, else on the picture, at the foe's feet */
+/* the start line. In a monster battle: under the phrase when there is room, else on the picture, at the foe's feet.
+   In the other modes: at the top of the stage; where the phrase reaches up there, at the foot, in the place of the next word,
+   and if that is not enough the phrase goes up to the top for this one problem */
 function placeReady(){
   const r = $('#ready');
-  r.classList.remove('over'); r.style.top = '';
+  r.classList.remove('over', 'foot'); r.style.top = ''; $('#stage').classList.remove('up');
   $('#fanPlay').style.cssText = '';
-  if (r.hidden || G.mode !== 'monster') return;
+  if (r.hidden) return;
+  if (G.mode !== 'monster') {
+    // up and down by offsetTop: the phrase is still sliding in (.pop)
+    const on = () => { const a = r.getBoundingClientRect(), t = r.offsetTop, b = t + r.offsetHeight; return ['#disp', '#kana', '#roma', '#out'].some(s => { const e = $(s), h = e.offsetHeight, q = e.getBoundingClientRect(); return h && t + 3 < e.offsetTop + h && e.offsetTop + 3 < b && a.left < q.right && q.left < a.right; }); };
+    if (on()) { r.classList.add('foot'); if (on()) $('#stage').classList.add('up'); }
+    return;
+  }
   const last = Math.max(...['#kana', '#roma', '#out'].map(s => $(s).offsetTop + $(s).offsetHeight));
   const st = $('#stage'), foot = st.clientHeight - (getComputedStyle(st).display === 'grid' ? $('#cands').offsetHeight : 0);   // held sideways, the candidates lie on the stage's foot
   const under = foot - last >= r.offsetHeight + 12, f = $('#fanPlay');
@@ -5761,6 +5778,8 @@ function runBegin(){
 function layTop(){ const b = $('#v-play .bar'); $('#runLay').style.top = Math.max($('#stage').offsetTop, b.offsetTop + b.offsetHeight + 3) + 'px'; }
 // the phone was turned, or the browser's bars came or went
 window.addEventListener('resize', () => { if (!G || VIEW !== 'play') return; if (!$('#runLay').hidden) layTop(); if (G.item && !G.ended) fitDisp($('#disp'), G.item.disp); if (!$('#ready').hidden) placeReady(); });
+// the letters of a phrase may come a moment later than the phrase, in another width
+try { document.fonts.addEventListener('loadingdone', () => { if (G && VIEW === 'play' && !$('#ready').hidden) placeReady(); }); } catch(e) {}
 function openLay(title, sub, opts, onPick, o){
   o = o || {};
   if (!o.run) pauseRun();          // run: a battle or a challenge goes on under the layer
