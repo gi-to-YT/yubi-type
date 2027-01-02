@@ -60,3 +60,12 @@ footer p{margin:0 0 6px}
 .hero .play{font-size:18px;padding:13px 28px;margin:8px 0 14px}
 @media (forced-colors:active){.bars i,.bars tr.hi i{background:CanvasText}}
 @media (max-width:420px){table{font-size:14px}th,td{padding-right:8px}}
+/* 2027-01 に足した分：読みを見出しの下に小さく、作品の表 */
+.yo{display:block;font-weight:400;font-size:13px;line-height:1.6;color:var(--mute)}
+.say th{width:47%}
+.say td,.say th{padding-block:11px}
+.pw th:first-child{width:5.2em}
+.pw td:last-child,.pw th:last-child{width:4.6em;white-space:nowrap;text-align:right}
+.rd span{display:inline-block;margin-right:.9em}
+.log dt{margin-top:22px}
+.log dd{margin-top:2px}
